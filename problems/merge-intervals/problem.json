@@ -1,0 +1,78 @@
+{
+  "slug": "merge-intervals",
+  "title": "Merge Intervals",
+  "difficulty": "Medium",
+  "tags": [
+    "Sorting",
+    "Intervals"
+  ],
+  "statement": "Each pair [start, end] marks a closed maintenance interval, with start <= end. Merge intervals that overlap, including intervals that share an endpoint. Return the merged pairs in ascending order by start. The input can be empty or unsorted.",
+  "entrypoint": "mergeIntervals",
+  "parameters": [
+    {
+      "name": "intervals",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int[][]",
+  "cases": [
+    {
+      "name": "Unsorted and touching",
+      "args": [
+        [
+          [
+            8,
+            10
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            4,
+            6
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          6
+        ],
+        [
+          8,
+          10
+        ]
+      ]
+    },
+    {
+      "name": "Nested",
+      "args": [
+        [
+          [
+            1,
+            9
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          9
+        ]
+      ]
+    },
+    {
+      "name": "Empty",
+      "args": [
+        []
+      ],
+      "expected": []
+    }
+  ],
+  "compare": "exact"
+}

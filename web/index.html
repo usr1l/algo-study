@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#172522" />
+    <title>Algo Study</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a href="/" class="wordmark" aria-label="Algo Study home"
+        ><span class="mark" aria-hidden="true">{<i>/</i>}</span>Algo Study</a
+      >
+      <div class="actions">
+        <button id="library-open" class="top-button">Problem library</button
+        ><button id="import-open" class="top-button">
+          <span aria-hidden="true">+</span> Import problem</button
+        ><button id="tutor-open" class="tutor-button">Ask tutor</button>
+      </div>
+    </header>
+    <main>
+      <div id="notice" role="status" hidden></div>
+      <div class="workspace">
+        <article class="brief panel">
+          <div class="section-bar"><h2>Problem</h2></div>
+          <div class="brief-body">
+            <div class="metadata">
+              <span id="difficulty" class="difficulty"></span><span id="topic"></span>
+            </div>
+            <h1 id="title">Loading problem…</h1>
+            <div id="statement" class="prose"></div>
+            <section id="examples-block" hidden>
+              <h3>Examples</h3>
+              <div id="examples"></div>
+            </section>
+            <section id="signature-block" hidden>
+              <h3>Function signature</h3>
+              <pre id="signature" class="signature"></pre>
+            </section>
+          </div>
+        </article>
+        <section class="coding">
+          <section class="panel editor-panel">
+            <div class="section-bar">
+              <h2>Solution</h2>
+              <label class="language-control"
+                ><span class="sr-only">Solution language</span
+                ><select id="language">
+                  <option value="python">Python 3</option>
+                  <option value="javascript">JavaScript</option>
+                  <option value="typescript">TypeScript</option>
+                  <option value="java">Java</option>
+                </select></label
+              >
+            </div>
+            <div class="editor-head">
+              <span id="filepath"></span><span id="save-state" role="status"></span>
+            </div>
+            <div class="editor">
+              <pre id="lines" aria-hidden="true">1</pre>
+              <div class="editor-text">
+                <pre aria-hidden="true" id="highlight"></pre>
+                <textarea
+                  aria-label="Solution code"
+                  id="code"
+                  wrap="off"
+                  spellcheck="false"
+                  autocapitalize="off"
+                  autocomplete="off"
+                  disabled
+                ></textarea>
+              </div>
+            </div>
+            <div class="editor-actions">
+              <span id="cursor">Ln 1, Col 1</span>
+              <div class="actions">
+                <button id="reload" class="light-button" title="Reload the solution file from disk">
+                  Reload</button
+                ><button id="save" class="light-button">Save</button
+                ><button id="run" class="primary">Run tests</button>
+              </div>
+            </div>
+          </section>
+          <section class="panel console-panel">
+            <div class="console-nav" role="tablist" aria-label="Execution tools">
+              <button id="tests-tab" role="tab" aria-selected="true" aria-controls="tests-pane">
+                Tests</button
+              ><button id="scratch-tab" role="tab" aria-selected="false" aria-controls="scratch-pane">
+                Scratchpad
+              </button>
+            </div>
+            <div id="tests-pane" role="tabpanel" aria-labelledby="tests-tab">
+              <div class="results-heading">
+                <h3 id="test-summary">Test cases</h3>
+                <button id="add-open" class="link-button">+ Add case</button>
+              </div>
+              <div id="results"></div>
+            </div>
+            <div id="scratch-pane" role="tabpanel" aria-labelledby="scratch-tab" hidden>
+              <p>Call your solution with positional arguments as a JSON array.</p>
+              <label for="scratch">Arguments</label
+              ><textarea id="scratch" rows="2" spellcheck="false" placeholder="[]"></textarea
+              ><button id="evaluate" class="primary">Evaluate</button>
+              <div id="scratch-history" class="scratch-history" aria-live="polite"></div>
+            </div>
+          </section>
+        </section>
+      </div>
+    </main>
+    <dialog id="library">
+      <div class="dialog-head">
+        <h2>Problem library</h2>
+        <button class="close" data-close aria-label="Close library">×</button>
+      </div>
+      <div class="dialog-body">
+        <label for="filter">Find a problem</label
+        ><input type="search" id="filter" placeholder="Search title, difficulty, or topic" />
+        <div id="library-errors" class="error" role="status" hidden></div>
+        <div id="problem-list"></div>
+      </div>
+    </dialog>
+    <dialog id="case-dialog">
+      <div class="dialog-head">
+        <h2>Add test case</h2>
+        <button class="close" data-close aria-label="Close case editor">×</button>
+      </div>
+      <form id="case-form" class="dialog-body">
+        <label for="case-args">Arguments (JSON array)</label
+        ><textarea id="case-args" rows="3" required spellcheck="false"></textarea
+        ><label for="expected">Expected output (JSON)</label
+        ><textarea id="expected" rows="2" required spellcheck="false"></textarea>
+        <p class="error" role="alert"></p>
+        <button class="primary">Add case</button>
+      </form>
+    </dialog>
+    <dialog id="importer">
+      <div class="dialog-head">
+        <h2>Import problem</h2>
+        <button class="close" data-close aria-label="Close import">×</button>
+      </div>
+      <div class="dialog-body">
+        <label for="upload">Screenshot or problem JSON</label
+        ><input
+          type="file"
+          id="upload"
+          accept=".json,.png,.jpg,.jpeg,.webp,application/json,image/png,image/jpeg,image/webp"
+        />
+        <p id="paste-state" class="muted" role="status">
+          You can also paste a screenshot into this dialog.
+        </p>
+        <div class="import-tools">
+          <label for="image-provider"
+            >Screenshot reader<select id="image-provider">
+              <option value="codex">ChatGPT via Codex</option>
+              <option value="ocr">Local OCR</option>
+            </select></label
+          ><button id="read-file" class="light-button">Read file</button>
+        </div>
+        <p id="image-context" class="muted">
+          Reading a screenshot with Codex sends the image to ChatGPT.
+        </p>
+        <label for="draft">Review problem JSON</label
+        ><textarea id="draft" rows="12" spellcheck="false" aria-describedby="draft-note"></textarea>
+        <p id="draft-note" class="muted">
+          Check the extracted statement, types, and expected answers before importing.
+        </p>
+        <p class="error" role="alert"></p>
+        <button class="primary" id="create-problem">Import to library</button>
+      </div>
+    </dialog>
+    <dialog id="tutor" class="tutor">
+      <div class="dialog-head">
+        <h2>Study tutor</h2>
+        <button class="close" data-close aria-label="Close tutor">×</button>
+      </div>
+      <div class="tutor-context" id="tutor-context"></div>
+      <div class="tutor-settings">
+        <label for="provider"
+          >Provider<select id="provider">
+            <option value="codex">ChatGPT via Codex</option>
+            <option value="qode">Local via Qode</option>
+          </select></label
+        >
+        <label for="model"
+          >Model<input
+            id="model"
+            list="models"
+            placeholder="Provider default"
+            spellcheck="false" /></label
+        ><datalist id="models"></datalist>
+        <div id="qode-settings" hidden>
+          <button class="link-button" id="model-refresh">List local models</button
+          ><button class="link-button" id="model-load">Load selected model</button>
+          <p class="muted">Loading changes the shared Qode instance.</p>
+          <label for="skill"
+            >Qode skill (optional)<input id="skill" spellcheck="false" placeholder="Skill name"
+          /></label>
+        </div>
+      </div>
+      <p id="provider-context" class="muted">
+        ChatGPT receives the problem, solution, available test results, and recent messages.
+      </p>
+      <div id="conversation" aria-live="polite" role="log"></div>
+      <form id="ask-form">
+        <label for="question">Your question</label
+        ><textarea
+          id="question"
+          rows="3"
+          required
+          placeholder="Where does my approach break down?"
+        ></textarea>
+        <div class="ask-actions">
+          <span id="ask-status" role="status"></span><button class="primary" id="ask">Send</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

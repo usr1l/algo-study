@@ -1,0 +1,56 @@
+{
+  "slug": "valid-brackets",
+  "title": "Valid Brackets",
+  "difficulty": "Easy",
+  "tags": [
+    "Stacks",
+    "Strings"
+  ],
+  "statement": "A log contains only the six characters ()[]{}. Decide whether every closing bracket matches the most recent unmatched opening bracket and every opening bracket is eventually closed. The empty log is valid.",
+  "entrypoint": "validBrackets",
+  "parameters": [
+    {
+      "name": "text",
+      "type": "string"
+    }
+  ],
+  "returns": "boolean",
+  "cases": [
+    {
+      "name": "Nested groups",
+      "args": [
+        "{[()]}"
+      ],
+      "expected": true
+    },
+    {
+      "name": "Crossed groups",
+      "args": [
+        "([)]"
+      ],
+      "expected": false
+    },
+    {
+      "name": "Unclosed group",
+      "args": [
+        "{"
+      ],
+      "expected": false
+    },
+    {
+      "name": "Empty log",
+      "args": [
+        ""
+      ],
+      "expected": true
+    },
+    {
+      "name": "Closing first",
+      "args": [
+        "]"
+      ],
+      "expected": false
+    }
+  ],
+  "compare": "exact"
+}

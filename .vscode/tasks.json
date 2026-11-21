@@ -1,0 +1,52 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Practice: check active solution",
+      "type": "process",
+      "command": "${workspaceFolder}/practice",
+      "args": ["check", "${file}"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Practice: probe active solution",
+      "type": "process",
+      "command": "${workspaceFolder}/practice",
+      "args": ["repl", "${file}"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Practice: tutor on active solution",
+      "type": "process",
+      "command": "${workspaceFolder}/practice",
+      "args": ["chat", "${file}", "--provider", "${input:tutorProvider}"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "tutorProvider",
+      "type": "pickString",
+      "description": "Tutor provider",
+      "options": ["codex", "qode"],
+      "default": "codex"
+    }
+  ]
+}

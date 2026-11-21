@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2022",
+    "module": "CommonJS",
+    "skipLibCheck": true,
+    "noEmit": true
+  },
+  "include": ["problems/**/*.ts", "study/runners/nodes.d.ts"]
+}

@@ -1,0 +1,71 @@
+{
+  "slug": "two-sum",
+  "title": "Two Sum",
+  "difficulty": "Easy",
+  "tags": [
+    "Arrays",
+    "Hash maps"
+  ],
+  "statement": "Find two different indices whose values add up to target. Exactly one pair exists. Return the two indices in either order. The same value can appear more than once.",
+  "entrypoint": "twoSum",
+  "parameters": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    },
+    {
+      "name": "target",
+      "type": "int"
+    }
+  ],
+  "returns": "int[]",
+  "cases": [
+    {
+      "name": "Pair at opposite ends",
+      "args": [
+        [
+          4,
+          11,
+          2,
+          6
+        ],
+        10
+      ],
+      "expected": [
+        0,
+        3
+      ]
+    },
+    {
+      "name": "Repeated value",
+      "args": [
+        [
+          5,
+          5
+        ],
+        10
+      ],
+      "expected": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "Negative values",
+      "args": [
+        [
+          -7,
+          4,
+          8,
+          -2
+        ],
+        1
+      ],
+      "expected": [
+        0,
+        2
+      ]
+    }
+  ],
+  "compare": "unordered"
+}

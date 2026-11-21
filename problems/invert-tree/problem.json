@@ -1,0 +1,79 @@
+{
+  "slug": "invert-tree",
+  "title": "Mirror a Binary Tree",
+  "entrypoint": "invertTree",
+  "tags": [
+    "Trees",
+    "Traversal"
+  ],
+  "difficulty": "Easy",
+  "parameters": [
+    {
+      "name": "root",
+      "type": "TreeNode"
+    }
+  ],
+  "returns": "TreeNode",
+  "statement": "Mirror a binary tree by exchanging the left and right child of every node. Return the new root. You may change the input tree or build a new one. An empty root stays empty. Fixtures list nodes in breadth-first order with null marking a missing child.",
+  "cases": [
+    {
+      "name": "Uneven branches",
+      "args": [
+        [
+          4,
+          2,
+          7,
+          null,
+          3,
+          6,
+          9
+        ]
+      ],
+      "expected": [
+        4,
+        7,
+        2,
+        9,
+        6,
+        3
+      ]
+    },
+    {
+      "name": "Right branch",
+      "args": [
+        [
+          1,
+          null,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        null,
+        null,
+        3
+      ]
+    },
+    {
+      "name": "Empty root",
+      "args": [
+        null
+      ],
+      "expected": []
+    },
+    {
+      "name": "Leaf",
+      "args": [
+        [
+          8
+        ]
+      ],
+      "expected": [
+        8
+      ]
+    }
+  ],
+  "compare": "exact"
+}

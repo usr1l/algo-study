@@ -1,0 +1,49 @@
+{
+  "slug": "longest-unique-window",
+  "title": "Longest Unique Window",
+  "difficulty": "Medium",
+  "tags": [
+    "Sliding window",
+    "Strings"
+  ],
+  "statement": "Given a string of lowercase English letters, find the length of its longest contiguous substring with no repeated letter. An empty string has length zero.",
+  "entrypoint": "longestUnique",
+  "parameters": [
+    {
+      "name": "text",
+      "type": "string"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "name": "Repeat in the middle",
+      "args": [
+        "cabcbdef"
+      ],
+      "expected": 5
+    },
+    {
+      "name": "One repeated letter",
+      "args": [
+        "aaaa"
+      ],
+      "expected": 1
+    },
+    {
+      "name": "Empty",
+      "args": [
+        ""
+      ],
+      "expected": 0
+    },
+    {
+      "name": "Stale previous position",
+      "args": [
+        "abba"
+      ],
+      "expected": 2
+    }
+  ],
+  "compare": "exact"
+}

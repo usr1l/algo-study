@@ -26,8 +26,8 @@
       </nav>
       <div class="actions">
         <button id="import-open" class="top-button">
-          <span aria-hidden="true">+</span> Import problem</button
-        ><button id="tutor-open" class="tutor-button">Ask tutor</button>
+          <span aria-hidden="true">+</span> Import problem
+        </button>
       </div>
     </header>
     <main>
@@ -150,16 +150,45 @@
           </details>
           <div id="conversation" aria-live="polite" role="log"></div>
           <form id="ask-form">
-            <div id="tutor-references"></div>
-            <label for="question">Your question</label
-            ><textarea
-              id="question"
-              rows="2"
-              required
-              placeholder="Where does my approach break down?"
-            ></textarea>
-            <div class="ask-actions">
-              <span id="ask-status" role="status"></span><button class="primary" id="ask">Send</button>
+            <div class="composer-caption">
+              <label for="question">Your question</label>
+              <span id="ask-status" role="status"></span>
+            </div>
+            <div class="composer-box">
+              <textarea
+                id="question"
+                rows="2"
+                required
+                placeholder="Where does my approach break down?"
+              ></textarea>
+              <div id="pending-references" role="group" aria-label="Attached references"></div>
+              <div class="composer-controls">
+                <div class="reference-actions">
+                  <button
+                    type="button"
+                    id="attach-lines"
+                    class="light-button"
+                    title="Attach the selected code"
+                  >
+                    Attach lines
+                  </button>
+                  <button
+                    type="button"
+                    id="attach-tutor-image"
+                    class="light-button"
+                    title="Choose a screenshot"
+                  >
+                    Attach image
+                  </button>
+                  <input
+                    type="file"
+                    id="tutor-image-file"
+                    accept="image/png,image/jpeg,image/webp"
+                    hidden
+                  />
+                </div>
+                <button class="primary" id="ask">Send</button>
+              </div>
             </div>
           </form>
         </section>

@@ -5,13 +5,31 @@
   align-items: center;
   gap: 0.35rem;
 }
-.reference-actions {
-  margin-bottom: 0.35rem;
-}
 .reference-actions button {
   padding: 0.28rem 0.55rem;
 }
-.reference-chips:not(:empty) {
+#pending-references {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.95rem;
+  padding-inline: 0.55rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+#pending-references .reference-chips {
+  flex-wrap: nowrap;
+}
+#pending-references .reference-chip {
+  flex: none;
+  max-width: 13rem;
+}
+#pending-references small {
+  color: var(--muted);
+  white-space: nowrap;
+}
+.turn .reference-chips:not(:empty) {
   margin-block: 0.35rem;
 }
 .reference-chip {

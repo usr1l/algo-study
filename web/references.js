@@ -4,7 +4,6 @@ const TutorReferences = (() => {
   const byId = (id) => document.getElementById(id);
   const editor = byId('code');
   const question = byId('question');
-  const host = byId('tutor-references');
   const drafts = new Map();
   const uploads = new Map();
   const clipboardType = 'application/x-algo-study-selection';
@@ -143,23 +142,12 @@ const TutorReferences = (() => {
     }
   }
 
-  const fileInput = node('input');
-  fileInput.type = 'file';
-  fileInput.id = 'tutor-image-file';
-  fileInput.accept = formats.join(',');
-  fileInput.hidden = true;
-  const actions = node('div');
-  actions.className = 'reference-actions';
-  const linesButton = button('Attach lines', attachSelection, 'light-button');
-  linesButton.id = 'attach-lines';
-  linesButton.title = 'Attach selected code, or copy it and paste it into your question';
-  const imageButton = button('Attach image', () => fileInput.click(), 'light-button');
-  imageButton.id = 'attach-tutor-image';
-  imageButton.title = 'Choose an image or paste a screenshot into your question';
-  actions.append(linesButton, imageButton, fileInput);
-  const pending = node('div');
-  pending.id = 'pending-references';
-  host.append(actions, pending);
+  const fileInput = byId('tutor-image-file');
+  const linesButton = byId('attach-lines');
+  const imageButton = byId('attach-tutor-image');
+  const pending = byId('pending-references');
+  linesButton.addEventListener('click', attachSelection);
+  imageButton.addEventListener('click', () => fileInput.click());
 
   function refresh() {
     const key = tutorKey();
@@ -175,6 +163,8 @@ const TutorReferences = (() => {
       )
     );
     if (uploads.has(key)) pending.append(node('small', 'Attaching screenshot…'));
+    else if (!pending.querySelector('.reference-chip'))
+      pending.append(node('small', 'Paste code or a screenshot'));
   }
 
   async function upload(file) {

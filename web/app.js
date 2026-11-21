@@ -177,7 +177,7 @@ const currentCode = () => ({ ...identity(), revision: state.revision, code: $('c
 
 function refreshControls() {
   const disabled = !state.problem || state.busy;
-  for (const id of ['run', 'reload', 'evaluate', 'add-open', 'tutor-open']) $(id).disabled = disabled;
+  for (const id of ['run', 'reload', 'evaluate', 'add-open']) $(id).disabled = disabled;
   $('save').disabled = disabled || !dirty();
   const index = state.problems.findIndex((item) => item.slug === state.problem?.slug);
   $('prev-problem').disabled = disabled || index <= 0;
@@ -682,10 +682,6 @@ $('skill').onchange = () => {
   storage.set('skill', $('skill').value.trim());
   showConversation();
 };
-handle('tutor-open', () => {
-  $('tutor').scrollIntoView({ block: 'nearest' });
-  $('question').focus();
-});
 handle(
   'model-refresh',
   async () => {

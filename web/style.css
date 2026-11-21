@@ -145,14 +145,12 @@ label > select {
   font-size: 0.83rem;
   font-style: normal;
 }
-.actions,
-.ask-actions {
+.actions {
   display: flex;
   align-items: center;
   gap: 0.55rem;
 }
 .top-button,
-.tutor-button,
 .light-button,
 .primary {
   padding: 0.48rem 0.87rem;
@@ -165,14 +163,6 @@ label > select {
 }
 .top-button:hover {
   background: #2b4035;
-}
-.tutor-button {
-  border: 1px solid #798d79;
-  background: transparent;
-  color: var(--accent);
-}
-.tutor-button:hover {
-  background: #35483d;
 }
 main {
   padding: 0.65rem;
@@ -238,8 +228,8 @@ main {
   flex-direction: column;
   position: relative;
   background: var(--card);
-  border: 1px solid var(--edge);
-  border-radius: 8px;
+  border: 1px solid #aebfb4;
+  border-radius: 4px;
   overflow: auto;
 }
 .dock-grip {
@@ -314,6 +304,7 @@ main {
   padding-left: 0.45rem;
 }
 #problem-position {
+  min-inline-size: 9ch;
   color: #bdcdbf;
   text-align: center;
   font: 0.84rem var(--mono);
@@ -453,10 +444,18 @@ h1 {
   margin-bottom: 0.6rem;
   font-size: 0.96rem;
 }
+#examples,
+#results:not(:empty) {
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  background: #fff;
+}
 .example {
-  border-left: 3px solid #93ac8b;
-  padding: 0.15rem 0 0.15rem 0.85rem;
-  margin: 0.8rem 0;
+  padding: 0.55rem 0.75rem;
+}
+.example + .example,
+#results > details + details {
+  border-top: 1px solid #e4eae4;
 }
 .example div {
   display: grid;
@@ -621,8 +620,8 @@ h1 {
 .results-heading {
   margin-bottom: 0.65rem;
 }
-details {
-  border-top: 1px solid #dce3d9;
+#results > details {
+  padding-inline: 0.75rem;
 }
 summary {
   cursor: pointer;
@@ -655,8 +654,7 @@ summary {
   margin-top: 0.65rem;
 }
 #scratch-pane textarea,
-.dialog-body textarea,
-#ask-form textarea {
+.dialog-body textarea {
   display: block;
   width: 100%;
   margin: 0.32rem 0 0.65rem;
@@ -792,7 +790,6 @@ dialog::backdrop {
 }
 .turn {
   padding: 0.65rem 0;
-  border-bottom: 1px solid var(--edge);
 }
 .turn > strong {
   display: block;
@@ -812,18 +809,59 @@ dialog::backdrop {
   margin-bottom: 0.4rem;
 }
 #ask-form {
-  border-top: 1px solid var(--edge);
-  padding: 0.85rem 1.25rem;
+  flex: 0 0 auto;
+  padding: 0.5rem 0.75rem 0.75rem;
 }
-#ask-form textarea {
-  font: inherit;
-}
-.ask-actions {
+.composer-caption,
+.composer-controls {
+  display: flex;
+  align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
 }
-.ask-actions span {
+.composer-caption {
+  height: 2.25rem;
+}
+.composer-caption label {
+  flex: none;
+}
+#ask-status {
+  max-height: 100%;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  text-align: right;
+  font-size: 0.8rem;
   color: var(--muted);
-  font-size: 0.84rem;
+}
+.composer-box {
+  border: 1px solid #aebfb4;
+  border-radius: 4px;
+  background: white;
+}
+#question {
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0.65rem;
+  min-height: 3.75rem;
+  resize: vertical;
+}
+#question:focus-visible {
+  outline-offset: -2px;
+}
+.composer-controls {
+  flex-wrap: wrap;
+  padding: 0.45rem;
+  background: #f1f5ef;
+}
+.composer-controls .primary {
+  margin-left: auto;
+}
+.brief-body,
+#tests-pane,
+#scratch-pane,
+#conversation {
+  scrollbar-gutter: stable;
 }
 .sr-only {
   position: absolute;
@@ -850,8 +888,7 @@ dialog::backdrop {
   .topbar .actions {
     gap: 0.15rem;
   }
-  .top-button,
-  .tutor-button {
+  .top-button {
     padding: 0.45rem 0.55rem;
   }
 }
@@ -890,8 +927,7 @@ dialog::backdrop {
   .wordmark {
     font-size: 1.1rem;
   }
-  .top-button,
-  .tutor-button {
+  .top-button {
     font-size: 0.8rem;
   }
   .topbar .actions {
@@ -943,6 +979,7 @@ dialog::backdrop {
 }
 
 .panel .section-bar {
+  background: #f1f5ef;
   flex: 0 0 auto;
   min-height: 2.9rem;
   padding: 0.35rem 0.7rem;

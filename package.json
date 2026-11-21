@@ -4,6 +4,10 @@
   "private": true,
   "type": "module",
   "devDependencies": {
+    "nodemon": "3.1.14",
     "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "ALGO_STUDY_DEV=1 nodemon --watch study --watch practice --ignore '**/__pycache__/**' --ext '*' --signal SIGTERM --exec python3 practice web"
   }
 }

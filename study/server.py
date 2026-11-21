@@ -1,9 +1,12 @@
 """Loopback-only HTTP interface to the same working files and judge as the CLI."""
 import base64
 import binascii
+import hashlib
 import json
 import mimetypes
+import os
 import tempfile
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -11,15 +14,32 @@ from urllib.parse import parse_qs, urlsplit
 from . import attachments, importer, judge, tutor, workspace
 
 
+WEB = Path(__file__).resolve().parent.parent / "web"
+
+
 class StudyServer(ThreadingHTTPServer):
     daemon_threads = True
 
     def __init__(self, root, port):
         self.root = Path(root).resolve()
+        self.dev_boot = str(time.time_ns()) if os.environ.get("ALGO_STUDY_DEV") == "1" else None
         super().__init__(("127.0.0.1", port), Handler)
+
+    def dev_versions(self):
+        page = hashlib.sha256(self.dev_boot.encode())
+        css = hashlib.sha256()
+        for path in sorted(WEB.iterdir()):
+            if path.suffix in {".html", ".js", ".css"}:
+                digest = css if path.suffix == ".css" else page
+                digest.update(f"{path.name}:{path.stat().st_mtime_ns};".encode())
+        return {"page": page.hexdigest()[:16], "css": css.hexdigest()[:16]}
 
 
 class Handler(BaseHTTPRequestHandler):
+    def log_request(self, *args):
+        if getattr(self, "path", None) != "/api/dev-version" or not self.server.dev_boot:
+            super().log_request(*args)
+
     def send_body(self, status, content_type, data):
         self.send_response(status)
         self.send_header("Content-Type", content_type)
@@ -77,7 +97,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def read_route(self, path, params):
         root = self.server.root
-        if path == "/api/problems":
+        if path == "/api/dev-version" and self.server.dev_boot:
+            self.json(self.server.dev_versions())
+        elif path == "/dev-reload.js" and self.server.dev_boot:
+            self.send_body(200, "text/javascript; charset=utf-8", (WEB / "dev-reload.js").read_bytes())
+        elif path == "/api/problems":
             warnings = []
             problems = judge.list_problems(root, on_error=warnings.append)
             self.json({"problems": problems, "warnings": [str(error) for error in warnings]})
@@ -91,9 +115,15 @@ class Handler(BaseHTTPRequestHandler):
             image, mime = attachments.image_file(root, params["id"][0])
             self.send_body(200, mime, image.read_bytes())
         elif path in {"/", "/index.html", "/style.css", "/app.js", "/layout.js", "/references.js", "/references.css"}:
-            asset = Path(__file__).resolve().parent.parent / "web" / (path[1:] or "index.html")
+            asset = WEB / (path[1:] or "index.html")
             mime = mimetypes.guess_type(asset.name)[0] or "application/octet-stream"
-            self.send_body(200, mime + "; charset=utf-8", asset.read_bytes())
+            content = asset.read_bytes()
+            if asset.name == "index.html" and self.server.dev_boot:
+                version = self.server.dev_versions()
+                script = (f'<script defer src="/dev-reload.js" data-page="{version["page"]}" '
+                          f'data-css="{version["css"]}"></script>')
+                content = content.replace(b"</head>", script.encode() + b"</head>", 1)
+            self.send_body(200, mime + "; charset=utf-8", content)
         else:
             self.json({"error": "Unknown path"}, 404)
 

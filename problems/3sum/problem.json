@@ -1,0 +1,77 @@
+{
+  "slug": "3sum",
+  "title": "3Sum",
+  "difficulty": "Medium",
+  "tags": [
+    "Two Pointers"
+  ],
+  "statement": "Find all distinct groups of three values that sum to zero using different array positions. Repeated values are allowed when enough positions exist. The order of the groups and of values within them is arbitrary.",
+  "entrypoint": "threeSum",
+  "parameters": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int[][]",
+  "cases": [
+    {
+      "args": [
+        [
+          -3,
+          0,
+          3,
+          1,
+          2,
+          -1,
+          1
+        ]
+      ],
+      "expected": [
+        [
+          -3,
+          0,
+          3
+        ],
+        [
+          -3,
+          1,
+          2
+        ],
+        [
+          -1,
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          2,
+          -1,
+          4
+        ]
+      ],
+      "expected": []
+    }
+  ],
+  "compare": "unordered-nested"
+}

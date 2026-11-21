@@ -1,0 +1,44 @@
+{
+  "slug": "minimum-window-substring",
+  "title": "Minimum Window Substring",
+  "difficulty": "Hard",
+  "tags": [
+    "Sliding Window"
+  ],
+  "statement": "Find the shortest contiguous substring of s containing every character of t with at least the requested multiplicity. Character case matters. Return an empty string if impossible. Inputs have a unique shortest answer when one exists.",
+  "entrypoint": "minWindow",
+  "parameters": [
+    {
+      "name": "s",
+      "type": "string"
+    },
+    {
+      "name": "t",
+      "type": "string"
+    }
+  ],
+  "returns": "string",
+  "cases": [
+    {
+      "args": [
+        "XXCABABCC",
+        "AAC"
+      ],
+      "expected": "CABA"
+    },
+    {
+      "args": [
+        "bbC",
+        "Bc"
+      ],
+      "expected": ""
+    },
+    {
+      "args": [
+        "baa",
+        "aa"
+      ],
+      "expected": "aa"
+    }
+  ]
+}

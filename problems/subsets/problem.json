@@ -1,0 +1,54 @@
+{
+  "slug": "subsets",
+  "title": "Subsets",
+  "difficulty": "Medium",
+  "tags": [
+    "Backtracking"
+  ],
+  "statement": "Enumerate every subset of the distinct input values, including the empty set. Element order and subset order do not matter.",
+  "entrypoint": "subsets",
+  "parameters": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int[][]",
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          5
+        ]
+      ],
+      "expected": [
+        [],
+        [
+          2
+        ],
+        [
+          5
+        ],
+        [
+          2,
+          5
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          -1
+        ]
+      ],
+      "expected": [
+        [],
+        [
+          -1
+        ]
+      ]
+    }
+  ],
+  "compare": "unordered-nested"
+}

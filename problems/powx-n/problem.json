@@ -1,0 +1,52 @@
+{
+  "slug": "powx-n",
+  "title": "Pow(x, n)",
+  "difficulty": "Medium",
+  "tags": [
+    "Math & Geometry"
+  ],
+  "statement": "Compute x raised to signed integer power n, including negative exponents. Implement exponentiation in logarithmically many steps. Inputs give a finite result; use a tolerance of 1e-5 for floating-point comparisons.",
+  "entrypoint": "myPow",
+  "parameters": [
+    {
+      "name": "x",
+      "type": "double"
+    },
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "double",
+  "cases": [
+    {
+      "args": [
+        2,
+        -3
+      ],
+      "expected": 0.125
+    },
+    {
+      "args": [
+        -2,
+        5
+      ],
+      "expected": -32
+    },
+    {
+      "args": [
+        1.7,
+        0
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        1.1,
+        3
+      ],
+      "expected": 1.331
+    }
+  ],
+  "compare": "approximate"
+}

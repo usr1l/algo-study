@@ -1,0 +1,161 @@
+{
+  "slug": "design-twitter",
+  "title": "Design Twitter",
+  "difficulty": "Medium",
+  "tags": [
+    "Heap / Priority Queue"
+  ],
+  "statement": "Implement a miniature Twitter feed and drive it from the operation list. [0,user,tweet] posts a unique tweet, [1,user] reads a feed, [2,reader,author] follows and [3,reader,author] unfollows. A feed contains at most 10 tweets, newest first, by the user or anyone they currently follow. Return one list per read. Following or unfollowing repeatedly has no extra effect.",
+  "entrypoint": "twitterFeeds",
+  "parameters": [
+    {
+      "name": "operations",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int[][]",
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            0,
+            1,
+            11
+          ],
+          [
+            0,
+            2,
+            22
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            1,
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          11
+        ],
+        [
+          22,
+          11
+        ],
+        [
+          11
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            1,
+            9
+          ]
+        ]
+      ],
+      "expected": [
+        []
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            0,
+            1,
+            5
+          ],
+          [
+            0,
+            1,
+            6
+          ],
+          [
+            0,
+            1,
+            7
+          ],
+          [
+            0,
+            1,
+            8
+          ],
+          [
+            0,
+            1,
+            9
+          ],
+          [
+            0,
+            1,
+            10
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1
+        ]
+      ]
+    }
+  ]
+}

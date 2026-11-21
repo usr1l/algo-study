@@ -1,0 +1,86 @@
+{
+  "slug": "reconstruct-itinerary",
+  "title": "Reconstruct Itinerary",
+  "difficulty": "Hard",
+  "tags": [
+    "Advanced Graphs"
+  ],
+  "statement": "Start at JFK and use each directed airline ticket [from,to] exactly once, including duplicates. Among complete itineraries return the lexicographically smallest sequence of airport codes. A complete route exists.",
+  "entrypoint": "findItinerary",
+  "parameters": [
+    {
+      "name": "tickets",
+      "type": "string[][]"
+    }
+  ],
+  "returns": "string[]",
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            "JFK",
+            "SEA"
+          ],
+          [
+            "SEA",
+            "JFK"
+          ],
+          [
+            "JFK",
+            "ATL"
+          ]
+        ]
+      ],
+      "expected": [
+        "JFK",
+        "SEA",
+        "JFK",
+        "ATL"
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            "JFK",
+            "SFO"
+          ],
+          [
+            "SFO",
+            "JFK"
+          ],
+          [
+            "JFK",
+            "ATL"
+          ],
+          [
+            "ATL",
+            "JFK"
+          ]
+        ]
+      ],
+      "expected": [
+        "JFK",
+        "ATL",
+        "JFK",
+        "SFO",
+        "JFK"
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            "JFK",
+            "LAX"
+          ]
+        ]
+      ],
+      "expected": [
+        "JFK",
+        "LAX"
+      ]
+    }
+  ]
+}

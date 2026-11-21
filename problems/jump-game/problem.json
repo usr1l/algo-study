@@ -1,0 +1,48 @@
+{
+  "slug": "jump-game",
+  "title": "Jump Game",
+  "difficulty": "Medium",
+  "tags": [
+    "Greedy"
+  ],
+  "statement": "Start at index 0. Each nonnegative number is the maximum number of positions you may advance from that index. Determine whether the last index is reachable.",
+  "entrypoint": "canJump",
+  "parameters": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "boolean",
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          0,
+          1,
+          0
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          1,
+          0,
+          4
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        [
+          0
+        ]
+      ],
+      "expected": true
+    }
+  ]
+}

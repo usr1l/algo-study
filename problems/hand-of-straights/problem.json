@@ -1,0 +1,60 @@
+{
+  "slug": "hand-of-straights",
+  "title": "Hand of Straights",
+  "difficulty": "Medium",
+  "tags": [
+    "Greedy"
+  ],
+  "statement": "Partition all cards into groups of exactly groupSize consecutive integers, one copy of each rank per group. Report whether such a partition exists.",
+  "entrypoint": "isNStraightHand",
+  "parameters": [
+    {
+      "name": "hand",
+      "type": "int[]"
+    },
+    {
+      "name": "groupSize",
+      "type": "int"
+    }
+  ],
+  "returns": "boolean",
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        3
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          2,
+          3
+        ],
+        2
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        [
+          8,
+          8,
+          9
+        ],
+        1
+      ],
+      "expected": true
+    }
+  ]
+}

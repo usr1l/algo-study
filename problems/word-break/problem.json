@@ -1,0 +1,54 @@
+{
+  "slug": "word-break",
+  "title": "Word Break",
+  "difficulty": "Medium",
+  "tags": [
+    "1-D Dynamic Programming"
+  ],
+  "statement": "Can s be split into one or more dictionary words with no unused characters? Words are nonempty and can be reused.",
+  "entrypoint": "wordBreak",
+  "parameters": [
+    {
+      "name": "s",
+      "type": "string"
+    },
+    {
+      "name": "words",
+      "type": "string[]"
+    }
+  ],
+  "returns": "boolean",
+  "cases": [
+    {
+      "args": [
+        "hahat",
+        [
+          "ha",
+          "t"
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "apples",
+        [
+          "apple",
+          "peel"
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "cars",
+        [
+          "car",
+          "ca",
+          "rs"
+        ]
+      ],
+      "expected": true
+    }
+  ]
+}

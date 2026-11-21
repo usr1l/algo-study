@@ -1,0 +1,47 @@
+{
+  "slug": "partition-labels",
+  "title": "Partition Labels",
+  "difficulty": "Medium",
+  "tags": [
+    "Greedy"
+  ],
+  "statement": "Split s into as many contiguous pieces as possible so that occurrences of any one letter lie in just one piece. Return the lengths of the pieces in order.",
+  "entrypoint": "partitionLabels",
+  "parameters": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "int[]",
+  "cases": [
+    {
+      "args": [
+        "abacdd"
+      ],
+      "expected": [
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "args": [
+        "aaaa"
+      ],
+      "expected": [
+        4
+      ]
+    },
+    {
+      "args": [
+        "abc"
+      ],
+      "expected": [
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

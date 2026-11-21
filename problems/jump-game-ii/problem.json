@@ -1,0 +1,49 @@
+{
+  "slug": "jump-game-ii",
+  "title": "Jump Game II",
+  "difficulty": "Medium",
+  "tags": [
+    "Greedy"
+  ],
+  "statement": "Return the fewest forward jumps needed to reach the last index from index 0. At index i you can jump up to nums[i] positions. The last index is reachable.",
+  "entrypoint": "jump",
+  "parameters": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          3,
+          1,
+          1,
+          4
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          1
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        [
+          0
+        ]
+      ],
+      "expected": 0
+    }
+  ]
+}

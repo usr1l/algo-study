@@ -1,0 +1,47 @@
+{
+  "slug": "binary-search",
+  "title": "Binary Search",
+  "difficulty": "Easy",
+  "tags": [
+    "Binary Search"
+  ],
+  "statement": "Search an increasing array of distinct integers for target in logarithmic time. Return its zero-based index, or -1 if absent.",
+  "entrypoint": "search",
+  "parameters": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    },
+    {
+      "name": "target",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        [
+          -8,
+          -3,
+          4,
+          10,
+          12
+        ],
+        10
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        [
+          2,
+          4,
+          6
+        ],
+        1
+      ],
+      "expected": -1
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "slug": "find-minimum-in-rotated-sorted-array",
+  "title": "Find Minimum In Rotated Sorted Array",
+  "difficulty": "Medium",
+  "tags": [
+    "Binary Search"
+  ],
+  "statement": "A strictly increasing, nonempty array has been rotated by an unknown number of positions, possibly zero. Return its smallest value in logarithmic time.",
+  "entrypoint": "findMin",
+  "parameters": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        [
+          5,
+          8,
+          12,
+          -2,
+          1
+        ]
+      ],
+      "expected": -2
+    },
+    {
+      "args": [
+        [
+          1,
+          4,
+          7
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          6
+        ]
+      ],
+      "expected": 6
+    }
+  ]
+}

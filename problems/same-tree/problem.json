@@ -1,0 +1,60 @@
+{
+  "slug": "same-tree",
+  "title": "Same Tree",
+  "difficulty": "Easy",
+  "tags": [
+    "Trees"
+  ],
+  "statement": "Two binary trees match when every corresponding node has the same value and both trees have the same shape. Decide whether these trees match.",
+  "entrypoint": "isSameTree",
+  "parameters": [
+    {
+      "name": "p",
+      "type": "TreeNode"
+    },
+    {
+      "name": "q",
+      "type": "TreeNode"
+    }
+  ],
+  "returns": "boolean",
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          4,
+          null
+        ],
+        [
+          2,
+          null,
+          4
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        [
+          7,
+          null,
+          3
+        ],
+        [
+          7,
+          null,
+          3
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [],
+        []
+      ],
+      "expected": true
+    }
+  ]
+}

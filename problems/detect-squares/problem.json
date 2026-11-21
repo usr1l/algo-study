@@ -1,0 +1,102 @@
+{
+  "slug": "detect-squares",
+  "title": "Detect Squares",
+  "difficulty": "Medium",
+  "tags": [
+    "Math & Geometry"
+  ],
+  "statement": "Implement a point multiset. Each operation is [kind,x,y]. Kind 0 adds one point. Kind 1 asks how many ways three stored points and (x,y) form an axis-aligned square of positive area. Repeated copies count separately. The query point need not be stored. Return one count per query.",
+  "entrypoint": "detectSquares",
+  "parameters": [
+    {
+      "name": "operations",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int[]",
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1
+          ]
+        ]
+      ],
+      "expected": [
+        1,
+        2
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            1,
+            2,
+            2
+          ]
+        ]
+      ],
+      "expected": [
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            0,
+            3,
+            3
+          ],
+          [
+            0,
+            3,
+            5
+          ],
+          [
+            0,
+            6,
+            3
+          ],
+          [
+            1,
+            6,
+            5
+          ]
+        ]
+      ],
+      "expected": [
+        0
+      ]
+    }
+  ]
+}

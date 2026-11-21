@@ -1,0 +1,59 @@
+{
+  "slug": "lowest-common-ancestor-of-a-binary-search-tree",
+  "title": "Lowest Common Ancestor of a Binary Search Tree",
+  "difficulty": "Medium",
+  "tags": [
+    "Trees"
+  ],
+  "statement": "In a binary search tree with unique keys, find the deepest node whose subtree contains both p and q (a node contains itself). The local interface takes both keys and returns the ancestor’s key. Both keys exist.",
+  "entrypoint": "lowestCommonAncestor",
+  "parameters": [
+    {
+      "name": "root",
+      "type": "TreeNode"
+    },
+    {
+      "name": "p",
+      "type": "int"
+    },
+    {
+      "name": "q",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        [
+          6,
+          3,
+          9,
+          1,
+          4,
+          8,
+          10
+        ],
+        1,
+        4
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        [
+          6,
+          3,
+          9,
+          1,
+          4,
+          8,
+          10
+        ],
+        6,
+        10
+      ],
+      "expected": 6
+    }
+  ]
+}

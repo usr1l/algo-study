@@ -1,0 +1,59 @@
+{
+  "slug": "search-a-2d-matrix",
+  "title": "Search a 2D Matrix",
+  "difficulty": "Medium",
+  "tags": [
+    "Binary Search"
+  ],
+  "statement": "Rows are sorted in increasing order and each new row begins above the maximum of the preceding row. Determine whether the target is present in O(log(rows × columns)) time.",
+  "entrypoint": "searchMatrix",
+  "parameters": [
+    {
+      "name": "matrix",
+      "type": "int[][]"
+    },
+    {
+      "name": "target",
+      "type": "int"
+    }
+  ],
+  "returns": "boolean",
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            3,
+            7
+          ],
+          [
+            8,
+            11,
+            15
+          ]
+        ],
+        11
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          [
+            1,
+            3,
+            7
+          ],
+          [
+            8,
+            11,
+            15
+          ]
+        ],
+        9
+      ],
+      "expected": false
+    }
+  ]
+}

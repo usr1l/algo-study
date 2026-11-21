@@ -1,0 +1,62 @@
+{
+  "slug": "group-anagrams",
+  "title": "Group Anagrams",
+  "difficulty": "Medium",
+  "tags": [
+    "Arrays & Hashing"
+  ],
+  "statement": "Partition the lowercase words by their letter counts. Keep every occurrence, even when the same word is supplied twice. Groups and their members may appear in any order.",
+  "entrypoint": "groupAnagrams",
+  "parameters": [
+    {
+      "name": "words",
+      "type": "string[]"
+    }
+  ],
+  "returns": "string[][]",
+  "cases": [
+    {
+      "args": [
+        [
+          "apt",
+          "pat",
+          "nap",
+          "tap",
+          "pan",
+          "apt"
+        ]
+      ],
+      "expected": [
+        [
+          "apt",
+          "apt",
+          "pat",
+          "tap"
+        ],
+        [
+          "nap",
+          "pan"
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          "",
+          "x",
+          ""
+        ]
+      ],
+      "expected": [
+        [
+          "",
+          ""
+        ],
+        [
+          "x"
+        ]
+      ]
+    }
+  ],
+  "compare": "unordered-nested"
+}

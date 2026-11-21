@@ -1,0 +1,129 @@
+{
+  "slug": "surrounded-regions",
+  "title": "Surrounded Regions",
+  "difficulty": "Medium",
+  "tags": [
+    "Graphs"
+  ],
+  "statement": "Capture each four-connected region of \"O\" cells that has no path of \"O\" cells to an edge. Change captured cells to \"X\" and return the resulting board.",
+  "entrypoint": "captureRegions",
+  "parameters": [
+    {
+      "name": "board",
+      "type": "string[][]"
+    }
+  ],
+  "returns": "string[][]",
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            "X",
+            "X",
+            "X",
+            "X"
+          ],
+          [
+            "X",
+            "O",
+            "O",
+            "X"
+          ],
+          [
+            "X",
+            "X",
+            "O",
+            "X"
+          ],
+          [
+            "X",
+            "O",
+            "X",
+            "X"
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "X",
+          "X",
+          "X",
+          "X"
+        ],
+        [
+          "X",
+          "X",
+          "X",
+          "X"
+        ],
+        [
+          "X",
+          "X",
+          "X",
+          "X"
+        ],
+        [
+          "X",
+          "O",
+          "X",
+          "X"
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            "O",
+            "O"
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "O",
+          "O"
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            "X",
+            "X",
+            "X"
+          ],
+          [
+            "O",
+            "O",
+            "X"
+          ],
+          [
+            "X",
+            "X",
+            "X"
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          "X",
+          "X",
+          "X"
+        ],
+        [
+          "O",
+          "O",
+          "X"
+        ],
+        [
+          "X",
+          "X",
+          "X"
+        ]
+      ]
+    }
+  ]
+}

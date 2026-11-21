@@ -1,0 +1,48 @@
+{
+  "slug": "house-robber-ii",
+  "title": "House Robber II",
+  "difficulty": "Medium",
+  "tags": [
+    "1-D Dynamic Programming"
+  ],
+  "statement": "The houses form a circle, so the first and last houses are neighbors as well. Choose a set of nonadjacent houses with the greatest sum of nonnegative values and return that sum. A single house can be chosen.",
+  "entrypoint": "rob",
+  "parameters": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        [
+          6,
+          1,
+          6
+        ]
+      ],
+      "expected": 6
+    },
+    {
+      "args": [
+        [
+          4,
+          8,
+          3,
+          7
+        ]
+      ],
+      "expected": 15
+    },
+    {
+      "args": [
+        [
+          9
+        ]
+      ],
+      "expected": 9
+    }
+  ]
+}

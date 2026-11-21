@@ -1,0 +1,37 @@
+{
+  "slug": "palindromic-substrings",
+  "title": "Palindromic Substrings",
+  "difficulty": "Medium",
+  "tags": [
+    "1-D Dynamic Programming"
+  ],
+  "statement": "Count palindromic nonempty substrings by position. Equal text at two different locations counts twice.",
+  "entrypoint": "countSubstrings",
+  "parameters": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        "aaa"
+      ],
+      "expected": 6
+    },
+    {
+      "args": [
+        "abc"
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        "abba"
+      ],
+      "expected": 6
+    }
+  ]
+}

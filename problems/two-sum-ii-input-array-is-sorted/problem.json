@@ -1,0 +1,53 @@
+{
+  "slug": "two-sum-ii-input-array-is-sorted",
+  "title": "Two Sum II Input Array Is Sorted",
+  "difficulty": "Medium",
+  "tags": [
+    "Two Pointers"
+  ],
+  "statement": "The numbers are sorted in nondecreasing order and exactly one pair of distinct indices adds to target. Return their one-based positions in increasing order using constant extra space.",
+  "entrypoint": "twoSum",
+  "parameters": [
+    {
+      "name": "numbers",
+      "type": "int[]"
+    },
+    {
+      "name": "target",
+      "type": "int"
+    }
+  ],
+  "returns": "int[]",
+  "cases": [
+    {
+      "args": [
+        [
+          -4,
+          0,
+          3,
+          9
+        ],
+        5
+      ],
+      "expected": [
+        1,
+        4
+      ]
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          2,
+          8
+        ],
+        4
+      ],
+      "expected": [
+        2,
+        3
+      ]
+    }
+  ]
+}

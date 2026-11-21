@@ -1,0 +1,61 @@
+{
+  "slug": "number-of-islands",
+  "title": "Number of Islands",
+  "difficulty": "Medium",
+  "tags": [
+    "Graphs"
+  ],
+  "statement": "Count connected groups of \"1\" cells in a rectangular grid of \"1\" (land) and \"0\" (water). Land connects up, down, left, and right.",
+  "entrypoint": "numIslands",
+  "parameters": [
+    {
+      "name": "grid",
+      "type": "string[][]"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        [
+          [
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0"
+          ]
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          [
+            "0"
+          ]
+        ]
+      ],
+      "expected": 0
+    }
+  ]
+}

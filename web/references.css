@@ -1,0 +1,64 @@
+.reference-actions,
+.reference-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+.reference-actions {
+  margin-bottom: 0.35rem;
+}
+.reference-actions button {
+  padding: 0.28rem 0.55rem;
+}
+.reference-chips:not(:empty) {
+  margin-block: 0.35rem;
+}
+.reference-chip {
+  display: inline-flex;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 0.35rem;
+  background: #e7f0ea;
+  color: #234c39;
+  border: 1px solid #b7cbbd;
+}
+.reference-chip button {
+  min-height: 1.7rem;
+  padding: 0.12rem 0.4rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+.reference-chip .reference-view {
+  font: 500 0.8rem/1.4 var(--mono, monospace);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.reference-chip .reference-remove {
+  flex: none;
+}
+.reference-chip button:focus-visible {
+  outline-offset: -3px;
+}
+#reference-preview {
+  width: min(48rem, 94vw);
+}
+#reference-title {
+  overflow-wrap: anywhere;
+}
+.reference-preview-body {
+  padding: 1rem;
+  overflow: auto;
+  max-height: 70vh;
+}
+.reference-preview-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.reference-preview-body pre {
+  margin: 0;
+  overflow-x: auto;
+}

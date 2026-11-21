@@ -1,0 +1,48 @@
+{
+  "slug": "house-robber",
+  "title": "House Robber",
+  "difficulty": "Medium",
+  "tags": [
+    "1-D Dynamic Programming"
+  ],
+  "statement": "Choose houses along a street to maximize the sum of the nonnegative amounts you take. You may not choose neighboring houses. Return the maximum sum.",
+  "entrypoint": "rob",
+  "parameters": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          8,
+          3,
+          7
+        ]
+      ],
+      "expected": 15
+    },
+    {
+      "args": [
+        [
+          5
+        ]
+      ],
+      "expected": 5
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": 0
+    }
+  ]
+}

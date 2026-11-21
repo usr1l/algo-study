@@ -1,0 +1,1056 @@
+{
+  "source": "https://neetcode.io/practice/practice/neetcode150",
+  "retrieved": "2026-11-20",
+  "problems": [
+    {
+      "slug": "contains-duplicate",
+      "title": "Contains Duplicate",
+      "topic": "Arrays & Hashing",
+      "difficulty": "Easy",
+      "url": "https://neetcode.io/problems/duplicate-integer/question"
+    },
+    {
+      "slug": "valid-anagram",
+      "title": "Valid Anagram",
+      "topic": "Arrays & Hashing",
+      "difficulty": "Easy",
+      "url": "https://neetcode.io/problems/is-anagram/question"
+    },
+    {
+      "slug": "two-sum",
+      "title": "Two Sum",
+      "topic": "Arrays & Hashing",
+      "difficulty": "Easy",
+      "url": "https://neetcode.io/problems/two-integer-sum/question"
+    },
+    {
+      "slug": "group-anagrams",
+      "title": "Group Anagrams",
+      "topic": "Arrays & Hashing",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/anagram-groups/question"
+    },
+    {
+      "slug": "top-k-frequent-elements",
+      "title": "Top K Frequent Elements",
+      "topic": "Arrays & Hashing",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/top-k-elements-in-list/question"
+    },
+    {
+      "slug": "encode-and-decode-strings",
+      "title": "Encode and Decode Strings",
+      "topic": "Arrays & Hashing",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/string-encode-and-decode/question"
+    },
+    {
+      "slug": "product-of-array-except-self",
+      "title": "Product of Array Except Self",
+      "topic": "Arrays & Hashing",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/products-of-array-discluding-self/question"
+    },
+    {
+      "slug": "valid-sudoku",
+      "title": "Valid Sudoku",
+      "topic": "Arrays & Hashing",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/valid-sudoku/question"
+    },
+    {
+      "slug": "longest-consecutive-sequence",
+      "title": "Longest Consecutive Sequence",
+      "topic": "Arrays & Hashing",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/longest-consecutive-sequence/question"
+    },
+    {
+      "slug": "valid-palindrome",
+      "title": "Valid Palindrome",
+      "topic": "Two Pointers",
+      "difficulty": "Easy",
+      "url": "https://neetcode.io/problems/is-palindrome/question"
+    },
+    {
+      "slug": "two-sum-ii-input-array-is-sorted",
+      "title": "Two Sum II Input Array Is Sorted",
+      "topic": "Two Pointers",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/two-integer-sum-ii/question"
+    },
+    {
+      "slug": "3sum",
+      "title": "3Sum",
+      "topic": "Two Pointers",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/three-integer-sum/question"
+    },
+    {
+      "slug": "container-with-most-water",
+      "title": "Container With Most Water",
+      "topic": "Two Pointers",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/max-water-container/question"
+    },
+    {
+      "slug": "trapping-rain-water",
+      "title": "Trapping Rain Water",
+      "topic": "Two Pointers",
+      "difficulty": "Hard",
+      "url": "https://neetcode.io/problems/trapping-rain-water/question"
+    },
+    {
+      "slug": "best-time-to-buy-and-sell-stock",
+      "title": "Best Time to Buy And Sell Stock",
+      "topic": "Sliding Window",
+      "difficulty": "Easy",
+      "url": "https://neetcode.io/problems/buy-and-sell-crypto/question"
+    },
+    {
+      "slug": "longest-unique-window",
+      "title": "Longest Substring Without Repeating Characters",
+      "topic": "Sliding Window",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/longest-substring-without-duplicates/question"
+    },
+    {
+      "slug": "longest-repeating-character-replacement",
+      "title": "Longest Repeating Character Replacement",
+      "topic": "Sliding Window",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/longest-repeating-substring-with-replacement/question"
+    },
+    {
+      "slug": "permutation-in-string",
+      "title": "Permutation In String",
+      "topic": "Sliding Window",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/permutation-string/question"
+    },
+    {
+      "slug": "minimum-window-substring",
+      "title": "Minimum Window Substring",
+      "topic": "Sliding Window",
+      "difficulty": "Hard",
+      "url": "https://neetcode.io/problems/minimum-window-with-characters/question"
+    },
+    {
+      "slug": "sliding-window-maximum",
+      "title": "Sliding Window Maximum",
+      "topic": "Sliding Window",
+      "difficulty": "Hard",
+      "url": "https://neetcode.io/problems/sliding-window-maximum/question"
+    },
+    {
+      "slug": "binary-search",
+      "title": "Binary Search",
+      "topic": "Binary Search",
+      "difficulty": "Easy",
+      "url": "https://neetcode.io/problems/binary-search/question"
+    },
+    {
+      "slug": "search-a-2d-matrix",
+      "title": "Search a 2D Matrix",
+      "topic": "Binary Search",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/search-2d-matrix/question"
+    },
+    {
+      "slug": "koko-eating-bananas",
+      "title": "Koko Eating Bananas",
+      "topic": "Binary Search",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/eating-bananas/question"
+    },
+    {
+      "slug": "find-minimum-in-rotated-sorted-array",
+      "title": "Find Minimum In Rotated Sorted Array",
+      "topic": "Binary Search",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/find-minimum-in-rotated-sorted-array/question"
+    },
+    {
+      "slug": "search-in-rotated-sorted-array",
+      "title": "Search In Rotated Sorted Array",
+      "topic": "Binary Search",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/find-target-in-rotated-sorted-array/question"
+    },
+    {
+      "slug": "time-based-key-value-store",
+      "title": "Time Based Key Value Store",
+      "topic": "Binary Search",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/time-based-key-value-store/question"
+    },
+    {
+      "slug": "median-of-two-sorted-arrays",
+      "title": "Median of Two Sorted Arrays",
+      "topic": "Binary Search",
+      "difficulty": "Hard",
+      "url": "https://neetcode.io/problems/median-of-two-sorted-arrays/question"
+    },
+    {
+      "slug": "reverse-linked-list",
+      "title": "Reverse Linked List",
+      "topic": "Linked List",
+      "difficulty": "Easy",
+      "url": "https://neetcode.io/problems/reverse-a-linked-list/question"
+    },
+    {
+      "slug": "merge-two-sorted-lists",
+      "title": "Merge Two Sorted Lists",
+      "topic": "Linked List",
+      "difficulty": "Easy",
+      "url": "https://neetcode.io/problems/merge-two-sorted-linked-lists/question"
+    },
+    {
+      "slug": "linked-list-cycle",
+      "title": "Linked List Cycle",
+      "topic": "Linked List",
+      "difficulty": "Easy",
+      "url": "https://neetcode.io/problems/linked-list-cycle-detection/question"
+    },
+    {
+      "slug": "reorder-list",
+      "title": "Reorder List",
+      "topic": "Linked List",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/reorder-linked-list/question"
+    },
+    {
+      "slug": "remove-nth-node-from-end-of-list",
+      "title": "Remove Nth Node From End of List",
+      "topic": "Linked List",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/remove-node-from-end-of-linked-list/question"
+    },
+    {
+      "slug": "copy-list-with-random-pointer",
+      "title": "Copy List With Random Pointer",
+      "topic": "Linked List",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/copy-linked-list-with-random-pointer/question"
+    },
+    {
+      "slug": "add-two-numbers",
+      "title": "Add Two Numbers",
+      "topic": "Linked List",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/add-two-numbers/question"
+    },
+    {
+      "slug": "find-the-duplicate-number",
+      "title": "Find The Duplicate Number",
+      "topic": "Linked List",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/find-duplicate-integer/question"
+    },
+    {
+      "slug": "lru-cache",
+      "title": "LRU Cache",
+      "topic": "Linked List",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/lru-cache/question"
+    },
+    {
+      "slug": "merge-k-sorted-lists",
+      "title": "Merge K Sorted Lists",
+      "topic": "Linked List",
+      "difficulty": "Hard",
+      "url": "https://neetcode.io/problems/merge-k-sorted-linked-lists/question"
+    },
+    {
+      "slug": "reverse-nodes-in-k-group",
+      "title": "Reverse Nodes In K Group",
+      "topic": "Linked List",
+      "difficulty": "Hard",
+      "url": "https://neetcode.io/problems/reverse-nodes-in-k-group/question"
+    },
+    {
+      "slug": "valid-brackets",
+      "title": "Valid Parentheses",
+      "topic": "Stack",
+      "difficulty": "Easy",
+      "url": "https://neetcode.io/problems/validate-parentheses/question"
+    },
+    {
+      "slug": "min-stack",
+      "title": "Min Stack",
+      "topic": "Stack",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/minimum-stack/question"
+    },
+    {
+      "slug": "evaluate-reverse-polish-notation",
+      "title": "Evaluate Reverse Polish Notation",
+      "topic": "Stack",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/evaluate-reverse-polish-notation/question"
+    },
+    {
+      "slug": "daily-temperatures",
+      "title": "Daily Temperatures",
+      "topic": "Stack",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/daily-temperatures/question"
+    },
+    {
+      "slug": "car-fleet",
+      "title": "Car Fleet",
+      "topic": "Stack",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/car-fleet/question"
+    },
+    {
+      "slug": "largest-rectangle-in-histogram",
+      "title": "Largest Rectangle In Histogram",
+      "topic": "Stack",
+      "difficulty": "Hard",
+      "url": "https://neetcode.io/problems/largest-rectangle-in-histogram/question"
+    },
+    {
+      "slug": "invert-tree",
+      "title": "Invert Binary Tree",
+      "topic": "Trees",
+      "difficulty": "Easy",
+      "url": "https://neetcode.io/problems/invert-a-binary-tree/question"
+    },
+    {
+      "slug": "maximum-depth-of-binary-tree",
+      "title": "Maximum Depth of Binary Tree",
+      "topic": "Trees",
+      "difficulty": "Easy",
+      "url": "https://neetcode.io/problems/depth-of-binary-tree/question"
+    },
+    {
+      "slug": "diameter-of-binary-tree",
+      "title": "Diameter of Binary Tree",
+      "topic": "Trees",
+      "difficulty": "Easy",
+      "url": "https://neetcode.io/problems/binary-tree-diameter/question"
+    },
+    {
+      "slug": "balanced-binary-tree",
+      "title": "Balanced Binary Tree",
+      "topic": "Trees",
+      "difficulty": "Easy",
+      "url": "https://neetcode.io/problems/balanced-binary-tree/question"
+    },
+    {
+      "slug": "same-tree",
+      "title": "Same Tree",
+      "topic": "Trees",
+      "difficulty": "Easy",
+      "url": "https://neetcode.io/problems/same-binary-tree/question"
+    },
+    {
+      "slug": "subtree-of-another-tree",
+      "title": "Subtree of Another Tree",
+      "topic": "Trees",
+      "difficulty": "Easy",
+      "url": "https://neetcode.io/problems/subtree-of-a-binary-tree/question"
+    },
+    {
+      "slug": "lowest-common-ancestor-of-a-binary-search-tree",
+      "title": "Lowest Common Ancestor of a Binary Search Tree",
+      "topic": "Trees",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/lowest-common-ancestor-in-binary-search-tree/question"
+    },
+    {
+      "slug": "binary-tree-level-order-traversal",
+      "title": "Binary Tree Level Order Traversal",
+      "topic": "Trees",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/level-order-traversal-of-binary-tree/question"
+    },
+    {
+      "slug": "binary-tree-right-side-view",
+      "title": "Binary Tree Right Side View",
+      "topic": "Trees",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/binary-tree-right-side-view/question"
+    },
+    {
+      "slug": "count-good-nodes-in-binary-tree",
+      "title": "Count Good Nodes In Binary Tree",
+      "topic": "Trees",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/count-good-nodes-in-binary-tree/question"
+    },
+    {
+      "slug": "validate-binary-search-tree",
+      "title": "Validate Binary Search Tree",
+      "topic": "Trees",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/valid-binary-search-tree/question"
+    },
+    {
+      "slug": "kth-smallest-element-in-a-bst",
+      "title": "Kth Smallest Element In a Bst",
+      "topic": "Trees",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/kth-smallest-integer-in-bst/question"
+    },
+    {
+      "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+      "title": "Construct Binary Tree From Preorder And Inorder Traversal",
+      "topic": "Trees",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/binary-tree-from-preorder-and-inorder-traversal/question"
+    },
+    {
+      "slug": "binary-tree-maximum-path-sum",
+      "title": "Binary Tree Maximum Path Sum",
+      "topic": "Trees",
+      "difficulty": "Hard",
+      "url": "https://neetcode.io/problems/binary-tree-maximum-path-sum/question"
+    },
+    {
+      "slug": "serialize-and-deserialize-binary-tree",
+      "title": "Serialize And Deserialize Binary Tree",
+      "topic": "Trees",
+      "difficulty": "Hard",
+      "url": "https://neetcode.io/problems/serialize-and-deserialize-binary-tree/question"
+    },
+    {
+      "slug": "implement-trie-prefix-tree",
+      "title": "Implement Trie Prefix Tree",
+      "topic": "Tries",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/implement-prefix-tree/question"
+    },
+    {
+      "slug": "design-add-and-search-words-data-structure",
+      "title": "Design Add And Search Words Data Structure",
+      "topic": "Tries",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/design-word-search-data-structure/question"
+    },
+    {
+      "slug": "word-search-ii",
+      "title": "Word Search II",
+      "topic": "Tries",
+      "difficulty": "Hard",
+      "url": "https://neetcode.io/problems/search-for-word-ii/question"
+    },
+    {
+      "slug": "subsets",
+      "title": "Subsets",
+      "topic": "Backtracking",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/subsets/question"
+    },
+    {
+      "slug": "combination-sum",
+      "title": "Combination Sum",
+      "topic": "Backtracking",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/combination-target-sum/question"
+    },
+    {
+      "slug": "combination-sum-ii",
+      "title": "Combination Sum II",
+      "topic": "Backtracking",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/combination-target-sum-ii/question"
+    },
+    {
+      "slug": "permutations",
+      "title": "Permutations",
+      "topic": "Backtracking",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/permutations/question"
+    },
+    {
+      "slug": "subsets-ii",
+      "title": "Subsets II",
+      "topic": "Backtracking",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/subsets-ii/question"
+    },
+    {
+      "slug": "generate-parentheses",
+      "title": "Generate Parentheses",
+      "topic": "Backtracking",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/generate-parentheses/question"
+    },
+    {
+      "slug": "word-search",
+      "title": "Word Search",
+      "topic": "Backtracking",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/search-for-word/question"
+    },
+    {
+      "slug": "palindrome-partitioning",
+      "title": "Palindrome Partitioning",
+      "topic": "Backtracking",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/palindrome-partitioning/question"
+    },
+    {
+      "slug": "letter-combinations-of-a-phone-number",
+      "title": "Letter Combinations of a Phone Number",
+      "topic": "Backtracking",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/combinations-of-a-phone-number/question"
+    },
+    {
+      "slug": "n-queens",
+      "title": "N Queens",
+      "topic": "Backtracking",
+      "difficulty": "Hard",
+      "url": "https://neetcode.io/problems/n-queens/question"
+    },
+    {
+      "slug": "kth-largest-element-in-a-stream",
+      "title": "Kth Largest Element In a Stream",
+      "topic": "Heap / Priority Queue",
+      "difficulty": "Easy",
+      "url": "https://neetcode.io/problems/kth-largest-integer-in-a-stream/question"
+    },
+    {
+      "slug": "last-stone-weight",
+      "title": "Last Stone Weight",
+      "topic": "Heap / Priority Queue",
+      "difficulty": "Easy",
+      "url": "https://neetcode.io/problems/last-stone-weight/question"
+    },
+    {
+      "slug": "k-closest-points-to-origin",
+      "title": "K Closest Points to Origin",
+      "topic": "Heap / Priority Queue",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/k-closest-points-to-origin/question"
+    },
+    {
+      "slug": "kth-largest-element-in-an-array",
+      "title": "Kth Largest Element In An Array",
+      "topic": "Heap / Priority Queue",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/kth-largest-element-in-an-array/question"
+    },
+    {
+      "slug": "task-scheduler",
+      "title": "Task Scheduler",
+      "topic": "Heap / Priority Queue",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/task-scheduling/question"
+    },
+    {
+      "slug": "design-twitter",
+      "title": "Design Twitter",
+      "topic": "Heap / Priority Queue",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/design-twitter-feed/question"
+    },
+    {
+      "slug": "find-median-from-data-stream",
+      "title": "Find Median From Data Stream",
+      "topic": "Heap / Priority Queue",
+      "difficulty": "Hard",
+      "url": "https://neetcode.io/problems/find-median-in-a-data-stream/question"
+    },
+    {
+      "slug": "number-of-islands",
+      "title": "Number of Islands",
+      "topic": "Graphs",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/count-number-of-islands/question"
+    },
+    {
+      "slug": "max-area-of-island",
+      "title": "Max Area of Island",
+      "topic": "Graphs",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/max-area-of-island/question"
+    },
+    {
+      "slug": "clone-graph",
+      "title": "Clone Graph",
+      "topic": "Graphs",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/clone-graph/question"
+    },
+    {
+      "slug": "walls-and-gates",
+      "title": "Walls And Gates",
+      "topic": "Graphs",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/islands-and-treasure/question"
+    },
+    {
+      "slug": "rotting-oranges",
+      "title": "Rotting Oranges",
+      "topic": "Graphs",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/rotting-fruit/question"
+    },
+    {
+      "slug": "pacific-atlantic-water-flow",
+      "title": "Pacific Atlantic Water Flow",
+      "topic": "Graphs",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/pacific-atlantic-water-flow/question"
+    },
+    {
+      "slug": "surrounded-regions",
+      "title": "Surrounded Regions",
+      "topic": "Graphs",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/surrounded-regions/question"
+    },
+    {
+      "slug": "course-schedule",
+      "title": "Course Schedule",
+      "topic": "Graphs",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/course-schedule/question"
+    },
+    {
+      "slug": "course-schedule-ii",
+      "title": "Course Schedule II",
+      "topic": "Graphs",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/course-schedule-ii/question"
+    },
+    {
+      "slug": "graph-valid-tree",
+      "title": "Graph Valid Tree",
+      "topic": "Graphs",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/valid-tree/question"
+    },
+    {
+      "slug": "number-of-connected-components-in-an-undirected-graph",
+      "title": "Number of Connected Components In An Undirected Graph",
+      "topic": "Graphs",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/count-connected-components/question"
+    },
+    {
+      "slug": "redundant-connection",
+      "title": "Redundant Connection",
+      "topic": "Graphs",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/redundant-connection/question"
+    },
+    {
+      "slug": "word-ladder",
+      "title": "Word Ladder",
+      "topic": "Graphs",
+      "difficulty": "Hard",
+      "url": "https://neetcode.io/problems/word-ladder/question"
+    },
+    {
+      "slug": "network-delay-time",
+      "title": "Network Delay Time",
+      "topic": "Advanced Graphs",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/network-delay-time/question"
+    },
+    {
+      "slug": "reconstruct-itinerary",
+      "title": "Reconstruct Itinerary",
+      "topic": "Advanced Graphs",
+      "difficulty": "Hard",
+      "url": "https://neetcode.io/problems/reconstruct-flight-path/question"
+    },
+    {
+      "slug": "min-cost-to-connect-all-points",
+      "title": "Min Cost to Connect All Points",
+      "topic": "Advanced Graphs",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/min-cost-to-connect-points/question"
+    },
+    {
+      "slug": "swim-in-rising-water",
+      "title": "Swim In Rising Water",
+      "topic": "Advanced Graphs",
+      "difficulty": "Hard",
+      "url": "https://neetcode.io/problems/swim-in-rising-water/question"
+    },
+    {
+      "slug": "alien-dictionary",
+      "title": "Alien Dictionary",
+      "topic": "Advanced Graphs",
+      "difficulty": "Hard",
+      "url": "https://neetcode.io/problems/foreign-dictionary/question"
+    },
+    {
+      "slug": "cheapest-flights-within-k-stops",
+      "title": "Cheapest Flights Within K Stops",
+      "topic": "Advanced Graphs",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/cheapest-flight-path/question"
+    },
+    {
+      "slug": "climbing-stairs",
+      "title": "Climbing Stairs",
+      "topic": "1-D Dynamic Programming",
+      "difficulty": "Easy",
+      "url": "https://neetcode.io/problems/climbing-stairs/question"
+    },
+    {
+      "slug": "min-cost-climbing-stairs",
+      "title": "Min Cost Climbing Stairs",
+      "topic": "1-D Dynamic Programming",
+      "difficulty": "Easy",
+      "url": "https://neetcode.io/problems/min-cost-climbing-stairs/question"
+    },
+    {
+      "slug": "house-robber",
+      "title": "House Robber",
+      "topic": "1-D Dynamic Programming",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/house-robber/question"
+    },
+    {
+      "slug": "house-robber-ii",
+      "title": "House Robber II",
+      "topic": "1-D Dynamic Programming",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/house-robber-ii/question"
+    },
+    {
+      "slug": "longest-palindromic-substring",
+      "title": "Longest Palindromic Substring",
+      "topic": "1-D Dynamic Programming",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/longest-palindromic-substring/question"
+    },
+    {
+      "slug": "palindromic-substrings",
+      "title": "Palindromic Substrings",
+      "topic": "1-D Dynamic Programming",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/palindromic-substrings/question"
+    },
+    {
+      "slug": "decode-ways",
+      "title": "Decode Ways",
+      "topic": "1-D Dynamic Programming",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/decode-ways/question"
+    },
+    {
+      "slug": "coin-change",
+      "title": "Coin Change",
+      "topic": "1-D Dynamic Programming",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/coin-change/question"
+    },
+    {
+      "slug": "maximum-product-subarray",
+      "title": "Maximum Product Subarray",
+      "topic": "1-D Dynamic Programming",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/maximum-product-subarray/question"
+    },
+    {
+      "slug": "word-break",
+      "title": "Word Break",
+      "topic": "1-D Dynamic Programming",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/word-break/question"
+    },
+    {
+      "slug": "longest-increasing-subsequence",
+      "title": "Longest Increasing Subsequence",
+      "topic": "1-D Dynamic Programming",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/longest-increasing-subsequence/question"
+    },
+    {
+      "slug": "partition-equal-subset-sum",
+      "title": "Partition Equal Subset Sum",
+      "topic": "1-D Dynamic Programming",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/partition-equal-subset-sum/question"
+    },
+    {
+      "slug": "unique-paths",
+      "title": "Unique Paths",
+      "topic": "2-D Dynamic Programming",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/count-paths/question"
+    },
+    {
+      "slug": "longest-common-subsequence",
+      "title": "Longest Common Subsequence",
+      "topic": "2-D Dynamic Programming",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/longest-common-subsequence/question"
+    },
+    {
+      "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
+      "title": "Best Time to Buy And Sell Stock With Cooldown",
+      "topic": "2-D Dynamic Programming",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/buy-and-sell-crypto-with-cooldown/question"
+    },
+    {
+      "slug": "coin-change-ii",
+      "title": "Coin Change II",
+      "topic": "2-D Dynamic Programming",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/coin-change-ii/question"
+    },
+    {
+      "slug": "target-sum",
+      "title": "Target Sum",
+      "topic": "2-D Dynamic Programming",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/target-sum/question"
+    },
+    {
+      "slug": "interleaving-string",
+      "title": "Interleaving String",
+      "topic": "2-D Dynamic Programming",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/interleaving-string/question"
+    },
+    {
+      "slug": "longest-increasing-path-in-a-matrix",
+      "title": "Longest Increasing Path In a Matrix",
+      "topic": "2-D Dynamic Programming",
+      "difficulty": "Hard",
+      "url": "https://neetcode.io/problems/longest-increasing-path-in-matrix/question"
+    },
+    {
+      "slug": "distinct-subsequences",
+      "title": "Distinct Subsequences",
+      "topic": "2-D Dynamic Programming",
+      "difficulty": "Hard",
+      "url": "https://neetcode.io/problems/count-subsequences/question"
+    },
+    {
+      "slug": "edit-distance",
+      "title": "Edit Distance",
+      "topic": "2-D Dynamic Programming",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/edit-distance/question"
+    },
+    {
+      "slug": "burst-balloons",
+      "title": "Burst Balloons",
+      "topic": "2-D Dynamic Programming",
+      "difficulty": "Hard",
+      "url": "https://neetcode.io/problems/burst-balloons/question"
+    },
+    {
+      "slug": "regular-expression-matching",
+      "title": "Regular Expression Matching",
+      "topic": "2-D Dynamic Programming",
+      "difficulty": "Hard",
+      "url": "https://neetcode.io/problems/regular-expression-matching/question"
+    },
+    {
+      "slug": "maximum-subarray",
+      "title": "Maximum Subarray",
+      "topic": "Greedy",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/maximum-subarray/question"
+    },
+    {
+      "slug": "jump-game",
+      "title": "Jump Game",
+      "topic": "Greedy",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/jump-game/question"
+    },
+    {
+      "slug": "jump-game-ii",
+      "title": "Jump Game II",
+      "topic": "Greedy",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/jump-game-ii/question"
+    },
+    {
+      "slug": "gas-station",
+      "title": "Gas Station",
+      "topic": "Greedy",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/gas-station/question"
+    },
+    {
+      "slug": "hand-of-straights",
+      "title": "Hand of Straights",
+      "topic": "Greedy",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/hand-of-straights/question"
+    },
+    {
+      "slug": "merge-triplets-to-form-target-triplet",
+      "title": "Merge Triplets to Form Target Triplet",
+      "topic": "Greedy",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/merge-triplets-to-form-target/question"
+    },
+    {
+      "slug": "partition-labels",
+      "title": "Partition Labels",
+      "topic": "Greedy",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/partition-labels/question"
+    },
+    {
+      "slug": "valid-parenthesis-string",
+      "title": "Valid Parenthesis String",
+      "topic": "Greedy",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/valid-parenthesis-string/question"
+    },
+    {
+      "slug": "insert-interval",
+      "title": "Insert Interval",
+      "topic": "Intervals",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/insert-new-interval/question"
+    },
+    {
+      "slug": "merge-intervals",
+      "title": "Merge Intervals",
+      "topic": "Intervals",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/merge-intervals/question"
+    },
+    {
+      "slug": "non-overlapping-intervals",
+      "title": "Non Overlapping Intervals",
+      "topic": "Intervals",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/non-overlapping-intervals/question"
+    },
+    {
+      "slug": "meeting-rooms",
+      "title": "Meeting Rooms",
+      "topic": "Intervals",
+      "difficulty": "Easy",
+      "url": "https://neetcode.io/problems/meeting-schedule/question"
+    },
+    {
+      "slug": "meeting-rooms-ii",
+      "title": "Meeting Rooms II",
+      "topic": "Intervals",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/meeting-schedule-ii/question"
+    },
+    {
+      "slug": "minimum-interval-to-include-each-query",
+      "title": "Minimum Interval to Include Each Query",
+      "topic": "Intervals",
+      "difficulty": "Hard",
+      "url": "https://neetcode.io/problems/minimum-interval-including-query/question"
+    },
+    {
+      "slug": "single-number",
+      "title": "Single Number",
+      "topic": "Bit Manipulation",
+      "difficulty": "Easy",
+      "url": "https://neetcode.io/problems/single-number/question"
+    },
+    {
+      "slug": "number-of-1-bits",
+      "title": "Number of 1 Bits",
+      "topic": "Bit Manipulation",
+      "difficulty": "Easy",
+      "url": "https://neetcode.io/problems/number-of-one-bits/question"
+    },
+    {
+      "slug": "counting-bits",
+      "title": "Counting Bits",
+      "topic": "Bit Manipulation",
+      "difficulty": "Easy",
+      "url": "https://neetcode.io/problems/counting-bits/question"
+    },
+    {
+      "slug": "reverse-bits",
+      "title": "Reverse Bits",
+      "topic": "Bit Manipulation",
+      "difficulty": "Easy",
+      "url": "https://neetcode.io/problems/reverse-bits/question"
+    },
+    {
+      "slug": "missing-number",
+      "title": "Missing Number",
+      "topic": "Bit Manipulation",
+      "difficulty": "Easy",
+      "url": "https://neetcode.io/problems/missing-number/question"
+    },
+    {
+      "slug": "sum-of-two-integers",
+      "title": "Sum of Two Integers",
+      "topic": "Bit Manipulation",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/sum-of-two-integers/question"
+    },
+    {
+      "slug": "reverse-integer",
+      "title": "Reverse Integer",
+      "topic": "Bit Manipulation",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/reverse-integer/question"
+    },
+    {
+      "slug": "rotate-image",
+      "title": "Rotate Image",
+      "topic": "Math & Geometry",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/rotate-matrix/question"
+    },
+    {
+      "slug": "spiral-matrix",
+      "title": "Spiral Matrix",
+      "topic": "Math & Geometry",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/spiral-matrix/question"
+    },
+    {
+      "slug": "set-matrix-zeroes",
+      "title": "Set Matrix Zeroes",
+      "topic": "Math & Geometry",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/set-zeroes-in-matrix/question"
+    },
+    {
+      "slug": "happy-number",
+      "title": "Happy Number",
+      "topic": "Math & Geometry",
+      "difficulty": "Easy",
+      "url": "https://neetcode.io/problems/non-cyclical-number/question"
+    },
+    {
+      "slug": "plus-one",
+      "title": "Plus One",
+      "topic": "Math & Geometry",
+      "difficulty": "Easy",
+      "url": "https://neetcode.io/problems/plus-one/question"
+    },
+    {
+      "slug": "powx-n",
+      "title": "Pow(x, n)",
+      "topic": "Math & Geometry",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/pow-x-n/question"
+    },
+    {
+      "slug": "multiply-strings",
+      "title": "Multiply Strings",
+      "topic": "Math & Geometry",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/multiply-strings/question"
+    },
+    {
+      "slug": "detect-squares",
+      "title": "Detect Squares",
+      "topic": "Math & Geometry",
+      "difficulty": "Medium",
+      "url": "https://neetcode.io/problems/count-squares/question"
+    }
+  ]
+}

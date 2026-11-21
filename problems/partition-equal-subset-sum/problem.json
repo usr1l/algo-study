@@ -1,0 +1,50 @@
+{
+  "slug": "partition-equal-subset-sum",
+  "title": "Partition Equal Subset Sum",
+  "difficulty": "Medium",
+  "tags": [
+    "1-D Dynamic Programming"
+  ],
+  "statement": "Determine whether the positive integers can be divided into two groups with equal sums, using every item exactly once.",
+  "entrypoint": "canPartition",
+  "parameters": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "boolean",
+  "cases": [
+    {
+      "args": [
+        [
+          3,
+          1,
+          1,
+          2,
+          1
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          1,
+          2,
+          5
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        [
+          4,
+          4
+        ]
+      ],
+      "expected": true
+    }
+  ]
+}

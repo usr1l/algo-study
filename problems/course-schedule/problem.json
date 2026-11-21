@@ -1,0 +1,62 @@
+{
+  "slug": "course-schedule",
+  "title": "Course Schedule",
+  "difficulty": "Medium",
+  "tags": [
+    "Graphs"
+  ],
+  "statement": "Courses are numbered from 0 to numCourses-1. Each pair [a,b] requires course b before a. Determine whether you can finish every course.",
+  "entrypoint": "canFinish",
+  "parameters": [
+    {
+      "name": "numCourses",
+      "type": "int"
+    },
+    {
+      "name": "prerequisites",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "boolean",
+  "cases": [
+    {
+      "args": [
+        3,
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        2,
+        [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        1,
+        []
+      ],
+      "expected": true
+    }
+  ]
+}

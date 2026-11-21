@@ -1,0 +1,59 @@
+{
+  "slug": "task-scheduler",
+  "title": "Task Scheduler",
+  "difficulty": "Medium",
+  "tags": [
+    "Heap / Priority Queue"
+  ],
+  "statement": "Each uppercase task takes one time slot. At least cooldown other slots (tasks or idle) must separate identical labels. Reorder the tasks to minimize the total number of slots and return that minimum.",
+  "entrypoint": "leastInterval",
+  "parameters": [
+    {
+      "name": "tasks",
+      "type": "string[]"
+    },
+    {
+      "name": "cooldown",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        [
+          "A",
+          "A",
+          "A",
+          "B"
+        ],
+        2
+      ],
+      "expected": 7
+    },
+    {
+      "args": [
+        [
+          "A",
+          "A",
+          "B",
+          "B"
+        ],
+        0
+      ],
+      "expected": 4
+    },
+    {
+      "args": [
+        [
+          "Z",
+          "X",
+          "Z",
+          "X"
+        ],
+        1
+      ],
+      "expected": 4
+    }
+  ]
+}

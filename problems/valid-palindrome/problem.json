@@ -1,0 +1,37 @@
+{
+  "slug": "valid-palindrome",
+  "title": "Valid Palindrome",
+  "difficulty": "Easy",
+  "tags": [
+    "Two Pointers"
+  ],
+  "statement": "Ignore punctuation and whitespace in the ASCII input and compare letters case-insensitively. Return whether the remaining letters and digits read identically backward.",
+  "entrypoint": "isPalindrome",
+  "parameters": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "boolean",
+  "cases": [
+    {
+      "args": [
+        "Was it a rat I saw?"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "a1"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "..."
+      ],
+      "expected": true
+    }
+  ]
+}

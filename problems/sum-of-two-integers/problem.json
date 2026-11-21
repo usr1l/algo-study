@@ -1,0 +1,44 @@
+{
+  "slug": "sum-of-two-integers",
+  "title": "Sum of Two Integers",
+  "difficulty": "Medium",
+  "tags": [
+    "Bit Manipulation"
+  ],
+  "statement": "Return the sum of the two integers using bit operations. Implement the addition without the arithmetic plus and minus operators. The inputs and their sum fit in signed 32-bit integers.",
+  "entrypoint": "getSum",
+  "parameters": [
+    {
+      "name": "a",
+      "type": "int"
+    },
+    {
+      "name": "b",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        -8,
+        5
+      ],
+      "expected": -3
+    },
+    {
+      "args": [
+        7,
+        9
+      ],
+      "expected": 16
+    },
+    {
+      "args": [
+        0,
+        -1
+      ],
+      "expected": -1
+    }
+  ]
+}

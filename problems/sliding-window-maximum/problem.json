@@ -1,0 +1,55 @@
+{
+  "slug": "sliding-window-maximum",
+  "title": "Sliding Window Maximum",
+  "difficulty": "Hard",
+  "tags": [
+    "Sliding Window"
+  ],
+  "statement": "Slide a window of k consecutive entries one position at a time. Return the maximum seen in each full window, from left to right. The window size is between one and the array length.",
+  "entrypoint": "maxSlidingWindow",
+  "parameters": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    },
+    {
+      "name": "k",
+      "type": "int"
+    }
+  ],
+  "returns": "int[]",
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          1,
+          5,
+          3,
+          4,
+          0
+        ],
+        3
+      ],
+      "expected": [
+        5,
+        5,
+        5,
+        4
+      ]
+    },
+    {
+      "args": [
+        [
+          -2,
+          -4
+        ],
+        1
+      ],
+      "expected": [
+        -2,
+        -4
+      ]
+    }
+  ]
+}

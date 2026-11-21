@@ -1,0 +1,57 @@
+{
+  "slug": "median-of-two-sorted-arrays",
+  "title": "Median of Two Sorted Arrays",
+  "difficulty": "Hard",
+  "tags": [
+    "Binary Search"
+  ],
+  "statement": "Given two sorted arrays with at least one number between them, return the median of all their entries. An even total uses the mean of the middle pair. Target logarithmic time in the total length.",
+  "entrypoint": "findMedianSortedArrays",
+  "parameters": [
+    {
+      "name": "nums1",
+      "type": "int[]"
+    },
+    {
+      "name": "nums2",
+      "type": "int[]"
+    }
+  ],
+  "returns": "double",
+  "cases": [
+    {
+      "args": [
+        [
+          -3,
+          1
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "expected": 2.5
+    },
+    {
+      "args": [
+        [],
+        [
+          2
+        ]
+      ],
+      "expected": 2.0
+    },
+    {
+      "args": [
+        [
+          1,
+          5
+        ],
+        [
+          3
+        ]
+      ],
+      "expected": 3.0
+    }
+  ]
+}

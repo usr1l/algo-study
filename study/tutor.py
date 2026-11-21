@@ -10,6 +10,8 @@ import subprocess
 import sys
 import tempfile
 
+from .attachments import prepare_references
+
 
 def _run(command, root, *, prompt=None, timeout=900):
     """Keep prompts out of a shell and stop child tools on interruption."""
@@ -67,7 +69,7 @@ def load_model(root, key):
     return _run(["qode", "load", "--", _model_key(key)], root).strip()
 
 
-def codex_reply(root, prompt, *, model=None, image=None, search=True, exercise=None):
+def codex_reply(root, prompt, *, model=None, image=None, images=(), search=True, exercise=None):
     with tempfile.TemporaryDirectory(prefix="algo-codex-") as tmp:
         output = Path(tmp) / "answer.md"
         working = Path(root)
@@ -100,8 +102,8 @@ def codex_reply(root, prompt, *, model=None, image=None, search=True, exercise=N
                     "--ephemeral", "--skip-git-repo-check", "-o", str(output)]
         if model:
             command.append("--model=" + _model_key(model))
-        if image:
-            command += ["--image", str(Path(image).resolve())]
+        for attached in ([image] if image else []) + list(images):
+            command += ["--image", str(Path(attached).resolve())]
         _run([*command, "--", "-"], working, prompt=prompt)
         if output.is_file():
             answer = output.read_text(encoding="utf-8").strip()
@@ -147,7 +149,7 @@ def _qode_reply(root, prompt, model, skill):
     raise RuntimeError("Qode returned no final answer. Check Qode's model and terminal diagnostics.")
 
 
-def ask(root, slug, language, provider, model, question, history, skill=None, report=None):
+def ask(root, slug, language, provider, model, question, history, skill=None, report=None, references=None):
     """Include current on-disk code and examples in each conversational turn."""
     from .judge import get_problem, solution_path
 
@@ -155,21 +157,34 @@ def ask(root, slug, language, provider, model, question, history, skill=None, re
         raise ValueError("Enter a question of 1 to 16,000 characters.")
     if not isinstance(history, list):
         raise ValueError("History must be a list of chat messages.")
+    if provider not in ("codex", "qode"):
+        raise ValueError("Choose codex or qode as the tutor provider.")
+    root = Path(root).resolve()
+    spec = get_problem(root, slug)
+    path = solution_path(root, slug, language)
+    filename = str(path.relative_to(root))
+    images = {}
+    refs = prepare_references(root, [] if references is None else references, filename, provider, images)
     recent = []
     remaining = 24_000
     for row in reversed(history[-20:]):
         if not isinstance(row, dict) or row.get("role") not in ("user", "assistant") or not isinstance(row.get("content"), str):
             raise ValueError("History messages require a role and text content.")
         content = row["content"][-remaining:]
-        recent.append({"role": row["role"], "content": content})
+        message = {"role": row["role"], "content": content}
         remaining -= len(content)
+        if remaining and row.get("references") and row["role"] == "user":
+            previous = prepare_references(root, row["references"], filename, provider, images, historical=True)
+            # This budget covers earlier context. The current turn keeps its selections in full.
+            message["earlier_references"] = json.dumps(previous, ensure_ascii=False)[:remaining]
+            remaining -= len(message["earlier_references"])
+        recent.append(message)
         if not remaining:
             break
-    root = Path(root).resolve()
-    spec = get_problem(root, slug)
-    path = solution_path(root, slug, language)
-    context = {"problem": spec, "language": language, "file": str(path.relative_to(root)),
+    context = {"problem": spec, "language": language, "file": filename,
                "solution": path.read_text(encoding="utf-8"), "history": list(reversed(recent))}
+    if refs:
+        context["references"] = refs
     if report is not None:
         if not isinstance(report, dict):
             raise ValueError("The recent judge report must be an object.")
@@ -183,10 +198,8 @@ def ask(root, slug, language, provider, model, question, history, skill=None, re
         + json.dumps(context, ensure_ascii=False) + "\nLearner question:\n" + question.strip()
     )
     if provider == "codex":
-        return codex_reply(root, prompt, model=model, exercise=slug)
-    if provider == "qode":
-        return _qode_reply(root, prompt, model, skill)
-    raise ValueError("Choose codex or qode as the tutor provider.")
+        return codex_reply(root, prompt, model=model, exercise=slug, images=images.values())
+    return _qode_reply(root, prompt, model, skill)
 
 
 def print_answer(answer):

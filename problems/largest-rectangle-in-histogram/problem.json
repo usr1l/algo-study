@@ -1,0 +1,51 @@
+{
+  "slug": "largest-rectangle-in-histogram",
+  "title": "Largest Rectangle In Histogram",
+  "difficulty": "Hard",
+  "tags": [
+    "Stack"
+  ],
+  "statement": "Each nonnegative height describes a unit-width histogram bar. Find the greatest area of an axis-aligned rectangle that fits below the bars and rests on their baseline.",
+  "entrypoint": "largestRectangleArea",
+  "parameters": [
+    {
+      "name": "heights",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        [
+          3,
+          1,
+          4,
+          4,
+          2
+        ]
+      ],
+      "expected": 8
+    },
+    {
+      "args": [
+        [
+          0,
+          2,
+          0
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        [
+          5,
+          5,
+          5
+        ]
+      ],
+      "expected": 15
+    }
+  ]
+}

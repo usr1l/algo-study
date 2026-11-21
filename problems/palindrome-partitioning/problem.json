@@ -1,0 +1,51 @@
+{
+  "slug": "palindrome-partitioning",
+  "title": "Palindrome Partitioning",
+  "difficulty": "Medium",
+  "tags": [
+    "Backtracking"
+  ],
+  "statement": "Split a nonempty string into consecutive nonempty pieces so that every piece is a palindrome. Return every possible partition. Within each partition keep the pieces in their original order.",
+  "entrypoint": "partition",
+  "parameters": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "string[][]",
+  "cases": [
+    {
+      "args": [
+        "aba"
+      ],
+      "expected": [
+        [
+          "a",
+          "b",
+          "a"
+        ],
+        [
+          "aba"
+        ]
+      ]
+    },
+    {
+      "args": [
+        "aab"
+      ],
+      "expected": [
+        [
+          "a",
+          "a",
+          "b"
+        ],
+        [
+          "aa",
+          "b"
+        ]
+      ]
+    }
+  ],
+  "compare": "unordered"
+}

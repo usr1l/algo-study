@@ -1,0 +1,48 @@
+{
+  "slug": "contains-duplicate",
+  "title": "Contains Duplicate",
+  "difficulty": "Easy",
+  "tags": [
+    "Arrays & Hashing"
+  ],
+  "statement": "Determine whether two different positions in the array contain equal integers.",
+  "entrypoint": "containsDuplicate",
+  "parameters": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "boolean",
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          -2,
+          7,
+          4
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          -3,
+          0,
+          3
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        [
+          8
+        ]
+      ],
+      "expected": false
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "slug": "redundant-connection",
+  "title": "Redundant Connection",
+  "difficulty": "Medium",
+  "tags": [
+    "Graphs"
+  ],
+  "statement": "A tree on vertices 1 through n gained one extra undirected edge. Return the last edge in input order whose removal would restore a tree. Preserve its endpoint order.",
+  "entrypoint": "findRedundantConnection",
+  "parameters": [
+    {
+      "name": "edges",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int[]",
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      ],
+      "expected": [
+        1,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      ],
+      "expected": [
+        2,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      ],
+      "expected": [
+        3,
+        4
+      ]
+    }
+  ]
+}

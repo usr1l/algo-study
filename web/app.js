@@ -179,12 +179,16 @@ function refreshControls() {
   const disabled = !state.problem || state.busy;
   for (const id of ['run', 'reload', 'evaluate', 'add-open', 'tutor-open']) $(id).disabled = disabled;
   $('save').disabled = disabled || !dirty();
+  const index = state.problems.findIndex((item) => item.slug === state.problem?.slug);
+  $('prev-problem').disabled = disabled || index <= 0;
+  $('next-problem').disabled = disabled || index < 0 || index + 1 >= state.problems.length;
+  $('problem-position').textContent = index < 0 ? '' : index + 1 + ' / ' + state.problems.length;
   $('library-open').disabled = state.busy;
   $('import-open').disabled = state.busy;
   $('language').disabled = state.busy;
   $('code').disabled = disabled;
   $('save-state').textContent = state.problem ? (dirty() ? 'Unsaved edits' : 'Saved') : '';
-  $('ask').disabled = state.asking || disabled;
+  $('ask').disabled = Boolean(state.asking) || disabled || TutorReferences.uploading(tutorKey());
 }
 
 async function exclusive(operation) {
@@ -235,11 +239,17 @@ function cursor() {
 
 function renderProblem() {
   const p = state.problem;
-  document.title = p.title + ' | Algo Study';
-  $('title').textContent = p.title;
+  const catalog = state.problems.find((item) => item.slug === p.slug);
+  const title = catalog?.title || p.title;
+  document.title = title + ' | Algo Study';
+  $('title').textContent = title;
   $('difficulty').textContent = p.difficulty;
   $('difficulty').dataset.level = String(p.difficulty).toLowerCase();
-  $('topic').textContent = p.tags.join(' · ');
+  $('topic').textContent = catalog?.topic || p.tags.join(' · ');
+  const source = $('problem-source');
+  source.hidden = !catalog?.url;
+  if (catalog?.url) source.href = catalog.url;
+  else source.removeAttribute('href');
   $('statement').replaceChildren(markdown(p.statement));
   $('signature').textContent =
     p.entrypoint + '(' + p.parameters.map((v) => v.name + ': ' + v.type).join(', ') + ') → ' + p.returns;
@@ -316,6 +326,9 @@ async function openProblem(slug, language) {
     $('scratch').value = JSON.stringify(data.problem.cases[0]?.args ?? []);
     $('scratch-history').replaceChildren();
     renderProblem();
+    $('tutor-context').textContent =
+      $('title').textContent + ' · ' + $('language').selectedOptions[0].textContent;
+    showConversation();
     paintCode();
   });
 }
@@ -330,10 +343,16 @@ async function library() {
 function renderLibrary() {
   const filter = $('filter').value.trim().toLowerCase();
   const matches = state.problems.filter((p) =>
-    [p.title, p.slug, p.difficulty, ...p.tags].join(' ').toLowerCase().includes(filter)
+    [p.title, p.slug, p.difficulty, p.topic || '', ...p.tags].join(' ').toLowerCase().includes(filter)
   );
   $('problem-list').replaceChildren();
+  let lastGroup;
   for (const p of matches) {
+    const group = p.topic || 'My problems';
+    if (group !== lastGroup) {
+      $('problem-list').append(element('h3', group));
+      lastGroup = group;
+    }
     const b = element('button', p.title);
     b.append(element('small', p.difficulty));
     b.setAttribute('aria-current', String(p.slug === state.problem?.slug));
@@ -387,6 +406,16 @@ function setTab(active) {
 }
 
 handle('library-open', browse);
+for (const [id, offset] of [
+  ['prev-problem', -1],
+  ['next-problem', 1],
+]) {
+  handle(id, async () => {
+    const index = state.problems.findIndex((item) => item.slug === state.problem?.slug);
+    const target = state.problems[index + offset];
+    if (target && confirmSwitch()) await openProblem(target.slug, state.language);
+  });
+}
 $('filter').oninput = renderLibrary;
 $('language').onchange = async () => {
   const lang = $('language').value;
@@ -600,13 +629,25 @@ function thread(key) {
   if (!state.conversations.has(key)) state.conversations.set(key, storage.get('chat:' + key, []));
   return state.conversations.get(key);
 }
+let displayedTutorKey;
+$('question').addEventListener('input', () =>
+  storage.set('chat-draft:' + tutorKey(), $('question').value)
+);
 function showConversation() {
+  const key = tutorKey();
+  if (displayedTutorKey !== key) {
+    $('question').value = storage.get('chat-draft:' + key, '');
+    $('ask-status').textContent = state.asking === key ? 'Working…' : '';
+    displayedTutorKey = key;
+  }
+  TutorReferences.refresh();
   $('conversation').replaceChildren();
-  for (const turn of thread(tutorKey())) {
+  for (const turn of thread(key)) {
     const section = element('section', undefined, 'turn');
     section.append(element('strong', turn.role === 'user' ? 'You' : 'Tutor'));
     const body = element('div', undefined, 'chat-content');
     body.append(markdown(turn.content));
+    if (turn.references?.length) body.append(TutorReferences.chips(turn.references));
     section.append(body);
     $('conversation').append(section);
   }
@@ -620,8 +661,9 @@ function showProvider() {
   const provider = $('provider').value;
   $('qode-settings').hidden = provider !== 'qode';
   $('provider-context').textContent =
-    (provider === 'qode' ? 'Qode' : 'ChatGPT') +
-    ' receives the problem, solution, available test results, and recent messages.';
+    provider === 'qode'
+      ? 'Qode receives your code, test results, recent messages, and locally extracted screenshot text.'
+      : 'ChatGPT receives your code, test results, recent messages, and attached images.';
   $('model').value = storage.get('model:' + provider, '');
   $('model').placeholder = provider === 'qode' ? 'Currently loaded' : 'Codex default';
   if (provider === 'qode') $('model').setAttribute('list', 'models');
@@ -641,10 +683,7 @@ $('skill').onchange = () => {
   showConversation();
 };
 handle('tutor-open', () => {
-  $('tutor-context').textContent =
-    state.problem.title + ' · ' + $('language').selectedOptions[0].textContent;
-  showDialog('tutor');
-  showProvider();
+  $('tutor').scrollIntoView({ block: 'nearest' });
   $('question').focus();
 });
 handle(
@@ -681,8 +720,8 @@ handle(
 $('ask-form').onsubmit = async (event) => {
   event.preventDefault();
   const question = $('question').value.trim();
-  if (!question || state.asking || state.busy) return;
   const key = tutorKey();
+  if (!question || state.asking || state.busy || TutorReferences.uploading(key)) return;
   const history = thread(key);
   const payload = {
     ...identity(),
@@ -690,33 +729,38 @@ $('ask-form').onsubmit = async (event) => {
     model: $('model').value.trim(),
     question,
     history: history.slice(-12),
+    references: TutorReferences.get(key),
     report: state.results,
     skill: $('provider').value === 'qode' ? $('skill').value.trim() : '',
   };
-  state.asking = true;
+  state.asking = key;
   for (const id of ['provider', 'model', 'skill', 'question', 'model-load', 'model-refresh'])
     $(id).disabled = true;
   refreshControls();
   $('ask-status').textContent = 'Working…';
   try {
     if (dirty()) await exclusive(save);
-    history.push({ role: 'user', content: question });
+    history.push({ role: 'user', content: question, references: payload.references });
     showConversation();
     const { answer } = await api('ask', payload);
     history.push({ role: 'assistant', content: answer });
     storage.set('chat:' + key, history.slice(-60));
-    $('ask-status').textContent = '';
-    $('question').value = '';
+    TutorReferences.clear(key);
+    storage.set('chat-draft:' + key, '');
+    if (key === tutorKey()) {
+      $('ask-status').textContent = '';
+      $('question').value = '';
+    }
   } catch (e) {
     if (history.at(-1)?.role === 'user') history.pop();
-    $('ask-status').textContent = e.message;
+    if (key === tutorKey()) $('ask-status').textContent = e.message;
   } finally {
     state.asking = false;
     for (const id of ['provider', 'model', 'skill', 'question', 'model-load', 'model-refresh'])
       $(id).disabled = false;
     refreshControls();
     showConversation();
-    if ($('tutor').open) $('question').focus();
+    if (key === tutorKey() && $('tutor').contains(document.activeElement)) $('question').focus();
   }
 };
 $('question').onkeydown = (e) => {
@@ -727,6 +771,7 @@ $('question').onkeydown = (e) => {
 };
 
 async function init() {
+  showProvider();
   refreshControls();
   await library();
   if (!state.problems.length) {
@@ -737,7 +782,7 @@ async function init() {
   const selection = storage.get('selection', {});
   const slug = state.problems.some((p) => p.slug === selection.slug)
     ? selection.slug
-    : (state.problems.find((p) => p.slug === 'two-sum') || state.problems[0]).slug;
+    : state.problems[0].slug;
   await openProblem(slug, languages.includes(selection.language) ? selection.language : 'python');
 }
 init().catch((e) => {

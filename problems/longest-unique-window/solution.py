@@ -2,7 +2,7 @@
 #
 # Longest Unique Window
 #
-# Given a string of lowercase English letters, find the length of its longest contiguous substring with no repeated letter. An empty string has length zero.
+# For a string of up to 50,000 printable ASCII characters, return the length of its longest contiguous substring with no repeated character. An empty string has length zero.
 #
 # Example: {"name": "Repeat in the middle", "args": ["cabcbdef"], "expected": 5}
 

@@ -1,0 +1,61 @@
+{
+  "slug": "longest-increasing-path-in-a-matrix",
+  "title": "Longest Increasing Path In a Matrix",
+  "difficulty": "Hard",
+  "tags": [
+    "2-D Dynamic Programming"
+  ],
+  "statement": "Find the maximum number of cells on a path through a rectangular matrix of nonnegative integers. Every move goes to a strictly larger four-direction neighbor. You may start anywhere.",
+  "entrypoint": "longestIncreasingPath",
+  "parameters": [
+    {
+      "name": "matrix",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            4,
+            3
+          ]
+        ]
+      ],
+      "expected": 4
+    },
+    {
+      "args": [
+        [
+          [
+            7,
+            7
+          ],
+          [
+            7,
+            7
+          ]
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      ],
+      "expected": 3
+    }
+  ]
+}

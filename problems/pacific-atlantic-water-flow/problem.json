@@ -1,0 +1,84 @@
+{
+  "slug": "pacific-atlantic-water-flow",
+  "title": "Pacific Atlantic Water Flow",
+  "difficulty": "Medium",
+  "tags": [
+    "Graphs"
+  ],
+  "statement": "A drop can flow to a four-neighbor of equal or lower height. The top and left edges drain to the Pacific, the bottom and right edges to the Atlantic. Return every [row,column] whose water can reach both oceans, in any order.",
+  "entrypoint": "pacificAtlantic",
+  "parameters": [
+    {
+      "name": "heights",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int[][]",
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            4,
+            4,
+            4
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            1
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "compare": "unordered"
+}

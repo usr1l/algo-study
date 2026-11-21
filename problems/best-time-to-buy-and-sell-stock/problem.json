@@ -1,0 +1,49 @@
+{
+  "slug": "best-time-to-buy-and-sell-stock",
+  "title": "Best Time to Buy And Sell Stock",
+  "difficulty": "Easy",
+  "tags": [
+    "Sliding Window"
+  ],
+  "statement": "You may buy one unit on one day and sell on a later day. Find the greatest profit for a single transaction, allowing zero if skipping the trade is best.",
+  "entrypoint": "maxProfit",
+  "parameters": [
+    {
+      "name": "prices",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        [
+          8,
+          3,
+          6,
+          1,
+          5
+        ]
+      ],
+      "expected": 4
+    },
+    {
+      "args": [
+        [
+          9,
+          6,
+          3
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          4
+        ]
+      ],
+      "expected": 0
+    }
+  ]
+}

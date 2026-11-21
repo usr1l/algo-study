@@ -1,0 +1,103 @@
+{
+  "slug": "cheapest-flights-within-k-stops",
+  "title": "Cheapest Flights Within K Stops",
+  "difficulty": "Medium",
+  "tags": [
+    "Advanced Graphs"
+  ],
+  "statement": "A flight [u,v,price] goes one way. Find the cheapest route from src to dst with at most k intermediate stops, using city IDs from 0 through n-1. Return -1 if no such route exists.",
+  "entrypoint": "findCheapestPrice",
+  "parameters": [
+    {
+      "name": "n",
+      "type": "int"
+    },
+    {
+      "name": "flights",
+      "type": "int[][]"
+    },
+    {
+      "name": "src",
+      "type": "int"
+    },
+    {
+      "name": "dst",
+      "type": "int"
+    },
+    {
+      "name": "k",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        3,
+        [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            2,
+            9
+          ]
+        ],
+        0,
+        2,
+        1
+      ],
+      "expected": 5
+    },
+    {
+      "args": [
+        3,
+        [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            2,
+            9
+          ]
+        ],
+        0,
+        2,
+        0
+      ],
+      "expected": 9
+    },
+    {
+      "args": [
+        3,
+        [
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        0,
+        2,
+        2
+      ],
+      "expected": -1
+    }
+  ]
+}

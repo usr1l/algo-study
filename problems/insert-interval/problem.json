@@ -1,0 +1,86 @@
+{
+  "slug": "insert-interval",
+  "title": "Insert Interval",
+  "difficulty": "Medium",
+  "tags": [
+    "Intervals"
+  ],
+  "statement": "The closed intervals are sorted by start and pairwise disjoint. Insert newInterval and merge all overlapping intervals, including shared endpoints. Return the sorted result.",
+  "entrypoint": "insertInterval",
+  "parameters": [
+    {
+      "name": "intervals",
+      "type": "int[][]"
+    },
+    {
+      "name": "newInterval",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int[][]",
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          7
+        ]
+      ]
+    },
+    {
+      "args": [
+        [],
+        [
+          0,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            2,
+            4
+          ]
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "expected": [
+        [
+          2,
+          4
+        ],
+        [
+          7,
+          9
+        ]
+      ]
+    }
+  ]
+}

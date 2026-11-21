@@ -1,0 +1,59 @@
+{
+  "slug": "meeting-rooms-ii",
+  "title": "Meeting Rooms II",
+  "difficulty": "Medium",
+  "tags": [
+    "Intervals"
+  ],
+  "statement": "Return the fewest rooms required to hold all meetings. A room can be reused at the exact time the previous meeting ends.",
+  "entrypoint": "minMeetingRooms",
+  "parameters": [
+    {
+      "name": "intervals",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            0,
+            6
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            8
+          ]
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": 0
+    }
+  ]
+}

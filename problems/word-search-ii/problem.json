@@ -1,0 +1,56 @@
+{
+  "slug": "word-search-ii",
+  "title": "Word Search II",
+  "difficulty": "Hard",
+  "tags": [
+    "Tries"
+  ],
+  "statement": "Each string of the board is a row of lowercase letters. Return all distinct dictionary words you can trace along a path of horizontally or vertically adjacent cells. A path cannot revisit a cell. Return the answers in any order.",
+  "entrypoint": "findWords",
+  "parameters": [
+    {
+      "name": "board",
+      "type": "string[]"
+    },
+    {
+      "name": "words",
+      "type": "string[]"
+    }
+  ],
+  "returns": "string[]",
+  "cases": [
+    {
+      "args": [
+        [
+          "ab",
+          "dc"
+        ],
+        [
+          "abc",
+          "aba",
+          "ad",
+          "ac",
+          "bcd"
+        ]
+      ],
+      "expected": [
+        "abc",
+        "ad",
+        "bcd"
+      ]
+    },
+    {
+      "args": [
+        [
+          "p"
+        ],
+        [
+          "pp",
+          "x"
+        ]
+      ],
+      "expected": []
+    }
+  ],
+  "compare": "unordered"
+}

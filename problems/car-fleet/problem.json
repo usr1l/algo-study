@@ -1,0 +1,69 @@
+{
+  "slug": "car-fleet",
+  "title": "Car Fleet",
+  "difficulty": "Medium",
+  "tags": [
+    "Stack"
+  ],
+  "statement": "Cars travel toward a common target from distinct starting positions below it. A faster car that catches a slower car must match its speed. Cars that meet exactly at the target count as one fleet. Return the number of fleets that arrive.",
+  "entrypoint": "carFleet",
+  "parameters": [
+    {
+      "name": "target",
+      "type": "int"
+    },
+    {
+      "name": "position",
+      "type": "int[]"
+    },
+    {
+      "name": "speed",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        12,
+        [
+          8,
+          4,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        10,
+        [
+          0,
+          5
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        7,
+        [
+          3
+        ],
+        [
+          4
+        ]
+      ],
+      "expected": 1
+    }
+  ]
+}

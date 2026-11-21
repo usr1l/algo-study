@@ -1,0 +1,46 @@
+{
+  "slug": "missing-number",
+  "title": "Missing Number",
+  "difficulty": "Easy",
+  "tags": [
+    "Bit Manipulation"
+  ],
+  "statement": "The n distinct entries are drawn from 0 through n inclusive. Find the single absent number in linear time with constant extra space.",
+  "entrypoint": "missingNumber",
+  "parameters": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          0,
+          3
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          0
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": 0
+    }
+  ]
+}

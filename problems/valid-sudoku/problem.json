@@ -1,0 +1,67 @@
+{
+  "slug": "valid-sudoku",
+  "title": "Valid Sudoku",
+  "difficulty": "Medium",
+  "tags": [
+    "Arrays & Hashing"
+  ],
+  "statement": "Each of nine strings is a Sudoku row containing digits 1 through 9 and dots for empty squares. Check the filled digits for repetition in each row, column and 3-by-3 box. A valid partial board may still have no completion.",
+  "entrypoint": "isValidSudoku",
+  "parameters": [
+    {
+      "name": "board",
+      "type": "string[]"
+    }
+  ],
+  "returns": "boolean",
+  "cases": [
+    {
+      "args": [
+        [
+          "1........",
+          ".2.......",
+          "..3......",
+          "...4.....",
+          "....5....",
+          ".....6...",
+          "......7..",
+          ".......8.",
+          "........9"
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          "1........",
+          ".1.......",
+          "..3......",
+          "...4.....",
+          "....5....",
+          ".....6...",
+          "......7..",
+          ".......8.",
+          "........9"
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        [
+          "1........",
+          ".2.......",
+          "..3......",
+          "...4.....",
+          "....5....",
+          ".....6...",
+          "......7..",
+          ".......8.",
+          "1........"
+        ]
+      ],
+      "expected": false
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "generate-parentheses",
+  "title": "Generate Parentheses",
+  "difficulty": "Medium",
+  "tags": [
+    "Backtracking"
+  ],
+  "statement": "Generate all balanced strings containing exactly n opening and n closing parentheses. Each prefix must contain at least as many opens as closes. Return the strings in any order.",
+  "entrypoint": "generateParenthesis",
+  "parameters": [
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "string[]",
+  "cases": [
+    {
+      "args": [
+        3
+      ],
+      "expected": [
+        "((()))",
+        "(()())",
+        "(())()",
+        "()(())",
+        "()()()"
+      ]
+    },
+    {
+      "args": [
+        1
+      ],
+      "expected": [
+        "()"
+      ]
+    }
+  ],
+  "compare": "unordered"
+}

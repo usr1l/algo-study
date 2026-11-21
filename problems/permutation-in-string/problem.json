@@ -1,0 +1,44 @@
+{
+  "slug": "permutation-in-string",
+  "title": "Permutation In String",
+  "difficulty": "Medium",
+  "tags": [
+    "Sliding Window"
+  ],
+  "statement": "Does any contiguous substring of s2 contain exactly the same multiset of lowercase English letters as s1?",
+  "entrypoint": "checkInclusion",
+  "parameters": [
+    {
+      "name": "s1",
+      "type": "string"
+    },
+    {
+      "name": "s2",
+      "type": "string"
+    }
+  ],
+  "returns": "boolean",
+  "cases": [
+    {
+      "args": [
+        "aab",
+        "xabaq"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "aab",
+        "abxxb"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "abc",
+        "ab"
+      ],
+      "expected": false
+    }
+  ]
+}

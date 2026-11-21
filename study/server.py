@@ -8,7 +8,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from . import importer, judge, tutor, workspace
+from . import attachments, importer, judge, tutor, workspace
 
 
 class StudyServer(ThreadingHTTPServer):
@@ -87,7 +87,10 @@ class Handler(BaseHTTPRequestHandler):
             self.json(data)
         elif path == "/api/models":
             self.json({"models": tutor.list_models(root)})
-        elif path in {"/", "/index.html", "/style.css", "/app.js"}:
+        elif path == "/api/tutor-image":
+            image, mime = attachments.image_file(root, params["id"][0])
+            self.send_body(200, mime, image.read_bytes())
+        elif path in {"/", "/index.html", "/style.css", "/app.js", "/layout.js", "/references.js", "/references.css"}:
             asset = Path(__file__).resolve().parent.parent / "web" / (path[1:] or "index.html")
             mime = mimetypes.guess_type(asset.name)[0] or "application/octet-stream"
             self.send_body(200, mime + "; charset=utf-8", asset.read_bytes())
@@ -99,6 +102,8 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/import":
             with workspace.editing(root):
                 return {"problem": judge.create_problem(root, data["problem"])}
+        if path == "/api/tutor-image":
+            return attachments.store_image(root, data["filename"], data["data"])
         if path == "/api/image":
             suffix = Path(data["filename"]).suffix.lower()
             if suffix not in {".png", ".jpg", ".jpeg", ".webp"}:
@@ -121,7 +126,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/ask":
             return {"answer": tutor.ask(root, slug, language, data["provider"], data.get("model"),
                                         data["question"], data.get("history", []), data.get("skill"),
-                                        report=data.get("report"))}
+                                        report=data.get("report"), references=data.get("references"))}
         with workspace.editing(root):
             if path == "/api/probe":
                 judge.validate_args(judge.get_problem(root, slug), data["args"])

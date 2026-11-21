@@ -1,0 +1,59 @@
+{
+  "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+  "title": "Construct Binary Tree From Preorder And Inorder Traversal",
+  "difficulty": "Medium",
+  "tags": [
+    "Trees"
+  ],
+  "statement": "Reconstruct a binary tree from its root-left-right traversal and its left-root-right traversal. The two sequences describe the same tree and contain distinct values. Return the reconstructed root.",
+  "entrypoint": "buildTree",
+  "parameters": [
+    {
+      "name": "preorder",
+      "type": "int[]"
+    },
+    {
+      "name": "inorder",
+      "type": "int[]"
+    }
+  ],
+  "returns": "TreeNode",
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          2,
+          3,
+          7
+        ],
+        [
+          2,
+          3,
+          4,
+          7
+        ]
+      ],
+      "expected": [
+        4,
+        2,
+        7,
+        null,
+        3
+      ]
+    },
+    {
+      "args": [
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "expected": [
+        1
+      ]
+    }
+  ]
+}

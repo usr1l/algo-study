@@ -1,0 +1,48 @@
+{
+  "slug": "remove-nth-node-from-end-of-list",
+  "title": "Remove Nth Node From End of List",
+  "difficulty": "Medium",
+  "tags": [
+    "Linked List"
+  ],
+  "statement": "Remove the nth node counted from the tail, where the tail is number one. Return the possibly changed head. The list contains at least n nodes.",
+  "entrypoint": "removeNthFromEnd",
+  "parameters": [
+    {
+      "name": "head",
+      "type": "ListNode"
+    },
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "ListNode",
+  "cases": [
+    {
+      "args": [
+        [
+          7,
+          1,
+          4,
+          9
+        ],
+        2
+      ],
+      "expected": [
+        7,
+        1,
+        9
+      ]
+    },
+    {
+      "args": [
+        [
+          8
+        ],
+        1
+      ],
+      "expected": []
+    }
+  ]
+}

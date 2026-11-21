@@ -1,0 +1,55 @@
+{
+  "slug": "reverse-nodes-in-k-group",
+  "title": "Reverse Nodes In K Group",
+  "difficulty": "Hard",
+  "tags": [
+    "Linked List"
+  ],
+  "statement": "Reverse the links inside each consecutive block of k nodes. Leave the final block in its original order if it contains fewer than k nodes. Return the new head.",
+  "entrypoint": "reverseKGroup",
+  "parameters": [
+    {
+      "name": "head",
+      "type": "ListNode"
+    },
+    {
+      "name": "k",
+      "type": "int"
+    }
+  ],
+  "returns": "ListNode",
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        3
+      ],
+      "expected": [
+        3,
+        2,
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "args": [
+        [
+          5,
+          6
+        ],
+        1
+      ],
+      "expected": [
+        5,
+        6
+      ]
+    }
+  ]
+}

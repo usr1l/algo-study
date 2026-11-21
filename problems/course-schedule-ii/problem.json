@@ -1,0 +1,70 @@
+{
+  "slug": "course-schedule-ii",
+  "title": "Course Schedule II",
+  "difficulty": "Medium",
+  "tags": [
+    "Graphs"
+  ],
+  "statement": "Return any ordering of all course IDs 0 through numCourses-1 that places b before a for every prerequisite [a,b]. If no ordering exists, return an empty array.",
+  "entrypoint": "findOrder",
+  "parameters": [
+    {
+      "name": "numCourses",
+      "type": "int"
+    },
+    {
+      "name": "prerequisites",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int[]",
+  "cases": [
+    {
+      "args": [
+        3,
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ]
+      ],
+      "expected": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "args": [
+        2,
+        [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        2,
+        []
+      ],
+      "expected": [
+        0,
+        1
+      ]
+    }
+  ],
+  "compare": "course-order"
+}

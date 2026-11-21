@@ -1,0 +1,43 @@
+{
+  "slug": "binary-tree-right-side-view",
+  "title": "Binary Tree Right Side View",
+  "difficulty": "Medium",
+  "tags": [
+    "Trees"
+  ],
+  "statement": "Imagine looking at a binary tree from its right side. Report the rightmost existing node at each depth, starting with the root.",
+  "entrypoint": "rightSideView",
+  "parameters": [
+    {
+      "name": "root",
+      "type": "TreeNode"
+    }
+  ],
+  "returns": "int[]",
+  "cases": [
+    {
+      "args": [
+        [
+          5,
+          2,
+          9,
+          1,
+          null,
+          null,
+          null
+        ]
+      ],
+      "expected": [
+        5,
+        9,
+        1
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": []
+    }
+  ]
+}

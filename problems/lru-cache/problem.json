@@ -1,0 +1,88 @@
+{
+  "slug": "lru-cache",
+  "title": "LRU Cache",
+  "difficulty": "Medium",
+  "tags": [
+    "Linked List"
+  ],
+  "statement": "Implement a fixed-capacity least-recently-used cache with constant average time per operation. Replay aligned put/get commands. Both a successful get and a put mark a key as recently used. Evict the least recent key when needed. Return the get results in sequence, using -1 for a miss. values is ignored for gets.",
+  "entrypoint": "lruCache",
+  "parameters": [
+    {
+      "name": "capacity",
+      "type": "int"
+    },
+    {
+      "name": "operations",
+      "type": "string[]"
+    },
+    {
+      "name": "keys",
+      "type": "int[]"
+    },
+    {
+      "name": "values",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int[]",
+  "cases": [
+    {
+      "args": [
+        2,
+        [
+          "put",
+          "put",
+          "get",
+          "put",
+          "get",
+          "get"
+        ],
+        [
+          1,
+          2,
+          1,
+          3,
+          2,
+          3
+        ],
+        [
+          8,
+          9,
+          0,
+          4,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        -1,
+        4
+      ]
+    },
+    {
+      "args": [
+        1,
+        [
+          "put",
+          "put",
+          "get"
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          4,
+          2,
+          0
+        ]
+      ],
+      "expected": [
+        2
+      ]
+    }
+  ]
+}

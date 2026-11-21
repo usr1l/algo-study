@@ -14,6 +14,8 @@ import sys
 import tempfile
 import time
 
+from . import comparison
+
 FILES = {"python": "solution.py", "javascript": "solution.js",
          "typescript": "solution.ts", "java": "Solution.java"}
 RUNNERS = Path(__file__).resolve().parent / "runners"
@@ -108,6 +110,7 @@ def validate_args(problem, args):
     for param, value in zip(problem["parameters"], args):
         if not _matches(value, param["type"]):
             raise ValueError(f"{param['name']} must match {param['type']}")
+    comparison.validate_input(problem.get("compare", "exact"), args)
 
 
 def validate_cases(problem, cases):
@@ -157,9 +160,8 @@ def validate_problem(spec):
     tags = problem.setdefault("tags", [])
     if not isinstance(tags, list) or not all(isinstance(item, str) for item in tags):
         raise ValueError("tags must be a list of strings")
-    compare = problem.setdefault("compare", "exact")
-    if compare not in ("exact", "unordered") or (compare == "unordered" and not problem["returns"].endswith("[]")):
-        raise ValueError("Use exact comparison, or unordered for an array return type")
+    problem.setdefault("compare", "exact")
+    comparison.validate_rule(problem)
     validate_cases(problem, problem.get("cases"))
     return problem
 
@@ -179,6 +181,10 @@ def get_problem(root, slug):
 
 def list_problems(root, on_error=None):
     result = []
+    manifest = Path(root) / "catalog/neetcode150.json"
+    entries = json.loads(manifest.read_text(encoding="utf-8"))["problems"] if manifest.is_file() else []
+    curriculum = {row["slug"]: row for row in entries}
+    order = {slug: index for index, slug in enumerate(curriculum)}
     for file in sorted((Path(root) / "problems").glob("*/problem.json")):
         if file.parent.name.startswith("."):
             continue
@@ -189,8 +195,11 @@ def list_problems(root, on_error=None):
                 raise
             on_error(error)
             continue
-        result.append({key: problem[key] for key in ("slug", "title", "difficulty", "tags")})
-    return result
+        item = {key: problem[key] for key in ("slug", "title", "difficulty", "tags")}
+        if entry := curriculum.get(problem["slug"]):
+            item.update({key: entry[key] for key in ("title", "difficulty", "topic", "url")})
+        result.append(item)
+    return sorted(result, key=lambda item: order.get(item["slug"], len(order)))
 
 
 def _render_type(type_name, language):
@@ -347,7 +356,7 @@ def _pack_java(type_name, value, data):
 
 def _prepare(source, language, problem, temp):
     entry = problem["entrypoint"]
-    signature = [problem["returns"], *(p["type"] for p in problem["parameters"])]
+    signature = [problem["returns"], problem["compare"], *(p["type"] for p in problem["parameters"])]
     if language == "java":
         _run_command([_jdk("javac"), "-encoding", "UTF-8", "-d", str(temp), str(source),
                       str(RUNNERS / "Nodes.java"), str(RUNNERS / "StudyRunner.java")], source.parent, b"", COMPILE_TIMEOUT)
@@ -416,12 +425,6 @@ def run_probe(root, slug, language, args):
         return {"error": str(error)}
 
 
-def _comparable(value):
-    if isinstance(value, list):
-        return tuple(_comparable(item) for item in value)
-    return value
-
-
 def run_problem(root, slug, language, cases=None):
     problem = get_problem(root, slug)
     language = canonical_language(language)
@@ -437,8 +440,6 @@ def run_problem(root, slug, language, cases=None):
         actual, expected = row.get("actual"), case["expected"]
         if problem["returns"] in ("TreeNode", "ListNode"):
             expected = _canonical_node(expected, problem["returns"])
-        passed = "error" not in row and actual == expected
-        if "error" not in row and problem["compare"] == "unordered":
-            passed = sorted(map(_comparable, actual)) == sorted(map(_comparable, expected))
+        passed = "error" not in row and comparison.matches(problem["compare"], actual, expected, case["args"])
         row.update(name=case.get("name", f"Case {i}"), args=case["args"], expected=expected, passed=passed)
     return {"passed": all(row["passed"] for row in rows), "results": rows}

@@ -1,0 +1,37 @@
+{
+  "slug": "valid-parenthesis-string",
+  "title": "Valid Parenthesis String",
+  "difficulty": "Medium",
+  "tags": [
+    "Greedy"
+  ],
+  "statement": "The string contains only left parentheses, right parentheses, and stars. Each star can mean a left parenthesis, a right parenthesis, or the empty string. Decide whether some interpretation produces balanced parentheses.",
+  "entrypoint": "checkValidString",
+  "parameters": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "boolean",
+  "cases": [
+    {
+      "args": [
+        "(*))"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        ")*("
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "(*)"
+      ],
+      "expected": true
+    }
+  ]
+}

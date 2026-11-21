@@ -1,0 +1,44 @@
+{
+  "slug": "edit-distance",
+  "title": "Edit Distance",
+  "difficulty": "Medium",
+  "tags": [
+    "2-D Dynamic Programming"
+  ],
+  "statement": "Return the fewest single-character insertions, deletions, and replacements that transform a into b. Each operation costs one.",
+  "entrypoint": "minDistance",
+  "parameters": [
+    {
+      "name": "a",
+      "type": "string"
+    },
+    {
+      "name": "b",
+      "type": "string"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        "kitten",
+        "sitting"
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        "",
+        "abc"
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        "same",
+        "same"
+      ],
+      "expected": 0
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "slug": "min-stack",
+  "title": "Min Stack",
+  "difficulty": "Medium",
+  "tags": [
+    "Stack"
+  ],
+  "statement": "Maintain a stack with push, pop, top and getMin in constant time per command. Replay the aligned arrays, using values only for push. Return all top and getMin answers in command order. Commands that inspect or remove a value always have a nonempty stack.",
+  "entrypoint": "minStack",
+  "parameters": [
+    {
+      "name": "operations",
+      "type": "string[]"
+    },
+    {
+      "name": "values",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int[]",
+  "cases": [
+    {
+      "args": [
+        [
+          "push",
+          "push",
+          "push",
+          "getMin",
+          "pop",
+          "top",
+          "getMin",
+          "pop",
+          "getMin"
+        ],
+        [
+          4,
+          -2,
+          -2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        -2,
+        -2,
+        -2,
+        4
+      ]
+    },
+    {
+      "args": [
+        [
+          "push",
+          "top"
+        ],
+        [
+          9,
+          0
+        ]
+      ],
+      "expected": [
+        9
+      ]
+    }
+  ]
+}

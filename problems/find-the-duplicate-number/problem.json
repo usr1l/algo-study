@@ -1,0 +1,42 @@
+{
+  "slug": "find-the-duplicate-number",
+  "title": "Find The Duplicate Number",
+  "difficulty": "Medium",
+  "tags": [
+    "Linked List"
+  ],
+  "statement": "An array of n+1 integers uses only values from 1 through n. One value occurs more than once. Identify it without modifying the array and with constant extra space.",
+  "entrypoint": "findDuplicate",
+  "parameters": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        [
+          3,
+          1,
+          4,
+          2,
+          3
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        [
+          2,
+          2,
+          2,
+          2
+        ]
+      ],
+      "expected": 2
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "slug": "meeting-rooms",
+  "title": "Meeting Rooms",
+  "difficulty": "Easy",
+  "tags": [
+    "Intervals"
+  ],
+  "statement": "Decide whether one person can attend every meeting. Each meeting occupies its start time through, but excluding, its end time. Meetings can arrive in any order.",
+  "entrypoint": "canAttendMeetings",
+  "parameters": [
+    {
+      "name": "intervals",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "boolean",
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            3,
+            5
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          [
+            1,
+            6
+          ],
+          [
+            4,
+            5
+          ]
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": true
+    }
+  ]
+}

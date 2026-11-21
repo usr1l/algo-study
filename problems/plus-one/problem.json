@@ -1,0 +1,56 @@
+{
+  "slug": "plus-one",
+  "title": "Plus One",
+  "difficulty": "Easy",
+  "tags": [
+    "Math & Geometry"
+  ],
+  "statement": "The array is a nonnegative decimal integer, most significant digit first. Add one and return the digits, allowing a new leading digit when required. Input may exceed the native integer range.",
+  "entrypoint": "plusOne",
+  "parameters": [
+    {
+      "name": "digits",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int[]",
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          9,
+          9
+        ]
+      ],
+      "expected": [
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          9,
+          9
+        ]
+      ],
+      "expected": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "args": [
+        [
+          0
+        ]
+      ],
+      "expected": [
+        1
+      ]
+    }
+  ]
+}

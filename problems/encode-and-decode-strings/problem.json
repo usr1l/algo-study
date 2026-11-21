@@ -1,0 +1,67 @@
+{
+  "slug": "encode-and-decode-strings",
+  "title": "Encode and Decode Strings",
+  "difficulty": "Medium",
+  "tags": [
+    "Arrays & Hashing"
+  ],
+  "statement": "Implement both directions of a string codec. For this local exercise, represent each ASCII string as its decimal length, a #, and the original characters, with no separator between records. In encode mode return a one-element array containing the combined wire string. In decode mode its only input element contains a valid wire string and the result contains the original strings.",
+  "entrypoint": "stringCodec",
+  "parameters": [
+    {
+      "name": "mode",
+      "type": "string"
+    },
+    {
+      "name": "values",
+      "type": "string[]"
+    }
+  ],
+  "returns": "string[]",
+  "cases": [
+    {
+      "args": [
+        "encode",
+        [
+          "a#b",
+          "",
+          "4"
+        ]
+      ],
+      "expected": [
+        "3#a#b0#1#4"
+      ]
+    },
+    {
+      "args": [
+        "decode",
+        [
+          "2###0#1#7"
+        ]
+      ],
+      "expected": [
+        "##",
+        "",
+        "7"
+      ]
+    },
+    {
+      "args": [
+        "decode",
+        [
+          ""
+        ]
+      ],
+      "expected": []
+    },
+    {
+      "args": [
+        "encode",
+        []
+      ],
+      "expected": [
+        ""
+      ]
+    }
+  ]
+}

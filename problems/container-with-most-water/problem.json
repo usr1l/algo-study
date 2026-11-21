@@ -1,0 +1,50 @@
+{
+  "slug": "container-with-most-water",
+  "title": "Container With Most Water",
+  "difficulty": "Medium",
+  "tags": [
+    "Two Pointers"
+  ],
+  "statement": "Two vertical walls stand at integer positions i and j. Their capacity equals the horizontal distance times the shorter height. Among all distinct pairs, return the largest capacity.",
+  "entrypoint": "maxArea",
+  "parameters": [
+    {
+      "name": "height",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          7,
+          1,
+          6,
+          3
+        ]
+      ],
+      "expected": 12
+    },
+    {
+      "args": [
+        [
+          5,
+          5
+        ]
+      ],
+      "expected": 5
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": 0
+    }
+  ]
+}

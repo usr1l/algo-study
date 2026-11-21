@@ -1,0 +1,53 @@
+{
+  "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
+  "title": "Best Time to Buy And Sell Stock With Cooldown",
+  "difficulty": "Medium",
+  "tags": [
+    "2-D Dynamic Programming"
+  ],
+  "statement": "Trade a single share at a time over daily prices. After selling, wait one full day before buying again. You start without a share, may make any number of trades, and want the largest total profit.",
+  "entrypoint": "maxProfit",
+  "parameters": [
+    {
+      "name": "prices",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          4,
+          2,
+          5,
+          8
+        ]
+      ],
+      "expected": 7
+    },
+    {
+      "args": [
+        [
+          2,
+          5,
+          0,
+          1,
+          4
+        ]
+      ],
+      "expected": 6
+    },
+    {
+      "args": [
+        [
+          6,
+          4,
+          2
+        ]
+      ],
+      "expected": 0
+    }
+  ]
+}

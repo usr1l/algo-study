@@ -1,0 +1,49 @@
+{
+  "slug": "min-cost-climbing-stairs",
+  "title": "Min Cost Climbing Stairs",
+  "difficulty": "Easy",
+  "tags": [
+    "1-D Dynamic Programming"
+  ],
+  "statement": "You may start at index 0 or 1 free of charge. Pay cost[i] when leaving step i, then advance one or two positions. Return the minimum cost to reach the position just past the last step.",
+  "entrypoint": "minCostClimbingStairs",
+  "parameters": [
+    {
+      "name": "cost",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        [
+          3,
+          6
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        [
+          4,
+          1,
+          7,
+          1
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        [
+          0,
+          4,
+          0
+        ]
+      ],
+      "expected": 0
+    }
+  ]
+}

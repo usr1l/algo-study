@@ -1,0 +1,51 @@
+{
+  "slug": "longest-consecutive-sequence",
+  "title": "Longest Consecutive Sequence",
+  "difficulty": "Medium",
+  "tags": [
+    "Arrays & Hashing"
+  ],
+  "statement": "Find the maximum length of a run of consecutive integer values in an unsorted array. Duplicate values do not extend a run. Aim for linear time.",
+  "entrypoint": "longestConsecutive",
+  "parameters": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        [
+          9,
+          4,
+          8,
+          5,
+          7,
+          4,
+          6
+        ]
+      ],
+      "expected": 6
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          -1,
+          1,
+          0,
+          2,
+          2
+        ]
+      ],
+      "expected": 4
+    }
+  ]
+}

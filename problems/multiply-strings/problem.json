@@ -1,0 +1,44 @@
+{
+  "slug": "multiply-strings",
+  "title": "Multiply Strings",
+  "difficulty": "Medium",
+  "tags": [
+    "Math & Geometry"
+  ],
+  "statement": "Return the decimal product of two nonnegative integer strings. Implement multiplication using digits without parsing the entire inputs into integers or using a big-integer library. Remove leading zeroes except for the result \"0\".",
+  "entrypoint": "multiply",
+  "parameters": [
+    {
+      "name": "a",
+      "type": "string"
+    },
+    {
+      "name": "b",
+      "type": "string"
+    }
+  ],
+  "returns": "string",
+  "cases": [
+    {
+      "args": [
+        "123",
+        "45"
+      ],
+      "expected": "5535"
+    },
+    {
+      "args": [
+        "0",
+        "1234567"
+      ],
+      "expected": "0"
+    },
+    {
+      "args": [
+        "99",
+        "99"
+      ],
+      "expected": "9801"
+    }
+  ]
+}

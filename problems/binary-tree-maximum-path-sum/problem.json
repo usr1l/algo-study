@@ -1,0 +1,41 @@
+{
+  "slug": "binary-tree-maximum-path-sum",
+  "title": "Binary Tree Maximum Path Sum",
+  "difficulty": "Hard",
+  "tags": [
+    "Trees"
+  ],
+  "statement": "Find the maximum sum of node values along any nonempty simple path in the tree. A path may start and end anywhere but must follow parent-child edges without repeating nodes.",
+  "entrypoint": "maxPathSum",
+  "parameters": [
+    {
+      "name": "root",
+      "type": "TreeNode"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        [
+          -4,
+          9,
+          2,
+          1,
+          7
+        ]
+      ],
+      "expected": 17
+    },
+    {
+      "args": [
+        [
+          -8,
+          -4,
+          -6
+        ]
+      ],
+      "expected": -4
+    }
+  ]
+}

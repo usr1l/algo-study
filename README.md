@@ -16,6 +16,12 @@ Open [the workbench](http://127.0.0.1:8787). Pick a problem and language, replac
 
 The CLI and web server use Python 3.10 or newer. Python solutions run with that interpreter. JavaScript uses Node.js (tested with 22.20). TypeScript also needs the pinned compiler, installed by running `npm ci` in the repo. Java needs JDK 17 or newer on `PATH` or in `JAVA_HOME`. On Windows, open the folder through VS Code's WSL extension and run the commands in WSL. Solutions run as your local user. Use the judge for code you trust.
 
+## Library and layout
+
+The repo includes the **NeetCode 150**, in its published topic order as of November 20, 2026. Search **Problem library** by name or topic, or use **Previous** and **Next**. Each exercise has a local statement, examples, tests, language starters, and a link to the upstream question. Stateful problems use a documented sequence of operations, and some in-place problems return the result for inspection. Your own imported problems follow the curriculum. [NeetCode 150](https://neetcode.io/practice/practice/neetcode150)
+
+Drag a panel’s dotted grip to an edge of another panel to dock it there. Click the grip for the same choices by keyboard or touch. Drag a divider to resize adjoining panels, or focus it and use the arrow keys. The browser remembers the layout. **Reset layout** in the panel menu restores the default.
+
 ## Practice in VS Code or another IDE
 
 ```bash
@@ -41,7 +47,11 @@ At the `args>` prompt, enter `[[3,3],6]` to see what your function actually retu
 
 ## Ask a tutor
 
-Open **Ask tutor** in the workbench or use the terminal:
+**Ask tutor** focuses the docked tutor. Select code in the solution and choose **Attach lines**, or copy the selection and paste it into your question. For code copied from an IDE, the workbench also recognizes a uniquely matching full line or multi-line selection in the open solution. Click the abbreviated line range to see the exact text you attached, even after the file changes.
+
+Paste a screenshot into the question or choose **Attach image**. Codex receives the image. Qode receives text extracted locally with OCR. Attached images are stored under the Git-ignored `.algo-study/tutor-images/` directory so you can reopen them from chat history.
+
+For terminal tutoring:
 
 ```bash
 ./practice chat problems/two-sum/solution.py --provider codex

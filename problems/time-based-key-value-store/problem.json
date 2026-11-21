@@ -1,0 +1,91 @@
+{
+  "slug": "time-based-key-value-store",
+  "title": "Time Based Key Value Store",
+  "difficulty": "Medium",
+  "tags": [
+    "Binary Search"
+  ],
+  "statement": "Implement a time-indexed key-value store. Replay aligned operation, key, value and timestamp arrays. A set stores its value with that timestamp. A get requests the latest value at or before its time, or the empty string if none exists. Set timestamps increase. The local function returns just the get results, in order.",
+  "entrypoint": "timeMap",
+  "parameters": [
+    {
+      "name": "operations",
+      "type": "string[]"
+    },
+    {
+      "name": "keys",
+      "type": "string[]"
+    },
+    {
+      "name": "values",
+      "type": "string[]"
+    },
+    {
+      "name": "times",
+      "type": "int[]"
+    }
+  ],
+  "returns": "string[]",
+  "cases": [
+    {
+      "args": [
+        [
+          "set",
+          "set",
+          "get",
+          "get",
+          "get"
+        ],
+        [
+          "x",
+          "x",
+          "x",
+          "x",
+          "x"
+        ],
+        [
+          "a",
+          "b",
+          "",
+          "",
+          ""
+        ],
+        [
+          2,
+          5,
+          4,
+          5,
+          1
+        ]
+      ],
+      "expected": [
+        "a",
+        "b",
+        ""
+      ]
+    },
+    {
+      "args": [
+        [
+          "set",
+          "get"
+        ],
+        [
+          "tea",
+          "egg"
+        ],
+        [
+          "cup",
+          ""
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "expected": [
+        ""
+      ]
+    }
+  ]
+}

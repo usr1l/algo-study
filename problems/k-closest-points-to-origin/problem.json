@@ -1,0 +1,99 @@
+{
+  "slug": "k-closest-points-to-origin",
+  "title": "K Closest Points to Origin",
+  "difficulty": "Medium",
+  "tags": [
+    "Heap / Priority Queue"
+  ],
+  "statement": "Return the k points nearest (0,0) in Euclidean distance. The boundary between included and excluded points is unambiguous. You may return the chosen points in any order. Preserve each point’s x,y order.",
+  "entrypoint": "kClosest",
+  "parameters": [
+    {
+      "name": "points",
+      "type": "int[][]"
+    },
+    {
+      "name": "k",
+      "type": "int"
+    }
+  ],
+  "returns": "int[][]",
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            2,
+            3
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        2
+      ],
+      "expected": [
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            4,
+            0
+          ]
+        ],
+        1
+      ],
+      "expected": [
+        [
+          4,
+          0
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            -3,
+            0
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            5,
+            0
+          ]
+        ],
+        2
+      ],
+      "expected": [
+        [
+          -3,
+          0
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    }
+  ],
+  "compare": "unordered"
+}

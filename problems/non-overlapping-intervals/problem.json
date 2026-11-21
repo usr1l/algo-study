@@ -1,0 +1,72 @@
+{
+  "slug": "non-overlapping-intervals",
+  "title": "Non Overlapping Intervals",
+  "difficulty": "Medium",
+  "tags": [
+    "Intervals"
+  ],
+  "statement": "Remove as few intervals as possible so that the remaining intervals do not overlap. An interval can start exactly when another ends. Return the number of removals.",
+  "entrypoint": "eraseOverlapIntervals",
+  "parameters": [
+    {
+      "name": "intervals",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ]
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "expected": 2
+    }
+  ]
+}

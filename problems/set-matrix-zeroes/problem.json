@@ -1,0 +1,85 @@
+{
+  "slug": "set-matrix-zeroes",
+  "title": "Set Matrix Zeroes",
+  "difficulty": "Medium",
+  "tags": [
+    "Math & Geometry"
+  ],
+  "statement": "For each zero in the original matrix, set its entire row and column to zero. Update the matrix in place, then return it so the local judge can inspect the result.",
+  "entrypoint": "setZeroes",
+  "parameters": [
+    {
+      "name": "matrix",
+      "type": "int[][]"
+    }
+  ],
+  "returns": "int[][]",
+  "cases": [
+    {
+      "args": [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            0,
+            6
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            0,
+            1
+          ],
+          [
+            2,
+            0
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "args": [
+        [
+          [
+            2
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          2
+        ]
+      ]
+    }
+  ]
+}

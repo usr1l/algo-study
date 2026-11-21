@@ -6,7 +6,7 @@
     "Sliding window",
     "Strings"
   ],
-  "statement": "Given a string of lowercase English letters, find the length of its longest contiguous substring with no repeated letter. An empty string has length zero.",
+  "statement": "For a string of up to 50,000 printable ASCII characters, return the length of its longest contiguous substring with no repeated character. An empty string has length zero.",
   "entrypoint": "longestUnique",
   "parameters": [
     {
@@ -43,6 +43,13 @@
         "abba"
       ],
       "expected": 2
+    },
+    {
+      "name": "Case, spaces and punctuation",
+      "args": [
+        "a A!a"
+      ],
+      "expected": 4
     }
   ],
   "compare": "exact"

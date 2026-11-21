@@ -1,0 +1,37 @@
+{
+  "slug": "climbing-stairs",
+  "title": "Climbing Stairs",
+  "difficulty": "Easy",
+  "tags": [
+    "1-D Dynamic Programming"
+  ],
+  "statement": "A staircase has n steps (1 to 45). You can advance one or two steps per move. How many different sequences of moves reach the top exactly?",
+  "entrypoint": "climbStairs",
+  "parameters": [
+    {
+      "name": "n",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        1
+      ],
+      "expected": 1
+    },
+    {
+      "args": [
+        4
+      ],
+      "expected": 5
+    },
+    {
+      "args": [
+        7
+      ],
+      "expected": 21
+    }
+  ]
+}

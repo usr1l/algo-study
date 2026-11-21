@@ -1,0 +1,52 @@
+{
+  "slug": "add-two-numbers",
+  "title": "Add Two Numbers",
+  "difficulty": "Medium",
+  "tags": [
+    "Linked List"
+  ],
+  "statement": "Each nonempty list encodes a nonnegative integer with its least significant digit first. Return their sum in the same form, carrying between nodes. Zero uses one node.",
+  "entrypoint": "addTwoNumbers",
+  "parameters": [
+    {
+      "name": "l1",
+      "type": "ListNode"
+    },
+    {
+      "name": "l2",
+      "type": "ListNode"
+    }
+  ],
+  "returns": "ListNode",
+  "cases": [
+    {
+      "args": [
+        [
+          8,
+          9
+        ],
+        [
+          7
+        ]
+      ],
+      "expected": [
+        5,
+        0,
+        1
+      ]
+    },
+    {
+      "args": [
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "expected": [
+        0
+      ]
+    }
+  ]
+}

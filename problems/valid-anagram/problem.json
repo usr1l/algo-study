@@ -1,0 +1,44 @@
+{
+  "slug": "valid-anagram",
+  "title": "Valid Anagram",
+  "difficulty": "Easy",
+  "tags": [
+    "Arrays & Hashing"
+  ],
+  "statement": "Two lowercase English strings are anagrams if rearranging all the letters of one produces the other. Return whether that holds, including repeated letters.",
+  "entrypoint": "isAnagram",
+  "parameters": [
+    {
+      "name": "s",
+      "type": "string"
+    },
+    {
+      "name": "t",
+      "type": "string"
+    }
+  ],
+  "returns": "boolean",
+  "cases": [
+    {
+      "args": [
+        "drawer",
+        "reward"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "abb",
+        "aab"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "a",
+        "aa"
+      ],
+      "expected": false
+    }
+  ]
+}

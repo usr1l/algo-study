@@ -1,0 +1,56 @@
+{
+  "slug": "validate-binary-search-tree",
+  "title": "Validate Binary Search Tree",
+  "difficulty": "Medium",
+  "tags": [
+    "Trees"
+  ],
+  "statement": "A binary search tree requires every key in a left subtree to be strictly below its ancestor and every key in a right subtree to be strictly above it. Check the entire tree.",
+  "entrypoint": "isValidBST",
+  "parameters": [
+    {
+      "name": "root",
+      "type": "TreeNode"
+    }
+  ],
+  "returns": "boolean",
+  "cases": [
+    {
+      "args": [
+        [
+          8,
+          3,
+          12,
+          null,
+          null,
+          7,
+          14
+        ]
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        [
+          2,
+          1,
+          4,
+          null,
+          null,
+          3,
+          7
+        ]
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          4,
+          4
+        ]
+      ],
+      "expected": false
+    }
+  ]
+}

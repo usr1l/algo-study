@@ -1,0 +1,54 @@
+{
+  "slug": "linked-list-cycle",
+  "title": "Linked List Cycle",
+  "difficulty": "Easy",
+  "tags": [
+    "Linked List"
+  ],
+  "statement": "Detect a cycle reachable from the head using constant auxiliary space. This local fixture encodes each node by its index. nextIndex[i] names its successor, with -1 for null. headIndex is the first node, or -1 for an empty list. Storage may include nodes unreachable from the head.",
+  "entrypoint": "hasCycle",
+  "parameters": [
+    {
+      "name": "nextIndex",
+      "type": "int[]"
+    },
+    {
+      "name": "headIndex",
+      "type": "int"
+    }
+  ],
+  "returns": "boolean",
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          -1,
+          3,
+          2
+        ],
+        0
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          2,
+          -1,
+          1,
+          3
+        ],
+        0
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        [],
+        -1
+      ],
+      "expected": false
+    }
+  ]
+}

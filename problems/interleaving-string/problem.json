@@ -1,0 +1,51 @@
+{
+  "slug": "interleaving-string",
+  "title": "Interleaving String",
+  "difficulty": "Medium",
+  "tags": [
+    "2-D Dynamic Programming"
+  ],
+  "statement": "Determine whether s can be formed by merging all characters of a and b while preserving the order within each source string.",
+  "entrypoint": "isInterleave",
+  "parameters": [
+    {
+      "name": "a",
+      "type": "string"
+    },
+    {
+      "name": "b",
+      "type": "string"
+    },
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "boolean",
+  "cases": [
+    {
+      "args": [
+        "ab",
+        "cd",
+        "acbd"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        "ab",
+        "cd",
+        "adbc"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        "",
+        "",
+        ""
+      ],
+      "expected": true
+    }
+  ]
+}

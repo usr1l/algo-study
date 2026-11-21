@@ -1,0 +1,52 @@
+{
+  "slug": "word-search",
+  "title": "Word Search",
+  "difficulty": "Medium",
+  "tags": [
+    "Backtracking"
+  ],
+  "statement": "Each board string is one row of letters. Determine whether word can be traced one letter per cell using horizontal or vertical moves. A cell may be used at most once within a path. Letter case matters.",
+  "entrypoint": "exist",
+  "parameters": [
+    {
+      "name": "board",
+      "type": "string[]"
+    },
+    {
+      "name": "word",
+      "type": "string"
+    }
+  ],
+  "returns": "boolean",
+  "cases": [
+    {
+      "args": [
+        [
+          "abc",
+          "fed"
+        ],
+        "abed"
+      ],
+      "expected": true
+    },
+    {
+      "args": [
+        [
+          "abc",
+          "fed"
+        ],
+        "aba"
+      ],
+      "expected": false
+    },
+    {
+      "args": [
+        [
+          "x"
+        ],
+        "x"
+      ],
+      "expected": true
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "slug": "search-in-rotated-sorted-array",
+  "title": "Search In Rotated Sorted Array",
+  "difficulty": "Medium",
+  "tags": [
+    "Binary Search"
+  ],
+  "statement": "The distinct values of a sorted array were rotated together. Search in logarithmic time and return the target’s zero-based index, using -1 when absent.",
+  "entrypoint": "search",
+  "parameters": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    },
+    {
+      "name": "target",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        [
+          7,
+          11,
+          2,
+          3,
+          5
+        ],
+        3
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        [
+          7,
+          11,
+          2,
+          3,
+          5
+        ],
+        6
+      ],
+      "expected": -1
+    },
+    {
+      "args": [
+        [
+          2
+        ],
+        2
+      ],
+      "expected": 0
+    }
+  ]
+}

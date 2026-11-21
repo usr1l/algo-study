@@ -175,9 +175,7 @@ label > select {
   background: #35483d;
 }
 main {
-  max-width: 1620px;
-  margin: auto;
-  padding: clamp(1rem, 2vw, 2.25rem) clamp(1rem, 3vw, 3.5rem) 3rem;
+  padding: 0.65rem;
 }
 #notice {
   border-left: 3px solid #b4792d;
@@ -186,16 +184,143 @@ main {
   margin-bottom: 0.8rem;
 }
 .workspace {
-  display: grid;
-  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.25fr);
-  align-items: start;
-  gap: clamp(0.85rem, 1.45vw, 1.75rem);
+  height: calc(100dvh - 5.6rem);
+  min-height: 34rem;
+}
+.dock-split {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+.workspace > .dock-split {
+  width: 100%;
+  height: 100%;
+}
+.dock-y {
+  flex-direction: column;
+}
+.dock-split > :not(.dock-divider) {
+  flex-basis: 0;
+  min-width: 0;
+  min-height: 0;
+}
+.dock-divider {
+  flex: 0 0 10px;
+  position: relative;
+  touch-action: none;
+  user-select: none;
+}
+.dock-x > .dock-divider {
+  cursor: col-resize;
+}
+.dock-y > .dock-divider {
+  cursor: row-resize;
+}
+.dock-divider::before {
+  content: '';
+  border-radius: 3px;
+  background: #a0b29e;
+  position: absolute;
+  inset: calc(50% - 14px) 3px;
+}
+.dock-y > .dock-divider::before {
+  inset: 3px calc(50% - 14px);
+}
+.dock-divider:hover::before,
+.dock-divider:focus-visible::before {
+  background: var(--green);
+}
+.dock-divider:focus-visible {
+  outline-offset: -2px;
 }
 .panel {
+  display: flex;
+  flex-direction: column;
+  position: relative;
   background: var(--card);
   border: 1px solid var(--edge);
-  border-radius: 9px;
-  overflow: hidden;
+  border-radius: 8px;
+  overflow: auto;
+}
+.dock-grip {
+  flex: 0 0 1.55rem;
+  width: 1.55rem;
+  height: 1.8rem;
+  padding: 0;
+  background: transparent;
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  cursor: grab;
+}
+.dock-grip::before {
+  content: '';
+  width: 10px;
+  height: 15px;
+  background: radial-gradient(circle, #829485 1.3px, transparent 1.6px) 0 0 / 5px 5px;
+}
+.dock-grip:hover,
+.dock-grip:focus-visible {
+  background: #e6ede3;
+}
+.docking,
+.docking * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+.panel[data-dock-edge]::after {
+  content: '';
+  position: absolute;
+  z-index: 8;
+  pointer-events: none;
+  inset: 3px;
+  border: 2px solid #4a8561;
+  border-radius: 5px;
+  background: #87bc8e52;
+}
+.panel[data-dock-edge='left']::after {
+  right: 50%;
+}
+.panel[data-dock-edge='right']::after {
+  left: 50%;
+}
+.panel[data-dock-edge='top']::after {
+  bottom: 50%;
+}
+.panel[data-dock-edge='bottom']::after {
+  top: 50%;
+}
+#dock-dialog {
+  max-width: 24rem;
+}
+#dock-form {
+  display: grid;
+  gap: 0.9rem;
+}
+.dock-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.question-nav,
+.question-steps {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.question-steps {
+  border-left: 1px solid #56685b;
+  padding-left: 0.45rem;
+}
+#problem-position {
+  color: #bdcdbf;
+  text-align: center;
+  font: 0.84rem var(--mono);
+  white-space: nowrap;
+}
+.question-nav button:disabled {
+  cursor: default;
 }
 .section-bar,
 .editor-actions,
@@ -230,7 +355,8 @@ main {
   text-underline-offset: 3px;
 }
 .brief-body {
-  padding: clamp(1.2rem, 2.45vw, 2.6rem);
+  padding: clamp(1rem, 1.5vw, 1.75rem);
+  overflow: auto;
 }
 .metadata {
   display: flex;
@@ -348,11 +474,6 @@ h1 {
   font: 0.84rem/1.55 var(--mono);
   overflow-wrap: anywhere;
 }
-.coding {
-  display: grid;
-  gap: 1rem;
-  min-width: 0;
-}
 .editor-panel .section-bar {
   border-bottom: 0;
 }
@@ -377,7 +498,7 @@ h1 {
 }
 .editor {
   display: flex;
-  height: clamp(16rem, 37vh, 32rem);
+  flex: 1 0 6rem;
   padding: 1rem 0;
   overflow: hidden;
   tab-size: 4;
@@ -492,6 +613,7 @@ h1 {
 #tests-pane,
 #scratch-pane {
   padding: 1rem 1.2rem;
+  overflow: auto;
 }
 .results-heading h3 {
   font-size: 0.92rem;
@@ -625,19 +747,16 @@ dialog::backdrop {
 #draft-note {
   margin-bottom: 0.65rem;
 }
-.tutor {
-  position: fixed;
-  inset: 0 0 0 auto;
-  margin: 0;
-  width: min(29rem, 100vw);
-  height: 100dvh;
-  max-height: 100dvh;
-  border-radius: 0;
-  border-width: 0 0 0 1px;
+#tutor-options {
+  border-top: 0;
+  border-bottom: 1px solid var(--edge);
+  background: #f1f5ee;
 }
-.tutor[open] {
-  display: flex;
-  flex-direction: column;
+#tutor-options summary {
+  padding: 0.4rem 1rem;
+  color: var(--green);
+  font-size: 0.84rem;
+  font-weight: 600;
 }
 .tutor-context {
   font-size: 0.83rem;
@@ -649,7 +768,7 @@ dialog::backdrop {
 .tutor-settings {
   padding: 0.8rem 1.25rem;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
   gap: 0.5rem 0.7rem;
   border-bottom: 1px solid var(--edge);
 }
@@ -719,14 +838,8 @@ dialog::backdrop {
   display: none !important;
 }
 @media (max-width: 850px) {
-  .workspace {
-    grid-template-columns: 1fr;
-  }
   .brief-body {
     padding: 1.35rem;
-  }
-  .editor {
-    height: 20rem;
   }
   h1 {
     font-size: 2.75rem;
@@ -740,6 +853,31 @@ dialog::backdrop {
   .top-button,
   .tutor-button {
     padding: 0.45rem 0.55rem;
+  }
+}
+@media (max-width: 760px) {
+  .workspace {
+    height: 118rem;
+    min-height: 0;
+  }
+  .topbar {
+    flex-wrap: wrap;
+  }
+  .question-nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    border-top: 1px solid #3e5345;
+    padding-top: 0.35rem;
+  }
+  .question-steps {
+    border-left: 0;
+  }
+  .dock-divider {
+    flex-basis: 16px;
+  }
+  .dock-y > .dock-divider::before {
+    inset: 6px calc(50% - 16px);
   }
 }
 @media (max-width: 535px) {
@@ -802,4 +940,41 @@ dialog::backdrop {
 }
 #paste-state {
   margin: 0.45rem 0;
+}
+
+.panel .section-bar {
+  flex: 0 0 auto;
+  min-height: 2.9rem;
+  padding: 0.35rem 0.7rem;
+  justify-content: flex-start;
+  gap: 0.35rem;
+  touch-action: none;
+  user-select: none;
+}
+.section-bar .language-control {
+  margin-left: auto;
+}
+.tests-header .console-nav {
+  padding: 0 0.2rem;
+  gap: 0.8rem;
+  border: 0;
+  flex-wrap: wrap;
+}
+.tests-header .console-nav button {
+  padding: 0.45rem 0.1rem 0.35rem;
+}
+.editor-actions {
+  flex-wrap: wrap;
+}
+.editor-actions .actions {
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+#problem-list h3 {
+  margin: 1rem 0 0.25rem;
+}
+#problem-source {
+  margin-left: auto;
+  color: var(--green);
 }

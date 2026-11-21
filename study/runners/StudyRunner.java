@@ -61,12 +61,27 @@ public class StudyRunner {
     }
 
     public static void main(String[] args) throws Exception {
-        Class<?>[] types = Arrays.stream(args).skip(3).map(StudyRunner::runtimeType).toArray(Class<?>[]::new);
+        Class<?>[] types = Arrays.stream(args).skip(4).map(StudyRunner::runtimeType).toArray(Class<?>[]::new);
         Object[] values = new Object[types.length];
         DataInputStream in = new DataInputStream(new BufferedInputStream(System.in));
         for (int i = 0; i < types.length; i++) values[i] = read(in, types[i]);
         Method method = Solution.class.getDeclaredMethod(args[0], types);
+        boolean checkCopy = args[3].equals("deep-copy");
+        Set<Object> identities = Collections.newSetFromMap(new IdentityHashMap<>());
+        if (checkCopy) {
+            int[][] graph = (int[][]) values[0];
+            identities.add(graph);
+            Collections.addAll(identities, graph);
+        }
         Object result = method.invoke(new Solution(), values);
+        if (checkCopy) {
+            if (!(result instanceof int[][] graph) || !identities.add(graph))
+                throw new IllegalArgumentException("Return a new adjacency list.");
+            for (int[] row : graph) {
+                if (row == null || !identities.add(row))
+                    throw new IllegalArgumentException("Return a separate copy of every row.");
+            }
+        }
         if (args[2].equals("ListNode") || args[2].equals("TreeNode")) result = Nodes.toFixture(result, args[2]);
         Files.writeString(Path.of(args[1]), encode(result), StandardCharsets.UTF_8);
     }

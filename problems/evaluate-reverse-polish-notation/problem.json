@@ -1,0 +1,43 @@
+{
+  "slug": "evaluate-reverse-polish-notation",
+  "title": "Evaluate Reverse Polish Notation",
+  "difficulty": "Medium",
+  "tags": [
+    "Stack"
+  ],
+  "statement": "Evaluate an integer expression written in postfix notation. Each binary operator (+, -, *, /) consumes the previous two results in left-to-right operand order. Integer division truncates toward zero. The expression is valid.",
+  "entrypoint": "evalRPN",
+  "parameters": [
+    {
+      "name": "tokens",
+      "type": "string[]"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        [
+          "7",
+          "-3",
+          "/",
+          "2",
+          "*"
+        ]
+      ],
+      "expected": -4
+    },
+    {
+      "args": [
+        [
+          "6",
+          "2",
+          "3",
+          "+",
+          "-"
+        ]
+      ],
+      "expected": 1
+    }
+  ]
+}

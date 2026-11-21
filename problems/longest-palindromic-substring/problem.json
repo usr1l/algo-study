@@ -1,0 +1,38 @@
+{
+  "slug": "longest-palindromic-substring",
+  "title": "Longest Palindromic Substring",
+  "difficulty": "Medium",
+  "tags": [
+    "1-D Dynamic Programming"
+  ],
+  "statement": "Return a longest contiguous palindromic substring of the nonempty string s. Any palindrome attaining the maximum length is acceptable.",
+  "entrypoint": "longestPalindrome",
+  "parameters": [
+    {
+      "name": "s",
+      "type": "string"
+    }
+  ],
+  "returns": "string",
+  "cases": [
+    {
+      "args": [
+        "abacdc"
+      ],
+      "expected": "aba"
+    },
+    {
+      "args": [
+        "cbbba"
+      ],
+      "expected": "bbb"
+    },
+    {
+      "args": [
+        "x"
+      ],
+      "expected": "x"
+    }
+  ],
+  "compare": "longest-palindrome"
+}

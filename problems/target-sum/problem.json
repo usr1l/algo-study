@@ -1,0 +1,55 @@
+{
+  "slug": "target-sum",
+  "title": "Target Sum",
+  "difficulty": "Medium",
+  "tags": [
+    "2-D Dynamic Programming"
+  ],
+  "statement": "Assign a plus or minus sign to every integer and count the assignments whose signed sum equals target. Positions are distinct, even when two numbers are equal.",
+  "entrypoint": "findTargetSumWays",
+  "parameters": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    },
+    {
+      "name": "target",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          2,
+          1
+        ],
+        2
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          1
+        ],
+        1
+      ],
+      "expected": 4
+    },
+    {
+      "args": [
+        [
+          2,
+          4
+        ],
+        1
+      ],
+      "expected": 0
+    }
+  ]
+}

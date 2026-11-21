@@ -1,0 +1,39 @@
+{
+  "slug": "reverse-linked-list",
+  "title": "Reverse Linked List",
+  "difficulty": "Easy",
+  "tags": [
+    "Linked List"
+  ],
+  "statement": "Reverse the next links in a singly linked list and return the new head. The empty list remains empty.",
+  "entrypoint": "reverseList",
+  "parameters": [
+    {
+      "name": "head",
+      "type": "ListNode"
+    }
+  ],
+  "returns": "ListNode",
+  "cases": [
+    {
+      "args": [
+        [
+          6,
+          3,
+          8
+        ]
+      ],
+      "expected": [
+        8,
+        3,
+        6
+      ]
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": []
+    }
+  ]
+}

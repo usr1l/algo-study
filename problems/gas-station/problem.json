@@ -1,0 +1,62 @@
+{
+  "slug": "gas-station",
+  "title": "Gas Station",
+  "difficulty": "Medium",
+  "tags": [
+    "Greedy"
+  ],
+  "statement": "Station i adds gas[i] units of fuel, and moving to the next station clockwise costs cost[i]. From an empty tank, find the starting index that permits a complete lap, or -1 if impossible. A feasible start is unique in the test inputs.",
+  "entrypoint": "canCompleteCircuit",
+  "parameters": [
+    {
+      "name": "gas",
+      "type": "int[]"
+    },
+    {
+      "name": "cost",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          1,
+          6
+        ],
+        [
+          3,
+          2,
+          3
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "expected": -1
+    },
+    {
+      "args": [
+        [
+          3
+        ],
+        [
+          3
+        ]
+      ],
+      "expected": 0
+    }
+  ]
+}

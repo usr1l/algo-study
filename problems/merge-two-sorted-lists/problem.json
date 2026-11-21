@@ -1,0 +1,56 @@
+{
+  "slug": "merge-two-sorted-lists",
+  "title": "Merge Two Sorted Lists",
+  "difficulty": "Easy",
+  "tags": [
+    "Linked List"
+  ],
+  "statement": "Merge two sorted singly linked lists by linking their nodes into one nondecreasing chain. Return the new head and preserve duplicates.",
+  "entrypoint": "mergeTwoLists",
+  "parameters": [
+    {
+      "name": "list1",
+      "type": "ListNode"
+    },
+    {
+      "name": "list2",
+      "type": "ListNode"
+    }
+  ],
+  "returns": "ListNode",
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          4,
+          4
+        ],
+        [
+          1,
+          3,
+          8
+        ]
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        4,
+        4,
+        8
+      ]
+    },
+    {
+      "args": [
+        [],
+        [
+          7
+        ]
+      ],
+      "expected": [
+        7
+      ]
+    }
+  ]
+}

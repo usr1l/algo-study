@@ -8,6 +8,7 @@ import shutil
 import sys
 import unicodedata
 
+from .attachments import image_suffix
 from .tutor import _run, codex_reply
 
 
@@ -98,9 +99,7 @@ def draft_image(root, path, provider="codex"):
         raise ValueError("Choose a PNG, JPEG, or WebP file up to 12 MiB.")
     with path.open("rb") as source:
         header = source.read(12)
-    is_webp = header.startswith(b"RIFF") and header[8:12] == b"WEBP"
-    if not is_webp and not header.startswith((b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff")):
-        raise ValueError("Choose a PNG, JPEG, or WebP screenshot.")
+    image_suffix(header)
     if provider == "ocr":
         return _ocr_draft(_ocr_text(root, path))
     if provider != "codex":

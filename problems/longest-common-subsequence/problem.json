@@ -1,0 +1,44 @@
+{
+  "slug": "longest-common-subsequence",
+  "title": "Longest Common Subsequence",
+  "difficulty": "Medium",
+  "tags": [
+    "2-D Dynamic Programming"
+  ],
+  "statement": "Find the length of the longest sequence of characters that occurs in order in both strings. Characters may be skipped independently in each string.",
+  "entrypoint": "longestCommonSubsequence",
+  "parameters": [
+    {
+      "name": "a",
+      "type": "string"
+    },
+    {
+      "name": "b",
+      "type": "string"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        "stone",
+        "tones"
+      ],
+      "expected": 4
+    },
+    {
+      "args": [
+        "aa",
+        "bb"
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        "aaa",
+        "aa"
+      ],
+      "expected": 2
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "slug": "koko-eating-bananas",
+  "title": "Koko Eating Bananas",
+  "difficulty": "Medium",
+  "tags": [
+    "Binary Search"
+  ],
+  "statement": "Each hour you choose one banana pile and eat up to k bananas from it. Leftover time that hour cannot be transferred. Return the smallest positive k that finishes all piles in at most h hours. The deadline is feasible.",
+  "entrypoint": "minEatingSpeed",
+  "parameters": [
+    {
+      "name": "piles",
+      "type": "int[]"
+    },
+    {
+      "name": "h",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          5,
+          8
+        ],
+        5
+      ],
+      "expected": 4
+    },
+    {
+      "args": [
+        [
+          6,
+          9
+        ],
+        2
+      ],
+      "expected": 9
+    }
+  ]
+}

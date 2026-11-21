@@ -1,0 +1,56 @@
+{
+  "slug": "top-k-frequent-elements",
+  "title": "Top K Frequent Elements",
+  "difficulty": "Medium",
+  "tags": [
+    "Arrays & Hashing"
+  ],
+  "statement": "Return the k distinct values that occur most often. The cutoff is unambiguous. You may return the selected values in any order.",
+  "entrypoint": "topKFrequent",
+  "parameters": [
+    {
+      "name": "nums",
+      "type": "int[]"
+    },
+    {
+      "name": "k",
+      "type": "int"
+    }
+  ],
+  "returns": "int[]",
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          2,
+          2,
+          4,
+          4,
+          9,
+          2,
+          9,
+          2
+        ],
+        2
+      ],
+      "expected": [
+        2,
+        4
+      ]
+    },
+    {
+      "args": [
+        [
+          -7,
+          -7
+        ],
+        1
+      ],
+      "expected": [
+        -7
+      ]
+    }
+  ],
+  "compare": "unordered"
+}

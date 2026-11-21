@@ -1,0 +1,44 @@
+{
+  "slug": "longest-repeating-character-replacement",
+  "title": "Longest Repeating Character Replacement",
+  "difficulty": "Medium",
+  "tags": [
+    "Sliding Window"
+  ],
+  "statement": "In a string of uppercase English letters, you can replace at most k characters. Return the largest length of a contiguous region that can contain only one letter after these replacements.",
+  "entrypoint": "characterReplacement",
+  "parameters": [
+    {
+      "name": "s",
+      "type": "string"
+    },
+    {
+      "name": "k",
+      "type": "int"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        "ABBAA",
+        1
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        "ABAAABA",
+        1
+      ],
+      "expected": 5
+    },
+    {
+      "args": [
+        "CCC",
+        0
+      ],
+      "expected": 3
+    }
+  ]
+}

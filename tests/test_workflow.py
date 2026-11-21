@@ -1,4 +1,5 @@
 """Exercise the editor, terminal and HTTP paths against an isolated practice workspace."""
+import base64
 import contextlib
 import io
 import json
@@ -75,9 +76,15 @@ class WorkflowTest(unittest.TestCase):
             settings = {"slug": SPEC["slug"], "language": "java", "provider": "qode",
                         "model": "sample-model", "question": "Give a hint", "history": [],
                         "skill": "programming-tutor"}
+            png = b"\x89PNG\r\n\x1a\nexample"
+            ref = self.api("/api/tutor-image", {"filename": "sample.png", "data": base64.b64encode(png).decode()})
+            with urlopen(self.url + "/api/tutor-image?id=" + ref["id"]) as preview:
+                self.assertEqual(preview.headers.get_content_type(), "image/png")
+                self.assertEqual(preview.read(), png)
+            settings["references"] = [ref]
             self.assertEqual(self.api("/api/ask", settings)["answer"], "Try a smaller input.")
             ask.assert_called_once_with(self.root, SPEC["slug"], "java", "qode", "sample-model",
-                                        "Give a hint", [], "programming-tutor", report=None)
+                                        "Give a hint", [], "programming-tutor", report=None, references=[ref])
             load.assert_not_called()
             self.assertEqual(self.api("/api/models")["models"], ["sample-model"])
             self.api("/api/load-model", {"model": "sample-model"})

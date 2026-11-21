@@ -1,0 +1,53 @@
+{
+  "slug": "coin-change-ii",
+  "title": "Coin Change II",
+  "difficulty": "Medium",
+  "tags": [
+    "2-D Dynamic Programming"
+  ],
+  "statement": "Count combinations of the distinct positive denominations that sum to amount. Each coin can be used any number of times. Different orderings of the same coins count once.",
+  "entrypoint": "change",
+  "parameters": [
+    {
+      "name": "amount",
+      "type": "int"
+    },
+    {
+      "name": "coins",
+      "type": "int[]"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        6,
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": 7
+    },
+    {
+      "args": [
+        3,
+        [
+          2
+        ]
+      ],
+      "expected": 0
+    },
+    {
+      "args": [
+        0,
+        [
+          3,
+          5
+        ]
+      ],
+      "expected": 1
+    }
+  ]
+}

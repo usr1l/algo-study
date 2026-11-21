@@ -1,0 +1,59 @@
+{
+  "slug": "word-ladder",
+  "title": "Word Ladder",
+  "difficulty": "Hard",
+  "tags": [
+    "Graphs"
+  ],
+  "statement": "Transform beginWord into endWord, changing exactly one letter at a time. Every word after the starting word must occur in words. Return the fewest words in a valid sequence, counting both endpoints, or zero if unreachable. The endpoints differ and all words have equal length.",
+  "entrypoint": "ladderLength",
+  "parameters": [
+    {
+      "name": "beginWord",
+      "type": "string"
+    },
+    {
+      "name": "endWord",
+      "type": "string"
+    },
+    {
+      "name": "words",
+      "type": "string[]"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        "map",
+        "cap",
+        [
+          "cap"
+        ]
+      ],
+      "expected": 2
+    },
+    {
+      "args": [
+        "map",
+        "cup",
+        [
+          "mop",
+          "cop",
+          "cup"
+        ]
+      ],
+      "expected": 4
+    },
+    {
+      "args": [
+        "map",
+        "cup",
+        [
+          "cap"
+        ]
+      ],
+      "expected": 0
+    }
+  ]
+}

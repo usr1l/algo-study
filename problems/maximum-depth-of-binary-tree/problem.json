@@ -1,0 +1,37 @@
+{
+  "slug": "maximum-depth-of-binary-tree",
+  "title": "Maximum Depth of Binary Tree",
+  "difficulty": "Easy",
+  "tags": [
+    "Trees"
+  ],
+  "statement": "Count the nodes on the longest path from the root to a leaf. The depth of an empty tree is zero.",
+  "entrypoint": "maxDepth",
+  "parameters": [
+    {
+      "name": "root",
+      "type": "TreeNode"
+    }
+  ],
+  "returns": "int",
+  "cases": [
+    {
+      "args": [
+        [
+          3,
+          8,
+          1,
+          null,
+          6
+        ]
+      ],
+      "expected": 3
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": 0
+    }
+  ]
+}

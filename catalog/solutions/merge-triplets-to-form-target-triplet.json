@@ -1,0 +1,24 @@
+{
+  "walkthrough": {
+    "video": "https://www.youtube.com/watch?v=kShkQLQZ9K4",
+    "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/python/1899-merge-triplets-to-form-target-triplet.py",
+    "note": "",
+    "python": "class Solution:\n    def mergeTriplets(self, triplets: List[List[int]], target: List[int]) -> bool:\n        good = set()\n\n        for t in triplets:\n            if t[0] > target[0] or t[1] > target[1] or t[2] > target[2]:\n                continue\n            for i, v in enumerate(t):\n                if v == target[i]:\n                    good.add(i)\n        return len(good) == 3"
+  },
+  "methods": [
+    {
+      "name": "Greedy (Optimal)",
+      "idea": "We are given several triplets and a target triplet.\nWhen we merge triplets, we take the **maximum value at each index**, so values can only **increase**, never decrease.\n\nThis leads to an important rule:\n\n- Any triplet that has a value **greater than the target at any index** cannot be used to form the target.\n\nInstead of collecting indices in a set, we can think more directly:\n\n- To reach `target[0]`, we need **at least one triplet** where:\n    - the first value equals `target[0]`\n    - the other two values do not exceed the target\n- Similarly for `target[1]` and `target[2]`\n\nIf we can independently satisfy all three positions using valid triplets, then merging those triplets will exactly form the target.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(1)",
+      "walkthrough": false,
+      "adaptation": "",
+      "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/merge-triplets-to-form-target.md#2-greedy-optimal",
+      "code": {
+        "python": "class Solution:\n    def mergeTriplets(self, triplets: List[List[int]], target: List[int]) -> bool:\n        x = y = z = False\n        for t in triplets:\n            x |= (t[0] == target[0] and t[1] <= target[1] and t[2] <= target[2])\n            y |= (t[0] <= target[0] and t[1] == target[1] and t[2] <= target[2])\n            z |= (t[0] <= target[0] and t[1] <= target[1] and t[2] == target[2])\n            if x and y and z:\n                return True\n        return False",
+        "java": "public class Solution {\n    public boolean mergeTriplets(int[][] triplets, int[] target) {\n        boolean x = false, y = false, z = false;\n        for (int[] t : triplets) {\n            x |= (t[0] == target[0] && t[1] <= target[1] && t[2] <= target[2]);\n            y |= (t[0] <= target[0] && t[1] == target[1] && t[2] <= target[2]);\n            z |= (t[0] <= target[0] && t[1] <= target[1] && t[2] == target[2]);\n            if (x && y && z) {\n                return true;\n            }\n        }\n        return false;\n    }\n}",
+        "javascript": "class Solution {\n    /**\n     * @param {number[][]} triplets\n     * @param {number[]} target\n     * @return {boolean}\n     */\n    mergeTriplets(triplets, target) {\n        let x = false,\n            y = false,\n            z = false;\n        for (let t of triplets) {\n            x |= t[0] === target[0] && t[1] <= target[1] && t[2] <= target[2];\n            y |= t[0] <= target[0] && t[1] === target[1] && t[2] <= target[2];\n            z |= t[0] <= target[0] && t[1] <= target[1] && t[2] === target[2];\n            if (x && y && z) return true;\n        }\n        return false;\n    }\n}",
+        "typescript": "class Solution {\n    /**\n     * @param {number[][]} triplets\n     * @param {number[]} target\n     * @return {boolean}\n     */\n    mergeTriplets(triplets: number[][], target: number[]): boolean {\n        let x = false,\n            y = false,\n            z = false;\n        for (let t of triplets) {\n            x ||= t[0] === target[0] && t[1] <= target[1] && t[2] <= target[2];\n            y ||= t[0] <= target[0] && t[1] === target[1] && t[2] <= target[2];\n            z ||= t[0] <= target[0] && t[1] <= target[1] && t[2] === target[2];\n            if (x && y && z) return true;\n        }\n        return false;\n    }\n}"
+      }
+    }
+  ]
+}

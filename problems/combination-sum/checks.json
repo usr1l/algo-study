@@ -1,0 +1,80 @@
+[
+  {
+    "args": [
+      [
+        3,
+        6,
+        7
+      ],
+      12
+    ],
+    "expected": [
+      [
+        3,
+        3,
+        3,
+        3
+      ],
+      [
+        3,
+        3,
+        6
+      ],
+      [
+        6,
+        6
+      ]
+    ],
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      [
+        3,
+        5
+      ],
+      2
+    ],
+    "expected": [],
+    "name": "Edge case: Target below every candidate",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        2,
+        7
+      ],
+      14
+    ],
+    "expected": [
+      [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      [
+        7,
+        7
+      ]
+    ],
+    "name": "Edge case: Same candidate used repeatedly",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        4,
+        6,
+        8
+      ],
+      13
+    ],
+    "expected": [],
+    "name": "Internal check 4"
+  }
+]

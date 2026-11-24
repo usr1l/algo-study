@@ -1,0 +1,124 @@
+[
+  {
+    "args": [
+      [
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        5,
+        6
+      ]
+    ],
+    "name": "Edge case: Zero in the first row and column",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          0,
+          5,
+          6
+        ],
+        [
+          7,
+          8,
+          9
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        8,
+        0
+      ]
+    ],
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "name": "Edge case: No zero cells",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        [
+          4
+        ],
+        [
+          0
+        ],
+        [
+          5
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        0
+      ],
+      [
+        0
+      ],
+      [
+        0
+      ]
+    ],
+    "name": "Internal check 4"
+  }
+]

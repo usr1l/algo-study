@@ -1,0 +1,32 @@
+[
+  {
+    "args": [
+      19
+    ],
+    "expected": true,
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      4
+    ],
+    "expected": false,
+    "name": "Edge case: Sequence reaches a cycle",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      100
+    ],
+    "expected": true,
+    "name": "Edge case: Power of ten",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      85
+    ],
+    "expected": false,
+    "name": "Internal check 4"
+  }
+]

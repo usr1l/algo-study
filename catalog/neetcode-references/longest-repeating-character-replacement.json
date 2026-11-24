@@ -1,0 +1,29 @@
+{
+  "slug": "longest-repeating-character-replacement",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/longest-repeating-substring-with-replacement.md",
+  "video": "https://www.youtube.com/watch?v=gqXU1UyA8pk",
+  "methods": [
+    {
+      "name": "Brute Force",
+      "origin": "NeetCode",
+      "idea": "The brute-force idea is to try every possible substring starting at every index.\nFor each start point, we expand the substring and keep track of how many times each character appears.\nA substring is valid if we can make all its characters the same by replacing at most `k` of them.\nTo check this, we track the **most frequent character** inside the substring — everything else would need to be replaced.\nIf the number of replacements needed is within `k`, we update the answer.\nThis works but is slow because it checks many overlapping substrings.",
+      "complexity": "- Time complexity: O(n ^ 2)\n- Space complexity: O(m)\n\n> Where n is the length of the string and m is the total number of unique characters in the string.",
+      "python": "class Solution:\n    def characterReplacement(self, s: str, k: int) -> int:\n        res = 0\n        for i in range(len(s)):\n            count, maxf = {}, 0\n            for j in range(i, len(s)):\n                count[s[j]] = 1 + count.get(s[j], 0)\n                maxf = max(maxf, count[s[j]])\n                if (j - i + 1) - maxf <= k:\n                    res = max(res, j - i + 1)\n        return res\n"
+    },
+    {
+      "name": "Sliding Window",
+      "origin": "NeetCode",
+      "idea": "We try to make a valid window where **all characters become the same**, but instead of checking every substring, we fix a target character `c` and ask:\n\n\"How long can the window be if we want the entire window to become `c` using at most `k` replacements?\"\n\nWe slide a window across the string and count how many characters inside it already match `c`.\nIf the number of characters that **don't** match `c` is more than `k`, the window is invalid, so we shrink it from the left.\nBy doing this for every possible character, we find the longest valid window.\n\nThis idea is simple and beginner-friendly because we only track:\n\n- how many characters match `c`\n- how many replacements are needed",
+      "complexity": "- Time complexity: O(m * n)\n- Space complexity: O(m)\n\n> Where n is the length of the string and m is the total number of unique characters in the string.",
+      "python": "class Solution:\n    def characterReplacement(self, s: str, k: int) -> int:\n        res = 0\n        charSet = set(s)\n\n        for c in charSet:\n            count = l = 0\n            for r in range(len(s)):\n                if s[r] == c:\n                    count += 1\n\n                while (r - l + 1) - count > k:\n                    if s[l] == c:\n                        count -= 1\n                    l += 1\n\n                res = max(res, r - l + 1)\n        return res\n"
+    },
+    {
+      "name": "Sliding Window (Optimal)",
+      "origin": "NeetCode",
+      "idea": "We want the longest window where we can make all characters the same using at most `k` replacements.\nUsing the true current maximum frequency, the window is valid as long as:\n\n**window size – count of the most frequent character ≤ k**\n\nWhy?\nBecause the characters that _aren't_ the most frequent are the ones we would need to replace.\n\nSo while expanding the window, we track:\n\n- the frequency of each character,\n- the highest frequency we have seen in the window as it grows (`maxf`).\n\nAfter we shrink from the left, `maxf` may be stale because we do not decrease it.\nThat can temporarily make the current window look valid even when its true current maximum frequency is smaller.\nThis is still correct because such a stale value never increases the answer beyond a window length that was already achievable when `maxf` was accurate.\n\nIf the window is too large under this tracked `maxf`, we shrink it from the left.\nThis gives us one clean sliding window pass.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(m)\n\n> Where n is the length of the string and m is the total number of unique characters in the string.",
+      "python": "class Solution:\n    def characterReplacement(self, s: str, k: int) -> int:\n        count = {}\n        res = 0\n\n        l = 0\n        maxf = 0\n        for r in range(len(s)):\n            count[s[r]] = 1 + count.get(s[r], 0)\n            maxf = max(maxf, count[s[r]])\n\n            while (r - l + 1) - maxf > k:\n                count[s[l]] -= 1\n                l += 1\n            res = max(res, r - l + 1)\n\n        return res\n"
+    }
+  ],
+  "suggested_method": 3
+}

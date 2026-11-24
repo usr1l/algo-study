@@ -1,0 +1,38 @@
+{
+  "walkthrough": {
+    "video": "https://www.youtube.com/watch?v=5Km3utixwZs",
+    "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/python/0191-number-of-1-bits.py",
+    "note": "",
+    "python": "class Solution:\n    def hammingWeight(self, n: int) -> int:\n        res = 0\n        while n:\n            n &= n - 1\n            res += 1\n        return res"
+  },
+  "methods": [
+    {
+      "name": "Bit Mask (Optimal)",
+      "idea": "We want to count the number of `1` bits in the binary representation of an integer `n` (Hamming Weight).\n\nA very efficient trick comes from this key observation:\n\n- Subtracting `1` from a number **flips the rightmost `1` bit to `0`** and turns all bits to its right into `1`\n- Performing `n & (n - 1)` **removes the rightmost `1` bit** from `n`\n\nSo every time we do:\n`n = n & (n - 1)` we eliminate exactly **one `1` bit**.\n\nThis means:\n\n- the number of iterations equals the number of `1` bits\n- we don’t waste time checking bits that are `0`\n\nThat’s why this approach is considered optimal.",
+      "complexity": "- Time complexity: O(1)\n- Space complexity: O(1)",
+      "walkthrough": true,
+      "adaptation": "",
+      "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/number-of-one-bits.md#3-bit-mask-optimal",
+      "code": {
+        "python": "class Solution:\n    def hammingWeight(self, n: int) -> int:\n        res = 0\n        while n:\n            n &= n - 1\n            res += 1\n        return res",
+        "java": "public class Solution {\n    public int hammingWeight(int n) {\n        int res = 0;\n        while (n != 0) {\n            n &= n - 1;\n            res++;\n        }\n        return res;\n    }\n}",
+        "javascript": "class Solution {\n    /**\n     * @param {number} n - a non-negative integer\n     * @return {number}\n     */\n    hammingWeight(n) {\n        let res = 0;\n        while (n !== 0) {\n            n &= n - 1;\n            res++;\n        }\n        return res;\n    }\n}",
+        "typescript": "class Solution {\n    /**\n     * @param {number} n - a non-negative integer\n     * @return {number}\n     */\n    hammingWeight(n: number): number {\n        let res = 0;\n        while (n !== 0) {\n            n &= n - 1;\n            res++;\n        }\n        return res;\n    }\n}"
+      }
+    },
+    {
+      "name": "Built-In Function",
+      "idea": "We want to find the **Hamming Weight** of a number, which means counting how many `1` bits are present in its binary representation.\n\nMost programming languages provide:\n\n- a way to convert a number into **binary form**, or\n- a built-in utility to **count set bits**\n\nInstead of manually checking each bit using bit manipulation, we can rely on these built-in features. This makes the solution **short, easy to understand, and less error-prone**, especially for beginners.\n\nThis approach focuses on **clarity and simplicity**, not on low-level optimizations.",
+      "complexity": "- Time complexity: O(1)\n- Space complexity: O(1)",
+      "walkthrough": false,
+      "adaptation": "",
+      "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/number-of-one-bits.md#4-built-in-function",
+      "code": {
+        "python": "class Solution:\n    def hammingWeight(self, n: int) -> int:\n        return bin(n).count('1')",
+        "java": "public class Solution {\n    public int hammingWeight(int n) {\n        return Integer.bitCount(n);\n    }\n}",
+        "javascript": "class Solution {\n    /**\n     * @param {number} n - a non-negative integer\n     * @return {number}\n     */\n    hammingWeight(n) {\n        return n.toString(2).split('0').join('').length;\n    }\n}",
+        "typescript": "class Solution {\n    /**\n     * @param {number} n - a non-negative integer\n     * @return {number}\n     */\n    hammingWeight(n: number): number {\n        return n.toString(2).split('0').join('').length;\n    }\n}"
+      }
+    }
+  ]
+}

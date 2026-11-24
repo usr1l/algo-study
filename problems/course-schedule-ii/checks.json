@@ -1,0 +1,94 @@
+[
+  {
+    "args": [
+      4,
+      [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "expected": [
+      2,
+      1,
+      0,
+      3
+    ],
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      4,
+      [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    ],
+    "expected": [],
+    "name": "Edge case: Cycle prevents any ordering",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      5,
+      [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    ],
+    "expected": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "name": "Edge case: More than one valid ordering",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      2,
+      [
+        [
+          1,
+          0
+        ]
+      ]
+    ],
+    "expected": [
+      0,
+      1
+    ],
+    "name": "Internal check 4"
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "slug": "implement-trie-prefix-tree",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/implement-prefix-tree.md",
+  "video": "https://www.youtube.com/watch?v=oobqoCJlHA0",
+  "methods": [
+    {
+      "name": "Prefix Tree (Array)",
+      "origin": "NeetCode",
+      "idea": "A **Prefix Tree (Trie)** is a tree-like data structure designed for **fast string operations**.\n\nEach node represents a character, and paths from the root represent words.\n\n- Common prefixes are **shared**, which saves space.\n- Each node has **26 children** (for letters `a`-`z`), indexed directly using character positions.\n- A boolean flag `endOfWord` tells us whether a complete word ends at that node.\n\nWhy Trie is useful:\n\n- Searching words and prefixes is **O(length of word)**, not dependent on how many words exist.\n- Ideal for problems involving **dictionary lookups**, **autocomplete**, and **prefix checks**.",
+      "complexity": "- Time complexity: O(n) for each function call.\n- Space complexity: O(t)\n\n> Where n is the length of the string and t is the total number of TrieNodes created in the Trie.",
+      "python": "class TrieNode:\n    def __init__(self):\n        self.children = [None] * 26\n        self.endOfWord = False\n\nclass PrefixTree:\n    def __init__(self):\n        self.root = TrieNode()\n\n    def insert(self, word: str) -> None:\n        cur = self.root\n        for c in word:\n            i = ord(c) - ord(\"a\")\n            if cur.children[i] == None:\n                cur.children[i] = TrieNode()\n            cur = cur.children[i]\n        cur.endOfWord = True\n\n    def search(self, word: str) -> bool:\n        cur = self.root\n        for c in word:\n            i = ord(c) - ord(\"a\")\n            if cur.children[i] == None:\n                return False\n            cur = cur.children[i]\n        return cur.endOfWord\n\n    def startsWith(self, prefix: str) -> bool:\n        cur = self.root\n        for c in prefix:\n            i = ord(c) - ord(\"a\")\n            if cur.children[i] == None:\n                return False\n            cur = cur.children[i]\n        return True\n"
+    },
+    {
+      "name": "Prefix Tree (Hash Map)",
+      "origin": "NeetCode",
+      "idea": "",
+      "complexity": "- Time complexity: O(n) for each function call.\n- Space complexity: O(t)\n\n> Where n is the length of the string and t is the total number of TrieNodes created in the Trie.",
+      "python": "class TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.endOfWord = False\n\nclass PrefixTree:\n    def __init__(self):\n        self.root = TrieNode()\n\n    def insert(self, word: str) -> None:\n        cur = self.root\n        for c in word:\n            if c not in cur.children:\n                cur.children[c] = TrieNode()\n            cur = cur.children[c]\n        cur.endOfWord = True\n\n    def search(self, word: str) -> bool:\n        cur = self.root\n        for c in word:\n            if c not in cur.children:\n                return False\n            cur = cur.children[c]\n        return cur.endOfWord\n\n    def startsWith(self, prefix: str) -> bool:\n        cur = self.root\n        for c in prefix:\n            if c not in cur.children:\n                return False\n            cur = cur.children[c]\n        return True\n"
+    },
+    {
+      "name": "Sorted dictionary and lower bound",
+      "origin": "LeetCode Practice",
+      "idea": "The first stored word lexicographically at or above the query is enough to decide an exact or prefix match. Insertions move list entries.",
+      "complexity": "O(n) shifts per insertion and O(log n) word comparisons per lookup, O(n) entries.",
+      "python": "from bisect import bisect_left\n\n\ndef trie(operations, words):\n    stored, result = [], []\n    for op, word in zip(operations, words):\n        index = bisect_left(stored, word)\n        if op == \"insert\":\n            if index == len(stored) or stored[index] != word:\n                stored.insert(index, word)\n        elif op == \"search\":\n            result.append(index < len(stored) and stored[index] == word)\n        else:\n            result.append(index < len(stored) and stored[index].startswith(word))\n    return result\n"
+    }
+  ],
+  "suggested_method": 2,
+  "local_note": "Replay aligned operations and words. Return booleans for search and startsWith."
+}

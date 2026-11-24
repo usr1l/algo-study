@@ -1,0 +1,36 @@
+{
+  "slug": "palindrome-partitioning",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/palindrome-partitioning.md",
+  "video": "https://www.youtube.com/watch?v=3jvWodd7ht0",
+  "methods": [
+    {
+      "name": "Backtracking - I",
+      "origin": "NeetCode",
+      "idea": "We want to split the string into **pieces**, but we only keep a split if **every piece is a palindrome**.\n\nThink of placing “cuts” in the string:\n\n- Start at some index `j` (start of the next piece).\n- Try to extend the end index `i` to form a substring `s[j..i]`.\n- If `s[j..i]` is a palindrome, we **choose it** (put it into `part`) and then restart from the next position (`i+1`) to build the next piece.\n- Whether or not it was a palindrome, we can also **extend further** by moving `i` to `i+1` (trying a longer substring from the same start `j`).\n\nBacktracking means:\n\n- When we choose a palindrome piece, we go deeper.\n- After returning, we remove that piece and try other possibilities.",
+      "complexity": "- Time complexity: O(n * 2 ^ n)\n- Space complexity:\n    - O(n) extra space.\n    - O(n * 2 ^ n) space for the output list.",
+      "python": "class Solution:\n    def partition(self, s: str) -> List[List[str]]:\n        res, part = [], []\n\n        def dfs(j, i):\n            if i >= len(s):\n                if i == j:\n                    res.append(part.copy())\n                return\n\n            if self.isPali(s, j, i):\n                part.append(s[j : i + 1])\n                dfs(i + 1, i + 1)\n                part.pop()\n\n            dfs(j, i + 1)\n\n        dfs(0, 0)\n        return res\n\n    def isPali(self, s, l, r):\n        while l < r:\n            if s[l] != s[r]:\n                return False\n            l, r = l + 1, r - 1\n        return True\n"
+    },
+    {
+      "name": "Backtracking - II",
+      "origin": "NeetCode",
+      "idea": "We build the partition **from left to right**.\n\nAt any starting index `i`, we have a simple question:\n\n> “Where should I cut next?”\n\nSo we try **every possible end index `j`** from `i` to end:\n\n- If `s[i..j]` is a palindrome, it can be the **next piece**.\n- Choose it (add to `part`), then recursively solve the rest starting at `j + 1`.\n- After coming back, undo the choice (pop) and try a different `j`.\n\nThis guarantees:\n\n- We only add **palindrome pieces**.\n- We explore **all valid ways** to cut the string.",
+      "complexity": "- Time complexity: O(n * 2 ^ n)\n- Space complexity:\n    - O(n) extra space.\n    - O(n * 2 ^ n) space for the output list.",
+      "python": "class Solution:\n\n    def partition(self, s: str) -> List[List[str]]:\n        res, part = [], []\n\n        def dfs(i):\n            if i >= len(s):\n                res.append(part.copy())\n                return\n            for j in range(i, len(s)):\n                if self.isPali(s, i, j):\n                    part.append(s[i : j + 1])\n                    dfs(j + 1)\n                    part.pop()\n\n        dfs(0)\n        return res\n\n    def isPali(self, s, l, r):\n        while l < r:\n            if s[l] != s[r]:\n                return False\n            l, r = l + 1, r - 1\n        return True\n"
+    },
+    {
+      "name": "Backtracking (DP)",
+      "origin": "NeetCode",
+      "idea": "In plain backtracking, we **repeatedly check** whether substrings are palindromes, which costs extra time.  \nTo optimize this, we **precompute all palindrome substrings once** using Dynamic Programming (DP).\n\nIdea:\n\n- First, build a DP table `dp[i][j]` that tells whether `s[i..j]` is a palindrome.\n- Then use backtracking just like before, but instead of checking palindromes on the fly, we **directly look up `dp[i][j]`**.\n\nThis makes backtracking faster because palindrome checks become **O(1)**.",
+      "complexity": "- Time complexity: O(n * 2 ^ n)\n- Space complexity:\n    - O(n ^ 2) extra space.\n    - O(n * 2 ^ n) space for the output list.",
+      "python": "class Solution:\n\n    def partition(self, s: str) -> List[List[str]]:\n        n = len(s)\n        dp = [[False] * n for _ in range(n)]\n        for l in range(1, n + 1):\n            for i in range(n - l + 1):\n                dp[i][i + l - 1] = (s[i] == s[i + l - 1] and\n                                    (i + 1 > (i + l - 2) or\n                                    dp[i + 1][i + l - 2]))\n\n        res, part = [], []\n        def dfs(i):\n            if i >= len(s):\n                res.append(part.copy())\n                return\n            for j in range(i, len(s)):\n                if dp[i][j]:\n                    part.append(s[i : j + 1])\n                    dfs(j + 1)\n                    part.pop()\n\n        dfs(0)\n        return res\n"
+    },
+    {
+      "name": "Recursion",
+      "origin": "NeetCode",
+      "idea": "This approach combines **Dynamic Programming** and **pure recursion (return-based)**.\n\n- We first **precompute all palindromic substrings** using DP.\n- Then we use recursion where each recursive call:\n    - **returns all valid palindrome partitions** starting from a given index.\n- Instead of maintaining a global result or path, each recursive call builds and **returns its own list of partitions**, which makes the logic clean and declarative.\n\nThink of it as:\n\n> “All partitions starting at index `i` =  \n> choose a palindrome `s[i..j]` + all partitions starting at `j + 1`”",
+      "complexity": "- Time complexity: O(n * 2 ^ n)\n- Space complexity:\n    - O(n ^ 2) extra space.\n    - O(n * 2 ^ n) space for the output list.",
+      "python": "class Solution:\n\n    def partition(self, s: str) -> List[List[str]]:\n        n = len(s)\n        dp = [[False] * n for _ in range(n)]\n        for l in range(1, n + 1):\n            for i in range(n - l + 1):\n                dp[i][i + l - 1] = (s[i] == s[i + l - 1] and\n                                    (i + 1 > (i + l - 2) or\n                                    dp[i + 1][i + l - 2]))\n\n        def dfs(i):\n            if i >= n:\n                return [[]]\n\n            ret = []\n            for j in range(i, n):\n                if dp[i][j]:\n                    nxt = dfs(j + 1)\n                    for part in nxt:\n                        cur = [s[i : j + 1]] + part\n                        ret.append(cur)\n            return ret\n\n        return dfs(0)\n"
+    }
+  ],
+  "suggested_method": 3
+}

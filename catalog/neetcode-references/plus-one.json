@@ -1,0 +1,29 @@
+{
+  "slug": "plus-one",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/plus-one.md",
+  "video": "https://www.youtube.com/watch?v=jIaA8boiG1s",
+  "methods": [
+    {
+      "name": "Recursion",
+      "origin": "NeetCode",
+      "idea": "We are given a number represented as an array of digits, and we need to **add one** to this number.\n\nThe challenge comes from handling the **carry**:\n\n- If the last digit is less than `9`, we can simply increment it.\n- If the last digit is `9`, it becomes `0` and we need to carry `+1` to the remaining digits.\n\nThis recursive solution mirrors how addition works by hand:\n\n- handle the **last digit**\n- if there is a carry, recursively solve the smaller subproblem (all digits except the last)\n- build the final result while returning from recursion",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def plusOne(self, digits: List[int]) -> List[int]:\n        if not digits:\n            return [1]\n\n        if digits[-1] < 9:\n            digits[-1] += 1\n            return digits\n        else:\n            return self.plusOne(digits[:-1]) + [0]\n"
+    },
+    {
+      "name": "Iteration - I",
+      "origin": "NeetCode",
+      "idea": "We are given a number as an array of digits and need to **add one** to it.\n\nThe main idea is to simulate manual addition starting from the **least significant digit** (the last digit).\nSince addition naturally moves from right to left, this solution:\n\n- reverses the array so we can process digits from left to right\n- keeps a variable `one` to represent the **carry** (initially `1`)\n- continues updating digits until the carry becomes `0`\n\nThis avoids recursion and handles all carry cases, including when the number consists entirely of `9`s (like `[9,9,9]`).",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(1) or O(n) depending on the language.",
+      "python": "class Solution:\n    def plusOne(self, digits: List[int]) -> List[int]:\n        one = 1\n        i = 0\n        digits.reverse()\n\n        while one:\n            if i < len(digits):\n                if digits[i] == 9:\n                    digits[i] = 0\n                else:\n                    digits[i] += 1\n                    one = 0\n            else:\n                digits.append(one)\n                one = 0\n            i += 1\n\n        digits.reverse()\n        return digits\n"
+    },
+    {
+      "name": "Iteration - II",
+      "origin": "NeetCode",
+      "idea": "We are given a number represented as an array of digits and need to **add one** to it.\n\nThe simplest way to do this is to simulate how addition works from **right to left**:\n\n- start from the least significant digit\n- if the digit is less than `9`, we can increment it and stop\n- if the digit is `9`, it becomes `0` and we carry `+1` to the next digit on the left\n\nIf we finish processing all digits and still have a carry, it means the number was something like `[9, 9, 9]`, and we need to add a new leading `1`.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def plusOne(self, digits: List[int]) -> List[int]:\n        n = len(digits)\n        for i in range(n - 1, -1, -1):\n            if digits[i] < 9:\n                digits[i] += 1\n                return digits\n            digits[i] = 0\n\n        return [1] + digits\n"
+    }
+  ],
+  "suggested_method": 3
+}

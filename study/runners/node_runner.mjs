@@ -1,10 +1,12 @@
 import fs from "node:fs";
 import { pathToFileURL } from "node:url";
 
+import { preload } from "./js_prelude.mjs";
 import { ListNode, TreeNode, fromFixture, toFixture } from "./nodes.mjs";
 
 Object.assign(globalThis, { ListNode, TreeNode });
 const [source, entrypoint, result, returns, compare, ...parameters] = process.argv.slice(2);
+preload(source);
 const module = await import(pathToFileURL(source));
 const args = JSON.parse(fs.readFileSync(0, "utf8"));
 const fn = module[entrypoint] ?? module.default?.[entrypoint];

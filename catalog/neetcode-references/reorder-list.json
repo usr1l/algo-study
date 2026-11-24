@@ -1,0 +1,30 @@
+{
+  "slug": "reorder-list",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/reorder-linked-list.md",
+  "video": "https://www.youtube.com/watch?v=S5bfdUTrKLM",
+  "methods": [
+    {
+      "name": "Brute Force",
+      "origin": "NeetCode",
+      "idea": "To reorder the linked list in the pattern:\n\n**L0 → Ln → L1 → L(n−1) → L2 → ...**\n\nA straightforward approach is to **store all nodes in an array**.\nOnce stored, we can easily access nodes from both the start and end using two pointers.\nBy alternately linking nodes from the front (index `i`) and back (index `j`), we can reshape the list in the required order.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def reorderList(self, head: Optional[ListNode]) -> None:\n        if not head:\n            return\n\n        nodes = []\n        cur = head\n        while cur:\n            nodes.append(cur)\n            cur = cur.next\n\n        i, j = 0, len(nodes) - 1\n        while i < j:\n            nodes[i].next = nodes[j]\n            i += 1\n            if i >= j:\n                break\n            nodes[j].next = nodes[i]\n            j -= 1\n\n        nodes[i].next = None\n"
+    },
+    {
+      "name": "Recursion",
+      "origin": "NeetCode",
+      "idea": "This recursive approach reorders the list by pairing nodes from the **front** and **back** during the recursion unwind phase.\n\nThe idea is:\n\n- Move to the end of the list using recursion.\n- On the way back up (unwinding), connect the current node from the end (`cur`) to the corresponding node from the front (`root`).\n- Advance the front pointer (`root`) step-by-step as recursion unwinds.\n- Stop when the pointers meet or cross.\n\nRecursion naturally processes the list from back to front, making it convenient to match front and back nodes without using extra lists.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def reorderList(self, head: Optional[ListNode]) -> None:\n\n        def rec(root: ListNode, cur: ListNode) -> ListNode:\n            if not cur:\n                return root\n\n            root = rec(root, cur.next)\n            if not root:\n                return None\n\n            tmp = None\n            if root == cur or root.next == cur:\n                cur.next = None\n            else:\n                tmp = root.next\n                root.next = cur\n                cur.next = tmp\n\n            return tmp\n\n        head = rec(head, head.next)\n"
+    },
+    {
+      "name": "Reverse And Merge",
+      "origin": "NeetCode",
+      "idea": "To reorder the list into the pattern\n**L1 → Ln → L2 → Ln−1 → L3 → Ln−2 → ...**,\nwe can break the problem into **three simple steps**:\n\n1. **Find the middle** of the linked list using `slow` and `fast` pointers.\n   This splits the list into two halves.\n\n2. **Reverse the second half** of the list.\n   Doing this makes it easy to merge nodes from the front and back alternately.\n\n3. **Merge the two halves** one-by-one:\n   Take one node from the first half (`first`), then one from the reversed second half (`second`), and repeat.\n\nThis method is clean, intuitive, and uses only `O(1)` extra space.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(1)",
+      "python": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def reorderList(self, head: Optional[ListNode]) -> None:\n        slow, fast = head, head.next\n        while fast and fast.next:\n            slow = slow.next\n            fast = fast.next.next\n\n        second = slow.next\n        prev = slow.next = None\n        while second:\n            tmp = second.next\n            second.next = prev\n            prev = second\n            second = tmp\n\n        first, second = head, prev\n        while second:\n            tmp1, tmp2 = first.next, second.next\n            first.next = second\n            second.next = tmp1\n            first, second = tmp1, tmp2\n"
+    }
+  ],
+  "suggested_method": 3,
+  "local_note": "Relink nodes in place and return the head for the local judge."
+}

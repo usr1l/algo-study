@@ -1,0 +1,36 @@
+{
+  "slug": "non-overlapping-intervals",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/non-overlapping-intervals.md",
+  "video": "https://www.youtube.com/watch?v=nONCGxWoUfM",
+  "methods": [
+    {
+      "name": "Recursion",
+      "origin": "NeetCode",
+      "idea": "We want to remove the minimum number of intervals so that the remaining intervals **do not overlap**.\n\nA helpful way to think about this is:\n\n- instead of directly counting removals, we can try to keep as many non-overlapping intervals as possible\n- if we know the maximum number of intervals we can keep without overlap, then:\n    - `minimum removals = total intervals - maximum kept`\n\nTo make decisions, we sort the intervals by start time and use recursion to explore two choices at each interval:\n\n1. **Skip** the current interval\n2. **Take** the current interval (only if it does not overlap with the previously taken interval)\n\nThe recursive function represents:\n**\"What is the maximum number of non-overlapping intervals we can keep starting from index `i`, given that the last chosen interval is `prev`?\"**",
+      "complexity": "- Time complexity: O(2 ^ n)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def eraseOverlapIntervals(self, intervals: List[List[int]]) -> int:\n        intervals.sort()\n\n        def dfs(i, prev):\n            if i == len(intervals):\n                return 0\n            res = dfs(i + 1, prev)\n            if prev == -1 or intervals[prev][1] <= intervals[i][0]:\n                res = max(res, 1 + dfs(i + 1, i))\n            return res\n\n        return len(intervals) - dfs(0, -1)\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up)",
+      "origin": "NeetCode",
+      "idea": "We want to remove the minimum number of intervals so that the remaining intervals **do not overlap**.\n\nA useful trick is to instead find the **maximum number of non-overlapping intervals** we can keep.\nOnce we know that:\n\n- `minimum removals = total intervals - maximum kept`\n\nAfter sorting intervals by **end time**, we can build a DP array where:\n\n- `dp[i]` = the maximum number of non-overlapping intervals we can keep **ending at interval `i`** (meaning interval `i` is included)\n\nTo compute `dp[i]`, we look at all earlier intervals `j < i`:\n\n- if interval `j` ends before interval `i` starts, they can both be kept\n- so we can extend the chain: `1 + dp[j]`",
+      "complexity": "- Time complexity: O(n ^ 2)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def eraseOverlapIntervals(self, intervals: List[List[int]]) -> int:\n        intervals.sort(key=lambda x: x[1])\n        n = len(intervals)\n        dp = [0] * n\n\n        for i in range(n):\n            dp[i] = 1\n            for j in range(i):\n                if intervals[j][1] <= intervals[i][0]:\n                    dp[i] = max(dp[i], 1 + dp[j])\n\n        max_non_overlapping = max(dp)\n        return n - max_non_overlapping\n"
+    },
+    {
+      "name": "Greedy (Sort By Start)",
+      "origin": "NeetCode",
+      "idea": "We want to remove the **minimum number of intervals** so that the remaining intervals **do not overlap**.\n\nA greedy strategy works well here. After sorting intervals by their **start time**, we process them from left to right and always keep the interval that ends **earlier** when an overlap occurs.\n\nWhy this works:\n\n- When two intervals overlap, keeping the one with the **smaller end time** leaves more room for future intervals\n- Removing the interval with the larger end is always the better choice, because keeping it would block more upcoming intervals\n\nSo instead of choosing which interval to keep globally, we make a **local greedy decision** whenever an overlap happens.",
+      "complexity": "- Time complexity: O(n \\log n)\n- Space complexity: O(1) or O(n) depending on the sorting algorithm.",
+      "python": "class Solution:\n    def eraseOverlapIntervals(self, intervals: List[List[int]]) -> int:\n        intervals.sort()\n        res = 0\n        prevEnd = intervals[0][1]\n\n        for start, end in intervals[1:]:\n            if start >= prevEnd:\n                prevEnd = end\n            else:\n                res += 1\n                prevEnd = min(end, prevEnd)\n        return res\n"
+    },
+    {
+      "name": "Greedy (Sort By End)",
+      "origin": "NeetCode",
+      "idea": "We want to remove the **minimum number of intervals** so that the remaining intervals **do not overlap**.\n\nA very clean greedy idea is to always **keep the interval that ends earliest**.\nWhy? Because an interval that ends earlier leaves more room for future intervals, reducing the chance of overlap later.\n\nSo instead of deciding which intervals to remove directly, we:\n\n- sort all intervals by their **end time**\n- walk through them from left to right\n- keep track of the end of the last interval we decided to keep\n\nWhenever we see an overlap:\n\n- we **remove the current interval**\n- because it ends later than the one we already kept (due to sorting)\n\nThis greedy choice is optimal and ensures the maximum number of intervals are kept.",
+      "complexity": "- Time complexity: O(n \\log n)\n- Space complexity: O(1) or O(n) depending on the sorting algorithm.",
+      "python": "class Solution:\n    def eraseOverlapIntervals(self, intervals: List[List[int]]) -> int:\n        intervals.sort(key = lambda pair: pair[1])\n        prevEnd = intervals[0][1]\n        res = 0\n\n        for i in range(1, len(intervals)):\n            if prevEnd > intervals[i][0]:\n                res += 1\n            else:\n                prevEnd = intervals[i][1]\n\n\n        return res\n"
+    }
+  ],
+  "suggested_method": 4
+}

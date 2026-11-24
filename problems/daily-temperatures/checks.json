@@ -1,0 +1,76 @@
+[
+  {
+    "args": [
+      [
+        75,
+        75,
+        75,
+        76
+      ]
+    ],
+    "expected": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "name": "Edge case: Equal temperatures before warming",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        30,
+        31,
+        32,
+        33
+      ]
+    ],
+    "expected": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      [
+        82,
+        72,
+        62,
+        52
+      ]
+    ],
+    "expected": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "name": "Edge case: No warmer future day",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        65,
+        63,
+        61,
+        64,
+        62,
+        70
+      ]
+    ],
+    "expected": [
+      5,
+      2,
+      1,
+      2,
+      1,
+      0
+    ],
+    "name": "Internal check 4"
+  }
+]

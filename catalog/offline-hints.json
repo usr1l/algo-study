@@ -1,0 +1,752 @@
+{
+  "contains-duplicate": [
+    "When you reach the second 4 in [4, 2, 4], what would tell you that 4 appeared earlier?",
+    "Keep a set of values from earlier positions. Check membership before adding the current value.",
+    "seen ← empty set\nfor x in nums:\n  if x in seen: return true\n  add x to seen\nreturn false"
+  ],
+  "valid-anagram": [
+    "If both strings use the same letters, what could still differ between them?",
+    "Track multiplicity with one counter per letter. Every occurrence credited to the first string needs a matching debit from the second.",
+    "count letters of the first string\nsubtract one for each letter of the second\nreturn whether every count is zero"
+  ],
+  "two-sum": [
+    "If the target is 10 and the current value is 6, which earlier value would complete the pair?",
+    "Map each earlier value to its index. Look up the complement before recording this index so the same position cannot pair with itself.",
+    "for each index i and value x:\n  if target − x in prior: return [prior[target − x], i]\n  prior[x] ← i"
+  ],
+  "group-anagrams": [
+    "What stays the same when you rearrange a word, including a word with repeated letters?",
+    "Use the sorted letters as a key. Each key points to a list of the original words, including duplicates.",
+    "groups ← empty map of lists\nfor word in words: append word to groups[sorted letters of word]\nreturn all lists in groups"
+  ],
+  "top-k-frequent-elements": [
+    "What is the largest frequency any value could possibly have?",
+    "Count each distinct value, then group values by their counts in buckets numbered 1 through n. Visit the largest counts first.",
+    "for each (value, count) in frequencies(nums): append value to bucket[count]\nvisit buckets from n down to 1\nreturn the first k values encountered"
+  ],
+  "encode-and-decode-strings": [
+    "How would a decoder tell the end of the first string if the string itself contained a #?",
+    "Prefix each ASCII payload with its decimal length and #. Only search for # while reading a length. Then consume exactly that many characters.",
+    "encode: join length(text) + '#' + text for every text, return [joined]\ndecode: at i find the next # at j and read size from wire[i:j]\n  append wire[j+1 : j+1+size], set i ← j+1+size, repeat to end"
+  ],
+  "product-of-array-except-self": [
+    "At index i, how could you split the other factors into two groups without dividing?",
+    "Write the product of everything to the left into each output cell. Walk backward multiplying each cell by the running product to its right.",
+    "left ← 1\nfor i ascending: out[i] ← left, then left ← left × nums[i]\nright ← 1\nfor i descending: out[i] ← out[i] × right, then right ← right × nums[i]"
+  ],
+  "valid-sudoku": [
+    "Which three groups would all need to accept a digit at row r, column c?",
+    "Track sets for each row, column, and box. The box is identified by the pair of row and column indices divided by three and rounded down.",
+    "for each filled cell (r,c) with digit d:\n  b ← (floor(r/3), floor(c/3))\n  if d in rows[r], cols[c], or boxes[b]: return false\n  add d to all three sets\nreturn true"
+  ],
+  "longest-consecutive-sequence": [
+    "If 7 is present and 6 is present too, do you need to start a new run at 7?",
+    "Store distinct values in a set. Start counting only at a value with no predecessor so each chain is walked once.",
+    "values ← set(nums), best ← 0\nfor x in values where x−1 is absent:\n  advance y from x while y in values\n  best ← max(best, y−x)\nreturn best"
+  ],
+  "valid-palindrome": [
+    "Which characters at the two ends do you actually need to compare?",
+    "Move two indices inward, skipping non-alphanumerics on each side. Compare the remaining characters using the same case.",
+    "while left < right:\n  skip ignored characters from both ends while left < right\n  if lowercase(s[left]) differs from lowercase(s[right]): return false\n  move both indices inward\nreturn true"
+  ],
+  "two-sum-ii-input-array-is-sorted": [
+    "If the smallest and largest remaining values sum too low, which of those values can you rule out?",
+    "Start with the endpoints. Move the lower index right after a small sum and the upper index left after a large sum.",
+    "l ← 0, r ← last index\nwhile l < r:\n  compare nums[l]+nums[r] to target\n  if equal: return [l+1, r+1]\n  if below: advance l, otherwise retreat r"
+  ],
+  "3sum": [
+    "After choosing one value, what simpler search would find the other two without generating all pairs?",
+    "Sort the array. For each distinct first value, scan the suffix from its two ends toward a pair with the opposite sum. Skip equal values after a match.",
+    "sort nums\nfor each i, skipping duplicate anchors:\n  set l ← i+1, r ← last\n  while l < r: compare nums[i]+nums[l]+nums[r] to zero\n    too small: advance l; too large: retreat r\n    equal: record triple, advance past both duplicate values"
+  ],
+  "container-with-most-water": [
+    "For a fixed pair of walls, which wall caps the water level? What happens if you keep that wall and reduce the width?",
+    "Begin with maximum width. Once you have scored a pair, discard its shorter endpoint. Keeping it cannot improve the area as width shrinks.",
+    "l ← 0, r ← last, best ← 0\nwhile l < r:\n  best ← max(best, (r−l) × min(h[l], h[r]))\n  move the shorter side inward, choosing either on a tie\nreturn best"
+  ],
+  "trapping-rain-water": [
+    "At one bar, which two heights outside it determine the highest stable waterline?",
+    "The waterline is the lower of the tallest walls to the left and right. Precompute the tallest wall on one side, then scan with a running maximum on the other.",
+    "suffixMax[i] ← tallest bar from i to the end, computed backward\nleft ← 0, water ← 0\nfor i ascending: left ← max(left,h[i]); add min(left,suffixMax[i]) − h[i] to water"
+  ],
+  "best-time-to-buy-and-sell-stock": [
+    "If you sell today, what single fact about the earlier days determines your best profit?",
+    "Track the lowest price seen so far and the best sale profit. Initialize profit to zero so declining prices allow you to skip trading.",
+    "low ← infinity, best ← 0\nfor price in prices:\n  best ← max(best, price − low)\n  low ← min(low, price)\nreturn best"
+  ],
+  "longest-unique-window": [
+    "When a repeated character appears, how far must the left edge move to make the window unique again?",
+    "Remember each character's most recent index. Jump the left edge just past that index only if the previous occurrence lies inside the current window.",
+    "left ← 0, best ← 0\nfor (right, char) in text:\n  left ← max(left, lastSeen(char, default −1) + 1)\n  lastSeen[char] ← right\n  best ← max(best, right−left+1)"
+  ],
+  "longest-repeating-character-replacement": [
+    "If your window has length 7 and its most frequent letter occurs 5 times, how many replacements would make it uniform?",
+    "Maintain counts in a sliding window. The window is feasible when its length minus the largest character count is at most k. Checking 26 counts costs constant time here.",
+    "for each right endpoint: increment the new character's count\n  while window length − max(counts) > k: remove left character and advance left\n  best ← max(best, window length)"
+  ],
+  "permutation-in-string": [
+    "What fixed window length would any rearrangement of s1 occupy inside s2?",
+    "Scan windows of that length. Compare their 26 character counts with those of s1, updating just the entering and leaving characters.",
+    "need ← counts(s1), window ← zero counts\nfor each character of s2: add its count to window\n  remove the oldest character if length exceeds len(s1)\n  if window has the full length and counts match: return true\nreturn false"
+  ],
+  "minimum-window-substring": [
+    "How could you tell that a window has enough copies of every requested character, even if t repeats a character?",
+    "Track required counts and how many individual required occurrences are still missing. Expand until valid, then remove leading characters while recording shorter valid windows.",
+    "if t is empty: return empty string\nneed ← counts(t), missing ← length(t)\nfor c at right: if need[c] > 0 decrease missing, then decrement need[c]\n  while missing = 0 and left ≤ right:\n    record this window if shorter\n    increment need[left character]; if now positive increase missing; advance left\nreturn the best window or empty string"
+  ],
+  "sliding-window-maximum": [
+    "When a larger value arrives after a smaller one, could the earlier smaller value ever win a later window?",
+    "Maintain a deque of candidate indices with nonincreasing values. The front is the largest still inside the window.",
+    "for each i:\n  discard front indices ≤ i−k\n  discard back indices with values ≤ nums[i], then append i\n  if i+1 ≥ k: append nums[front] to output"
+  ],
+  "binary-search": [
+    "Which comparison lets you eliminate half of the remaining indices?",
+    "Keep an inclusive interval containing every possible match. Each failed midpoint comparison must exclude that midpoint as well as one half.",
+    "lo ← 0, hi ← n−1\nwhile lo ≤ hi:\n  mid ← lo + floor((hi−lo)/2)\n  if nums[mid] = target: return mid\n  if nums[mid] < target: lo ← mid+1; otherwise hi ← mid−1\nreturn −1"
+  ],
+  "search-a-2d-matrix": [
+    "If you read complete rows in order, how would the resulting one-dimensional sequence be ordered?",
+    "Binary search virtual indices from zero through rows×columns−1. Convert a virtual index to a row and column using the width.",
+    "binary search for target on [0, rows×cols−1]\ninspect matrix[floor(mid/cols)][mid mod cols]\nreturn true when equal, false when the interval is empty"
+  ],
+  "koko-eating-bananas": [
+    "If a speed finishes on time, what can you say about every faster speed?",
+    "Binary search for the first feasible speed. For each pile round its own division upward because a partial hour cannot be shared.",
+    "lo ← 1, hi ← largest pile\nwhile lo < hi:\n  mid ← floor((lo+hi)/2)\n  if sum(ceil(pile/mid) for each pile) ≤ h: hi ← mid\n  otherwise: lo ← mid+1\nreturn lo"
+  ],
+  "find-minimum-in-rotated-sorted-array": [
+    "If the middle value exceeds the rightmost value, on which side must the rotation break lie?",
+    "Compare the middle with the right endpoint. Keep the middle when it could be the minimum. Strictly increasing original values make ties irrelevant except at a one-element interval.",
+    "lo ← 0, hi ← n−1\nwhile lo < hi:\n  mid ← floor((lo+hi)/2)\n  if nums[mid] > nums[hi]: lo ← mid+1; otherwise hi ← mid\nreturn nums[lo]"
+  ],
+  "search-in-rotated-sorted-array": [
+    "After splitting a rotated array at its midpoint, can both halves contain the rotation break?",
+    "At least one half is sorted. Once you know which one, use its value range to decide whether the target lies there.",
+    "while lo ≤ hi: mid ← midpoint; return mid if equal\n  if nums[lo] ≤ nums[mid]: keep left side only if nums[lo] ≤ target < nums[mid]\n  otherwise: keep right side only if nums[mid] < target ≤ nums[hi]\n  exclude the tested midpoint from either remaining interval\nreturn −1"
+  ],
+  "time-based-key-value-store": [
+    "For a get at time 8, which stored record wins if records exist at times 3, 7, and 10?",
+    "Keep each key's records in ascending timestamp order. Binary search the first time strictly above the query and use the preceding record.",
+    "set: append (time,value) to history[key]\nget: pos ← upper_bound on timestamps for requested time\n  append history[key][pos−1].value if pos > 0, else append empty string\nreturn get results"
+  ],
+  "median-of-two-sorted-arrays": [
+    "How many values belong in the left half of a merged ordering, and what only needs checking at its boundary?",
+    "Binary search a cut in the shorter array. The matching cut in the other array fixes the left half's size. Both left boundary values must be at most the opposite right boundary.",
+    "leftSize ← floor((m+n+1)/2); search i in [0,m] of shorter A, j ← leftSize−i\nlet missing left/right boundaries be −∞/+∞\nif Aleft > Bright move i left; if Bleft > Aright move i right\notherwise odd length: return max(Aleft,Bleft); even: average that and min(Aright,Bright)"
+  ],
+  "reverse-linked-list": [
+    "Before reversing one next pointer, which reference would you lose unless you saved it?",
+    "Walk with a previous node and a current node. Save the rest of the original chain before pointing the current node backward.",
+    "prev ← null, curr ← head\nwhile curr exists:\n  next ← curr.next; curr.next ← prev\n  prev ← curr; curr ← next\nreturn prev"
+  ],
+  "merge-two-sorted-lists": [
+    "Which two nodes could possibly be the smallest remaining node?",
+    "Keep one pointer at each list head and a tail for the merged list. Splice the smaller head onto the tail, then advance only that list.",
+    "tail ← dummy\nwhile both heads exist:\n  detach smaller head from its list and append it after tail\n  advance tail\ntail.next ← the remaining chain\nreturn dummy.next"
+  ],
+  "linked-list-cycle": [
+    "If two walkers follow nextIndex at different speeds, what eventually happens inside a reachable loop?",
+    "Use headIndex for both starting positions. Advance one walker once and the other twice, checking for −1 before dereferencing. Ignore unreachable rows.",
+    "slow ← fast ← headIndex\nwhile fast ≠ −1 and nextIndex[fast] ≠ −1:\n  slow ← nextIndex[slow]; fast ← nextIndex[nextIndex[fast]]\n  if slow = fast: return true\nreturn false"
+  ],
+  "reorder-list": [
+    "If the second half of the list ran backward, which two chains would you have to interleave?",
+    "Split after the middle, cut the link, and reverse the back half. Weave its nodes into the front half, saving both next pointers before relinking.",
+    "if head or head.next is null: return head\nuse slow/fast pointers to find the last node of the front half\nback ← reverse the detached second half; front ← head\nwhile back exists: save both successors, link front → back → saved front successor, then advance both\nreturn head"
+  ],
+  "remove-nth-node-from-end-of-list": [
+    "Can a fixed gap between two pointers tell you where the deletion belongs when the leading pointer reaches the end?",
+    "Add a dummy before the head. Start both walkers there, then give the lead walker an n-node head start. Stop when it reaches the tail.",
+    "lead ← follow next n times from dummy, trail ← dummy\nwhile lead.next exists: advance lead and trail\ntrail.next ← trail.next.next\nreturn dummy.next"
+  ],
+  "copy-list-with-random-pointer": [
+    "How would you translate a random pointer to a node that you have not copied yet?",
+    "Build an old-ID lookup from the unsorted rows. Follow next from headId to assign all new IDs before translating either pointer.",
+    "byId ← rows keyed by old ID; map[−1] ← −1\nwalk next IDs from headId, recording each old ID in order and mapping it to its position\nfor old in order: append [map[old], value, map[nextId], map[randomId]]"
+  ],
+  "add-two-numbers": [
+    "Since the head holds the units digit, what information must pass from one pair of nodes to the next?",
+    "Walk both lists together, treating a missing digit as zero. Preserve the carry even after both inputs have ended.",
+    "carry ← 0\nwhile either node exists or carry > 0:\n  total ← first digit or 0, plus second digit or 0, plus carry\n  append node(total mod 10); carry ← floor(total/10)\n  advance each existing input\nreturn the first output node"
+  ],
+  "find-the-duplicate-number": [
+    "If each array value points to the next index, can a walk from index 0 ever return to index 0? Where must it go instead?",
+    "The walk enters a cycle. Its entry has incoming edges from the tail and the cycle, so its index is a duplicate. Find it with two different pointer speeds.",
+    "slow ← fast ← 0\nrepeat: slow ← nums[slow]; fast ← nums[nums[fast]] until equal\nslow ← 0\nwhile slow ≠ fast: advance each once through nums\nreturn slow"
+  ],
+  "lru-cache": [
+    "Which operation needs lookup by key, and which needs quick access to the oldest key?",
+    "Map keys to nodes in a doubly linked recency list. Promote on every successful read and write. The opposite end holds the eviction candidate.",
+    "get(k): on miss append −1; on hit move its node to newest and append value\nput(k,v): update or insert its node and move to newest\n  if size exceeds capacity: unlink oldest and remove its key from map\nreturn get results"
+  ],
+  "merge-k-sorted-lists": [
+    "How many candidates do you need to consider for the next output node if each input row is sorted?",
+    "Keep a min-heap with the first unused value of each nonempty row. After removing one value, replenish the heap from that same row.",
+    "push (row[0], rowId, index 0) for each nonempty row\nwhile heap nonempty: pop smallest and append a ListNode with that value\n  if its row has a next position: push the next value and position\nreturn first output node"
+  ],
+  "reverse-nodes-in-k-group": [
+    "How can you tell whether a block has k nodes before changing any links inside it?",
+    "Use a dummy head and inspect the kth successor of the previous block's tail. If it exists, remember the following node and reverse just that complete block.",
+    "before ← dummy\nwhile kth successor of before exists:\n  first ← before.next; last ← kth successor; after ← last.next\n  reverse links from first through last, starting previous at after\n  before.next ← last; before ← first\nreturn dummy.next"
+  ],
+  "valid-brackets": [
+    "If the first two characters are '(' and '[', which bracket must close first?",
+    "Unmatched opening brackets behave like a stack. A closing bracket must pair with the top, and the stack must be empty at the end.",
+    "for ch in text:\n  if opener: push ch\n  otherwise: if stack empty or pop() differs from expected opener, return false\nreturn whether stack is empty"
+  ],
+  "min-stack": [
+    "What extra value could you save at each depth so popping the minimum restores the previous one immediately?",
+    "Store the running minimum alongside every pushed value. Equal minima stay correct when one of them is popped.",
+    "push x: store (x, min(x, previous minimum or x))\npop: discard top pair\ntop/getMin: append the first/second field of top pair\nreturn query results"
+  ],
+  "evaluate-reverse-polish-notation": [
+    "When you read a minus sign, which of the two latest values is the right operand?",
+    "Push numbers onto a stack. Each operator replaces the top two results with one result. Take the right operand off first and truncate division toward zero.",
+    "for token in tokens:\n  if number: push its integer value\n  else: b ← pop(); a ← pop(); push result of a operator b\nreturn pop()"
+  ],
+  "daily-temperatures": [
+    "When today's temperature arrives, which earlier days can you finally give an answer to?",
+    "Store indices of days still waiting for warmer weather on a stack. A warmer day resolves the smaller temperatures at the top.",
+    "answer ← n zeros\nfor i from left to right:\n  while stack nonempty and temp[stack.top] < temp[i]: j ← pop(); answer[j] ← i−j\n  push i\nreturn answer"
+  ],
+  "car-fleet": [
+    "Consider the car closest to the target. Could a car behind it finish earlier without first catching it?",
+    "Sort by decreasing position and compare each car's solo arrival time with the most recent fleet's arrival time. Equality counts as a catch.",
+    "lastTime ← −∞, fleets ← 0\nfor each car from closest to farthest: time ← (target−position)/speed\n  if time > lastTime: increment fleets and set lastTime ← time\nreturn fleets"
+  ],
+  "largest-rectangle-in-histogram": [
+    "What event tells you a bar cannot extend its rectangle any farther to the right?",
+    "Keep increasing heights with the earliest index where each can begin. A shorter bar closes rectangles and inherits their leftmost possible start.",
+    "scan bars plus a final zero; for each (i,height): start ← i\n  while stack top is taller: (start,h) ← pop(); consider area h × (i−start)\n  if no equal height remains on top: push (start,height)\nreturn largest area, initially zero"
+  ],
+  "invert-tree": [
+    "If both child subtrees were already mirrored, what one operation would finish the current node?",
+    "Swap the left and right children at every node. Empty children form the base case.",
+    "mirror(node):\n  if node is null: return null\n  left ← mirror(node.left); right ← mirror(node.right)\n  node.left ← right; node.right ← left; return node"
+  ],
+  "maximum-depth-of-binary-tree": [
+    "If you know the depths of both child subtrees, which one determines the parent's depth?",
+    "Measure depth in nodes. Give an empty subtree depth zero, then add one to the greater child depth.",
+    "depth(null) ← 0\ndepth(node) ← 1 + max(depth(node.left), depth(node.right))\nreturn depth(root)"
+  ],
+  "diameter-of-binary-tree": [
+    "Every path has a highest node. How can the heights of that node's two children give the length of a path through it?",
+    "Return subtree height in nodes from each recursive call. At each node the two child heights add to a path length in edges. Track the greatest sum anywhere.",
+    "height(null) ← 0, best ← 0\nat node: l ← height(left); r ← height(right)\n  best ← max(best, l+r); return 1+max(l,r)\nvisit root and return best"
+  ],
+  "balanced-binary-tree": [
+    "Could one bottom-up traversal check balance and calculate the heights that parents need?",
+    "Return a height for balanced subtrees and a sentinel for an unbalanced subtree. Propagate that sentinel immediately.",
+    "height(null) ← 0\nat node: get left and right results\n  if either failed or abs(left−right) > 1: return failure\n  return 1+max(left,right)\nreturn whether root avoided failure"
+  ],
+  "same-tree": [
+    "Which pairs of missing children count as a match?",
+    "Walk both trees in corresponding positions. Two empty nodes match. A missing counterpart or unequal value makes the pair fail.",
+    "same(a,b):\n  if either null: return whether both null\n  return a.value = b.value AND same(a.left,b.left) AND same(a.right,b.right)"
+  ],
+  "subtree-of-another-tree": [
+    "If a node matches the smaller root's value, what still needs to match beneath it?",
+    "At each candidate root, compare whole subtrees recursively, including null positions. Keep searching both branches of the big tree after a failed candidate.",
+    "contains(node):\n  if null: return false\n  if identical(node, subRoot): return true\n  return contains(node.left) OR contains(node.right)\nidentical compares both shape and value at each pair"
+  ],
+  "lowest-common-ancestor-of-a-binary-search-tree": [
+    "If both keys are less than the current key, in which subtree must their lowest common ancestor lie?",
+    "Move toward the keys while they lie strictly on the same side. The split point, including equality with a key, is the ancestor.",
+    "while current exists:\n  if both keys < current.value: move left\n  else if both keys > current.value: move right\n  else: return current.value"
+  ],
+  "binary-tree-level-order-traversal": [
+    "How can you keep children discovered today from being mixed into the level you're currently reporting?",
+    "Use a queue and take a snapshot of its length at the start of each level. Exactly those nodes belong in the next row.",
+    "enqueue root if present\nwhile queue nonempty:\n  repeat its starting length times: dequeue node, record value, enqueue existing left then right child\n  append the collected row"
+  ],
+  "binary-tree-right-side-view": [
+    "At a given depth, which visit in a left-to-right level traversal is visible from the right?",
+    "Traverse in levels. Visit children left then right and record the final node value at each level.",
+    "enqueue root if present\nwhile queue nonempty:\n  process exactly the current level size, enqueuing left then right children\n  append the last processed value"
+  ],
+  "count-good-nodes-in-binary-tree": [
+    "What one value summarizes every ancestor comparison needed at the next node?",
+    "Carry the largest value seen along the current path. Sibling paths receive their own copy of the updated maximum.",
+    "visit(null, high) ← 0\nvisit(node, high): good ← 1 if node.value ≥ high, else 0\n  next ← max(high,node.value)\n  return good + visit(node.left,next) + visit(node.right,next)\nreturn visit(root,−∞)"
+  ],
+  "validate-binary-search-tree": [
+    "Could a node be smaller than its parent yet still violate a bound imposed by its grandparent?",
+    "Carry a strict lower and upper bound into every recursive call. Taking a left or right branch tightens just one bound.",
+    "valid(null,low,high) ← true\nat node with key x: if x ≤ low or x ≥ high return false\nreturn valid(left,low,x) AND valid(right,x,high)\nstart with unbounded limits"
+  ],
+  "kth-smallest-element-in-a-bst": [
+    "Which traversal visits a BST's values from smallest to largest?",
+    "Simulate inorder traversal with a stack. Each popped node is the next smallest value, so you can stop at the kth pop.",
+    "start at root with empty stack\nwhile current exists or stack nonempty:\n  push nodes while descending left\n  node ← pop(); decrement k; if k = 0 return node.value\n  current ← node.right"
+  ],
+  "construct-binary-tree-from-preorder-and-inorder-traversal": [
+    "Which traversal gives you the root first, and which traversal splits its left and right subtrees?",
+    "Map each value to its inorder index. Consume one preorder value for each root and build the left subtree before the right.",
+    "build(lo,hi) on half-open inorder range:\n  if lo = hi: return null\n  v ← next preorder value; m ← inorder index of v\n  return node(v, build(lo,m), build(m+1,hi))\nreturn build(0,n)"
+  ],
+  "binary-tree-maximum-path-sum": [
+    "A path through a node may use two branches. How many of those branches can continue upward into its parent?",
+    "For the global answer, test the node plus both positive downward gains. Return the node plus only the larger positive gain to its parent. Initialize the best to handle all-negative trees.",
+    "gain(null) ← 0, best ← −∞\nat node: l ← max(0,gain(left)); r ← max(0,gain(right))\n  best ← max(best, node.value+l+r)\n  return node.value+max(l,r)\nvisit root and return best"
+  ],
+  "serialize-and-deserialize-binary-tree": [
+    "What information would distinguish a root with only a left child from a root with only a right child in preorder?",
+    "Use # at every absent child in the preorder wire format. The other format is breadth-first and trims trailing # tokens. Convert each format to or from a tree before switching order.",
+    "serialize: reconstruct tree from level tokens; visit node,left,right, writing # at null; join tokens with commas\ndeserialize: consume next preorder token, returning null for # or a node with two recursive children\n  write breadth-first tokens including nulls, remove trailing # tokens, join with commas\nempty level string ↔ wire '#'"
+  ],
+  "implement-trie-prefix-tree": [
+    "If you insert 'apple', which lookup should succeed for 'app', and which requires an extra marker?",
+    "Store children by next letter and a terminal flag on complete words. Reaching the final node suffices for a prefix query, while a whole-word query also checks its flag.",
+    "insert: follow or create each edge, then mark the final node\nlookup: follow each requested letter; if an edge is missing append false\notherwise append true for startsWith or the terminal flag for search"
+  ],
+  "design-add-and-search-words-data-structure": [
+    "How many edges should the search follow when it reads a dot at a trie node?",
+    "Store added words in a trie with terminal flags. A literal search character follows one child. A dot branches to every child but consumes exactly one character.",
+    "matches(node,i): if i = word length return node.terminal\n  if word[i] is a dot: return whether any child matches at i+1\n  else: follow word[i] if present and test at i+1\nappend matches(root,0) for each search"
+  ],
+  "word-search-ii": [
+    "If a partial board path is not a prefix of any wanted word, what could an extra move accomplish?",
+    "Build a trie for all wanted words. Pass the current trie node down each board search, mark used cells for that path, and record complete words only once.",
+    "for every starting cell: explore(cell, trie root, empty path)\n  stop if cell is used or its letter has no matching child\n  move to trie child; record its stored word if present\n  mark cell, explore adjacent cells, then unmark\nreturn distinct recorded words"
+  ],
+  "subsets": [
+    "For each distinct element, how many choices decide whether it appears in a subset?",
+    "Build one path of chosen values. At each index recurse once without the value and once with it. Snapshot the path at the end.",
+    "choose(i):\n  if i = n: save a copy of path and return\n  choose(i+1)\n  append nums[i]; choose(i+1); remove last\nstart at choose(0)"
+  ],
+  "combination-sum": [
+    "How can you allow another copy of the same value without also producing the same combination in different orders?",
+    "Track the first candidate index you may use next. Stay at the same index after selecting a value so it can repeat, and never move back to earlier indices.",
+    "search(start,remaining):\n  if remaining = 0: save path and return\n  for j from start to end with value ≤ remaining:\n    append value; search(j, remaining−value); remove last"
+  ],
+  "combination-sum-ii": [
+    "With two equal input values, when do they represent interchangeable first choices, and when might you need both?",
+    "Sort first. Skip equal candidates only when they compete at the same recursion depth. After choosing a position, recurse from the next position.",
+    "search(start,remaining): if zero save path and return\n  for j from start upward:\n    skip j when j > start and nums[j] = nums[j−1]\n    stop when nums[j] > remaining\n    append nums[j]; search(j+1,remaining−nums[j]); remove last"
+  ],
+  "permutations": [
+    "After fixing the first few positions, which values may legally occupy the next one?",
+    "Choose each still-unused value in turn. Mark it used while exploring that branch, then undo the mark so sibling branches can use it.",
+    "build(): if path length = n: save a copy and return\n  for each unused index i:\n    mark i; append nums[i]; build(); remove last; unmark i"
+  ],
+  "subsets-ii": [
+    "After sorting [1,2,2], how many times should you start a branch by adding the first 2 to [1]?",
+    "Visit values in sorted order. Record every path and skip equal alternatives at the same depth. Choosing another equal value deeper down stays legal.",
+    "sort nums\nvisit(start): save a copy of path\n  for j from start onward:\n    if j > start and nums[j] = nums[j−1]: skip\n    append nums[j]; visit(j+1); remove last"
+  ],
+  "generate-parentheses": [
+    "In a partially built string, when would adding another closing parenthesis make completion impossible?",
+    "Count opens and closes. Append an opener while you still have fewer than n. Append a closer only when it has an unmatched opener.",
+    "build(prefix,opens,closes):\n  if closes = n: save prefix and return\n  if opens < n: build(prefix+'(',opens+1,closes)\n  if closes < opens: build(prefix+')',opens,closes+1)"
+  ],
+  "word-search": [
+    "When one attempted path fails, should its cells still be considered used by a different path?",
+    "Start a depth-first search at each candidate cell. Mark a matched cell just for the current path, then restore it when the recursive search returns.",
+    "search(r,c,i): reject out-of-bounds, used, or mismatched cells\n  if i is the final character: return true\n  mark (r,c); check the four neighbors at i+1; unmark before returning the result\nreturn whether any starting cell succeeds"
+  ],
+  "palindrome-partitioning": [
+    "If the first piece is fixed and palindromic, what remains of the original problem?",
+    "Try every prefix of the remaining suffix that reads the same both ways. Append the chosen piece, recurse just after it, and undo the append.",
+    "split(start): if start = length: save path and return\n  for end from start through final index:\n    if s[start..end] is a palindrome:\n      append that piece; split(end+1); remove last"
+  ],
+  "letter-combinations-of-a-phone-number": [
+    "After choosing one letter for the first digit, what determines the choices at the next position?",
+    "Each digit contributes exactly one letter from its keypad group. Extend every partial string with every letter for the next digit.",
+    "if digits empty: return []\nresults ← ['']\nfor digit in digits: results ← [prefix+letter for each prefix in results and letter in keypad[digit]]\nreturn results"
+  ],
+  "n-queens": [
+    "For a queen at (row,column), which two expressions stay constant along its diagonals?",
+    "Place one queen per row. Track occupied columns, row−column diagonals, and row+column diagonals. Reset all three when backtracking.",
+    "place(row): if row = n: emit board from the chosen columns and return\n  for column with column, row−column, row+column all free:\n    mark the three keys, record column; place(row+1)\n    undo marks and remove column"
+  ],
+  "kth-largest-element-in-a-stream": [
+    "If you kept only the largest k values so far, which of those values would answer the next query?",
+    "Maintain a min-heap of at most k values. The root is the smallest retained value and therefore the kth largest once k values exist.",
+    "insert(x): push x; if size > k: pop minimum\ninsert every initial value\nfor x in additions: insert(x) and append heap minimum"
+  ],
+  "last-stone-weight": [
+    "Which two remaining values must you retrieve repeatedly, even after adding a new stone?",
+    "Use a max-heap. Remove the largest two stones in order, then insert the positive difference if they were unequal.",
+    "heapify all weights as a max-heap\nwhile at least two remain: a ← pop max; b ← pop max\n  if a > b: push a−b\nreturn remaining maximum or 0"
+  ],
+  "k-closest-points-to-origin": [
+    "Do you need to take square roots to decide which of two distances is smaller?",
+    "Compare squared distances. Keep a max-heap of the k nearest points so its farthest member can be evicted after each insertion.",
+    "for point (x,y): push (x²+y²,point) in max-heap\n  if size > k: remove farthest\nreturn the coordinates of each remaining point"
+  ],
+  "kth-largest-element-in-an-array": [
+    "After processing a prefix, which k values would be worth carrying into the next iteration?",
+    "Keep a min-heap capped at size k. It holds the k largest values encountered, including repeated occurrences. Its root is the current cutoff.",
+    "for x in nums: push x into min-heap\n  if size > k: pop the minimum\nreturn heap minimum"
+  ],
+  "task-scheduler": [
+    "If one task appears f times, how many gaps between its occurrences must be filled? What if several tasks tie for most frequent?",
+    "Arrange the most frequent labels into rounds. The first f−1 rounds require at least cooldown+1 slots each, and the final group needs one slot per tied label. All tasks also need one slot each.",
+    "if tasks empty: return 0\nf ← highest frequency, tied ← number of labels with frequency f\nreturn max(number of tasks, (f−1) × (cooldown+1) + tied)"
+  ],
+  "design-twitter": [
+    "For a reader following three authors, which single tweet from each timeline could be the newest unseen tweet?",
+    "Keep append-only timelines with a shared increasing timestamp. For a feed, merge the reader's own timeline and those of the currently followed authors from newest to oldest.",
+    "post: append (next timestamp,tweet) to author's timeline; maintain follow sets on follow/unfollow\nfeed: seed a max-heap with the newest tweet from each distinct eligible author\n  pop newest, emit tweet, push its author's previous tweet if present\n  stop after 10 tweets or an empty heap; save this feed"
+  ],
+  "find-median-from-data-stream": [
+    "Which two boundary values determine the median when half the numbers are stored on each side?",
+    "Keep a max-heap for the lower half and a min-heap for the upper half. All lower values must be at most all upper values. Keep lower the same size or one larger.",
+    "insert x into lower, then move lower's maximum to upper\nif upper is larger, move its minimum back to lower\nquery: equal sizes → average the two roots; otherwise return lower's root"
+  ],
+  "number-of-islands": [
+    "If you start on one land cell, which other land cells belong to that same island?",
+    "Scan the grid. Each unvisited land cell starts one island. Flood-fill its four connected directions so none of its cells start another island.",
+    "count = 0\nfor each cell containing '1' that is unseen:\n    count += 1\n    flood-fill unseen '1' neighbors up, down, left, right\nreturn count"
+  ],
+  "max-area-of-island": [
+    "What could you count during a traversal of one island that a simple island count would miss?",
+    "Start a flood fill at each unseen 1. Count cells as you visit them, marking each once, and keep the largest count.",
+    "best = 0\nfor each unseen land cell:\n    area = number of land cells reached by a four-direction flood fill\n    best = max(best, area)\nreturn best"
+  ],
+  "clone-graph": [
+    "If you edit one neighbor list in the copy, what should happen to the corresponding list in the original?",
+    "In this exercise each node is a row and its neighbors are numeric IDs. Keep every ID in order and allocate a fresh list for every row. An outer-list copy alone shares the inner lists.",
+    "copy = empty list\nfor each neighbor row in the original:\n    append a new list containing that row's IDs, in order, to copy\nreturn copy"
+  ],
+  "walls-and-gates": [
+    "If every gate starts spreading a distance at the same instant, which one reaches a room first?",
+    "Start one breadth-first search with all gates in the queue. Only enter rooms still holding the empty-room sentinel. The first distance assigned is the shortest.",
+    "queue = all gates\nwhile queue has cells:\n    take the front cell\n    for each adjacent empty room: assign cell.distance + 1 and enqueue it\nreturn rooms"
+  ],
+  "rotting-oranges": [
+    "Why would processing one newly rotten orange immediately as a new minute give the wrong time?",
+    "Put all initially rotten oranges in one queue. Each breadth-first layer represents one minute. Track the remaining fresh count to detect unreachable oranges.",
+    "queue = all rotten cells; fresh = count of fresh cells; minutes = 0\nwhile queue is nonempty and fresh > 0:\n    process the current layer only; mark and enqueue each fresh neighbor once, decreasing fresh\n    minutes += 1\nreturn minutes if fresh == 0, otherwise -1"
+  ],
+  "pacific-atlantic-water-flow": [
+    "If you trace a water path backward from a coastline, which neighboring elevations can you enter?",
+    "Search inland separately from the two sets of ocean borders. In reverse, water can reach an equal or higher cell. Keep the coordinates visited by both searches.",
+    "P = flood from top and left borders using next.height >= current.height\nA = flood from bottom and right borders using the same rule\nreturn coordinates in both P and A"
+  ],
+  "surrounded-regions": [
+    "Which O cells can you prove safe before considering any surrounded region?",
+    "Mark every O reachable from an edge O using four-direction moves. Each remaining unmarked O is trapped.",
+    "mark safe by flood-filling from every boundary O\nfor each O in the board:\n    if it is not marked safe: replace it with X\nreturn board"
+  ],
+  "course-schedule": [
+    "Which courses could you take today, and what changes for their dependents once you finish them?",
+    "Turn [a,b] into an edge from b to a. Queue every course with zero unmet prerequisites. A cycle leaves some courses permanently blocked.",
+    "build dependents and indegrees for all course IDs\nqueue = every course with indegree 0\nrepeatedly pop one, count it, and decrement its dependents; enqueue those reaching zero\nreturn count == numCourses"
+  ],
+  "course-schedule-ii": [
+    "How could the sequence in which you clear prerequisites become the answer itself?",
+    "Use a topological ordering. Keep an output list as you remove courses with zero incoming edges. Include isolated course IDs when initializing the queue.",
+    "for each [a,b]: add edge b -> a and increment indegree[a]\nstart a queue with all zero-indegree courses\npop each course into order; decrement each dependent and enqueue when it reaches zero\nreturn order if it has every course, otherwise []"
+  ],
+  "graph-valid-tree": [
+    "With n vertices, how many edges would a connected graph have if it contained no cycles?",
+    "Reject the wrong edge count first. Among undirected graphs on n vertices with n−1 edges, connectivity is enough to establish the tree property.",
+    "if edge count differs from n - 1: return false\nbuild adjacency in both directions\nvisit from vertex 0\nreturn visited count == n"
+  ],
+  "number-of-connected-components-in-an-undirected-graph": [
+    "What does one traversal from a vertex visit, and what happens when a vertex has no edges?",
+    "Scan all vertex IDs, including isolated ones. Each new traversal covers exactly one component.",
+    "build undirected adjacency\ncount = 0\nfor v from 0 through n - 1:\n    if unseen: increment count and mark everything reachable from v\nreturn count"
+  ],
+  "redundant-connection": [
+    "Before adding an edge, how could you tell whether its endpoints already have a path between them?",
+    "Maintain disjoint sets while reading edges in input order. In a tree with one extra edge, the edge whose endpoints are already joined is the last edge of the unique cycle.",
+    "make one set per vertex\nfor each edge [u,v] in input order:\n    if find(u) == find(v): return [u,v]\n    union(u,v)"
+  ],
+  "word-ladder": [
+    "If a word is reachable by several transformations, how could you discover its shortest route first?",
+    "Use breadth-first search over words. Generate neighbors by changing one position to a different letter, keeping only unseen dictionary words. Count the starting word as one.",
+    "if endWord is absent: return 0\nenqueue (beginWord, 1) and mark it seen\npop (word, length); if word == endWord: return length\nenqueue each unseen valid one-letter neighbor at length + 1; repeat until empty\nreturn 0"
+  ],
+  "network-delay-time": [
+    "If signals can take different times per edge, which pending arrival is safe to finalize first?",
+    "Use Dijkstra's algorithm on directed edges. Once shortest arrival times are known, the last node to receive the signal determines the answer.",
+    "dist[start] = 0; other distances = infinity; push (0,start) into a min-heap\npop the smallest time; skip stale entries\nrelax each outgoing edge and push any improved arrival; repeat until empty\nreturn -1 if a distance is infinite, otherwise the maximum distance"
+  ],
+  "reconstruct-itinerary": [
+    "What happens if your smallest next airport has no outgoing ticket but several tickets still remain elsewhere?",
+    "Consume tickets in lexical destination order and record airports only after exhausting their outgoing tickets. Reversing that finishing order joins any detours into the itinerary.",
+    "store each origin's destinations in reverse lexical order, including duplicates\nstack = [JFK]; route = []\nwhile stack is nonempty:\n    if top has an unused ticket: pop its smallest destination onto stack\n    else: append the airport popped from stack to route\nreturn reverse(route)"
+  ],
+  "min-cost-to-connect-all-points": [
+    "Given a connected group of points, what is the cheapest way to attach one point outside it?",
+    "Use Prim's algorithm. For each point outside the group, track its cheapest known Manhattan distance to any point inside. Updating one array avoids storing all pairwise edges.",
+    "initialize best distances to infinity except best[0] = 0; total = 0\nrepeat for each point:\n    choose unused p with smallest best[p]; mark p and add best[p] to total\n    update each unused q with min(best[q], Manhattan(p,q))\nreturn total"
+  ],
+  "swim-in-rising-water": [
+    "Does a route's required time depend on its length, the sum of its elevations, or its highest cell?",
+    "Minimize the maximum elevation on the path. A priority queue expands whichever pending path has the lowest required water level.",
+    "push (start elevation, start); store it as the start's best level\npop the smallest non-stale (level, cell); if cell is the goal: return level\nfor each neighbor: next = max(level, neighbor elevation)\nif next improves its best level: save and push; repeat"
+  ],
+  "alien-dictionary": [
+    "For two neighboring words in sorted order, which pair of characters first reveals an alphabet rule?",
+    "Record every letter, including isolated ones. The first mismatch between neighboring words gives one directed edge. A longer word before its own prefix is invalid. Topologically sort the letters.",
+    "for adjacent words: find first differing characters u,v; add edge u -> v once\nif no difference and the first word is longer: return empty string\nrepeatedly output a zero-indegree letter and remove its outgoing edges\nreturn the output if every letter appears, otherwise empty string"
+  ],
+  "cheapest-flights-within-k-stops": [
+    "How many flight legs can a route with k intermediate stops use?",
+    "Use at most k+1 rounds of edge relaxations. Read prices from the previous round, so a cheap route discovered now cannot buy a second leg in the same round.",
+    "dist[src] = 0; other distances = infinity\nrepeat k + 1 times:\n    next = copy(dist)\n    for each flight u -> v priced p: next[v] = min(next[v], dist[u] + p)\n    dist = next\nreturn dist[dst] if finite, otherwise -1"
+  ],
+  "climbing-stairs": [
+    "From which two positions could your final move have reached step n?",
+    "Count sequences to each step by adding the counts for its two predecessors. There is one way to stay at step zero and one way to reach step one.",
+    "ways[0] = ways[1] = 1\nfor i from 2 through n: ways[i] = ways[i-1] + ways[i-2]\nreturn ways[n]"
+  ],
+  "min-cost-climbing-stairs": [
+    "When you land on a step, which earlier step did you just pay to leave?",
+    "Use the minimum cost of arriving at each index, with indices 0 and 1 free. Compute through index len(cost), the position beyond the staircase.",
+    "dp[0] = dp[1] = 0\nfor i from 2 through len(cost):\n    dp[i] = min(dp[i-1] + cost[i-1], dp[i-2] + cost[i-2])\nreturn dp[len(cost)]"
+  ],
+  "house-robber": [
+    "If you choose the current house, which earlier choices can still count toward your total?",
+    "At each house compare skipping it with taking it plus the best total from two houses back. Only the previous two totals matter.",
+    "twoBack = oneBack = 0\nfor amount in houses:\n    next = max(oneBack, twoBack + amount)\n    twoBack, oneBack = oneBack, next\nreturn oneBack"
+  ],
+  "house-robber-ii": [
+    "Can a valid choice include both endpoints of the street? Which two linear cases cover all possibilities?",
+    "Run the linear robber recurrence twice. Exclude the last house on one run and the first on the other. Handle a single house separately.",
+    "if length == 1: return houses[0]\nlinear(values): start a,b at zero; for each v replace (a,b) by (b,max(b,a+v)); return b\nreturn max(linear(all except last), linear(all except first))"
+  ],
+  "longest-palindromic-substring": [
+    "Where is the center of an even-length palindrome such as abba?",
+    "Expand outward from each character and each gap. Track the endpoints of the longest span whose mirrored characters match.",
+    "for each i, try centers (i,i) and (i,i+1):\n    while both ends are in bounds and match:\n        record this span if longer, then move both ends outward\nreturn the recorded slice"
+  ],
+  "palindromic-substrings": [
+    "As you expand around one center, how many different palindromes does a successful sequence of matches represent?",
+    "Each matching pair of endpoints gives one distinct substring position. Count every successful expansion around all odd and even centers.",
+    "count = 0\nfor each i, expand from (i,i) and (i,i+1):\n    while endpoints match and are in bounds: increment count and expand\nreturn count"
+  ],
+  "decode-ways": [
+    "In 101, which choices include the zero legally?",
+    "Count ways to decode each prefix. Extend a previous prefix by one nonzero digit, or by a two-digit number between 10 and 26. These choices have different starting positions.",
+    "ways[0] = 1; initialize remaining counts to zero\nfor prefix length i from 1 through n:\n    if last digit is not '0': add ways[i-1]\n    if i >= 2 and last two digits are in 10..26: add ways[i-2]\nreturn ways[n]"
+  ],
+  "coin-change": [
+    "If you know the last coin in a solution, what smaller amount must the other coins make?",
+    "Compute the minimum coins for every amount up to the target. Use infinity for unreachable amounts, keeping the value for total zero at zero.",
+    "best[0] = 0; all other entries = infinity\nfor t from 1 through amount:\n    for each coin c <= t: best[t] = min(best[t], 1 + best[t-c])\nreturn best[amount] if finite, otherwise -1"
+  ],
+  "maximum-product-subarray": [
+    "What happens to the smallest negative product ending at the previous index when you multiply by a negative number?",
+    "Track both the largest and smallest products ending exactly at the last position. At each step the segment may also restart at the current number.",
+    "low = high = best = first number\nfor each remaining x:\n    candidates = [x, x*low, x*high] using the old values\n    low = min(candidates); high = max(candidates); best = max(best, high)\nreturn best"
+  ],
+  "word-break": [
+    "If the last word ends here, what needs to be true of the prefix before it?",
+    "Mark prefix lengths reachable by complete dictionary words. From each reachable position, extend by any word that matches there.",
+    "reachable[0] = true\nfor each reachable start, in increasing order:\n    for each dictionary word that matches at start: mark start + word length reachable\nreturn reachable[length of s]"
+  ],
+  "longest-increasing-subsequence": [
+    "For two increasing subsequences of the same length, which final value leaves more room for future numbers?",
+    "Keep the smallest known tail for each subsequence length. Replace the first tail at least as large as the new number. Equal numbers must not increase the length.",
+    "tails = []\nfor x in input order:\n    i = first index with tails[i] >= x, using binary search\n    if none: append x; otherwise replace tails[i] with x\nreturn length of tails"
+  ],
+  "partition-equal-subset-sum": [
+    "If you could choose a subset totaling exactly half the sum, what would be left for the second group?",
+    "Reject an odd total. For an even total, track which sums are achievable with the numbers processed so far. Work downward to use each item once.",
+    "if sum is odd: return false\ntarget = sum / 2; reachable[0] = true\nfor x in nums:\n    for t from target down to x: reachable[t] |= reachable[t-x]\nreturn reachable[target]"
+  ],
+  "unique-paths": [
+    "Which cells could supply the final move into an interior cell?",
+    "Only the cells above and to the left contribute. There is one way to reach any cell in the top row or leftmost column.",
+    "row = n entries initialized to 1\nfor each row after the first:\n    for c from 1 through n-1: row[c] += row[c-1]\nreturn row[n-1]"
+  ],
+  "longest-common-subsequence": [
+    "If the last characters of two prefixes differ, which shorter prefix pairs could still contain their best common subsequence?",
+    "Build a table of best lengths for prefix pairs. Matching characters can extend the diagonal result by one. On a mismatch, drop one character from either prefix.",
+    "initialize row 0 and column 0 to zero\nfor i = 1..len(a), j = 1..len(b):\n    if a[i-1] == b[j-1]: dp[i,j] = dp[i-1,j-1] + 1\n    else: dp[i,j] = max(dp[i-1,j], dp[i,j-1])\nreturn dp[len(a),len(b)]"
+  ],
+  "best-time-to-buy-and-sell-stock-with-cooldown": [
+    "After a sale today, how does tomorrow differ from a day on which you were already free to buy?",
+    "Track three end-of-day states: holding a share, sold today, and resting without a share. Buy only from yesterday's resting state. Read all three old values before updating.",
+    "hold = sold = negative infinity; rest = 0\nfor price in prices, update simultaneously:\n    hold = max(oldHold, oldRest - price)\n    sold = oldHold + price; rest = max(oldRest, oldSold)\nreturn max(rest, sold)"
+  ],
+  "coin-change-ii": [
+    "If 1+2 and 2+1 are the same combination, how can loop order avoid counting both?",
+    "Process one coin denomination at a time. Scan totals upward so the current denomination can be used repeatedly, with each combination counted in one denomination order.",
+    "ways[0] = 1; other counts = 0\nfor each denomination c:\n    for t from c through amount: ways[t] += ways[t-c]\nreturn ways[amount]"
+  ],
+  "target-sum": [
+    "From a partial sum s, how many choices lead onward when the next number is zero?",
+    "Keep a map from running sums to their counts. Each number sends every existing count to two destinations. Add both contributions even when they coincide.",
+    "counts = {0: 1}\nfor x in nums:\n    next = empty count map\n    for (sum, n) in counts: add n to next[sum+x] and to next[sum-x]\n    counts = next\nreturn counts.get(target, 0)"
+  ],
+  "interleaving-string": [
+    "After consuming i characters from a and j from b, which index of the output must come next?",
+    "Reject mismatched total lengths. A prefix state (i,j) is reachable if the next output character could have come from either matching source prefix.",
+    "if len(a)+len(b) != len(s): return false\nreachable[0,0] = true\nfrom each reachable (i,j), in increasing prefix order:\n    if a[i] exists and equals s[i+j]: mark (i+1,j)\n    if b[j] exists and equals s[i+j]: mark (i,j+1)\nreturn reachable[len(a),len(b)]"
+  ],
+  "longest-increasing-path-in-a-matrix": [
+    "Could a strictly increasing path ever revisit a cell?",
+    "From any cell, the best remaining length depends only on its higher neighbors. Cache that length so paths sharing a suffix compute it once.",
+    "length(cell):\n    if cached: return its cached length\n    best = 1\n    for each strictly higher four-neighbor n: best = max(best, 1 + length(n))\n    cache and return best\nreturn max(length(cell) for all cells)"
+  ],
+  "distinct-subsequences": [
+    "When a source character matches a target character, what are the two ways it can affect the count?",
+    "Count ways to build each target prefix. A source character may be skipped or used at its matching position. Update target lengths backward to avoid using one source position twice.",
+    "ways[0] = 1; other counts = 0\nfor ch in s:\n    for j from len(t) down to 1:\n        if ch == t[j-1]: ways[j] += ways[j-1]\nreturn ways[len(t)]"
+  ],
+  "edit-distance": [
+    "If the first characters disagree, which suffix or prefix pair remains after one insertion, deletion, or replacement?",
+    "Use prefix lengths as a pair of indices. Equal trailing characters cost nothing. A mismatch costs one plus the best result after dropping a character from one prefix or both.",
+    "dp[i,0] = i; dp[0,j] = j\nfor positive i,j in increasing order:\n    if a[i-1] == b[j-1]: use dp[i-1,j-1]\n    else: use 1 + min(dp[i-1,j], dp[i,j-1], dp[i-1,j-1])\nreturn dp[len(a),len(b)]"
+  ],
+  "burst-balloons": [
+    "If you choose the last balloon inside a fixed interval, which two neighbors are guaranteed to still be there?",
+    "Pad both ends with 1. For an open interval, choose the last balloon burst there. Its two sides then contribute independent optimal scores.",
+    "a = [1] + values + [1]; empty intervals score 0\nfor intervals (l,r) in order of increasing width:\n    best[l,r] = max over l<k<r of best[l,k] + a[l]*a[k]*a[r] + best[k,r]\nreturn best[0,len(a)-1]"
+  ],
+  "regular-expression-matching": [
+    "For the piece a*, what are your choices before you know how many a characters it consumes?",
+    "Cache matches for suffixes (i,j). A starred atom can be skipped along with its star or consume one matching character and stay on the same atom. The whole string must match.",
+    "match(i,j): if j == pattern length: return i == string length\n    fits = i < string length AND (pattern[j] == '.' OR pattern[j] == string[i])\n    if pattern[j+1] exists and is '*': return match(i,j+2) or (fits and match(i+1,j))\n    return fits and match(i+1,j+1)\nmemoize states and start at (0,0)"
+  ],
+  "maximum-subarray": [
+    "If the segment ending yesterday had a negative sum, would including it improve a segment ending today?",
+    "Track the best sum ending at the current element. Compare starting a segment here with extending the previous one. Initialize from the first element to handle all-negative input.",
+    "ending = best = nums[0]\nfor x in the remaining elements:\n    ending = max(x, ending + x); best = max(best, ending)\nreturn best"
+  ],
+  "jump-game": [
+    "Once you know the farthest reachable index, what does it tell you about every smaller index?",
+    "Because shorter jumps are allowed, reachable indices form a prefix. Scan it and extend its endpoint whenever the current position allows a longer jump.",
+    "far = 0\nfor each index i:\n    if i > far: return false\n    far = max(far, i + nums[i])\nreturn true"
+  ],
+  "jump-game-ii": [
+    "Which positions can you reach in the current number of jumps, and when are you forced to spend another jump?",
+    "Treat the indices reachable with each jump count as a layer. Scan the current layer while tracking the farthest reach of the next. Stop scanning before the last index.",
+    "end = far = jumps = 0\nfor i from 0 through length-2:\n    far = max(far, i + nums[i])\n    if i == end: jumps += 1; end = far\nreturn jumps"
+  ],
+  "gas-station": [
+    "If a candidate start first runs out at station i, could starting later in that same segment have given you more fuel?",
+    "Track the surplus since your candidate start. A negative surplus rules out the whole segment and makes the next station the new candidate. A separate total determines feasibility.",
+    "start = tank = total = 0\nfor each station i:\n    gain = gas[i] - cost[i]; add gain to tank and total\n    if tank < 0: start = i+1; tank = 0\nreturn start if total >= 0, otherwise -1"
+  ],
+  "hand-of-straights": [
+    "In the remaining cards, where must a group containing the smallest rank begin?",
+    "Count ranks and process them from smallest to largest. If c copies of the smallest remaining rank exist, you need c copies of each of the next groupSize−1 ranks.",
+    "if card count is not divisible by groupSize: return false\nfor start in sorted distinct ranks:\n    c = remaining[start]; skip if zero\n    for each rank in [start, start+groupSize): require at least c copies and remove c\nreturn true if every group succeeded"
+  ],
+  "merge-triplets-to-form-target-triplet": [
+    "Can a triple with a coordinate above the target ever be repaired by a later merge?",
+    "Discard triples that exceed any target coordinate. Among the remaining triples, each target coordinate must be attained by at least one triple. Those witnesses can be merged.",
+    "hit = three false flags\nfor each triple with all coordinates <= their targets:\n    for each coordinate i: set hit[i] if triple[i] == target[i]\nreturn all(hit)"
+  ],
+  "partition-labels": [
+    "Once a letter appears in a piece, how far must that piece extend before you may cut?",
+    "Precompute every character's last position. While scanning, extend the current piece to cover the last occurrence of every letter it has picked up.",
+    "start = end = 0; sizes = []\nfor index i, letter ch:\n    end = max(end, lastIndex[ch])\n    if i == end: append i-start+1; start = i+1\nreturn sizes"
+  ],
+  "valid-parenthesis-string": [
+    "After a prefix with several stars, could you describe the possible numbers of open parentheses with just two bounds?",
+    "Track the minimum and maximum feasible number of unmatched opens. A star can decrease, preserve, or increase the count. The maximum going negative makes the prefix impossible.",
+    "low = high = 0\nfor each character:\n    '(': add 1 to both; ')': subtract 1 from both; '*': decrease low and increase high\n    if high < 0: return false\n    low = max(0, low)\nreturn low == 0"
+  ],
+  "insert-interval": [
+    "Which existing intervals are entirely before the new one, which touch it, and which are already after it?",
+    "Exploit the sorted, disjoint input. Copy the prefix, grow the new interval through its overlaps, then copy the suffix. A shared endpoint counts as overlap.",
+    "append old intervals while old.end < new.start\nwhile an interval remains with old.start <= new.end:\n    expand new to cover both intervals and advance\nappend new and all remaining intervals; return the list"
+  ],
+  "merge-intervals": [
+    "After sorting by start, which previously merged interval could still overlap the next interval?",
+    "Compare only with the most recent output interval. Touching endpoints merge in this exercise. Empty input naturally produces an empty list.",
+    "out = []\nfor (start,end) sorted by start:\n    if out is empty or start > out.last.end: append [start,end]\n    else: out.last.end = max(out.last.end, end)\nreturn out"
+  ],
+  "non-overlapping-intervals": [
+    "Of two overlapping intervals you could keep, which leaves more time for everything that follows?",
+    "Maximize how many intervals remain by choosing the earliest finishing compatible interval. Two intervals may touch at an endpoint.",
+    "sort by end; lastEnd = negative infinity; kept = 0\nfor [start,end]:\n    if start >= lastEnd: kept += 1; lastEnd = end\nreturn total count - kept"
+  ],
+  "meeting-rooms": [
+    "Once meetings are in start-time order, how far back must you look to discover a conflict?",
+    "Sort by start and compare consecutive meetings. A start equal to the previous end is compatible here.",
+    "sort meetings by start\nfor each adjacent pair (a,b):\n    if b.start < a.end: return false\nreturn true"
+  ],
+  "meeting-rooms-ii": [
+    "At exactly 10:00, can a meeting use a room vacated by another meeting ending at 10:00?",
+    "Track how many meetings are active over time. Process ends before starts at equal times so that a room can be reused. The peak active count is the required capacity.",
+    "create (start,+1) and (end,-1) events\nsort by time, with -1 first for ties\nactive = best = 0; for each event: add its change to active and update best\nreturn best"
+  ],
+  "minimum-interval-to-include-each-query": [
+    "If queries are processed in increasing order, when does an interval first become a candidate and when does it expire?",
+    "Sort intervals by start and process queries by value. Push intervals that have started into a min-heap ordered by inclusive length. Remove expired intervals from the top before answering.",
+    "for (q,originalIndex) in sorted queries:\n    push all newly eligible intervals with start <= q as (end-start+1,end)\n    pop while the shortest candidate ends before q\n    answer[originalIndex] = top length if present, else -1\nreturn answer"
+  ],
+  "single-number": [
+    "Which bit operation cancels two equal values even when the pair is far apart?",
+    "XOR is associative, x XOR x is zero, and x XOR zero is x. Accumulate one value as you scan.",
+    "result = 0\nfor x in nums: result = result XOR x\nreturn result"
+  ],
+  "number-of-1-bits": [
+    "Compare the binary forms of n and n−1. What happens to the lowest set bit when you AND them?",
+    "The expression n AND (n−1) clears exactly one set bit for positive n. Count how many such steps reach zero.",
+    "count = 0\nwhile n != 0:\n    n = n AND (n-1); count += 1\nreturn count"
+  ],
+  "counting-bits": [
+    "How are the bits of i related to those of the integer obtained by shifting i right once?",
+    "The smaller number i >> 1 has already been processed. Add the low bit of i to its count.",
+    "bits[0] = 0\nfor i from 1 through n: bits[i] = bits[i >> 1] + (i AND 1)\nreturn bits"
+  ],
+  "reverse-bits": [
+    "If you read the least significant bit first, which end of the 32-bit result should it ultimately occupy?",
+    "Build the result one bit at a time. Always do 32 steps so leading zero bits in the input become trailing zero bits in the result.",
+    "out = 0\nrepeat exactly 32 times:\n    out = (out << 1) OR (n AND 1); shift n right by one unsigned bit\nreturn out as an unsigned 32-bit value"
+  ],
+  "missing-number": [
+    "What cancels if you XOR every expected value and every actual value together?",
+    "Use the array indices for 0 through n−1 and seed the accumulator with n. Every present value then appears exactly twice.",
+    "answer = length(nums)\nfor each index i and value x: answer = answer XOR i XOR x\nreturn answer"
+  ],
+  "sum-of-two-integers": [
+    "Which bit positions generate a carry, and which bit operation gives the sum before carries are applied?",
+    "XOR gives the sum without carries. AND finds the carries; shift them left. Use 32-bit words so negative inputs terminate even in languages with unbounded integers.",
+    "mask = 0xffffffff; a = a AND mask; b = b AND mask\nwhile b != 0:\n    carry = ((a AND b) << 1) AND mask\n    a = a XOR b; b = carry\nreturn a interpreted as signed two's complement"
+  ],
+  "reverse-integer": [
+    "Before appending a digit, can you tell whether multiplying the running result by ten would cross a signed 32-bit limit?",
+    "Take signed decimal remainders with division truncated toward zero. Compare the current result and next digit against the 32-bit bounds before appending. This also handles the minimum integer without taking its absolute value.",
+    "result = 0\nwhile x != 0:\n    extract signed last digit d and truncate x / 10 toward zero\n    if result > 214748364 or (equal and d > 7): return 0\n    if result < -214748364 or (equal and d < -8): return 0\n    result = 10 * result + d\nreturn result"
+  ],
+  "rotate-image": [
+    "Where does cell (row,column) move in a clockwise rotation of a square with side n?",
+    "Split the index change into a transpose across the main diagonal followed by reversing every row. Both operations work in place.",
+    "for each r and each c > r: swap matrix[r,c] with matrix[c,r]\nreverse each row in place\nreturn matrix"
+  ],
+  "spiral-matrix": [
+    "After you walk the top edge, which boundary must move before you walk the right edge?",
+    "Track top, bottom, left, and right. Consume one edge at a time. Check that a row or column remains before walking the bottom or left edge.",
+    "while top <= bottom and left <= right:\n    visit top row rightward and increment top; visit right edge downward and decrement right\n    if top <= bottom: visit bottom row leftward and decrement bottom\n    if left <= right: visit left edge upward and increment left\nreturn visited values"
+  ],
+  "set-matrix-zeroes": [
+    "If you zero a row as soon as you find a zero, how will you distinguish the original zeros from the new ones later?",
+    "Record whether the first row and column initially contain zeros. Use their remaining cells to mark which other rows and columns need zeroing before applying the changes.",
+    "save flags for the first row and first column\nscan interior zeros; mark their first-column and first-row cells zero\nzero each interior cell whose row or column was marked\napply the saved flags to the first row and column; return matrix"
+  ],
+  "happy-number": [
+    "If the same intermediate number appears a second time, what can you conclude about all future steps?",
+    "The next number is determined entirely by the current one. Track previously seen values and stop at 1 or at the first repeated value.",
+    "seen = empty set\nwhile n != 1 and n is unseen:\n    add n to seen; replace n with the sum of its squared decimal digits\nreturn n == 1"
+  ],
+  "plus-one": [
+    "Which digits must change if the number ends in a run of nines?",
+    "Work from right to left. A 9 becomes 0 and carries one place. Any smaller digit absorbs the carry and ends the process.",
+    "for i from the final index down to 0:\n    if digits[i] < 9: increment it and return digits\n    digits[i] = 0\nreturn [1] followed by digits"
+  ],
+  "powx-n": [
+    "How can knowing the power for half the exponent save multiplications? What changes for an odd exponent?",
+    "Square the base for each exponent bit. Multiply the accumulator only for set bits. For negative n, use the reciprocal base and handle the exponent magnitude in a type that represents it.",
+    "magnitude = abs(n) in a wide enough type\nif n < 0: x = 1/x\nresult = 1\nwhile magnitude > 0:\n    if magnitude is odd: result *= x\n    square x; halve magnitude with integer division\nreturn result"
+  ],
+  "multiply-strings": [
+    "With both numbers written left to right, which output columns receive the product of digits at indices i and j?",
+    "Use m+n digit slots. Accumulate each digit product at i+j+1, then sweep right to left to carry every ten into the previous slot. Individual digits can be converted to numbers.",
+    "out = m+n zeros\nfor each pair of digit indices i,j: out[i+j+1] += digit(a[i]) * digit(b[j])\nfrom the last slot down through slot 1: carry tens left and keep the remainder\nskip leading zeros and join digits; return '0' if none remain"
+  ],
+  "detect-squares": [
+    "If you choose a stored point on the same horizontal line as the query, where could the other two corners be?",
+    "Count copies of each point. For each distinct horizontal partner, its distance sets a positive side length. Check both vertical directions and multiply the three stored corner counts.",
+    "add(x,y): increment count[x,y]\nquery(x,y): for each stored (u,y) with u != x:\n    side = abs(u-x)\n    for v in [y-side,y+side]: add count[u,y] * count[x,v] * count[u,v] to total\nreturn the query total starting from zero"
+  ]
+}

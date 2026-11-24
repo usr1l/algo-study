@@ -1,0 +1,38 @@
+{
+  "walkthrough": {
+    "video": "https://www.youtube.com/watch?v=wiGpQwVHdE0",
+    "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/python/0003-longest-substring-without-repeating-characters.py",
+    "note": "",
+    "python": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        charSet = set()\n        l = 0\n        res = 0\n\n        for r in range(len(s)):\n            while s[r] in charSet:\n                charSet.remove(s[l])\n                l += 1\n            charSet.add(s[r])\n            res = max(res, r - l + 1)\n        return res"
+  },
+  "methods": [
+    {
+      "name": "Sliding Window (Optimal)",
+      "idea": "Instead of removing characters one by one when we see a repeat, we can **jump the `left` pointer** directly to the correct position.\nWe keep a map that stores the last index where each character appeared.\nWhen a character repeats, the earliest valid starting point moves to **one position after** its previous occurrence.\nThis lets us adjust the window in one step and always keep it valid, making the approach fast and clean.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(m)\n\n> Where n is the length of the string and m is the total number of unique characters in the string.",
+      "walkthrough": false,
+      "adaptation": "",
+      "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/longest-substring-without-duplicates.md#3-sliding-window-optimal",
+      "code": {
+        "python": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        mp = {}\n        l = 0\n        res = 0\n\n        for r in range(len(s)):\n            if s[r] in mp:\n                l = max(mp[s[r]] + 1, l)\n            mp[s[r]] = r\n            res = max(res, r - l + 1)\n        return res",
+        "java": "public class Solution {\n    public int lengthOfLongestSubstring(String s) {\n        HashMap<Character, Integer> mp = new HashMap<>();\n        int l = 0, res = 0;\n\n        for (int r = 0; r < s.length(); r++) {\n            if (mp.containsKey(s.charAt(r))) {\n                l = Math.max(mp.get(s.charAt(r)) + 1, l);\n            }\n            mp.put(s.charAt(r), r);\n            res = Math.max(res, r - l + 1);\n        }\n        return res;\n    }\n}",
+        "javascript": "class Solution {\n    /**\n     * @param {string} s\n     * @return {number}\n     */\n    lengthOfLongestSubstring(s) {\n        let mp = new Map();\n        let l = 0,\n            res = 0;\n\n        for (let r = 0; r < s.length; r++) {\n            if (mp.has(s[r])) {\n                l = Math.max(mp.get(s[r]) + 1, l);\n            }\n            mp.set(s[r], r);\n            res = Math.max(res, r - l + 1);\n        }\n        return res;\n    }\n}",
+        "typescript": "class Solution {\n    /**\n     * @param {string} s\n     * @return {number}\n     */\n    lengthOfLongestSubstring(s: string): number {\n        let mp = new Map<string, number>();\n        let l = 0,\n            res = 0;\n\n        for (let r = 0; r < s.length; r++) {\n            if (mp.has(s[r])) {\n                l = Math.max(mp.get(s[r])! + 1, l);\n            }\n            mp.set(s[r], r);\n            res = Math.max(res, r - l + 1);\n        }\n        return res;\n    }\n}"
+      }
+    },
+    {
+      "name": "Sliding Window",
+      "idea": "Instead of restarting at every index like brute force, we can keep one **window** that always has _unique_ characters.\nWe expand the window by moving the `right` pointer.\nIf we ever see a repeated character, we shrink the window from the `left` until the duplicate is removed.\nThis way, the window always represents a valid substring, and we track its maximum size.\nIt's efficient because each character is added and removed at most once.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(m)\n\n> Where n is the length of the string and m is the total number of unique characters in the string.",
+      "walkthrough": false,
+      "adaptation": "",
+      "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/longest-substring-without-duplicates.md#2-sliding-window",
+      "code": {
+        "python": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        charSet = set()\n        l = 0\n        res = 0\n\n        for r in range(len(s)):\n            while s[r] in charSet:\n                charSet.remove(s[l])\n                l += 1\n            charSet.add(s[r])\n            res = max(res, r - l + 1)\n        return res",
+        "java": "public class Solution {\n    public int lengthOfLongestSubstring(String s) {\n        HashSet<Character> charSet = new HashSet<>();\n        int l = 0;\n        int res = 0;\n\n        for (int r = 0; r < s.length(); r++) {\n            while (charSet.contains(s.charAt(r))) {\n                charSet.remove(s.charAt(l));\n                l++;\n            }\n            charSet.add(s.charAt(r));\n            res = Math.max(res, r - l + 1);\n        }\n        return res;\n    }\n}",
+        "javascript": "class Solution {\n    /**\n     * @param {string} s\n     * @return {number}\n     */\n    lengthOfLongestSubstring(s) {\n        const charSet = new Set();\n        let l = 0;\n        let res = 0;\n\n        for (let r = 0; r < s.length; r++) {\n            while (charSet.has(s[r])) {\n                charSet.delete(s[l]);\n                l++;\n            }\n            charSet.add(s[r]);\n            res = Math.max(res, r - l + 1);\n        }\n        return res;\n    }\n}",
+        "typescript": "class Solution {\n    /**\n     * @param {string} s\n     * @return {number}\n     */\n    lengthOfLongestSubstring(s: string): number {\n        const charSet = new Set<string>();\n        let l = 0;\n        let res = 0;\n\n        for (let r = 0; r < s.length; r++) {\n            while (charSet.has(s[r])) {\n                charSet.delete(s[l]);\n                l++;\n            }\n            charSet.add(s[r]);\n            res = Math.max(res, r - l + 1);\n        }\n        return res;\n    }\n}"
+      }
+    }
+  ]
+}

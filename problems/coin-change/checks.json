@@ -1,0 +1,49 @@
+[
+  {
+    "args": [
+      [
+        4,
+        7
+      ],
+      9
+    ],
+    "expected": -1,
+    "name": "Edge case: Amount is unreachable",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        2,
+        5,
+        9
+      ],
+      11
+    ],
+    "expected": 2,
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      [
+        8
+      ],
+      24
+    ],
+    "expected": 3,
+    "name": "Edge case: Single denomination",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        1,
+        7,
+        10
+      ],
+      14
+    ],
+    "expected": 2,
+    "name": "Internal check 4"
+  }
+]

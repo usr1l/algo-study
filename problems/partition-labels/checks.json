@@ -1,0 +1,45 @@
+[
+  {
+    "args": [
+      "abcadefegde"
+    ],
+    "expected": [
+      4,
+      7
+    ],
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      "zzzyx"
+    ],
+    "expected": [
+      3,
+      1,
+      1
+    ],
+    "name": "Edge case: Repeated prefix with unique suffix",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "abcabc"
+    ],
+    "expected": [
+      6
+    ],
+    "name": "Edge case: Only one partition",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "abacbcde"
+    ],
+    "expected": [
+      6,
+      1,
+      1
+    ],
+    "name": "Internal check 4"
+  }
+]

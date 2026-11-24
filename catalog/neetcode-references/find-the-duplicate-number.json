@@ -1,0 +1,37 @@
+{
+  "slug": "find-the-duplicate-number",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/find-duplicate-integer.md",
+  "video": "https://www.youtube.com/watch?v=wjYnzkAhcNk",
+  "methods": [
+    {
+      "name": "Sorting",
+      "origin": "NeetCode",
+      "idea": "If we sort the array, any duplicate numbers will appear **next to each other**.  \nSo after sorting, we just scan once and check if any two consecutive elements are equal.  \nThe first equal pair we find is the duplicate.",
+      "complexity": "- Time complexity: O(n \\log n)\n- Space complexity: O(1) or O(n) depending on the sorting algorithm.",
+      "python": "class Solution:\n    def findDuplicate(self, nums: List[int]) -> int:\n        nums.sort()\n        for i in range(len(nums) - 1):\n            if nums[i] == nums[i + 1]:\n                return nums[i]\n        return -1\n"
+    },
+    {
+      "name": "Hash Set",
+      "origin": "NeetCode",
+      "idea": "We can detect duplicates by remembering which numbers we have already seen.  \nAs we scan the array, each new number is checked:\n\n- If it's **not in the set**, we add it.\n- If it **is already in the set**, that number must be the duplicate.\n\nA set gives constant-time lookup, so this approach is simple and efficient.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def findDuplicate(self, nums: List[int]) -> int:\n        seen = set()\n        for num in nums:\n            if num in seen:\n                return num\n            seen.add(num)\n        return -1\n"
+    },
+    {
+      "name": "Binary Search",
+      "origin": "NeetCode",
+      "idea": "This method uses **binary search on the value range**, not on the array itself.\n\nIf all numbers from `1` to `mid` appeared **at most once**, then the count of numbers `<= mid` should be **<= mid**.\nBut if the count is **greater than `mid`**, it means the duplicate must be in the range `[1, mid]`, because too many numbers fall into that range.\n\nSo we repeatedly:\n- Count how many values are `<= mid`.\n- Shrink the search space based on whether this count is \"too large.\"\n\nEventually, `low == high`, and that value is the duplicate.",
+      "complexity": "- Time complexity: O(n \\log n)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def findDuplicate(self, nums: List[int]) -> int:\n        n = len(nums)\n        low, high = 1, n - 1\n        while low < high:\n            mid = low + (high - low) // 2\n            lessOrEqual = sum(1 for num in nums if num <= mid)\n\n            if lessOrEqual <= mid:\n                low = mid + 1\n            else:\n                high = mid\n\n        return low\n"
+    },
+    {
+      "name": "Fast And Slow Pointers",
+      "origin": "NeetCode",
+      "idea": "Treat the array like a **linked list**, where each index points to the next index given by its value.  \nBecause one number is duplicated, two indices will point into the **same chain**, creating a **cycle** — exactly like a linked list with a loop.\n\nUsing Floyd’s **Fast & Slow Pointer** technique:\n\n1. The **slow** pointer moves one step at a time.\n2. The **fast** pointer moves two steps at a time.\n3. If there’s a cycle, they will eventually meet.\n\nOnce they meet, we start a new pointer from the beginning:\n- Move both pointers one step at a time.\n- The point where they meet again is the **duplicate number** (the entry point of the cycle).",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def findDuplicate(self, nums: List[int]) -> int:\n        slow, fast = 0, 0\n        while True:\n            slow = nums[slow]\n            fast = nums[nums[fast]]\n            if slow == fast:\n                break\n\n        slow2 = 0\n        while True:\n            slow = nums[slow]\n            slow2 = nums[slow2]\n            if slow == slow2:\n                return slow\n"
+    }
+  ],
+  "suggested_method": 4,
+  "local_note": "The local contract requires constant auxiliary space and preserves the input array."
+}

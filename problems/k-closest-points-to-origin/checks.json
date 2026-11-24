@@ -1,0 +1,120 @@
+[
+  {
+    "args": [
+      [
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          -2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      2
+    ],
+    "expected": [
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        -2
+      ]
+    ],
+    "name": "Edge case: Equal distances within the selection",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      1
+    ],
+    "expected": [
+      [
+        0,
+        0
+      ]
+    ],
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      [
+        [
+          -5,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      2
+    ],
+    "expected": [
+      [
+        2,
+        1
+      ],
+      [
+        -5,
+        0
+      ]
+    ],
+    "name": "Edge case: Select all points",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      2
+    ],
+    "expected": [
+      [
+        -1,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "name": "Internal check 4"
+  }
+]

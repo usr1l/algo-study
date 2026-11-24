@@ -1,0 +1,29 @@
+{
+  "slug": "reverse-linked-list",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/reverse-a-linked-list.md",
+  "video": "https://www.youtube.com/watch?v=G0_I-ZF0S38",
+  "methods": [
+    {
+      "name": "Recursion",
+      "origin": "NeetCode",
+      "idea": "Reversing a linked list using recursion works by thinking in terms of **\"reverse the rest, then fix the pointer for the current node.\"**\nWhen we recursively go to the end of the list, that last node becomes the new head.\nWhile the recursion unwinds, each node points **backward** to the one that called it.\nFinally, we set the original head's `next` to `null` to finish the reversal.\n\nThis approach uses the call stack to naturally reverse the direction of the pointers.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        if not head:\n            return None\n\n        newHead = head\n        if head.next:\n            newHead = self.reverseList(head.next)\n            head.next.next = head\n        head.next = None\n\n        return newHead\n"
+    },
+    {
+      "name": "Iteration",
+      "origin": "NeetCode",
+      "idea": "Reversing a linked list iteratively is all about **flipping pointers one step at a time**.\nWe walk through the list from left to right, and for each node, we redirect its `next` pointer to point to the node behind it.\n\nTo avoid losing track of the rest of the list, we keep three pointers:\n\n- `curr` → the current node we are processing\n- `prev` → the node that should come after `curr` once reversed\n- `temp` → the original next node (so we don't break the chain)\n\nBy moving these pointers forward in each step, we gradually reverse the entire list.\nWhen `curr` becomes `null`, the list is fully reversed, and `prev` points to the new head.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(1)",
+      "python": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def reverseList(self, head: ListNode) -> ListNode:\n        prev, curr = None, head\n\n        while curr:\n            temp = curr.next\n            curr.next = prev\n            prev = curr\n            curr = temp\n        return prev\n"
+    },
+    {
+      "name": "Stack of node references",
+      "origin": "LeetCode Practice",
+      "idea": "Push the original nodes, then relink them in pop order. Explicit storage makes the reversal order easy to inspect.",
+      "complexity": "O(n) time and O(n) extra space.",
+      "python": "def reverseList(head):\n    stack = []\n    while head:\n        stack.append(head)\n        head = head.next\n    dummy = tail = ListNode()\n    while stack:\n        tail.next = stack.pop()\n        tail = tail.next\n    tail.next = None\n    return dummy.next\n"
+    }
+  ],
+  "suggested_method": 2
+}

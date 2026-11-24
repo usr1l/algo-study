@@ -45,6 +45,56 @@ class JudgeTests(unittest.TestCase):
         self.problem = judge.get_problem(ROOT, "two-sum")
         judge.create_problem(self.root, self.problem)
 
+    def test_leetcode_preloads_in_real_solutions(self):
+        sources = {
+            "python": """from sortedcontainers import SortedDict
+def twoSum(nums: List[int], target: int) -> List[int]:
+    assert Counter(nums) == collections.Counter(nums)
+    assert deque(nums)[0] == SortedList(nums)[0]
+    assert SortedDict({nums[0]: 1}).peekitem()[0] == nums[0]
+    return [bisect_left(sorted(nums), nums[0]), len(SortedSet(nums)) - 1]
+""",
+            "javascript": """export function twoSum(nums) {
+    const { Graph } = require('@datastructures-js/graph');
+    const heap = new MinPriorityQueue();
+    nums.forEach(n => heap.enqueue(n));
+    const q = new Queue();
+    q.enqueue(_.min(nums));
+    if (heap.dequeue() !== q.dequeue() || !new Graph()) throw Error('preload');
+    return [0, 1];
+}""",
+            "typescript": """import { Graph } from '@datastructures-js/graph';
+export function twoSum(nums: number[], target: number): number[] {
+    const heap: MinPriorityQueue<number> = new MinPriorityQueue<number>();
+    nums.forEach(n => heap.enqueue(n));
+    const q: Queue<number> = new Queue<number>();
+    q.enqueue(_.min(nums)!);
+    if (heap.dequeue() !== q.dequeue() || !new Graph()) throw Error('preload');
+    return [0, 1];
+}""",
+            "java": """class Solution {
+    public int[] twoSum(int[] nums, int target) {
+        TreeMap<Integer, Integer> sorted = new TreeMap<>();
+        sorted.put(nums[0], 0);
+        Pair<Integer, Integer> result = new Pair<>(sorted.firstEntry().getValue(), 1);
+        if (IntStream.of(nums).sum() != target) throw new AssertionError();
+        return new int[]{result.getKey(), result.getValue()};
+    }
+}""",
+        }
+        for language, code in sources.items():
+            with self.subTest(language=language):
+                if language == "java":
+                    try:
+                        judge._jdk("javac")
+                    except RuntimeError:
+                        continue
+                path = judge.solution_path(self.root, "two-sum", language)
+                path.write_text(code)
+                result = judge.run_probe(self.root, "two-sum", language, [[2, 7], 9])
+                self.assertEqual(result.get("actual"), [0, 1], result.get("error"))
+                self.assertEqual(path.read_text(), code)
+
     def test_catalog_and_missing_starter(self):
         self.assertEqual(judge.list_problems(self.root)[0]["title"], "Two Sum")
         path = judge.solution_path(self.root, "two-sum", "js")

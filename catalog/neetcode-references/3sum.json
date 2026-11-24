@@ -1,0 +1,29 @@
+{
+  "slug": "3sum",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/three-integer-sum.md",
+  "video": "https://www.youtube.com/watch?v=jzZsG8n2R9A",
+  "methods": [
+    {
+      "name": "Brute Force",
+      "origin": "NeetCode",
+      "idea": "The brute-force approach simply tries every possible triplet.\nSince we check all combinations `(i, j, k)` with `i < j < k`, we are guaranteed to find all sets of three numbers that sum to zero.\nSorting helps keep the triplets in order and makes it easier to avoid duplicates by storing them in a set.",
+      "complexity": "- Time complexity: O(n ^ 3)\n- Space complexity: O(m), plus the space used by the sorting algorithm.\n    - This excludes the space used for the output list.\n    - O(m) is used for storing unique triplets in a set.\n    - In the worst case, m is O(n ^ 2).\n    - If the output list is included, the space is still O(m), plus sorting space.\n\n> Where m is the number of unique triplets and n is the length of the given array.",
+      "python": "class Solution:\n    def threeSum(self, nums: List[int]) -> List[List[int]]:\n        res = set()\n        nums.sort()\n        for i in range(len(nums)):\n            for j in range(i + 1, len(nums)):\n                for k in range(j + 1, len(nums)):\n                    if nums[i] + nums[j] + nums[k] == 0:\n                        tmp = [nums[i], nums[j], nums[k]]\n                        res.add(tuple(tmp))\n        return [list(i) for i in res]\n"
+    },
+    {
+      "name": "Hash Map",
+      "origin": "NeetCode",
+      "idea": "After sorting the array, we can fix two numbers and look for the third number that completes the triplet.\nTo do this efficiently, we use a hash map that stores how many times each number appears.\nAs we pick the first and second numbers, we temporarily reduce their counts in the map so we don't reuse them.\nThen we check whether the needed third value still exists in the map.\nSorting also helps us skip duplicates easily so we only add unique triplets.",
+      "complexity": "- Time complexity: O(n ^ 2)\n- Space complexity: O(n)\n    - This excludes the space used for the output list.\n    - O(n) is used for the frequency map.\n    - If the output list is included, the space is O(n + m), which is O(n^2) in the worst case.\n\n> Where m is the number of unique triplets and n is the length of the given array.",
+      "python": "class Solution:\n    def threeSum(self, nums: List[int]) -> List[List[int]]:\n        nums.sort()\n        count = defaultdict(int)\n        for num in nums:\n            count[num] += 1\n\n        res = []\n        for i in range(len(nums)):\n            count[nums[i]] -= 1\n            if i and nums[i] == nums[i - 1]:\n                continue\n\n            for j in range(i + 1, len(nums)):\n                count[nums[j]] -= 1\n                if j - 1 > i and nums[j] == nums[j - 1]:\n                    continue\n                target = -(nums[i] + nums[j])\n                if count[target] > 0:\n                    res.append([nums[i], nums[j], target])\n\n            for j in range(i + 1, len(nums)):\n                count[nums[j]] += 1\n        return res\n"
+    },
+    {
+      "name": "Two Pointers",
+      "origin": "NeetCode",
+      "idea": "After sorting the array, we can fix one number and then search for the other two using the two-pointer technique.\nSorting helps in two ways:\n\n1. It lets us skip duplicates easily.\n2. It ensures that moving the left or right pointer will increase or decrease the sum in a predictable way.\n\nFor each fixed number `a`, we place two pointers:\n\n- `l` starts just after `i`,\n- `r` starts at the end.\n\nIf the current sum is too large, we move `r` left to reduce it.\nIf the sum is too small, we move `l` right to increase it.\nWhen the sum is exactly zero, we record the triplet and skip duplicates.",
+      "complexity": "- Time complexity: O(n^2)\n- Space complexity: O(1), plus the space used by the sorting algorithm.\n    - This excludes the space used for the output list.\n    - In Python (CPython), `nums.sort()` modifies the list in place but uses O(n) auxiliary space in the worst case, so the Python solution uses O(n) auxiliary space.\n    - If the output list is included, the space is O(m) plus sorting space (O(n + m) in Python), which is O(n^2) in the worst case.\n\n> Where m is the number of unique triplets and n is the length of the given array.",
+      "python": "class Solution:\n    def threeSum(self, nums: List[int]) -> List[List[int]]:\n        res = []\n        nums.sort()\n\n        for i, a in enumerate(nums):\n            if a > 0:\n                break\n\n            if i > 0 and a == nums[i - 1]:\n                continue\n\n            l, r = i + 1, len(nums) - 1\n            while l < r:\n                threeSum = a + nums[l] + nums[r]\n                if threeSum > 0:\n                    r -= 1\n                elif threeSum < 0:\n                    l += 1\n                else:\n                    res.append([a, nums[l], nums[r]])\n                    l += 1\n                    r -= 1\n                    while nums[l] == nums[l - 1] and l < r:\n                        l += 1\n\n        return res\n"
+    }
+  ],
+  "suggested_method": 3
+}

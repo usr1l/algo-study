@@ -1,0 +1,85 @@
+[
+  {
+    "args": [
+      [
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "1"
+        ]
+      ]
+    ],
+    "expected": 5,
+    "name": "Edge case: Diagonal land stays separate",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        [
+          "1",
+          "1",
+          "1",
+          "0",
+          "1"
+        ]
+      ]
+    ],
+    "expected": 2,
+    "name": "Edge case: Single row",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        [
+          "0"
+        ],
+        [
+          "1"
+        ],
+        [
+          "0"
+        ],
+        [
+          "1"
+        ]
+      ]
+    ],
+    "expected": 2,
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      [
+        [
+          "1",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "1"
+        ]
+      ]
+    ],
+    "expected": 1,
+    "name": "Internal check 4"
+  }
+]

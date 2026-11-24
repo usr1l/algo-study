@@ -1,0 +1,32 @@
+[
+  {
+    "args": [
+      "9, 0; 9"
+    ],
+    "expected": true,
+    "name": "Edge case: Punctuation between digits",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "Never odd or even"
+    ],
+    "expected": true,
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      "ab@cb"
+    ],
+    "expected": false,
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      "7a"
+    ],
+    "expected": false,
+    "name": "Edge case: Digit and letter differ",
+    "kind": "edge"
+  }
+]

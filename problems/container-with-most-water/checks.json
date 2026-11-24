@@ -1,0 +1,53 @@
+[
+  {
+    "args": [
+      [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    ],
+    "expected": 4,
+    "name": "Edge case: All heights equal",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        6,
+        2,
+        6,
+        9
+      ]
+    ],
+    "expected": 18,
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      [
+        0,
+        7,
+        0,
+        0,
+        7,
+        0
+      ]
+    ],
+    "expected": 21,
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      [
+        4,
+        3
+      ]
+    ],
+    "expected": 3,
+    "name": "Edge case: Only two walls",
+    "kind": "edge"
+  }
+]

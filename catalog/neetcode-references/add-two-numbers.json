@@ -1,0 +1,29 @@
+{
+  "slug": "add-two-numbers",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/add-two-numbers.md",
+  "video": "https://www.youtube.com/watch?v=wgFPrzTjm7s",
+  "methods": [
+    {
+      "name": "Recursion",
+      "origin": "NeetCode",
+      "idea": "We add the two linked lists exactly like adding two numbers on paper.\n\nEach node contains one digit, and since the lists are stored in **reverse order**, the head contains the ones place — making addition easy.  \nAt every step:\n\n1. Take a digit from `l1` (or `0` if it's finished)\n2. Take a digit from `l2` (or `0` if it's finished)\n3. Add them with the incoming `carry`\n4. Create a new node for the current digit (`sum % 10`)\n5. Pass the new `carry` (`sum // 10`) forward using **recursion**\n\nThe recursion naturally processes digits from left to right and stops only when:\n- both lists are fully processed **and**\n- no carry remains.",
+      "complexity": "- Time complexity: O(max(m, n))\n    - This is asymptotically equivalent to O(m + n).\n- Space complexity: O(max(m, n))\n    - O(max(m, n)) for the recursion call stack.\n    - O(max(m, n)) for the output list.\n\n> Where m is the length of l1 and n is the length of l2.",
+      "python": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def add(self, l1: Optional[ListNode], l2: Optional[ListNode], carry: int) -> Optional[ListNode]:\n        if not l1 and not l2 and carry == 0:\n            return None\n\n        v1 = l1.val if l1 else 0\n        v2 = l2.val if l2 else 0\n\n        carry, val = divmod(v1 + v2 + carry, 10)\n\n        next_node = self.add(\n            l1.next if l1 else None,\n            l2.next if l2 else None,\n            carry\n        )\n        return ListNode(val, next_node)\n\n    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:\n        return self.add(l1, l2, 0)\n"
+    },
+    {
+      "name": "Iteration",
+      "origin": "NeetCode",
+      "idea": "We simulate normal addition the same way we do on paper — digit by digit.\n\nThe linked lists store numbers in **reverse order**, so the first nodes represent the 1’s place.  \nThis makes addition straightforward:\n\n- Add the two digits.\n- Add the `carry` from the previous step.\n- Save the resulting digit (`sum % 10`) into a new node.\n- Update the `carry` (`sum // 10`).\n- Move both pointers forward.\n\nWe continue until **both lists are finished AND no carry remains**.  \nA dummy node helps us easily build and return the final linked list.",
+      "complexity": "- Time complexity: O(max(m, n))\n    - This is asymptotically equivalent to O(m + n).\n- Space complexity:\n    - O(1) extra space.\n    - O(max(m, n)) for the output list.\n\n> Where m is the length of l1 and n is the length of l2.",
+      "python": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:\n        dummy = ListNode()\n        cur = dummy\n\n        carry = 0\n        while l1 or l2 or carry:\n            v1 = l1.val if l1 else 0\n            v2 = l2.val if l2 else 0\n\n            # new digit\n            val = v1 + v2 + carry\n            carry = val // 10\n            val = val % 10\n            cur.next = ListNode(val)\n\n            # update ptrs\n            cur = cur.next\n            l1 = l1.next if l1 else None\n            l2 = l2.next if l2 else None\n\n        return dummy.next\n"
+    },
+    {
+      "name": "Sum columns before carrying",
+      "origin": "LeetCode Practice",
+      "idea": "Accumulate each list into an array of unnormalized digit totals. Normalize from low to high in a separate pass, then build the result chain.",
+      "complexity": "O(m + n) time and O(max(m,n)) extra space.",
+      "python": "def addTwoNumbers(l1, l2):\n    columns = []\n    for node in (l1, l2):\n        i = 0\n        while node:\n            if i == len(columns):\n                columns.append(0)\n            columns[i] += node.val\n            node = node.next\n            i += 1\n    carry = 0\n    for i, value in enumerate(columns):\n        carry, columns[i] = divmod(value + carry, 10)\n    if carry:\n        columns.append(carry)\n    head = None\n    for digit in reversed(columns):\n        head = ListNode(digit, head)\n    return head\n"
+    }
+  ],
+  "suggested_method": 2
+}

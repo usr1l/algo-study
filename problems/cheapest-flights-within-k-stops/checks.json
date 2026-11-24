@@ -1,0 +1,112 @@
+[
+  {
+    "args": [
+      4,
+      [
+        [
+          0,
+          1,
+          5
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          0,
+          3,
+          11
+        ]
+      ],
+      0,
+      3,
+      1
+    ],
+    "expected": 11,
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      3,
+      [
+        [
+          0,
+          1,
+          3
+        ]
+      ],
+      0,
+      2,
+      1
+    ],
+    "expected": -1,
+    "name": "Edge case: Destination is unreachable",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      3,
+      [
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          0,
+          2,
+          9
+        ]
+      ],
+      0,
+      2,
+      0
+    ],
+    "expected": 9,
+    "name": "Edge case: No connecting stops allowed",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      4,
+      [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          0,
+          2,
+          8
+        ],
+        [
+          2,
+          3,
+          1
+        ]
+      ],
+      0,
+      3,
+      1
+    ],
+    "expected": 9,
+    "name": "Internal check 4"
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "slug": "swim-in-rising-water",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/swim-in-rising-water.md",
+  "video": "https://www.youtube.com/watch?v=amvrKlMLuGY",
+  "methods": [
+    {
+      "name": "Brute Force",
+      "origin": "NeetCode",
+      "idea": "This brute force tries **every possible path** from the top-left to the bottom-right.\n\nWhile walking, your “time” is not the number of steps — it’s the **maximum height value you have stepped on so far**, because you must wait until water rises to at least that height to pass those cells.\n\nSo for each path:\n- The cost of the path = **max cell value on that path**\n- We want the path with the **minimum** such cost (minimize the worst height you had to cross).\n\nThe DFS explores all routes, keeps a `visited` grid to avoid looping, and returns the best (minimum) possible maximum-height value among all paths.",
+      "complexity": "- Time complexity: O(4 ^ {n ^ 2})\n- Space complexity: O(n ^ 2)",
+      "python": "class Solution:\n    def swimInWater(self, grid: List[List[int]]) -> int:\n        n = len(grid)\n        visit = [[False] * n for _ in range(n)]\n\n        def dfs(node, t):\n            r, c = node\n            if min(r, c) < 0 or max(r, c) >= n or visit[r][c]:\n                return 1000000\n            if r == (n - 1) and c == (n - 1):\n                return max(t, grid[r][c])\n            visit[r][c] = True\n            t = max(t, grid[r][c])\n            res = min(dfs((r + 1, c), t),\n                       dfs((r - 1, c), t),\n                       dfs((r, c + 1), t),\n                       dfs((r, c - 1), t))\n            visit[r][c] = False\n            return res\n\n        return dfs((0, 0), 0)\n"
+    },
+    {
+      "name": "Binary Search + DFS",
+      "origin": "NeetCode",
+      "idea": "Instead of trying every water level `t` one by one, we **binary search the answer**.\n\nKey idea:\n- If you **can** reach the bottom-right at water level `t`, then you can also reach it at any **higher** level (`t+1, t+2, ...`).  \n- If you **cannot** reach at `t`, you also cannot reach at any **lower** level.\n\nSo the condition “reachable at `t`” is **monotonic** → perfect for binary search.\n\nTo test a fixed `t`, run a **DFS** from `(0,0)` and only move through cells with `height <= t`.",
+      "complexity": "- Time complexity: O(n ^ 2 \\log n)\n    - The binary search runs for O(\\log(n ^ 2)) iterations because the height range contains at most n ^ 2 values. Since \\log(n ^ 2) = 2\\log n, this simplifies to O(\\log n) iterations, with each DFS taking O(n ^ 2) time.\n- Space complexity: O(n ^ 2)",
+      "python": "class Solution:\n    def swimInWater(self, grid: List[List[int]]) -> int:\n        n = len(grid)\n        visit = [[False] * n for _ in range(n)]\n        minH = maxH = grid[0][0]\n        for row in range(n):\n            maxH = max(maxH, max(grid[row]))\n            minH = min(minH, min(grid[row]))\n\n        def dfs(node, t):\n            r, c = node\n            if (min(r, c) < 0 or max(r, c) >= n or\n                visit[r][c] or grid[r][c] > t):\n                return False\n            if r == (n - 1) and c == (n - 1):\n                return True\n            visit[r][c] = True\n            return (dfs((r + 1, c), t) or\n                    dfs((r - 1, c), t) or\n                    dfs((r, c + 1), t) or\n                    dfs((r, c - 1), t))\n\n        l, r = minH, maxH\n        while l < r:\n            m = (l + r) >> 1\n            if dfs((0, 0), m):\n                r = m\n            else:\n                l = m + 1\n            for row in range(n):\n                for col in range(n):\n                    visit[row][col] = False\n\n        return r\n"
+    },
+    {
+      "name": "Dijkstra's Algorithm",
+      "origin": "NeetCode",
+      "idea": "Think of each cell’s height as the **earliest time** you’re allowed to stand on it (water must be at least that high).  \nWhile moving from start to end, the **total time of a path** is not the sum — it’s the **maximum height** you ever step on (because water must rise to that max).\n\nSo the problem becomes:\n> Find a path from (0,0) to (n-1,n-1) that **minimizes the maximum cell height** along the path.\n\nThat is exactly what Dijkstra can solve if we define:\n- **cost to reach a cell** = smallest possible “maximum height so far”.",
+      "complexity": "- Time complexity: O(n ^ 2 \\log n)\n- Space complexity: O(n ^ 2)",
+      "python": "class Solution:\n    def swimInWater(self, grid: List[List[int]]) -> int:\n        N = len(grid)\n        visit = set()\n        minH = [[grid[0][0], 0, 0]]  # (time/max-height, r, c)\n        directions = [[0, 1], [0, -1], [1, 0], [-1, 0]]\n\n        visit.add((0, 0))\n        while minH:\n            t, r, c = heapq.heappop(minH)\n            if r == N - 1 and c == N - 1:\n                return t\n            for dr, dc in directions:\n                neiR, neiC = r + dr, c + dc\n                if (neiR < 0 or neiC < 0 or\n                    neiR == N or neiC == N or\n                    (neiR, neiC) in visit\n                ):\n                    continue\n                visit.add((neiR, neiC))\n                heapq.heappush(minH, [max(t, grid[neiR][neiC]), neiR, neiC])\n"
+    },
+    {
+      "name": "Kruskal's Algorithm",
+      "origin": "NeetCode",
+      "idea": "Water level `t` rises over time. At time `t`, you’re allowed to step only on cells with height `<= t`.  \nSo as `t` increases, **more cells become “open”** and neighboring open cells form bigger connected regions.\n\nWe want the **earliest time `t`** when the start cell `(0,0)` and end cell `(N-1,N-1)` become part of the **same connected component**.\n\nDSU (Union-Find) is perfect for this: it quickly merges neighboring open cells and checks if start and end are connected.",
+      "complexity": "- Time complexity: O(n ^ 2 \\log n)\n- Space complexity: O(n ^ 2)",
+      "python": "class DSU:\n    def __init__(self, n):\n        self.Parent = list(range(n + 1))\n        self.Size = [1] * (n + 1)\n\n    def find(self, node):\n        if self.Parent[node] != node:\n            self.Parent[node] = self.find(self.Parent[node])\n        return self.Parent[node]\n\n    def union(self, u, v):\n        pu = self.find(u)\n        pv = self.find(v)\n        if pu == pv:\n            return False\n        if self.Size[pu] < self.Size[pv]:\n            pu, pv = pv, pu\n        self.Size[pu] += self.Size[pv]\n        self.Parent[pv] = pu\n        return True\n\n    def connected(self, u, v):\n        return self.find(u) == self.find(v)\n\nclass Solution:\n    def swimInWater(self, grid: List[List[int]]) -> int:\n        N = len(grid)\n        dsu = DSU(N * N)\n        positions = sorted((grid[r][c], r, c) for r in range(N) for c in range(N))\n        directions = [(0, 1), (1, 0), (0, -1), (-1, 0)]\n\n        for t, r, c in positions:\n            for dr, dc in directions:\n                nr, nc = r + dr, c + dc\n                if 0 <= nr < N and 0 <= nc < N and grid[nr][nc] <= t:\n                    dsu.union(r * N + c, nr * N + nc)\n            if dsu.connected(0, N * N - 1):\n                return t\n"
+    }
+  ],
+  "suggested_method": 3
+}

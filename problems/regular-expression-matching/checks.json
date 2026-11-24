@@ -1,0 +1,36 @@
+[
+  {
+    "args": [
+      "aab",
+      "c*a*b"
+    ],
+    "expected": true,
+    "name": "Edge case: Repetition may match zero characters",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "ab",
+      ".*c"
+    ],
+    "expected": false,
+    "name": "Edge case: Wildcard followed by missing suffix",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "bbb",
+      "a*b*"
+    ],
+    "expected": true,
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      "abcd",
+      "ab.d"
+    ],
+    "expected": true,
+    "name": "Internal check 4"
+  }
+]

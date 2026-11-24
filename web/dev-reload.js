@@ -31,10 +31,10 @@
     // A script containing a syntax error may never initialize the workbench.
     // Once fixed, a clean tab should still pick up the repaired version.
     if (typeof dirty !== 'function' || typeof TutorReferences === 'undefined') {
-      return document.querySelector('dialog[open]') || Boolean(document.getElementById('code')?.value);
+      return document.querySelector('dialog[open]') || Boolean(document.querySelector('#code .cm-content')?.textContent);
     }
     return (
-      dirty() ||
+      dirty() || autosave.writing ||
       state.busy ||
       state.asking ||
       document.querySelector('dialog[open]') ||

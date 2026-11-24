@@ -1,0 +1,36 @@
+[
+  {
+    "args": [
+      -5,
+      -9
+    ],
+    "expected": -14,
+    "name": "Edge case: Two negatives",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      127,
+      1
+    ],
+    "expected": 128,
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      -21,
+      21
+    ],
+    "expected": 0,
+    "name": "Edge case: Opposites cancel",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      12,
+      -31
+    ],
+    "expected": -19,
+    "name": "Internal check 4"
+  }
+]

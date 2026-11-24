@@ -1,0 +1,36 @@
+{
+  "slug": "coin-change-ii",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/coin-change-ii.md",
+  "video": "https://www.youtube.com/watch?v=Mjy4hd2xgrs",
+  "methods": [
+    {
+      "name": "Recursion",
+      "origin": "NeetCode",
+      "idea": "This problem asks us to find the number of different ways to make up a given amount using unlimited coins of given denominations.\n\nAt every step, we make a choice for the current coin:\n\n- **skip the coin** and move to the next one\n- **use the coin** and reduce the remaining amount\n\nRecursion is a natural fit here because each choice leads to a smaller subproblem.  \nThe recursive function represents:  \n**“How many ways can we form amount `a` using coins starting from index `i`?”**\n\nBy sorting the coins and always moving forward in the list, we avoid counting the same combination in different orders.",
+      "complexity": "- Time complexity: O(2 ^ {max(n, \\frac{a}{m})})\n- Space complexity: O(max(n, \\frac{a}{m}))\n\n> Where n is the number of coins, a is the given amount and m is the minimum value among all the coins.",
+      "python": "class Solution:\n    def change(self, amount: int, coins: List[int]) -> int:\n        coins.sort()\n\n        def dfs(i, a):\n            if a == 0:\n                return 1\n            if i >= len(coins):\n                return 0\n\n            res = 0\n            if a >= coins[i]:\n                res = dfs(i + 1, a)\n                res += dfs(i, a - coins[i])\n            return res\n\n        return dfs(0, amount)\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down)",
+      "origin": "NeetCode",
+      "idea": "This problem is about counting how many **different combinations** of coins can make up a given amount, where each coin can be used **any number of times**.\n\nThe pure recursive solution works, but it recomputes the same subproblems again and again. To optimize this, we use **top-down dynamic programming (memoization)**.\n\nEach state is uniquely defined by:\n\n- the current coin index `i`\n- the remaining amount `a`\n\nThe function answers the question:  \n**“How many ways can we form amount `a` using coins starting from index `i`?”**\n\nBy storing results for each state, we avoid repeated calculations and greatly improve efficiency.",
+      "complexity": "- Time complexity: O(n * a)\n- Space complexity: O(n * a)\n\n> Where n is the number of coins and a is the given amount.",
+      "python": "class Solution:\n    def change(self, amount: int, coins: List[int]) -> int:\n        coins.sort()\n        memo = [[-1] * (amount + 1) for _ in range(len(coins) + 1)]\n\n        def dfs(i, a):\n            if a == 0:\n                return 1\n            if i >= len(coins):\n                return 0\n            if memo[i][a] != -1:\n                return memo[i][a]\n\n            res = 0\n            if a >= coins[i]:\n                res = dfs(i + 1, a)\n                res += dfs(i, a - coins[i])\n\n            memo[i][a] = res\n            return res\n\n        return dfs(0, amount)\n"
+    },
+    {
+      "name": "Dynamic Programming (Space Optimized)",
+      "origin": "NeetCode",
+      "idea": "This problem asks for the number of different combinations of coins that can make up a given amount, where each coin can be used unlimited times and the order of coins does not matter.\n\nIn the bottom-up dynamic programming approach, we used a 2D table to store results for each coin index and amount. However, each row only depends on:\n\n- the row below it (skipping the coin)\n- the current row itself (using the same coin)\n\nBecause of this, we can **optimize the space** and store only one 1D array at a time, updating it carefully to preserve correctness.",
+      "complexity": "- Time complexity: O(n * a)\n- Space complexity: O(a)\n\n> Where n is the number of coins and a is the given amount.",
+      "python": "class Solution:\n    def change(self, amount: int, coins: List[int]) -> int:\n        dp = [0] * (amount + 1)\n        dp[0] = 1\n        for i in range(len(coins) - 1, -1, -1):\n            nextDP = [0] * (amount + 1)\n            nextDP[0] = 1\n\n            for a in range(1, amount + 1):\n                nextDP[a] = dp[a]\n                if a - coins[i] >= 0:\n                    nextDP[a] += nextDP[a - coins[i]]\n            dp = nextDP\n        return dp[amount]\n"
+    },
+    {
+      "name": "Dynamic Programming (Optimal)",
+      "origin": "NeetCode",
+      "idea": "We need to count how many **different combinations** of coins can make up a given amount, where:\n\n- each coin can be used unlimited times\n- the order of coins does **not** matter\n\nFrom earlier dynamic programming approaches, we observe that for each coin, the number of ways to form an amount only depends on:\n\n- the number of ways to form the same amount without using the coin\n- the number of ways to form a smaller amount using the current coin\n\nBecause of this, we can use a **single 1D DP array** and update it in place, achieving the most space-efficient solution.\n\nThe DP array always represents the number of ways to form each amount using the coins processed so far.",
+      "complexity": "- Time complexity: O(n * a)\n- Space complexity: O(a)\n\n> Where n is the number of coins and a is the given amount.",
+      "python": "class Solution:\n    def change(self, amount: int, coins: List[int]) -> int:\n        dp = [0] * (amount + 1)\n        dp[0] = 1\n        for i in range(len(coins) - 1, -1, -1):\n            for a in range(1, amount + 1):\n                dp[a] += dp[a - coins[i]] if coins[i] <= a else 0\n        return dp[amount]\n"
+    }
+  ],
+  "suggested_method": 4
+}

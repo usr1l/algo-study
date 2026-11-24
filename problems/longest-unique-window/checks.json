@@ -1,0 +1,32 @@
+[
+  {
+    "args": [
+      "dvdf"
+    ],
+    "expected": 3,
+    "name": "Edge case: Repeated letter before a new suffix",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "!0!!?0"
+    ],
+    "expected": 3,
+    "name": "Edge case: Digits and punctuation",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "abcdefga"
+    ],
+    "expected": 7,
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      "pwwkzpxw"
+    ],
+    "expected": 5,
+    "name": "Internal check 4"
+  }
+]

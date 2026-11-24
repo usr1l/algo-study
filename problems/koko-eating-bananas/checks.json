@@ -1,0 +1,50 @@
+[
+  {
+    "args": [
+      [
+        8,
+        8,
+        8
+      ],
+      3
+    ],
+    "expected": 8,
+    "name": "Edge case: One hour per pile",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        1,
+        2,
+        3
+      ],
+      9
+    ],
+    "expected": 1,
+    "name": "Internal: Spare hours"
+  },
+  {
+    "args": [
+      [
+        11,
+        12,
+        13
+      ],
+      7
+    ],
+    "expected": 6,
+    "name": "Internal: Rounding at deadline"
+  },
+  {
+    "args": [
+      [
+        31
+      ],
+      6
+    ],
+    "expected": 6,
+    "name": "Edge case: Single pile",
+    "kind": "edge"
+  }
+]

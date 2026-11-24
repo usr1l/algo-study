@@ -1,0 +1,62 @@
+[
+  {
+    "args": [
+      [
+        0,
+        -3,
+        8,
+        null,
+        -1,
+        4,
+        null
+      ]
+    ],
+    "expected": true,
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      [
+        5,
+        null,
+        4,
+        null,
+        3,
+        null,
+        2
+      ]
+    ],
+    "expected": false,
+    "name": "Edge case: Right-only chain",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        3,
+        3,
+        3,
+        3,
+        null,
+        null,
+        3
+      ]
+    ],
+    "expected": true,
+    "name": "Edge case: Repeated node values",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        -6,
+        1,
+        -7,
+        8,
+        -4
+      ]
+    ],
+    "expected": true,
+    "name": "Internal check 4"
+  }
+]

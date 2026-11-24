@@ -1,0 +1,88 @@
+[
+  {
+    "args": [
+      [
+        "push",
+        "top"
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    "expected": [
+      5
+    ],
+    "name": "Edge case: One element",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        "push",
+        "push",
+        "pop",
+        "getMin"
+      ],
+      [
+        4,
+        4,
+        0,
+        0
+      ]
+    ],
+    "expected": [
+      4
+    ],
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      [
+        "push",
+        "push",
+        "push",
+        "getMin",
+        "pop",
+        "pop",
+        "getMin"
+      ],
+      [
+        8,
+        2,
+        5,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "expected": [
+      2,
+      8
+    ],
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      [
+        "push",
+        "push",
+        "getMin",
+        "top"
+      ],
+      [
+        -9,
+        -4,
+        0,
+        0
+      ]
+    ],
+    "expected": [
+      -9,
+      -4
+    ],
+    "name": "Edge case: Equal negative minima",
+    "kind": "edge"
+  }
+]

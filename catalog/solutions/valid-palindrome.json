@@ -1,0 +1,24 @@
+{
+  "walkthrough": {
+    "video": "https://www.youtube.com/watch?v=jJXJ16kPFWg",
+    "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/python/0125-valid-palindrome.py",
+    "note": "",
+    "python": "class Solution:\n    def isPalindrome(self, s: str) -> bool:\n        new = ''\n        for a in s:\n            if a.isalpha() or a.isdigit():\n                new += a.lower()\n        return (new == new[::-1])"
+  },
+  "methods": [
+    {
+      "name": "Two Pointers",
+      "idea": "Instead of building a new string, we can check the palindrome directly in-place using two pointers.  \nOne pointer starts at the beginning (`l`) and the other at the end (`r`).  \nWe move both pointers inward, skipping any characters that are not letters or digits.  \nWhenever both pointers point to valid characters, we compare them in lowercase form.  \nIf at any point they differ, the string is not a palindrome.  \nThis method avoids extra space and keeps the logic simple and efficient.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(1)",
+      "walkthrough": false,
+      "adaptation": "",
+      "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/is-palindrome.md#2-two-pointers",
+      "code": {
+        "python": "class Solution:\n    def isPalindrome(self, s: str) -> bool:\n        l, r = 0, len(s) - 1\n\n        while l < r:\n            while l < r and not self.alphaNum(s[l]):\n                l += 1\n            while r > l and not self.alphaNum(s[r]):\n                r -= 1\n            if s[l].lower() != s[r].lower():\n                return False\n            l, r = l + 1, r - 1\n        return True\n\n    def alphaNum(self, c):\n        return (ord('A') <= ord(c) <= ord('Z') or\n                ord('a') <= ord(c) <= ord('z') or\n                ord('0') <= ord(c) <= ord('9'))",
+        "java": "public class Solution {\n    public boolean isPalindrome(String s) {\n        int l = 0, r = s.length() - 1;\n\n        while (l < r) {\n            while (l < r && !alphaNum(s.charAt(l))) {\n                l++;\n            }\n            while (r > l && !alphaNum(s.charAt(r))) {\n                r--;\n            }\n            if (Character.toLowerCase(s.charAt(l)) != Character.toLowerCase(s.charAt(r))) {\n                return false;\n            }\n            l++; r--;\n        }\n        return true;\n    }\n\n    public boolean alphaNum(char c) {\n        return (c >= 'A' && c <= 'Z' ||\n                c >= 'a' && c <= 'z' ||\n                c >= '0' && c <= '9');\n    }\n}",
+        "javascript": "class Solution {\n    /**\n     * @param {string} s\n     * @return {boolean}\n     */\n    isPalindrome(s) {\n        let l = 0,\n            r = s.length - 1;\n\n        while (l < r) {\n            while (l < r && !this.alphaNum(s[l])) {\n                l++;\n            }\n            while (r > l && !this.alphaNum(s[r])) {\n                r--;\n            }\n            if (s[l].toLowerCase() !== s[r].toLowerCase()) {\n                return false;\n            }\n            l++;\n            r--;\n        }\n        return true;\n    }\n\n    /**\n     * @param {char} c\n     * @return {boolean}\n     */\n    alphaNum(c) {\n        return (\n            (c >= 'A' && c <= 'Z') ||\n            (c >= 'a' && c <= 'z') ||\n            (c >= '0' && c <= '9')\n        );\n    }\n}",
+        "typescript": "class Solution {\n    /**\n     * @param {string} s\n     * @return {boolean}\n     */\n    isPalindrome(s: string): boolean {\n        let l = 0,\n            r = s.length - 1;\n\n        while (l < r) {\n            while (l < r && !this.alphaNum(s[l])) {\n                l++;\n            }\n            while (r > l && !this.alphaNum(s[r])) {\n                r--;\n            }\n            if (s[l].toLowerCase() !== s[r].toLowerCase()) {\n                return false;\n            }\n            l++;\n            r--;\n        }\n        return true;\n    }\n\n    /**\n     * @param {char} c\n     * @return {boolean}\n     */\n    alphaNum(c: string): boolean {\n        return (\n            (c >= 'A' && c <= 'Z') ||\n            (c >= 'a' && c <= 'z') ||\n            (c >= '0' && c <= '9')\n        );\n    }\n}"
+      }
+    }
+  ]
+}

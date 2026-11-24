@@ -1,0 +1,29 @@
+{
+  "slug": "letter-combinations-of-a-phone-number",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/combinations-of-a-phone-number.md",
+  "video": "https://www.youtube.com/watch?v=0snEunUacZY",
+  "methods": [
+    {
+      "name": "Backtracking",
+      "origin": "NeetCode",
+      "idea": "Each digit maps to a set of characters (like on a phone keypad).  \nThe task is to **choose one character per digit**, in order, and generate **all possible combinations**.\n\nThink of it as building a string **step by step**:\n\n- At index `i`, pick **one character** from the mapping of `digits[i]`\n- Move to the next digit\n- When the length of the built string equals the number of digits, we have formed **one valid combination**\n\nThis is a classic **decision tree** problem:\n\n- Each level - one digit\n- Each branch - one possible character for that digit\n\nBacktracking lets us explore all branches efficiently.",
+      "complexity": "- Time complexity: O(n * 4 ^ n)\n- Space complexity:\n    - O(n) extra space.\n    - O(n * 4 ^ n) space for the output list.",
+      "python": "class Solution:\n    def letterCombinations(self, digits: str) -> List[str]:\n        res = []\n        digitToChar = {\n            \"2\": \"abc\",\n            \"3\": \"def\",\n            \"4\": \"ghi\",\n            \"5\": \"jkl\",\n            \"6\": \"mno\",\n            \"7\": \"qprs\",\n            \"8\": \"tuv\",\n            \"9\": \"wxyz\",\n        }\n\n        def backtrack(i, curStr):\n            if len(curStr) == len(digits):\n                res.append(curStr)\n                return\n            for c in digitToChar[digits[i]]:\n                backtrack(i + 1, curStr + c)\n\n        if digits:\n            backtrack(0, \"\")\n\n        return res\n"
+    },
+    {
+      "name": "Iteration",
+      "origin": "NeetCode",
+      "idea": "Instead of using recursion, we **build combinations level by level**.\n\nStart with an empty string.\nFor each digit:\n\n- Take all combinations built so far\n- Append every possible character mapped to the current digit\n- This creates a new list of combinations\n\nThis is similar to **BFS / level-wise expansion**:\n\n- Each digit adds a new \"layer\" of characters\n- Combinations grow step by step until all digits are processed",
+      "complexity": "- Time complexity: O(n * 4 ^ n)\n- Space complexity:\n    - O(n) extra space.\n    - O(n * 4 ^ n) space for the output list.",
+      "python": "class Solution:\n    def letterCombinations(self, digits: str) -> List[str]:\n        if not digits:\n            return []\n\n        res = [\"\"]\n        digitToChar = {\n            \"2\": \"abc\",\n            \"3\": \"def\",\n            \"4\": \"ghi\",\n            \"5\": \"jkl\",\n            \"6\": \"mno\",\n            \"7\": \"qprs\",\n            \"8\": \"tuv\",\n            \"9\": \"wxyz\",\n        }\n\n        for digit in digits:\n            tmp = []\n            for curStr in res:\n                for c in digitToChar[digit]:\n                    tmp.append(curStr + c)\n            res = tmp\n        return res\n"
+    },
+    {
+      "name": "Mixed-radix enumeration",
+      "origin": "LeetCode Practice",
+      "idea": "Treat a result index as a number with one radix per digit. Its mixed-radix digits choose a letter from each key.",
+      "complexity": "O(dP) time and output for d digits and P combinations.",
+      "python": "from math import prod\n\n\ndef letterCombinations(digits):\n    groups = dict(zip(\"23456789\", [\"abc\", \"def\", \"ghi\", \"jkl\", \"mno\", \"pqrs\", \"tuv\", \"wxyz\"]))\n    keys = [groups[key] for key in digits]\n    result = []\n    for number in range(prod(map(len, keys)) if keys else 0):\n        word = []\n        for group in keys:\n            number, i = divmod(number, len(group))\n            word.append(group[i])\n        result.append(\"\".join(word))\n    return result\n"
+    }
+  ],
+  "suggested_method": 1
+}

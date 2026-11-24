@@ -1,0 +1,24 @@
+{
+  "walkthrough": {
+    "video": "https://www.youtube.com/watch?v=s9fokUqJ76A",
+    "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/python/0022-generate-parentheses.py",
+    "note": "",
+    "python": "class Solution:\n    def generateParenthesis(self, n: int) -> List[str]:\n        stack = []\n        res = []\n\n        def backtrack(openN, closedN):\n            if openN == closedN == n:\n                res.append(\"\".join(stack))\n                return\n\n            if openN < n:\n                stack.append(\"(\")\n                backtrack(openN + 1, closedN)\n                stack.pop()\n            if closedN < openN:\n                stack.append(\")\")\n                backtrack(openN, closedN + 1)\n                stack.pop()\n\n        backtrack(0, 0)\n        return res"
+  },
+  "methods": [
+    {
+      "name": "Backtracking",
+      "idea": "Instead of generating **all** strings and then checking validity, we **build only valid strings**.\n\nKey rules for valid parentheses:\n\n- You can add `'('` **only if** you still have openings left (`open < n`).\n- You can add `')'` **only if** it won't break validity (`close < open`).\n- A string is complete and valid **only when** `open == close == n`.\n\nSo at every step, we make **safe choices only**, which avoids invalid paths early.",
+      "complexity": "- Time complexity: O(\\frac{4^n}{\\sqrt{n}})\n- Space complexity: O(n)",
+      "walkthrough": true,
+      "adaptation": "",
+      "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/generate-parentheses.md#2-backtracking",
+      "code": {
+        "python": "class Solution:\n    def generateParenthesis(self, n: int) -> List[str]:\n        stack = []\n        res = []\n\n        def backtrack(openN, closedN):\n            if openN == closedN == n:\n                res.append(\"\".join(stack))\n                return\n\n            if openN < n:\n                stack.append(\"(\")\n                backtrack(openN + 1, closedN)\n                stack.pop()\n            if closedN < openN:\n                stack.append(\")\")\n                backtrack(openN, closedN + 1)\n                stack.pop()\n\n        backtrack(0, 0)\n        return res",
+        "java": "public class Solution {\n    private void backtrack(int openN, int closedN, int n, List<String> res, StringBuilder stack) {\n        if (openN == closedN && openN == n) {\n            res.add(stack.toString());\n            return;\n        }\n\n        if (openN < n) {\n            stack.append('(');\n            backtrack(openN + 1, closedN, n, res, stack);\n            stack.deleteCharAt(stack.length() - 1);\n        }\n        if (closedN < openN) {\n            stack.append(')');\n            backtrack(openN, closedN + 1, n, res, stack);\n            stack.deleteCharAt(stack.length() - 1);\n        }\n    }\n\n    public List<String> generateParenthesis(int n) {\n        List<String> res = new ArrayList<>();\n        StringBuilder stack = new StringBuilder();\n        backtrack(0, 0, n, res, stack);\n        return res;\n    }\n}",
+        "javascript": "class Solution {\n    /**\n     * @param {number} openN\n     * @param {number} closeN\n     * @param {number} n\n     * @param {string[]} res\n     * @param {string} stack\n     */\n    backtrack(openN, closedN, n, res, stack) {\n        if (openN === closedN && openN === n) {\n            res.push(stack);\n            return;\n        }\n\n        if (openN < n) {\n            this.backtrack(openN + 1, closedN, n, res, stack + '(');\n        }\n        if (closedN < openN) {\n            this.backtrack(openN, closedN + 1, n, res, stack + ')');\n        }\n    }\n\n    /**\n     * @param {number} n\n     * @return {string[]}\n     */\n    generateParenthesis(n) {\n        const res = [];\n        this.backtrack(0, 0, n, res, '');\n        return res;\n    }\n}",
+        "typescript": "class Solution {\n    /**\n     * @param {number} openN\n     * @param {number} closeN\n     * @param {number} n\n     * @param {string[]} res\n     * @param {string} stack\n     */\n    backtrack(openN: number, closedN: number, n: number, res: string[], stack: string): void {\n        if (openN === closedN && openN === n) {\n            res.push(stack);\n            return;\n        }\n\n        if (openN < n) {\n            this.backtrack(openN + 1, closedN, n, res, stack + '(');\n        }\n        if (closedN < openN) {\n            this.backtrack(openN, closedN + 1, n, res, stack + ')');\n        }\n    }\n\n    /**\n     * @param {number} n\n     * @return {string[]}\n     */\n    generateParenthesis(n: number): string[] {\n        const res: string[] = [];\n        this.backtrack(0, 0, n, res, '');\n        return res;\n    }\n}"
+      }
+    }
+  ]
+}

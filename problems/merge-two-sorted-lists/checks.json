@@ -1,0 +1,76 @@
+[
+  {
+    "args": [
+      [],
+      [
+        -6,
+        2
+      ]
+    ],
+    "expected": [
+      -6,
+      2
+    ],
+    "name": "Edge case: Empty left list",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        -5,
+        1
+      ],
+      []
+    ],
+    "expected": [
+      -5,
+      1
+    ],
+    "name": "Edge case: Empty right list",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        -3,
+        -1,
+        8
+      ],
+      [
+        -3,
+        0,
+        8
+      ]
+    ],
+    "expected": [
+      -3,
+      -3,
+      -1,
+      0,
+      8,
+      8
+    ],
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      [
+        4,
+        4,
+        4
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "expected": [
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "name": "Internal check 4"
+  }
+]

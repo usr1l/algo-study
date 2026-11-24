@@ -1,0 +1,56 @@
+[
+  {
+    "args": [
+      [
+        9,
+        8,
+        7,
+        6
+      ]
+    ],
+    "expected": 1,
+    "name": "Edge case: Strictly decreasing input",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        2,
+        2,
+        3,
+        1,
+        4
+      ]
+    ],
+    "expected": 3,
+    "name": "Edge case: Duplicate values",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        4,
+        1,
+        6,
+        2,
+        7,
+        3,
+        9
+      ]
+    ],
+    "expected": 4,
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      [
+        0,
+        -1,
+        -2,
+        3
+      ]
+    ],
+    "expected": 2,
+    "name": "Internal check 4"
+  }
+]

@@ -1,0 +1,84 @@
+[
+  {
+    "args": [
+      [
+        9,
+        9,
+        9,
+        1,
+        1,
+        7
+      ],
+      2
+    ],
+    "expected": [
+      9,
+      1
+    ],
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      [
+        -2,
+        -2,
+        -2,
+        1,
+        -1
+      ],
+      1
+    ],
+    "expected": [
+      -2
+    ],
+    "name": "Edge case: Single winner with negative values",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        0,
+        1,
+        0,
+        1,
+        2,
+        2
+      ],
+      3
+    ],
+    "expected": [
+      2,
+      1,
+      0
+    ],
+    "name": "Edge case: All distinct values requested",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        5,
+        5,
+        5,
+        5,
+        4,
+        4,
+        0
+      ],
+      3
+    ],
+    "expected": [
+      8,
+      5,
+      4
+    ],
+    "name": "Internal check 4"
+  }
+]

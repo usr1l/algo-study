@@ -1,0 +1,52 @@
+[
+  {
+    "args": [
+      "cat",
+      "dot",
+      [
+        "cot",
+        "dot",
+        "dat"
+      ]
+    ],
+    "expected": 3,
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      "aa",
+      "bb",
+      [
+        "bb"
+      ]
+    ],
+    "expected": 0,
+    "name": "Edge case: End exists but is unreachable",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "a",
+      "c",
+      [
+        "b",
+        "c"
+      ]
+    ],
+    "expected": 2,
+    "name": "Edge case: One-letter words",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "ab",
+      "cd",
+      [
+        "cb",
+        "cc"
+      ]
+    ],
+    "expected": 0,
+    "name": "Internal check 4"
+  }
+]

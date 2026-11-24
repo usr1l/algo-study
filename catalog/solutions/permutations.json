@@ -1,0 +1,24 @@
+{
+  "walkthrough": {
+    "video": "https://www.youtube.com/watch?v=s7AvT7cGdSo",
+    "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/python/0046-permutations.py",
+    "note": "",
+    "python": "class Solution:\n    def permute(self, nums: List[int]) -> List[List[int]]:\n        res = []\n\n        # base case\n        if len(nums) == 1:\n            return [nums[:]]  # nums[:] is a deep copy\n\n        for i in range(len(nums)):\n            n = nums.pop(0)\n            perms = self.permute(nums)\n\n            for perm in perms:\n                perm.append(n)\n            res.extend(perms)\n            nums.append(n)\n        return res"
+  },
+  "methods": [
+    {
+      "name": "Backtracking (Optimal)",
+      "idea": "This approach generates permutations **in-place** by swapping elements.\n\nInstead of creating new lists or tracking visited elements, we treat the array as divided into:\n\n- **Fixed prefix** (positions `0` to `idx - 1`)\n- **Free suffix** (positions `idx` to end)\n\nAt each step:\n\n1. We choose which element should go into position `idx`.\n2. We do this by swapping every element `i ≥ idx` with `idx`.\n3. After placing a number at position `idx`, we recursively fill the next index.\n4. When recursion returns, we **swap back** to restore the original list (backtracking).\n\nThis gives all permutations efficiently and uses **O(1) extra space** (besides recursion).",
+      "complexity": "- Time complexity: O(n! * n)\n- Space complexity: O(n! * n) for the output list.",
+      "walkthrough": false,
+      "adaptation": "",
+      "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/permutations.md#5-backtracking-optimal",
+      "code": {
+        "python": "class Solution:\n    def permute(self, nums: List[int]) -> List[List[int]]:\n        self.res = []\n        self.backtrack(nums, 0)\n        return self.res\n\n    def backtrack(self, nums: List[int], idx: int):\n        if idx == len(nums):\n            self.res.append(nums[:])\n            return\n        for i in range(idx, len(nums)):\n            nums[idx], nums[i] = nums[i], nums[idx]\n            self.backtrack(nums, idx + 1)\n            nums[idx], nums[i] = nums[i], nums[idx]",
+        "java": "public class Solution {\n    List<List<Integer>> res;\n    public List<List<Integer>> permute(int[] nums) {\n        res = new ArrayList<>();\n        backtrack(nums, 0);\n        return res;\n    }\n\n    public void backtrack(int[] nums, int idx) {\n        if (idx == nums.length) {\n            List<Integer> perm = new ArrayList<>();\n            for (int num : nums) perm.add(num);\n            res.add(perm);\n            return;\n        }\n        for (int i = idx; i < nums.length; i++) {\n            swap(nums, idx, i);\n            backtrack(nums, idx + 1);\n            swap(nums, idx, i);\n        }\n    }\n\n    private void swap(int[] nums, int i, int j) {\n        int temp = nums[i];\n        nums[i] = nums[j];\n        nums[j] = temp;\n    }\n}",
+        "javascript": "class Solution {\n    constructor() {\n        this.res = [];\n    }\n\n    /**\n     * @param {number[]} nums\n     * @return {number[][]}\n     */\n    permute(nums) {\n        this.backtrack(nums, 0);\n        return this.res;\n    }\n\n    /**\n     * @param {number[]} nums\n     * @param {number} idx\n     * @return {void}\n     */\n    backtrack(nums, idx) {\n        if (idx === nums.length) {\n            this.res.push([...nums]);\n            return;\n        }\n        for (let i = idx; i < nums.length; i++) {\n            [nums[idx], nums[i]] = [nums[i], nums[idx]];\n            this.backtrack(nums, idx + 1);\n            [nums[idx], nums[i]] = [nums[i], nums[idx]];\n        }\n    }\n}",
+        "typescript": "class Solution {\n    private res: number[][];\n\n    constructor() {\n        this.res = [];\n    }\n\n    /**\n     * @param {number[]} nums\n     * @return {number[][]}\n     */\n    permute(nums: number[]): number[][] {\n        this.backtrack(nums, 0);\n        return this.res;\n    }\n\n    /**\n     * @param {number[]} nums\n     * @param {number} idx\n     * @return {void}\n     */\n    backtrack(nums: number[], idx: number): void {\n        if (idx === nums.length) {\n            this.res.push([...nums]);\n            return;\n        }\n        for (let i = idx; i < nums.length; i++) {\n            [nums[idx], nums[i]] = [nums[i], nums[idx]];\n            this.backtrack(nums, idx + 1);\n            [nums[idx], nums[i]] = [nums[i], nums[idx]];\n        }\n    }\n}"
+      }
+    }
+  ]
+}

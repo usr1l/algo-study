@@ -1,0 +1,154 @@
+[
+  {
+    "args": [
+      [
+        [
+          "O",
+          "O",
+          "X",
+          "O"
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        "O",
+        "O",
+        "X",
+        "O"
+      ]
+    ],
+    "name": "Edge case: Every cell on boundary",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        [
+          "X",
+          "X",
+          "X",
+          "X"
+        ],
+        [
+          "X",
+          "O",
+          "O",
+          "X"
+        ],
+        [
+          "X",
+          "X",
+          "X",
+          "X"
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        "X",
+        "X",
+        "X",
+        "X"
+      ],
+      [
+        "X",
+        "X",
+        "X",
+        "X"
+      ],
+      [
+        "X",
+        "X",
+        "X",
+        "X"
+      ]
+    ],
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      [
+        [
+          "X",
+          "O",
+          "X"
+        ],
+        [
+          "X",
+          "O",
+          "X"
+        ],
+        [
+          "X",
+          "X",
+          "X"
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        "X",
+        "O",
+        "X"
+      ],
+      [
+        "X",
+        "O",
+        "X"
+      ],
+      [
+        "X",
+        "X",
+        "X"
+      ]
+    ],
+    "name": "Edge case: Region connects to the border",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        [
+          "O",
+          "O",
+          "O",
+          "O"
+        ],
+        [
+          "O",
+          "X",
+          "X",
+          "O"
+        ],
+        [
+          "O",
+          "O",
+          "O",
+          "O"
+        ]
+      ]
+    ],
+    "expected": [
+      [
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      [
+        "O",
+        "X",
+        "X",
+        "O"
+      ],
+      [
+        "O",
+        "O",
+        "O",
+        "O"
+      ]
+    ],
+    "name": "Internal check 4"
+  }
+]

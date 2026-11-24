@@ -1,0 +1,63 @@
+[
+  {
+    "args": [
+      1
+    ],
+    "expected": [
+      0,
+      1
+    ],
+    "name": "Edge case: The first nonzero value",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      3
+    ],
+    "expected": [
+      0,
+      1,
+      1,
+      2
+    ],
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      7
+    ],
+    "expected": [
+      0,
+      1,
+      1,
+      2,
+      1,
+      2,
+      2,
+      3
+    ],
+    "name": "Edge case: One below a power of two",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      12
+    ],
+    "expected": [
+      0,
+      1,
+      1,
+      2,
+      1,
+      2,
+      2,
+      3,
+      1,
+      2,
+      2,
+      3,
+      2
+    ],
+    "name": "Internal check 4"
+  }
+]

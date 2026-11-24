@@ -1,13 +1,45 @@
 {
-  "name": "algo-study",
+  "name": "leetcode-practice",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "devDependencies": {
+    "@codemirror/autocomplete": "6.20.4",
+    "@codemirror/commands": "6.11.1",
+    "@codemirror/lang-java": "6.0.2",
+    "@codemirror/lang-javascript": "6.2.5",
+    "@codemirror/lang-python": "6.2.1",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/merge": "6.12.3",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.43.15",
+    "@lezer/highlight": "1.2.5",
+    "@types/lodash": "4.17.27",
+    "@types/node": "22.20.5",
+    "esbuild": "0.28.2",
     "nodemon": "3.1.14",
+    "playwright-core": "1.65.1",
     "typescript": "5.9.3"
   },
   "scripts": {
+    "build:editor": "node scripts/build-editor.mjs",
+    "test:browser": "node --test --test-timeout=90000 tests/browser/workbench.test.mjs",
     "dev": "ALGO_STUDY_DEV=1 nodemon --watch study --watch practice --ignore '**/__pycache__/**' --ext '*' --signal SIGTERM --exec python3 practice web"
+  },
+  "dependencies": {
+    "@astral-sh/ruff-wasm-nodejs": "0.17.6",
+    "@datastructures-js/binary-search-tree": "5.4.0",
+    "@datastructures-js/deque": "1.0.8",
+    "@datastructures-js/graph": "5.3.1",
+    "@datastructures-js/heap": "4.3.7",
+    "@datastructures-js/linked-list": "6.1.4",
+    "@datastructures-js/priority-queue": "6.3.5",
+    "@datastructures-js/queue": "4.3.0",
+    "@datastructures-js/set": "4.2.2",
+    "@datastructures-js/stack": "3.1.6",
+    "@datastructures-js/trie": "4.2.3",
+    "lodash": "4.18.1",
+    "prettier": "3.10.1",
+    "prettier-plugin-java": "2.12.0"
   }
 }

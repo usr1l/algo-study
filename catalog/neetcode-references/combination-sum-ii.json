@@ -1,0 +1,36 @@
+{
+  "slug": "combination-sum-ii",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/combination-target-sum-ii.md",
+  "video": "https://www.youtube.com/watch?v=rSA3t6BDDwg",
+  "methods": [
+    {
+      "name": "Brute Force",
+      "origin": "NeetCode",
+      "idea": "The brute-force approach tries **every possible subset** of the candidate numbers.\n\n- We sort the array so duplicate combinations appear in the same order.\n- At each index, we have two choices:\n    1. **Include** the current number.\n    2. **Skip** the current number.\n- This produces all subsets (like a binary tree of choices).\n- Whenever a subset’s sum equals the target, we store it.\n- To avoid duplicate combinations, we store each result as a **tuple in a set**.\n\nThis method is easy to understand but slow because it explores _all_ subsets, even invalid or duplicate ones.",
+      "complexity": "- Time complexity: O(n * 2 ^ n)\n- Space complexity: O(n * 2 ^ n)",
+      "python": "class Solution:\n    def combinationSum2(self, candidates, target):\n        res = set()\n        candidates.sort()\n\n        def generate_subsets(i, cur, total):\n            if total == target:\n                res.add(tuple(cur))\n                return\n            if total > target or i == len(candidates):\n                return\n\n            cur.append(candidates[i])\n            generate_subsets(i + 1, cur, total + candidates[i])\n            cur.pop()\n\n            generate_subsets(i + 1, cur, total)\n\n        generate_subsets(0, [], 0)\n        return [list(combination) for combination in res]\n"
+    },
+    {
+      "name": "Backtracking",
+      "origin": "NeetCode",
+      "idea": "The goal is to choose numbers that sum to the target, but each number can be used **once**, and the list may contain **duplicates**.  \nTo avoid generating duplicate combinations, we:\n\n1. **Sort the array** so duplicates appear next to each other.\n2. Use **backtracking** to explore choices:\n    - Take the current number.\n    - Skip the current number.\n3. When skipping, we **skip all duplicates in one jump** to avoid creating duplicate combinations like `[1,2,2]` multiple times.\n4. If the running total exceeds the target, we stop exploring the current path early.\n\nSorting + skipping duplicates + backtracking ensures we only build valid and unique combinations.",
+      "complexity": "- Time complexity: O(n * 2 ^n)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def combinationSum2(self, candidates: List[int], target: int) -> List[List[int]]:\n        res = []\n        candidates.sort()\n\n        def dfs(i, cur, total):\n            if total == target:\n                res.append(cur.copy())\n                return\n            if total > target or i == len(candidates):\n                return\n\n            cur.append(candidates[i])\n            dfs(i + 1, cur, total + candidates[i])\n            cur.pop()\n\n\n            while i + 1 < len(candidates) and candidates[i] == candidates[i+1]:\n                i += 1\n            dfs(i + 1, cur, total)\n\n        dfs(0, [], 0)\n        return res\n"
+    },
+    {
+      "name": "Backtracking (Hash Map)",
+      "origin": "NeetCode",
+      "idea": "Instead of sorting and skipping duplicates, this method uses a **frequency map** that stores how many times each number appears.  \nExample:  \nIf input is `[1,1,2,2,2,3]`, we convert it into:\n\n- Unique list: `[1, 2, 3]`\n- Count map: `{1: 2, 2: 3, 3: 1}`\n\nNow each number can be chosen **up to its allowed count**, and we explore combinations using backtracking.  \nThis avoids duplicates because we never pick the same number more times than it appears.\n\nAt each index `i` (pointing to unique numbers):\n\n- **Option 1: Take the number**  \n  If its count is still > 0, we include it and reduce the count.\n- **Option 2: Skip the number**  \n  Move to next index.\n\nWe stop exploring a path when:\n\n- `target == 0` → we found a valid combination\n- `target < 0` or `i == len(nums)` → invalid path\n\nThis ensures we explore all valid combinations while preventing duplicates naturally.",
+      "complexity": "- Time complexity: O(n * 2 ^ n)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def combinationSum2(self, nums, target):\n        self.res = []\n        self.count = defaultdict(int)\n        cur = []\n        A = []\n\n        for num in nums:\n            if self.count[num] == 0:\n                A.append(num)\n            self.count[num] += 1\n        self.backtrack(A, target, cur, 0)\n        return self.res\n\n    def backtrack(self, nums, target, cur, i):\n        if target == 0:\n            self.res.append(cur.copy())\n            return\n        if target < 0 or i >= len(nums):\n            return\n\n        if self.count[nums[i]] > 0:\n            cur.append(nums[i])\n            self.count[nums[i]] -= 1\n            self.backtrack(nums, target - nums[i], cur, i)\n            self.count[nums[i]] += 1\n            cur.pop()\n\n        self.backtrack(nums, target, cur, i + 1)\n"
+    },
+    {
+      "name": "Backtracking (Optimal)",
+      "origin": "NeetCode",
+      "idea": "We need all unique combinations where each number can be used **at most once**, and duplicates in the input should not create duplicate combinations.\n\nTo handle duplicates safely, we:\n\n1. **Sort the array**\n   This groups equal numbers together, which helps us skip duplicates easily.\n\n2. Use **backtracking** where at each index we decide:\n    - Take the number\n    - Skip the number\n\n3. To avoid duplicate combinations:\n    - If `candidates[i] == candidates[i - 1]` and we are still in the same level of recursion (`i > idx`),\n      we **skip** that number.\n\n4. We stop early if `current_sum + candidates[i] > target` because the list is sorted.\n\nThis approach explores each number only once per combination path and guarantees no repeated results.",
+      "complexity": "- Time complexity: O(n * 2 ^ n)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def combinationSum2(self, candidates: List[int], target: int) -> List[List[int]]:\n        res = []\n        candidates.sort()\n\n        def dfs(idx, path, cur):\n            if cur == target:\n                res.append(path.copy())\n                return\n            for i in range(idx, len(candidates)):\n                if i > idx and candidates[i] == candidates[i - 1]:\n                    continue\n                if cur + candidates[i] > target:\n                    break\n\n                path.append(candidates[i])\n                dfs(i + 1, path, cur + candidates[i])\n                path.pop()\n\n        dfs(0, [], 0)\n        return res\n"
+    }
+  ],
+  "suggested_method": 4
+}

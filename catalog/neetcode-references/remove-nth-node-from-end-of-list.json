@@ -1,0 +1,36 @@
+{
+  "slug": "remove-nth-node-from-end-of-list",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/remove-node-from-end-of-linked-list.md",
+  "video": "https://www.youtube.com/watch?v=XVuQxVej6y8",
+  "methods": [
+    {
+      "name": "Brute Force",
+      "origin": "NeetCode",
+      "idea": "We store all nodes in an array so we can directly access the node that is `n` positions from the end.  \nOnce we know which node to delete, we simply adjust the `next` pointer of the previous node.",
+      "complexity": "- Time complexity: O(N)\n- Space complexity: O(N)",
+      "python": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:\n        nodes = []\n        cur = head\n        while cur:\n            nodes.append(cur)\n            cur = cur.next\n\n        removeIndex = len(nodes) - n\n        if removeIndex == 0:\n            return head.next\n\n        nodes[removeIndex - 1].next = nodes[removeIndex].next\n        return head\n"
+    },
+    {
+      "name": "Iteration (Two Pass)",
+      "origin": "NeetCode",
+      "idea": "We first count how many nodes are in the list.  \nOnce we know the total length, the node to delete is at position `N - n` from the start.  \nWe run a second pass to reach the node just before it and skip it.",
+      "complexity": "- Time complexity: O(N)\n- Space complexity: O(1)",
+      "python": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:\n        N = 0\n        cur = head\n        while cur:\n            N += 1\n            cur = cur.next\n\n        removeIndex = N - n\n        if removeIndex == 0:\n            return head.next\n\n        cur = head\n        for i in range(N - 1):\n            if (i + 1) == removeIndex:\n                cur.next = cur.next.next\n                break\n            cur = cur.next\n        return head\n"
+    },
+    {
+      "name": "Recursion",
+      "origin": "NeetCode",
+      "idea": "Recursion naturally processes the list from the end toward the start.\nWhen the recursive calls unwind, we count backwards.\nWhen the count reaches the nth node from the end, we skip it by returning `head.next` instead of the current node.",
+      "complexity": "- Time complexity: O(N)\n- Space complexity: O(N) for recursion stack.",
+      "python": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def rec(self, head, n):\n        if not head:\n            return None\n\n        head.next = self.rec(head.next, n)\n        n[0] -= 1\n        if n[0] == 0:\n            return head.next\n        return head\n\n    def removeNthFromEnd(self, head, n):\n        return self.rec(head, [n])\n"
+    },
+    {
+      "name": "Two Pointers",
+      "origin": "NeetCode",
+      "idea": "Use two pointers so that the gap between them is exactly `n`.\nMove the right pointer `n` steps ahead first.\nThen move both pointers together.\nWhen the right pointer reaches the end, the left pointer will be just before the node we must remove.\nThis avoids a separate length-counting pass, while still traversing the list in `O(N)` time.\nThe key benefit is that the `n`-node gap tells us where to delete without storing nodes or computing the length first.",
+      "complexity": "- Time complexity: O(N)\n- Space complexity: O(1)",
+      "python": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:\n        dummy = ListNode(0, head)\n        left = dummy\n        right = head\n\n        while n > 0:\n            right = right.next\n            n -= 1\n\n        while right:\n            left = left.next\n            right = right.next\n\n        left.next = left.next.next\n        return dummy.next\n"
+    }
+  ],
+  "suggested_method": 4
+}

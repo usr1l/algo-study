@@ -1,0 +1,36 @@
+[
+  {
+    "args": [
+      "abab",
+      "ab"
+    ],
+    "expected": 3,
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      "bbbb",
+      "bbb"
+    ],
+    "expected": 4,
+    "name": "Edge case: Repeated target character",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "abc",
+      "abcd"
+    ],
+    "expected": 0,
+    "name": "Edge case: Target longer than source",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "banana",
+      "ana"
+    ],
+    "expected": 4,
+    "name": "Internal check 4"
+  }
+]

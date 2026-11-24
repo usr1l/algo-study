@@ -1,0 +1,30 @@
+{
+  "slug": "find-minimum-in-rotated-sorted-array",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/find-minimum-in-rotated-sorted-array.md",
+  "video": "https://www.youtube.com/watch?v=nIVW4P8b1VA",
+  "methods": [
+    {
+      "name": "Brute Force",
+      "origin": "NeetCode",
+      "idea": "A rotated sorted array still contains all its original values, just shifted.  \nSo the simplest way to find the minimum is to **look at every element and pick the smallest one**.  \nThis requires no special logic and works in all cases, but it is not the most efficient.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def findMin(self, nums: List[int]) -> int:\n        return min(nums)\n"
+    },
+    {
+      "name": "Binary Search",
+      "origin": "NeetCode",
+      "idea": "A rotated sorted array has one special property:  \n**one part is always sorted, and the other part contains the rotation (and the minimum element).**\n\nWe can use binary search to identify which side is sorted:\n\n- If the left half is sorted, then the minimum cannot be there, so we search the right half.\n- If the right half is sorted, then the minimum must be in the left half (or at the midpoint).\n\nThis lets us eliminate half of the array each time and quickly narrow down to the smallest value.",
+      "complexity": "- Time complexity: O(\\log n)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def findMin(self, nums: List[int]) -> int:\n        res = nums[0]\n        l, r = 0, len(nums) - 1\n\n        while l <= r:\n            if nums[l] < nums[r]:\n                res = min(res, nums[l])\n                break\n\n            m = (l + r) // 2\n            res = min(res, nums[m])\n            if nums[m] >= nums[l]:\n                l = m + 1\n            else:\n                r = m - 1\n        return res\n"
+    },
+    {
+      "name": "Binary Search (Lower Bound)",
+      "origin": "NeetCode",
+      "idea": "In a rotated sorted array, the minimum element is the **first element of the rotated portion**.  \nUsing binary search, we compare the middle value with the rightmost value:\n\n- If `nums[mid] < nums[right]`, then the minimum lies **in the left half (including `mid`)**.\n- Otherwise, the minimum lies **in the right half (excluding `mid`)**.\n\nThis behaves exactly like finding a **lower bound**, gradually shrinking the search space until only the minimum remains.",
+      "complexity": "- Time complexity: O(\\log n)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def findMin(self, nums: List[int]) -> int:\n        l, r = 0, len(nums) - 1\n        while l < r:\n            m = l + (r - l) // 2\n            if nums[m] < nums[r]:\n                r = m\n            else:\n                l = m + 1\n        return nums[l]\n"
+    }
+  ],
+  "suggested_method": 2,
+  "local_note": "The local contract requires logarithmic time. The linear baseline is for comparison."
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "copy-list-with-random-pointer",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/copy-linked-list-with-random-pointer.md",
+  "video": "https://www.youtube.com/watch?v=5Y2EiZST97Y",
+  "methods": [
+    {
+      "name": "Recursion + Hash Map",
+      "origin": "NeetCode",
+      "idea": "We must create a deep copy of a linked list where each node has both `next` and `random` pointers.  \nThe main difficulty: multiple nodes may point to the same `random` node, so we must ensure each original node is copied **exactly once**.\n\nA hash map helps us remember the copied version of each original node.  \nUsing recursion, we:\n\n- copy the current node,\n- store it in the map,\n- recursively copy its `next`,\n- link its `random` using the map.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "\"\"\"\n# Definition for a Node.\nclass Node:\n    def __init__(self, x: int, next: 'Node' = None, random: 'Node' = None):\n        self.val = int(x)\n        self.next = next\n        self.random = random\n\"\"\"\n\nclass Solution:\n    def __init__(self):\n        self.map = {}\n\n    def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':\n        if head is None:\n            return None\n        if head in self.map:\n            return self.map[head]\n\n        copy = Node(head.val)\n        self.map[head] = copy\n        copy.next = self.copyRandomList(head.next)\n        copy.random = self.map.get(head.random)\n        return copy\n"
+    },
+    {
+      "name": "Hash Map (Two Pass)",
+      "origin": "NeetCode",
+      "idea": "We want to copy a linked list where each node has both `next` and `random` pointers.  \nThe challenge is that the `random` pointer can point anywhere — forward, backward, or even `None`.  \nSo we must ensure every original node is copied **exactly once**, and all pointers are reconnected correctly.\n\nA simple solution:\n\n- **Pass 1:** Create a copy of every node (just values), and store the mapping:  \n  `original_node → copied_node`\n- **Pass 2:** Use this map to connect `next` and `random` pointers for each copied node.\n\nThis guarantees all pointers are valid and no node is duplicated.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "\"\"\"\n# Definition for a Node.\nclass Node:\n    def __init__(self, x: int, next: 'Node' = None, random: 'Node' = None):\n        self.val = int(x)\n        self.next = next\n        self.random = random\n\"\"\"\n\nclass Solution:\n    def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':\n        oldToCopy = {None: None}\n\n        cur = head\n        while cur:\n            copy = Node(cur.val)\n            oldToCopy[cur] = copy\n            cur = cur.next\n        cur = head\n        while cur:\n            copy = oldToCopy[cur]\n            copy.next = oldToCopy[cur.next]\n            copy.random = oldToCopy[cur.random]\n            cur = cur.next\n        return oldToCopy[head]\n"
+    },
+    {
+      "name": "Hash Map (One Pass)",
+      "origin": "NeetCode",
+      "idea": "We want to copy a linked list where every node has a `next` pointer and a `random` pointer.  \nNormally we need two passes: one to create nodes, and another to connect pointers.  \nBut we can actually do both at the same time by using a hash map that **automatically creates a copy node whenever we access it**.\n\nSo when we say:\n\n- `oldToCopy[cur]` → gives the copied node\n- `oldToCopy[cur.next]` → gives the copy of `cur.next` (created if not present)\n- `oldToCopy[cur.random]` → gives the copy of `cur.random`\n\nThis lets us fill `val`, `next`, and `random` in **one single pass**.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "\"\"\"\n# Definition for a Node.\nclass Node:\n    def __init__(self, x: int, next: 'Node' = None, random: 'Node' = None):\n        self.val = int(x)\n        self.next = next\n        self.random = random\n\"\"\"\n\nclass Solution:\n    def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':\n        oldToCopy = collections.defaultdict(lambda: Node(0))\n        oldToCopy[None] = None\n\n        cur = head\n        while cur:\n            oldToCopy[cur].val = cur.val\n            oldToCopy[cur].next = oldToCopy[cur.next]\n            oldToCopy[cur].random = oldToCopy[cur.random]\n            cur = cur.next\n        return oldToCopy[head]\n"
+    },
+    {
+      "name": "Space Optimized - I",
+      "origin": "NeetCode",
+      "idea": "We want to copy the list without using extra space like a hash map.  \nThe trick is to **interleave copied nodes inside the original list**:\n\nOriginal:  \n**A → B → C**\n\nAfter interleaving:  \n**A → A' → B → B' → C → C'**\n\nNow every copied node (`A'`, `B'`, `C'`) is right next to the original node, so we can easily:\n\n- Set `random` of the copied node: `A'.random = A.random.next`\n- Finally separate the two lists again.\n\nThis gives a perfect clone using **O(1) extra space**.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity:\n    - O(1) extra space.\n    - O(n) for the output.",
+      "python": "\"\"\"\n# Definition for a Node.\nclass Node:\n    def __init__(self, x: int, next: 'Node' = None, random: 'Node' = None):\n        self.val = int(x)\n        self.next = next\n        self.random = random\n\"\"\"\n\nclass Solution:\n    def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':\n        if head is None:\n            return None\n\n        l1 = head\n        while l1 is not None:\n            l2 = Node(l1.val)\n            l2.next = l1.next\n            l1.next = l2\n            l1 = l2.next\n\n        newHead = head.next\n\n        l1 = head\n        while l1 is not None:\n            if l1.random is not None:\n                l1.next.random = l1.random.next\n            l1 = l1.next.next\n\n        l1 = head\n        while l1 is not None:\n            l2 = l1.next\n            l1.next = l2.next\n            if l2.next is not None:\n                l2.next = l2.next.next\n            l1 = l1.next\n\n        return newHead\n"
+    }
+  ],
+  "suggested_method": 2,
+  "local_note": "Reassign node IDs along the next chain and translate next and random links to those IDs before returning rows."
+}

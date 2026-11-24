@@ -1,0 +1,36 @@
+{
+  "slug": "valid-parenthesis-string",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/valid-parenthesis-string.md",
+  "video": "https://www.youtube.com/watch?v=QhPdNS143Qg",
+  "methods": [
+    {
+      "name": "Recursion",
+      "origin": "NeetCode",
+      "idea": "This problem asks whether a string containing `'('`, `')'`, and `'*'` can be interpreted as a **valid parentheses string**.\n\nThe tricky part is `'*'`, because it can represent:\n\n- `'('`\n- `')'`\n- an empty string `''`\n\nUsing recursion, we try **all valid interpretations** of the string while keeping track of how many opening parentheses are currently unmatched.\n\nThe recursive function answers:\n**\"Is it possible to make the substring starting at index `i` valid, given that we currently have `open` unmatched `'('`?\"**\n\nImportant rules:\n\n- The number of open parentheses (`open`) should **never be negative**\n- At the end of the string, all open parentheses must be closed (`open == 0`)",
+      "complexity": "- Time complexity: O(3 ^ n)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def checkValidString(self, s: str) -> bool:\n\n        def dfs(i, open):\n            if open < 0:\n                return False\n            if i == len(s):\n                return open == 0\n\n            if s[i] == '(':\n                return dfs(i + 1, open + 1)\n            elif s[i] == ')':\n                return dfs(i + 1, open - 1)\n            else:\n                return (dfs(i + 1, open) or\n                        dfs(i + 1, open + 1) or\n                        dfs(i + 1, open - 1))\n        return dfs(0, 0)\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up)",
+      "origin": "NeetCode",
+      "idea": "We need to check if a string containing `'('`, `')'`, and `'*'` can be interpreted as a **valid parentheses string**.\n\nA helpful way to solve this is to track how many opening parentheses are currently unmatched:\n\n- `open` = number of `'('` we still need to close\n\nThe tricky character is `'*'`, because it can act as:\n\n- `'('` (increase `open`)\n- `')'` (decrease `open`)\n- empty (keep `open` the same)\n\nIn bottom-up DP, we build answers for smaller suffixes first.\n\nWe define:\n\n- `dp[i][open]` = whether it is possible to make `s[i:]` valid if we currently have `open` unmatched `'('`\n\nWe fill this table from the end of the string back to the start.",
+      "complexity": "- Time complexity: O(n ^ 2)\n- Space complexity: O(n ^ 2)",
+      "python": "class Solution:\n    def checkValidString(self, s: str) -> bool:\n        n = len(s)\n        dp = [[False] * (n + 1) for _ in range(n + 1)]\n        dp[n][0] = True\n\n        for i in range(n - 1, -1, -1):\n            for open in range(n):\n                res = False\n                if s[i] == '*':\n                    res |= dp[i + 1][open + 1]\n                    if open > 0:\n                        res |= dp[i + 1][open - 1]\n                    res |= dp[i + 1][open]\n                else:\n                    if s[i] == '(':\n                        res |= dp[i + 1][open + 1]\n                    elif open > 0:\n                        res |= dp[i + 1][open - 1]\n                dp[i][open] = res\n\n        return dp[0][0]\n"
+    },
+    {
+      "name": "Stack",
+      "origin": "NeetCode",
+      "idea": "We want to check whether a string containing `'('`, `')'`, and `'*'` can be interpreted as a **valid parentheses string**.\n\nThe character `'*'` is flexible and can act as:\n\n- `'('`\n- `')'`\n- or an empty string\n\nA stack-based approach works well because:\n\n- parentheses validity depends on **order**\n- `'*'` can be used later to fix mismatches if needed\n\nThe key idea is to:\n\n- keep track of indices of unmatched `'('`\n- keep track of indices of `'*'`\n- use `'*'` as a backup when we encounter an unmatched `')'`\n\nAt the end, we must also ensure that any remaining `'('` can be matched with a `'*'` **that appears after it**.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def checkValidString(self, s: str) -> bool:\n        left = []\n        star = []\n        for i, ch in enumerate(s):\n            if ch == '(':\n                left.append(i)\n            elif ch == '*':\n                star.append(i)\n            else:\n                if not left and not star:\n                    return False\n                if left:\n                    left.pop()\n                else:\n                    star.pop()\n\n        while left and star:\n            if left.pop() > star.pop():\n                return False\n        return not left\n"
+    },
+    {
+      "name": "Greedy",
+      "origin": "NeetCode",
+      "idea": "We want to check whether a string containing `'('`, `')'`, and `'*'` can be interpreted as a **valid parentheses string**.\n\nInstead of trying all possibilities or using stacks, we can solve this greedily by tracking a **range** of possible unmatched `'('` counts.\n\nThink of it this way:\n\n- At any point, we don’t need the exact number of open parentheses\n- We only need to know the **minimum** and **maximum** number of `'('` that _could_ be open\n\nWhy this works:\n\n- `'('` always increases the number of open parentheses\n- `')'` always decreases it\n- `'*'` is flexible and can:\n    - decrease open count (act as `')'`)\n    - increase open count (act as `'('`)\n    - keep it unchanged (act as empty)\n\nSo we maintain:\n\n- `leftMin` → the **minimum possible** number of unmatched `'('`\n- `leftMax` → the **maximum possible** number of unmatched `'('`\n\nIf at any point the maximum possible opens becomes negative, the string is invalid.\nAt the end, if the minimum possible opens is zero, the string can be valid.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def checkValidString(self, s: str) -> bool:\n        leftMin, leftMax = 0, 0\n\n        for c in s:\n            if c == \"(\":\n                leftMin, leftMax = leftMin + 1, leftMax + 1\n            elif c == \")\":\n                leftMin, leftMax = leftMin - 1, leftMax - 1\n            else:\n                leftMin, leftMax = leftMin - 1, leftMax + 1\n            if leftMax < 0:\n                return False\n            if leftMin < 0:\n                leftMin = 0\n        return leftMin == 0\n"
+    }
+  ],
+  "suggested_method": 4
+}

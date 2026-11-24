@@ -1,0 +1,36 @@
+[
+  {
+    "args": [
+      "bcaaabc",
+      "aab"
+    ],
+    "expected": "aab",
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      "xyyx",
+      "yy"
+    ],
+    "expected": "yy",
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      "abcd",
+      "aa"
+    ],
+    "expected": "",
+    "name": "Edge case: Required letter occurs too few times",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "bcaacbba",
+      "bbb"
+    ],
+    "expected": "bcaacbb",
+    "name": "Edge case: Window requires three copies",
+    "kind": "edge"
+  }
+]

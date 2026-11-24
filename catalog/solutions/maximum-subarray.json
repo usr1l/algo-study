@@ -1,0 +1,38 @@
+{
+  "walkthrough": {
+    "video": "https://www.youtube.com/watch?v=5WZl3MMT0Eg",
+    "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/python/0053-maximum-subarray.py",
+    "note": "",
+    "python": "class Solution:\n    def maxSubArray(self, nums: List[int]) -> int:\n        res = nums[0]\n\n        total = 0\n        for n in nums:\n            total += n\n            res = max(res, total)\n            if total < 0:\n                total = 0\n        return res"
+  },
+  "methods": [
+    {
+      "name": "Kadane's Algorithm",
+      "idea": "We want the **maximum sum of a contiguous subarray**.\n\nKadane’s Algorithm is based on one simple observation:\n\n- if the running sum becomes negative, keeping it will only reduce the sum of any future subarray\n\nSo whenever the current sum drops below zero, we **reset** it and start a new subarray from the next element.\n\nAs we scan the array once, we keep track of:\n\n- the best subarray sum ending at the current position\n- the best subarray sum seen overall",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(1)",
+      "walkthrough": false,
+      "adaptation": "",
+      "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/maximum-subarray.md#6-kadanes-algorithm",
+      "code": {
+        "python": "class Solution:\n    def maxSubArray(self, nums: List[int]) -> int:\n        maxSub, curSum = nums[0], 0\n        for num in nums:\n            if curSum < 0:\n                curSum = 0\n            curSum += num\n            maxSub = max(maxSub, curSum)\n        return maxSub",
+        "java": "public class Solution {\n    public int maxSubArray(int[] nums) {\n        int maxSub = nums[0], curSum = 0;\n        for (int num : nums) {\n            if (curSum < 0) {\n                curSum = 0;\n            }\n            curSum += num;\n            maxSub = Math.max(maxSub, curSum);\n        }\n        return maxSub;\n    }\n}",
+        "javascript": "class Solution {\n    /**\n     * @param {number[]} nums\n     * @return {number}\n     */\n    maxSubArray(nums) {\n        let maxSub = nums[0],\n            curSum = 0;\n        for (const num of nums) {\n            if (curSum < 0) {\n                curSum = 0;\n            }\n            curSum += num;\n            maxSub = Math.max(maxSub, curSum);\n        }\n        return maxSub;\n    }\n}",
+        "typescript": "class Solution {\n    /**\n     * @param {number[]} nums\n     * @return {number}\n     */\n    maxSubArray(nums: number[]): number {\n        let maxSub = nums[0],\n            curSum = 0;\n        for (const num of nums) {\n            if (curSum < 0) {\n                curSum = 0;\n            }\n            curSum += num;\n            maxSub = Math.max(maxSub, curSum);\n        }\n        return maxSub;\n    }\n}"
+      }
+    },
+    {
+      "name": "Dynamic Programming (Space Optimized)",
+      "idea": "We want the **maximum sum of a contiguous subarray**.\n\nAt every position, we have a simple choice:\n\n- start a new subarray at the current element\n- or extend the subarray that ended at the previous index\n\nIf the sum up to the previous index is negative, extending it would only make things worse, so we start fresh at the current element.\n\nThis idea allows us to keep track of the best subarray sum ending at each index and update it in a single pass.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "walkthrough": false,
+      "adaptation": "",
+      "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/maximum-subarray.md#5-dynamic-programming-space-optimized",
+      "code": {
+        "python": "class Solution:\n    def maxSubArray(self, nums):\n        dp = [*nums]\n        for i in range(1, len(nums)):\n            dp[i] = max(nums[i], nums[i] + dp[i - 1])\n        return max(dp)",
+        "java": "public class Solution {\n    public int maxSubArray(int[] nums) {\n        int[] dp = nums.clone();\n        for (int i = 1; i < nums.length; i++) {\n            dp[i] = Math.max(nums[i], nums[i] + dp[i - 1]);\n        }\n        int maxSum = dp[0];\n        for (int sum : dp) {\n            maxSum = Math.max(maxSum, sum);\n        }\n        return maxSum;\n    }\n}",
+        "javascript": "class Solution {\n    /**\n     * @param {number[]} nums\n     * @return {number}\n     */\n    maxSubArray(nums) {\n        let dp = [...nums];\n        for (let i = 1; i < nums.length; i++) {\n            dp[i] = Math.max(nums[i], nums[i] + dp[i - 1]);\n        }\n        return Math.max(...dp);\n    }\n}",
+        "typescript": "class Solution {\n    /**\n     * @param {number[]} nums\n     * @return {number}\n     */\n    maxSubArray(nums: number[]): number {\n        let dp = [...nums];\n        for (let i = 1; i < nums.length; i++) {\n            dp[i] = Math.max(nums[i], nums[i] + dp[i - 1]);\n        }\n        return Math.max(...dp);\n    }\n}"
+      }
+    }
+  ]
+}

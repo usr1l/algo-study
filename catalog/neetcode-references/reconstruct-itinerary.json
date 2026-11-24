@@ -1,0 +1,29 @@
+{
+  "slug": "reconstruct-itinerary",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/reconstruct-flight-path.md",
+  "video": "https://www.youtube.com/watch?v=ZyB_gQ8vqGA",
+  "methods": [
+    {
+      "name": "Depth First Search",
+      "origin": "NeetCode",
+      "idea": "We must build an itinerary that:\n\n- starts from `\"JFK\"`\n- uses **every ticket exactly once**\n- is **lexicographically smallest** among all valid itineraries.\n\nThis DFS solution tries destinations in sorted order.\nAt each airport `src`, we **choose one outgoing ticket**, remove it (so it can't be reused), and continue DFS.\nIf we reach a dead end before using all tickets, we **backtrack**: undo the choice and try the next destination.\n\nSorting tickets ensures the first complete valid path we find is the smallest lexicographically.",
+      "complexity": "- Time complexity: O(E * V)\n- Space complexity: O(E * V)\n\n> Where E is the number of tickets (edges) and V is the number of airports (vertices).",
+      "python": "class Solution:\n    def findItinerary(self, tickets: List[List[str]]) -> List[str]:\n        adj = {src: [] for src, dst in tickets}\n        tickets.sort()\n        for src, dst in tickets:\n            adj[src].append(dst)\n\n        res = [\"JFK\"]\n        def dfs(src):\n            if len(res) == len(tickets) + 1:\n                return True\n            if src not in adj:\n                return False\n\n            temp = list(adj[src])\n            for i, v in enumerate(temp):\n                adj[src].pop(i)\n                res.append(v)\n                if dfs(v): return True\n                adj[src].insert(i, v)\n                res.pop()\n            return False\n\n        dfs(\"JFK\")\n        return res\n"
+    },
+    {
+      "name": "Hierholzer's Algorithm (Recursion)",
+      "origin": "NeetCode",
+      "idea": "This problem is an **Eulerian Path** problem:  \nwe must use **every ticket exactly once** and form a valid path starting from `\"JFK\"`.\n\n**Hierholzer's Algorithm** builds such a path by:\n\n- always taking an available edge,\n- going as deep as possible,\n- and adding airports to the answer **only when no outgoing edges remain**.\n\nTo ensure the **lexicographically smallest** itinerary:\n\n- we sort tickets,\n- and always pick the smallest destination first.\n\nThe key idea:\n\n> **Build the path in reverse while backtracking.**",
+      "complexity": "- Time complexity: O(E\\log E)\n- Space complexity: O(E)\n\n> Where E is the number of tickets (edges) and V is the number of airports (vertices).",
+      "python": "class Solution:\n    def findItinerary(self, tickets: List[List[str]]) -> List[str]:\n        adj = defaultdict(list)\n        for src, dst in sorted(tickets)[::-1]:\n            adj[src].append(dst)\n\n        res = []\n        def dfs(src):\n            while adj[src]:\n                dst = adj[src].pop()\n                dfs(dst)\n            res.append(src)\n\n        dfs('JFK')\n        return res[::-1]\n"
+    },
+    {
+      "name": "Hierholzer's Algorithm (Iteration)",
+      "origin": "NeetCode",
+      "idea": "This is the **iterative version of Hierholzer’s Algorithm** for finding an **Eulerian Path**.\n\nWe must:\n\n- use **every ticket exactly once**,\n- start from `\"JFK\"`,\n- and return the **lexicographically smallest** valid itinerary.\n\nInstead of recursion, we simulate the DFS using a **stack**:\n\n- Keep moving forward while tickets exist.\n- When stuck (no outgoing flights), **backtrack** and record the airport.\n\nKey idea:\n\n> **Airports are added to the answer only when they have no remaining outgoing edges.**",
+      "complexity": "- Time complexity: O(E\\log E)\n- Space complexity: O(E)\n\n> Where E is the number of tickets (edges) and V is the number of airports (vertices).",
+      "python": "class Solution:\n    def findItinerary(self, tickets: List[List[str]]) -> List[str]:\n        adj = defaultdict(list)\n        for src, dst in sorted(tickets)[::-1]:\n            adj[src].append(dst)\n\n        stack = [\"JFK\"]\n        res = []\n\n        while stack:\n            curr = stack[-1]\n            if not adj[curr]:\n                res.append(stack.pop())\n            else:\n                stack.append(adj[curr].pop())\n\n        return res[::-1]\n"
+    }
+  ],
+  "suggested_method": 3
+}

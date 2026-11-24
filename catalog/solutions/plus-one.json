@@ -1,0 +1,24 @@
+{
+  "walkthrough": {
+    "video": "https://www.youtube.com/watch?v=jIaA8boiG1s",
+    "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/python/0066-plus-one.py",
+    "note": "",
+    "python": "class Solution:\n    def plusOne(self, digits: List[int]) -> List[int]:\n        one = 1\n        i = 0\n        digits = digits[::-1]\n\n        while one:\n            if i < len(digits):\n                if digits[i] == 9:\n                    digits[i] = 0\n                else:\n                    digits[i] += 1\n                    one = 0\n            else:\n                digits.append(one)\n                one = 0\n            i += 1\n        return digits[::-1]"
+  },
+  "methods": [
+    {
+      "name": "Iteration - I",
+      "idea": "We are given a number as an array of digits and need to **add one** to it.\n\nThe main idea is to simulate manual addition starting from the **least significant digit** (the last digit).\nSince addition naturally moves from right to left, this solution:\n\n- reverses the array so we can process digits from left to right\n- keeps a variable `one` to represent the **carry** (initially `1`)\n- continues updating digits until the carry becomes `0`\n\nThis avoids recursion and handles all carry cases, including when the number consists entirely of `9`s (like `[9,9,9]`).",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(1) or O(n) depending on the language.",
+      "walkthrough": false,
+      "adaptation": "",
+      "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/plus-one.md#2-iteration---i",
+      "code": {
+        "python": "class Solution:\n    def plusOne(self, digits: List[int]) -> List[int]:\n        one = 1\n        i = 0\n        digits.reverse()\n\n        while one:\n            if i < len(digits):\n                if digits[i] == 9:\n                    digits[i] = 0\n                else:\n                    digits[i] += 1\n                    one = 0\n            else:\n                digits.append(one)\n                one = 0\n            i += 1\n\n        digits.reverse()\n        return digits",
+        "java": "public class Solution {\n    public int[] plusOne(int[] digits) {\n        int one = 1;\n        int i = 0;\n        boolean carry = true;\n\n        for (int j = digits.length - 1; j >= 0; j--) {\n            if (carry) {\n                if (digits[j] == 9) {\n                    digits[j] = 0;\n                } else {\n                    digits[j]++;\n                    carry = false;\n                }\n            }\n        }\n        if (carry) {\n            int[] result = new int[digits.length + 1];\n            result[0] = 1;\n            System.arraycopy(digits, 0, result, 1, digits.length);\n            return result;\n        }\n        return digits;\n    }\n}",
+        "javascript": "class Solution {\n    /**\n     * @param {number[]} digits\n     * @return {number[]}\n     */\n    plusOne(digits) {\n        let one = 1;\n        let i = 0;\n        digits.reverse();\n\n        while (one) {\n            if (i < digits.length) {\n                if (digits[i] === 9) {\n                    digits[i] = 0;\n                } else {\n                    digits[i] += 1;\n                    one = 0;\n                }\n            } else {\n                digits.push(one);\n                one = 0;\n            }\n            i++;\n        }\n        digits.reverse();\n        return digits;\n    }\n}",
+        "typescript": "class Solution {\n    /**\n     * @param {number[]} digits\n     * @return {number[]}\n     */\n    plusOne(digits: number[]): number[] {\n        let one = 1;\n        let i = 0;\n        digits.reverse();\n\n        while (one) {\n            if (i < digits.length) {\n                if (digits[i] === 9) {\n                    digits[i] = 0;\n                } else {\n                    digits[i] += 1;\n                    one = 0;\n                }\n            } else {\n                digits.push(one);\n                one = 0;\n            }\n            i++;\n        }\n        digits.reverse();\n        return digits;\n    }\n}"
+      }
+    }
+  ]
+}

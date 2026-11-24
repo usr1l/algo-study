@@ -1,0 +1,32 @@
+[
+  {
+    "args": [
+      "([]){}[]"
+    ],
+    "expected": true,
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      "{{{{"
+    ],
+    "expected": false,
+    "name": "Edge case: Only opening brackets",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "())("
+    ],
+    "expected": false,
+    "name": "Edge case: Unmatched closing bracket",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "([{}])[]("
+    ],
+    "expected": false,
+    "name": "Internal check 4"
+  }
+]

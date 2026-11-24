@@ -1,0 +1,54 @@
+[
+  {
+    "args": [
+      [
+        5,
+        1,
+        4,
+        0,
+        3
+      ]
+    ],
+    "expected": 3,
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      [
+        4,
+        4,
+        4,
+        4
+      ]
+    ],
+    "expected": 0,
+    "name": "Edge case: All prices equal",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        9,
+        7,
+        3,
+        1
+      ]
+    ],
+    "expected": 0,
+    "name": "Edge case: Consistently falling prices",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        1,
+        2,
+        3,
+        0,
+        2
+      ]
+    ],
+    "expected": 3,
+    "name": "Internal check 4"
+  }
+]

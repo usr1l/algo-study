@@ -1,0 +1,32 @@
+[
+  {
+    "args": [
+      "1010"
+    ],
+    "expected": 1,
+    "name": "Edge case: Zeros must pair with ones",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "2101"
+    ],
+    "expected": 1,
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      "230"
+    ],
+    "expected": 0,
+    "name": "Edge case: Zero cannot pair with three",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "11106"
+    ],
+    "expected": 2,
+    "name": "Internal check 4"
+  }
+]

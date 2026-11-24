@@ -1,0 +1,36 @@
+{
+  "slug": "task-scheduler",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/task-scheduling.md",
+  "video": "https://www.youtube.com/watch?v=s8p8ukTyA2I",
+  "methods": [
+    {
+      "name": "Brute Force",
+      "origin": "NeetCode",
+      "idea": "We simulate the CPU one time unit at a time.\nAt every step, we look at all remaining tasks and pick:\n\n- A task that **is not in the cooldown** (not executed in the last `n` time units),\n- Among those, the one with the **highest remaining count**.\n\nIf no such task is available, the CPU **idles** for that time unit.\nWe repeat this until all tasks are finished.\nThis is a direct, brute-force simulation: very easy to understand, but not efficient.",
+      "complexity": "- Time complexity: O(t * n)\n- Space complexity: O(t)\n\n> Where t is the time to process given tasks and n is the cooldown time.",
+      "python": "class Solution:\n    def leastInterval(self, tasks: List[str], n: int) -> int:\n        count = [0] * 26\n        for task in tasks:\n            count[ord(task) - ord('A')] += 1\n\n        arr = []\n        for i in range(26):\n            if count[i] > 0:\n                arr.append([count[i], i])\n\n        time = 0\n        processed = []\n        while arr:\n            maxi = -1\n            for i in range(len(arr)):\n                if all(processed[j] != arr[i][1] for j in range(max(0, time - n), time)):\n                    if maxi == -1 or arr[maxi][0] < arr[i][0]:\n                        maxi = i\n\n            time += 1\n            cur = -1\n            if maxi != -1:\n                cur = arr[maxi][1]\n                arr[maxi][0] -= 1\n                if arr[maxi][0] == 0:\n                    arr.pop(maxi)\n            processed.append(cur)\n        return time\n"
+    },
+    {
+      "name": "Max-Heap",
+      "origin": "NeetCode",
+      "idea": "We always want to run the task that still has the **most remaining occurrences**, because those are the hardest to fit into the schedule (they need more slots with cooldown gaps).\n\nSo we:\n\n- Keep a **max-heap** of tasks by their remaining count (most frequent on top).\n- At each time unit, we take the **most frequent available task** and run it.\n- After running a task, it goes into a **cooldown queue** with the time when it will be available again (current time + `n`).\n- When a task’s cooldown finishes, we push it back into the heap so it can be scheduled again.\n- If the heap is empty but some tasks are still in cooldown, we can **jump the current time forward** to the next time when a task becomes available.\n\nThis way we always use the CPU as efficiently as possible while respecting the cooldown.",
+      "complexity": "- Time complexity: O(m)\n- Space complexity: O(1) since we have at most 26 different characters.\n\n> Where m is the number of tasks.",
+      "python": "class Solution:\n    def leastInterval(self, tasks: List[str], n: int) -> int:\n        count = Counter(tasks)\n        maxHeap = [-cnt for cnt in count.values()]\n        heapq.heapify(maxHeap)\n\n        time = 0\n        q = deque()  # pairs of [-cnt, idleTime]\n        while maxHeap or q:\n            time += 1\n\n            if not maxHeap:\n                time = q[0][1]\n            else:\n                cnt = 1 + heapq.heappop(maxHeap)\n                if cnt:\n                    q.append([cnt, time + n])\n            if q and q[0][1] == time:\n                heapq.heappush(maxHeap, q.popleft()[0])\n        return time\n"
+    },
+    {
+      "name": "Greedy",
+      "origin": "NeetCode",
+      "idea": "Instead of simulating the whole schedule, we can think in terms of **slots**:\n\n- Let `maxf` be the **maximum frequency** of any task (e.g., if `A` appears 5 times, `B` 3 times, then `maxf = 5`).\n- Imagine placing all copies of the most frequent task in a row:\n\n    `A _ _ A _ _ A _ _ A _ _ A`\n\n- There are `maxf - 1` **gaps** between these most frequent tasks.\n- Each gap must be at least size `n` to satisfy the cooldown.\n- So initial **idle slots needed** = `(maxf - 1) * n`.\n\nNow, we try to **fill these idle slots** using other tasks:\n\n- For each other task with count `c`, it can fill up to `min(c, maxf - 1)` of these gaps (because there are only `maxf - 1` gaps).\n- Subtract this filled amount from the idle slots.\n- After considering all tasks, if `idle` is still positive, we must add those idle slots to the total time.\n- If `idle` becomes zero or negative, it means all gaps are already filled (or over-filled) by tasks, so no extra idle time is needed.\n\nFinally:\n\n- Total time = `len(tasks)` (each task takes 1 unit) + `max(0, idle)` (extra gaps we couldn’t fill).",
+      "complexity": "- Time complexity: O(m)\n- Space complexity: O(1) since we have at most 26 different characters.\n\n> Where m is the number of tasks.",
+      "python": "class Solution:\n    def leastInterval(self, tasks: List[str], n: int) -> int:\n        count = [0] * 26\n        for task in tasks:\n            count[ord(task) - ord('A')] += 1\n\n        count.sort()\n        maxf = count[25]\n        idle = (maxf - 1) * n\n\n        for i in range(24, -1, -1):\n            idle -= min(maxf - 1, count[i])\n        return max(0, idle) + len(tasks)\n"
+    },
+    {
+      "name": "Math",
+      "origin": "NeetCode",
+      "idea": "The task with the highest frequency determines the minimum needed structure of the schedule.\nIf a task appears `maxf` times, these copies must be at least `n` units apart.\nThis creates `(maxf - 1)` \"gaps\", and each gap must have a length of `(n + 1)` slots (the task itself + n cooldowns).\n\nIf multiple tasks share this maximum frequency (`maxCount` tasks), they all occupy the final row of the structure.\n\nSo the minimal time required to schedule all tasks without violating cooldown rules is: `time = (maxf - 1) * (n + 1) + maxCount`\n\nHowever, if the number of tasks is larger than this calculated time, then simply performing all tasks takes longer.\nThus, the actual answer must be: `max(len(tasks), time)`",
+      "complexity": "- Time complexity: O(m)\n- Space complexity: O(1) since we have at most 26 different characters.\n\n> Where m is the number of tasks.",
+      "python": "class Solution:\n    def leastInterval(self, tasks: List[str], n: int) -> int:\n        count = [0] * 26\n        for task in tasks:\n            count[ord(task) - ord('A')] += 1\n\n        maxf = max(count)\n        maxCount = 0\n        for i in count:\n            maxCount += 1 if i == maxf else 0\n\n        time = (maxf - 1) * (n + 1) + maxCount\n        return max(len(tasks), time)\n"
+    }
+  ],
+  "suggested_method": 3
+}

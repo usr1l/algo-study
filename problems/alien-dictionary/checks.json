@@ -1,0 +1,48 @@
+[
+  {
+    "args": [
+      [
+        "ab",
+        "a"
+      ]
+    ],
+    "expected": "",
+    "name": "Edge case: Longer word before its prefix",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        "x",
+        "y",
+        "x"
+      ]
+    ],
+    "expected": "",
+    "name": "Edge case: Cycle in alphabet constraints",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        "ac",
+        "ad",
+        "bc",
+        "bd"
+      ]
+    ],
+    "expected": "cdab",
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      [
+        "aa",
+        "ab",
+        "ac"
+      ]
+    ],
+    "expected": "abc",
+    "name": "Internal check 4"
+  }
+]

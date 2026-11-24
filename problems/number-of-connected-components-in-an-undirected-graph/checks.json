@@ -1,0 +1,79 @@
+[
+  {
+    "args": [
+      5,
+      [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "expected": 1,
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      3,
+      []
+    ],
+    "expected": 3,
+    "name": "Edge case: Every vertex isolated",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      5,
+      [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    ],
+    "expected": 2,
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      4,
+      [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    ],
+    "expected": 2,
+    "name": "Edge case: Cycle plus an isolated vertex",
+    "kind": "edge"
+  }
+]

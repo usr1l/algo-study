@@ -5,12 +5,15 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "vendor" / "sortedcontainers-2.4.0-py2.py3-none-any.whl"))
+from study.runners.python_prelude import names
 from study.runners.nodes import ListNode, TreeNode, from_fixture, to_fixture
 
 source, entrypoint, result, returns, compare, *parameters = sys.argv[1:]
 sys.path.insert(0, str(Path(source).parent))
 spec = importlib.util.spec_from_file_location("learner_solution", source)
 module = importlib.util.module_from_spec(spec)
+module.__dict__.update(names())
 module.ListNode = ListNode
 module.TreeNode = TreeNode
 sys.modules[spec.name] = module

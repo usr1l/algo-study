@@ -6,6 +6,8 @@ from pathlib import Path
 import re
 import tempfile
 
+from .judge import FILES
+
 
 IMAGE_LIMIT = 8 * 1024 * 1024
 REFERENCE_LIMIT = 8
@@ -75,12 +77,14 @@ def prepare_references(root, refs, filename, provider, images, *, historical=Fal
         raise ValueError("Attach up to eight references per question.")
     prepared = []
     text_total = 0
+    allowed_files = {filename, *(str(Path(filename).with_name(name)) for name in FILES.values())}
     for ref in refs:
         if not isinstance(ref, dict):
             raise ValueError("Malformed tutor reference.")
         if ref.get("type") == "code":
             start, end, snippet = ref.get("start"), ref.get("end"), ref.get("text")
-            if (ref.get("file") != filename or type(start) is not int or type(end) is not int
+            if (not isinstance(ref.get("file"), str) or ref["file"] not in allowed_files
+                    or type(start) is not int or type(end) is not int
                     or not 1 <= start <= end or not isinstance(snippet, str)
                     or not 0 < len(snippet) <= SNIPPET_LIMIT
                     or end != start + snippet.count("\n") - int(snippet.endswith("\n"))):
@@ -88,7 +92,7 @@ def prepare_references(root, refs, filename, provider, images, *, historical=Fal
             text_total += len(snippet)
             if text_total > 24_000:
                 raise ValueError("Select up to 24,000 characters of code per question.")
-            prepared.append({"file": filename, "start": start, "end": end, "selection": snippet})
+            prepared.append({"file": ref["file"], "start": start, "end": end, "selection": snippet})
         elif ref.get("type") == "image":
             name = _display_name(ref.get("name"))
             digest = ref.get("id")
@@ -106,11 +110,19 @@ def prepare_references(root, refs, filename, provider, images, *, historical=Fal
             if digest not in images:
                 if provider == "qode":
                     from .importer import _ocr_text
-                    images[digest] = _ocr_text(root, path)[:12_000]
+                    try:
+                        images[digest] = _ocr_text(root, path)[:12_000]
+                    except (ValueError, RuntimeError, OSError):
+                        if not historical:
+                            raise
+                        images[digest] = None
                 else:
                     images[digest] = path
             if provider == "qode":
-                prepared.append({"screenshot": name, "local_ocr_text": images[digest]})
+                if images[digest] is None:
+                    prepared.append({"screenshot": name, "ocr_unavailable": True})
+                else:
+                    prepared.append({"screenshot": name, "local_ocr_text": images[digest]})
             else:
                 prepared.append({"screenshot": name, "image_number": list(images).index(digest) + 1})
         else:

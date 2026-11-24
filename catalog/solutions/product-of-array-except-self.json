@@ -1,0 +1,24 @@
+{
+  "walkthrough": {
+    "video": "https://www.youtube.com/watch?v=bNvIQI2wAjk",
+    "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/python/0238-product-of-array-except-self.py",
+    "note": "",
+    "python": "class Solution:\n    def productExceptSelf(self, nums: List[int]) -> List[int]:\n        res = [1] * (len(nums))\n\n        for i in range(1, len(nums)):\n            res[i] = res[i-1] * nums[i-1]\n        postfix = 1\n        for i in range(len(nums) - 1, -1, -1):\n            res[i] *= postfix\n            postfix *= nums[i]\n        return res"
+  },
+  "methods": [
+    {
+      "name": "Prefix & Suffix (Optimal)",
+      "idea": "We can compute the product of all elements except the current one **without using extra prefix and suffix arrays**.\nInstead, we reuse the result array and build the answer in two simple passes:\n\n- In the **first pass**, we fill `res[i]` with the product of all elements to the left of `i` (prefix product).\n- In the **second pass**, we multiply each `res[i]` with the product of all elements to the right of `i` (`postfix` product).\n\nBy maintaining two running values — `prefix` and `postfix` — we avoid the need for separate `pref` and `suff` arrays.\nThis gives us the same logic as the previous method, but with **O(1) extra space**.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity:\n    - O(1) extra space.\n    - O(n) space for the output array.",
+      "walkthrough": true,
+      "adaptation": "",
+      "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/products-of-array-discluding-self.md#4-prefix--suffix-optimal",
+      "code": {
+        "python": "class Solution:\n    def productExceptSelf(self, nums: List[int]) -> List[int]:\n        res = [1] * (len(nums))\n\n        prefix = 1\n        for i in range(len(nums)):\n            res[i] = prefix\n            prefix *= nums[i]\n        postfix = 1\n        for i in range(len(nums) - 1, -1, -1):\n            res[i] *= postfix\n            postfix *= nums[i]\n        return res",
+        "java": "public class Solution {\n    public int[] productExceptSelf(int[] nums) {\n        int n = nums.length;\n        int[] res = new int[n];\n\n        res[0] = 1;\n        for (int i = 1; i < n; i++) {\n            res[i] = res[i - 1] * nums[i - 1];\n        }\n\n        int postfix = 1;\n        for (int i = n - 1; i >= 0; i--) {\n            res[i] *= postfix;\n            postfix *= nums[i];\n        }\n        return res;\n    }\n}",
+        "javascript": "class Solution {\n    /**\n     * @param {number[]} nums\n     * @return {number[]}\n     */\n    productExceptSelf(nums) {\n        const n = nums.length;\n        const res = new Array(n).fill(1);\n\n        for (let i = 1; i < n; i++) {\n            res[i] = res[i - 1] * nums[i - 1];\n        }\n\n        let postfix = 1;\n        for (let i = n - 1; i >= 0; i--) {\n            res[i] *= postfix;\n            postfix *= nums[i];\n        }\n        return res;\n    }\n}",
+        "typescript": "class Solution {\n    /**\n     * @param {number[]} nums\n     * @return {number[]}\n     */\n    productExceptSelf(nums: number[]): number[] {\n        const n = nums.length;\n        const res: number[] = new Array(n).fill(1);\n\n        for (let i = 1; i < n; i++) {\n            res[i] = res[i - 1] * nums[i - 1];\n        }\n\n        let postfix = 1;\n        for (let i = n - 1; i >= 0; i--) {\n            res[i] *= postfix;\n            postfix *= nums[i];\n        }\n        return res;\n    }\n}"
+      }
+    }
+  ]
+}

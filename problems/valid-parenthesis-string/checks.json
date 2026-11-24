@@ -1,0 +1,32 @@
+[
+  {
+    "args": [
+      "*)*("
+    ],
+    "expected": false,
+    "name": "Edge case: Unmatched opening at the end",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "((**"
+    ],
+    "expected": true,
+    "name": "Edge case: Stars must supply closing brackets",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "())*"
+    ],
+    "expected": false,
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      "(*()*)"
+    ],
+    "expected": true,
+    "name": "Internal check 4"
+  }
+]

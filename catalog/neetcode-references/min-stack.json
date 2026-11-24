@@ -1,0 +1,30 @@
+{
+  "slug": "min-stack",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/minimum-stack.md",
+  "video": "https://www.youtube.com/watch?v=qkLl7nAwDPo",
+  "methods": [
+    {
+      "name": "Brute Force",
+      "origin": "NeetCode",
+      "idea": "To get the minimum value, this approach simply looks through **all elements** in the stack.\nSince a normal stack does not store any extra information about the minimum, the only way to find it is to temporarily remove every element, track the smallest one, and then put everything back.\nIt's easy to understand but slow because each `getMin` call scans the entire stack.",
+      "complexity": "- Time complexity: O(n) for getMin() and O(1) for other operations.\n- Space complexity: O(n) for getMin() and O(1) for other operations.",
+      "python": "class MinStack:\n\n    def __init__(self):\n        self.stack = []\n\n    def push(self, val: int) -> None:\n        self.stack.append(val)\n\n    def pop(self) -> None:\n        self.stack.pop()\n\n    def top(self) -> int:\n        return self.stack[-1]\n\n    def getMin(self) -> int:\n        tmp = []\n        mini = self.stack[-1]\n\n        while len(self.stack):\n            mini = min(mini, self.stack[-1])\n            tmp.append(self.stack.pop())\n\n        while len(tmp):\n            self.stack.append(tmp.pop())\n\n        return mini\n"
+    },
+    {
+      "name": "Two Stacks",
+      "origin": "NeetCode",
+      "idea": "Instead of searching the whole stack to find the minimum every time, we can keep a **second stack** that always stores the minimum value _up to that point_.\nSo whenever we push a new value, we compare it with the current minimum and store the smaller one on the `minStack`.\nThis guarantees that the top of `minStack` is always the minimum of the entire stack — allowing `getMin()` to work in constant time.",
+      "complexity": "- Time complexity: O(1) for all operations.\n- Space complexity: O(n)",
+      "python": "class MinStack:\n    def __init__(self):\n        self.stack = []\n        self.minStack = []\n\n    def push(self, val: int) -> None:\n        self.stack.append(val)\n        val = min(val, self.minStack[-1] if self.minStack else val)\n        self.minStack.append(val)\n\n    def pop(self) -> None:\n        self.stack.pop()\n        self.minStack.pop()\n\n    def top(self) -> int:\n        return self.stack[-1]\n\n    def getMin(self) -> int:\n        return self.minStack[-1]\n"
+    },
+    {
+      "name": "One Stack",
+      "origin": "NeetCode",
+      "idea": "This approach keeps only **one stack** and stores **encoded values** instead of the actual numbers.\nThe trick is to record the _difference_ between the pushed value and the current minimum.\nWhenever a new minimum is pushed, we store a **negative encoded value**, which signals that the minimum has changed.\nLater, when popping such a value, we can decode it to restore the previous minimum.\n\nThis way, the stack internally keeps track of all minimum updates without needing a second stack — giving constant-time operations with minimal space.",
+      "complexity": "- Time complexity: O(1) for all operations.\n- Space complexity: O(n)",
+      "python": "class MinStack:\n    def __init__(self):\n        self.min = float('inf')\n        self.stack = []\n\n    def push(self, val: int) -> None:\n        if not self.stack:\n            self.stack.append(0)\n            self.min = val\n        else:\n            self.stack.append(val - self.min)\n            if val < self.min:\n                self.min = val\n\n    def pop(self) -> None:\n        if not self.stack:\n            return\n\n        pop = self.stack.pop()\n\n        if pop < 0:\n            self.min = self.min - pop\n\n    def top(self) -> int:\n        top = self.stack[-1]\n        if top > 0:\n            return top + self.min\n        else:\n            return self.min\n\n    def getMin(self) -> int:\n        return self.min\n"
+    }
+  ],
+  "suggested_method": 2,
+  "local_note": "Replay aligned operations and values, returning only top and getMin results."
+}

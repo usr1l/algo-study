@@ -1,0 +1,50 @@
+[
+  {
+    "args": [
+      [
+        10,
+        1,
+        1,
+        10
+      ]
+    ],
+    "expected": 11,
+    "name": "Edge case: Circular endpoints compete",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "expected": 0,
+    "name": "Edge case: All houses empty",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        4,
+        8,
+        6,
+        3,
+        9
+      ]
+    ],
+    "expected": 17,
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      [
+        6,
+        1
+      ]
+    ],
+    "expected": 6,
+    "name": "Internal check 4"
+  }
+]

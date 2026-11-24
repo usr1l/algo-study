@@ -1,0 +1,36 @@
+{
+  "slug": "unique-paths",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/count-paths.md",
+  "video": "https://www.youtube.com/watch?v=IlEsdxuD4lY",
+  "methods": [
+    {
+      "name": "Recursion",
+      "origin": "NeetCode",
+      "idea": "This is the **pure recursive (brute force)** way to think about the problem.\n\nFrom any cell `(i, j)` in the grid:\n\n- You can only move **right** or **down**.\n- The total number of paths from `(i, j)` is:\n    > paths going right + paths going down\n\nBase ideas:\n\n- If you **reach the bottom-right cell**, you found **one valid path**.\n- If you **go out of bounds**, that path is invalid (count = 0).\n\nSo the problem naturally breaks into **smaller subproblems**, making recursion a direct fit.",
+      "complexity": "- Time complexity: O(2 ^ {m + n})\n- Space complexity: O(m + n)\n\n> Where m is the number of rows and n is the number of columns.",
+      "python": "class Solution:\n    def uniquePaths(self, m: int, n: int) -> int:\n\n        def dfs(i, j):\n            if i == (m - 1) and j == (n - 1):\n                return 1\n            if i >= m or j >= n:\n                return 0\n            return dfs(i, j + 1) + dfs(i + 1, j)\n\n        return dfs(0, 0)\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up)",
+      "origin": "NeetCode",
+      "idea": "Instead of starting from the top and recursing, we **build the answer from the destination backward**.\n\nFrom any cell `(i, j)`, the number of unique paths to the destination is:\n\n- paths from the **cell below** `(i+1, j)`\n- plus paths from the **cell to the right** `(i, j+1)`\n\nIf we already know these values, we can compute the current cell directly.\n\nSo we:\n\n- Set the destination cell to `1`\n- Fill the grid **bottom-up**, **right-to-left**",
+      "complexity": "- Time complexity: O(m * n)\n- Space complexity: O(m * n)\n\n> Where m is the number of rows and n is the number of columns.",
+      "python": "class Solution:\n    def uniquePaths(self, m: int, n: int) -> int:\n        dp = [[0] * (n + 1) for _ in range(m + 1)]\n        dp[m - 1][n - 1] = 1\n\n        for i in range(m - 1, -1, -1):\n            for j in range(n - 1, -1, -1):\n                dp[i][j] += dp[i + 1][j] + dp[i][j + 1]\n\n        return dp[0][0]\n"
+    },
+    {
+      "name": "Dynamic Programming (Optimal)",
+      "origin": "NeetCode",
+      "idea": "From any cell, you can reach the destination by moving:\n\n- **right**\n- **down**\n\nThe number of ways to reach a cell equals:\n\n> ways from the cell **below** + ways from the cell **to the right**\n\nInstead of using a full 2D table, we notice that:\n\n- each row only depends on the row **below it**\n- so a **single 1D array** is enough\n\nWe keep updating this array from **right to left**, accumulating paths.",
+      "complexity": "- Time complexity: O(m * n)\n- Space complexity: O(n)\n\n> Where m is the number of rows and n is the number of columns.",
+      "python": "class Solution:\n    def uniquePaths(self, m: int, n: int) -> int:\n        dp = [1] * n\n        for i in range(m - 2, -1, -1):\n            for j in range(n - 2, -1, -1):\n                dp[j] += dp[j + 1]\n\n        return dp[0]\n"
+    },
+    {
+      "name": "Math",
+      "origin": "NeetCode",
+      "idea": "To go from the top-left to the bottom-right of an `m x n` grid, you can only move **right** or **down**.\n\n- You must move **down (m - 1)** times\n- You must move **right (n - 1)** times\n\nSo overall, you make **(m + n - 2)** moves.\n\nThe problem becomes:\n\n> In how many different ways can we arrange these right and down moves?\n\nThis is a **combinations** problem:\n\n- Choose positions for the right moves (or down moves)\n\nThat gives:\n$\\binom{m+n-2}{n-1}$",
+      "complexity": "- Time complexity: O(min(m, n))\n- Space complexity: O(1)\n\n> Where m is the number of rows and n is the number of columns.",
+      "python": "class Solution:\n    def uniquePaths(self, m: int, n: int) -> int:\n        if m == 1 or n == 1:\n            return 1\n        if m < n:\n            m, n = n, m\n\n        res = j = 1\n        for i in range(m, m + n - 1):\n            res *= i\n            res //= j\n            j += 1\n\n        return res\n"
+    }
+  ],
+  "suggested_method": 3
+}

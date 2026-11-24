@@ -1,0 +1,38 @@
+{
+  "walkthrough": {
+    "video": "https://www.youtube.com/watch?v=9UtInBqnCgA",
+    "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/python/0242-valid-anagram.py",
+    "note": "",
+    "python": "class Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        if len(s) != len(t):\n            return False\n\n        countS, countT = {}, {}\n\n        for i in range(len(s)):\n            countS[s[i]] = 1 + countS.get(s[i], 0)\n            countT[t[i]] = 1 + countT.get(t[i], 0)\n        return countS == countT\n\n    \n    # easier solution\n    #return True if sorted(s) == sorted(t) else False"
+  },
+  "methods": [
+    {
+      "name": "Hash Map",
+      "idea": "If two strings are anagrams, they must use the same characters with the same frequencies.  \nInstead of sorting, we can count how many times each character appears in both strings.  \nBy using two hash maps (or dictionaries), we track the frequency of every character in each string.  \nIf both frequency maps match exactly, then the strings contain the same characters with same frequencies, meaning they are anagrams.",
+      "complexity": "- Time complexity: O(n + m)\n- Space complexity: O(1) since we have at most 26 different characters.\n\n> Where n is the length of string s and m is the length of string t.",
+      "walkthrough": true,
+      "adaptation": "",
+      "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/is-anagram.md#2-hash-map",
+      "code": {
+        "python": "class Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        if len(s) != len(t):\n            return False\n\n        countS, countT = {}, {}\n\n        for i in range(len(s)):\n            countS[s[i]] = 1 + countS.get(s[i], 0)\n            countT[t[i]] = 1 + countT.get(t[i], 0)\n        return countS == countT",
+        "java": "public class Solution {\n    public boolean isAnagram(String s, String t) {\n        if (s.length() != t.length()) {\n            return false;\n        }\n\n        HashMap<Character, Integer> countS = new HashMap<>();\n        HashMap<Character, Integer> countT = new HashMap<>();\n        for (int i = 0; i < s.length(); i++) {\n            countS.put(s.charAt(i), countS.getOrDefault(s.charAt(i), 0) + 1);\n            countT.put(t.charAt(i), countT.getOrDefault(t.charAt(i), 0) + 1);\n        }\n        return countS.equals(countT);\n    }\n}",
+        "javascript": "class Solution {\n    /**\n     * @param {string} s\n     * @param {string} t\n     * @return {boolean}\n     */\n    isAnagram(s, t) {\n        if (s.length !== t.length) {\n            return false;\n        }\n\n        const countS = {};\n        const countT = {};\n        for (let i = 0; i < s.length; i++) {\n            countS[s[i]] = (countS[s[i]] || 0) + 1;\n            countT[t[i]] = (countT[t[i]] || 0) + 1;\n        }\n\n        for (const key in countS) {\n            if (countS[key] !== countT[key]) {\n                return false;\n            }\n        }\n        return true;\n    }\n}",
+        "typescript": "class Solution {\n    /**\n     * @param {string} s\n     * @param {string} t\n     * @return {boolean}\n     */\n    isAnagram(s: string, t: string): boolean {\n        if (s.length !== t.length) {\n            return false;\n        }\n\n        const countS: { [key: string]: number } = {};\n        const countT: { [key: string]: number } = {};\n        for (let i = 0; i < s.length; i++) {\n            countS[s[i]] = (countS[s[i]] || 0) + 1;\n            countT[t[i]] = (countT[t[i]] || 0) + 1;\n        }\n\n        for (const key in countS) {\n            if (countS[key] !== countT[key]) {\n                return false;\n            }\n        }\n        return true;\n    }\n}"
+      }
+    },
+    {
+      "name": "Hash Table (Using Array)",
+      "idea": "Since the problem guarantees lowercase English letters, we can use a fixed-size array of length `26` to count character frequencies instead of a hash map.\nAs we iterate through both strings simultaneously, we increment the count for each character in `s` and decrement the count for each character in `t`.\nIf the strings are anagrams, every increment will be matched by a corresponding decrement, and all values in the array will end at `0`.\nThis approach is efficient because it avoids hashing and uses constant space.",
+      "complexity": "- Time complexity: O(n + m)\n- Space complexity: O(1) since we have at most 26 different characters.\n\n> Where n is the length of string s and m is the length of string t.",
+      "walkthrough": false,
+      "adaptation": "",
+      "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/is-anagram.md#3-hash-table-using-array",
+      "code": {
+        "python": "class Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        if len(s) != len(t):\n            return False\n\n        count = [0] * 26\n        for i in range(len(s)):\n            count[ord(s[i]) - ord('a')] += 1\n            count[ord(t[i]) - ord('a')] -= 1\n\n        for val in count:\n            if val != 0:\n                return False\n        return True",
+        "java": "public class Solution {\n    public boolean isAnagram(String s, String t) {\n        if (s.length() != t.length()) {\n            return false;\n        }\n\n        int[] count = new int[26];\n        for (int i = 0; i < s.length(); i++) {\n            count[s.charAt(i) - 'a']++;\n            count[t.charAt(i) - 'a']--;\n        }\n\n        for (int val : count) {\n            if (val != 0) {\n                return false;\n            }\n        }\n        return true;\n    }\n}",
+        "javascript": "class Solution {\n    /**\n     * @param {string} s\n     * @param {string} t\n     * @return {boolean}\n     */\n    isAnagram(s, t) {\n        if (s.length !== t.length) {\n            return false;\n        }\n\n        const count = new Array(26).fill(0);\n        for (let i = 0; i < s.length; i++) {\n            count[s.charCodeAt(i) - 'a'.charCodeAt(0)]++;\n            count[t.charCodeAt(i) - 'a'.charCodeAt(0)]--;\n        }\n        return count.every((val) => val === 0);\n    }\n}",
+        "typescript": "class Solution {\n    /**\n     * @param {string} s\n     * @param {string} t\n     * @return {boolean}\n     */\n    isAnagram(s: string, t: string): boolean {\n        if (s.length !== t.length) {\n            return false;\n        }\n\n        const count: number[] = new Array(26).fill(0);\n        for (let i = 0; i < s.length; i++) {\n            count[s.charCodeAt(i) - 'a'.charCodeAt(0)]++;\n            count[t.charCodeAt(i) - 'a'.charCodeAt(0)]--;\n        }\n        return count.every((val) => val === 0);\n    }\n}"
+      }
+    }
+  ]
+}

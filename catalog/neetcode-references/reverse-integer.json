@@ -1,0 +1,30 @@
+{
+  "slug": "reverse-integer",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/reverse-integer.md",
+  "video": "https://www.youtube.com/watch?v=HAgLH58IgJQ",
+  "methods": [
+    {
+      "name": "Brute Force",
+      "origin": "NeetCode",
+      "idea": "We want to reverse the digits of an integer `x` (for example, `123 -> 321`, `-120 -> -21`).\n\nA very simple way to do this is:\n\n- ignore the sign for a moment and work with the absolute value\n- convert the number to a string so digits become easy to manipulate\n- reverse the string and convert it back to an integer\n- restore the original sign if `x` was negative\n\nFinally, the problem usually requires that the answer must fit in a **32-bit signed integer** range:\n\n- from `-2^31` to `2^31 - 1`\n  If the reversed number goes outside this range, we return `0`.\n\nThis approach is beginner-friendly because it uses direct operations on strings instead of manual digit math.",
+      "complexity": "- Time complexity: O(1)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def reverse(self, x: int) -> int:\n        org = x\n        x = abs(x)\n        res = int(str(x)[::-1])\n        if org < 0:\n            res *= -1\n        if res < -(1 << 31) or res > (1 << 31) - 1:\n            return 0\n        return res\n"
+    },
+    {
+      "name": "Recursion",
+      "origin": "NeetCode",
+      "idea": "We want to reverse the digits of an integer while **preserving its sign** and ensuring the result fits within the **32-bit signed integer range**.\n\nInstead of reversing digits using strings, this approach uses **pure arithmetic** and **recursion**.\nThe idea is simple:\n\n- Take the last digit of the number\n- Append it to a running reversed value\n- Remove the last digit from the number\n- Repeat until the number becomes `0`\n\nRecursion naturally fits this process because each step reduces the problem size by one digit.",
+      "complexity": "- Time complexity: O(1)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def reverse(self, x: int) -> int:\n        def rec(n: int, rev: int) -> int:\n            if n == 0:\n                return rev\n\n            rev = rev * 10 + n % 10\n            return rec(n // 10, rev)\n\n        sign = -1 if x < 0 else 1\n        x = abs(x)\n        reversed_num = rec(x, 0)\n        reversed_num *= sign\n        if reversed_num < -(1 << 31) or reversed_num > (1 << 31) - 1:\n            return 0\n\n        return reversed_num\n"
+    },
+    {
+      "name": "Iteration",
+      "origin": "NeetCode",
+      "idea": "We want to reverse the digits of an integer **without using strings**, while also ensuring the result fits within the **32-bit signed integer range**.\n\nThe key idea is to build the reversed number **digit by digit**:\n\n- Repeatedly take the **last digit** of the number\n- Append it to the end of a running `res`\n- Remove the last digit from the original number\n\nHowever, before appending a new digit, we must **check for overflow**.\nIf multiplying `res` by `10` (and adding the new digit) would exceed the 32-bit signed integer limits, we immediately return `0`.\n\nThis approach closely matches how integer reversal works at a low level and is both **efficient and safe**.",
+      "complexity": "- Time complexity: O(1)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def reverse(self, x: int) -> int:\n        MIN = -2147483648  # -2^31,\n        MAX = 2147483647  #  2^31 - 1\n\n        res = 0\n        while x:\n            digit = int(math.fmod(x, 10))\n            x = int(x / 10)\n\n            if res > MAX // 10 or (res == MAX // 10 and digit > MAX % 10):\n                return 0\n            if res < MIN // 10 or (res == MIN // 10 and digit < MIN % 10):\n                return 0\n            res = (res * 10) + digit\n\n        return res\n"
+    }
+  ],
+  "suggested_method": 3,
+  "local_note": "Use the local entrypoint reverseInteger. Return zero on signed 32-bit overflow."
+}

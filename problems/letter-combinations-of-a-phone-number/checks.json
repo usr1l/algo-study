@@ -1,0 +1,99 @@
+[
+  {
+    "args": [
+      "92"
+    ],
+    "expected": [
+      "wa",
+      "wb",
+      "wc",
+      "xa",
+      "xb",
+      "xc",
+      "ya",
+      "yb",
+      "yc",
+      "za",
+      "zb",
+      "zc"
+    ],
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      "73"
+    ],
+    "expected": [
+      "qd",
+      "qe",
+      "qf",
+      "pd",
+      "pe",
+      "pf",
+      "rd",
+      "re",
+      "rf",
+      "sd",
+      "se",
+      "sf"
+    ],
+    "name": "Edge case: Four-letter digit",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "234"
+    ],
+    "expected": [
+      "adg",
+      "adh",
+      "adi",
+      "aeg",
+      "aeh",
+      "aei",
+      "afg",
+      "afh",
+      "afi",
+      "bdg",
+      "bdh",
+      "bdi",
+      "beg",
+      "beh",
+      "bei",
+      "bfg",
+      "bfh",
+      "bfi",
+      "cdg",
+      "cdh",
+      "cdi",
+      "ceg",
+      "ceh",
+      "cei",
+      "cfg",
+      "cfh",
+      "cfi"
+    ],
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      "96"
+    ],
+    "expected": [
+      "wm",
+      "wn",
+      "wo",
+      "xm",
+      "xn",
+      "xo",
+      "ym",
+      "yn",
+      "yo",
+      "zm",
+      "zn",
+      "zo"
+    ],
+    "name": "Edge case: Includes the four-letter key nine",
+    "kind": "edge"
+  }
+]

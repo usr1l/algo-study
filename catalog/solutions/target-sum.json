@@ -1,0 +1,24 @@
+{
+  "walkthrough": {
+    "video": "https://www.youtube.com/watch?v=g0npyaQtAQM",
+    "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/python/0494-target-sum.py",
+    "note": "",
+    "python": "class Solution:\n    def findTargetSumWays(self, nums: List[int], target: int) -> int:\n        dp = {}  # (index, total) -> # of ways\n\n        def backtrack(i, total):\n            if i == len(nums):\n                return 1 if total == target else 0\n            if (i, total) in dp:\n                return dp[(i, total)]\n\n            dp[(i, total)] = backtrack(i + 1, total + nums[i]) + backtrack(\n                i + 1, total - nums[i]\n            )\n            return dp[(i, total)]\n\n        return backtrack(0, 0)"
+  },
+  "methods": [
+    {
+      "name": "Dynamic Programming (Space Optimized)",
+      "idea": "We want to count the number of ways to assign `+` and `-` signs to the numbers so that their final sum equals the target.\n\nIn the bottom-up DP approach, we used a separate data structure for each index. However, at each step, the new states depend **only on the previous step**, not on all earlier steps.\n\nThis means we can **reuse a single data structure** to keep track of all possible sums and how many ways each sum can be formed, updating it as we process each number.",
+      "complexity": "- Time complexity: O(n * m)\n- Space complexity: O(m)\n\n> Where n is the length of the array nums and m is the sum of all the elements in the array.",
+      "walkthrough": false,
+      "adaptation": "",
+      "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/target-sum.md#4-dynamic-programming-space-optimized",
+      "code": {
+        "python": "class Solution:\n    def findTargetSumWays(self, nums: List[int], target: int) -> int:\n        dp = defaultdict(int)\n        dp[0] = 1\n\n        for num in nums:\n            next_dp = defaultdict(int)\n            for total, count in dp.items():\n                next_dp[total + num] += count\n                next_dp[total - num] += count\n            dp = next_dp\n\n        return dp[target]",
+        "java": "public class Solution {\n    public int findTargetSumWays(int[] nums, int target) {\n        Map<Integer, Integer> dp = new HashMap<>();\n        dp.put(0, 1);\n\n        for (int num : nums) {\n            Map<Integer, Integer> nextDp = new HashMap<>();\n            for (Map.Entry<Integer, Integer> entry : dp.entrySet()) {\n                int total = entry.getKey();\n                int count = entry.getValue();\n                nextDp.put(total + num,\n                           nextDp.getOrDefault(total + num, 0) + count);\n                nextDp.put(total - num,\n                           nextDp.getOrDefault(total - num, 0) + count);\n            }\n            dp = nextDp;\n        }\n        return dp.getOrDefault(target, 0);\n    }\n}",
+        "javascript": "class Solution {\n    /**\n     * @param {number[]} nums\n     * @param {number} target\n     * @return {number}\n     */\n    findTargetSumWays(nums, target) {\n        let dp = new Map();\n        dp.set(0, 1);\n\n        for (let num of nums) {\n            let nextDp = new Map();\n            for (let [total, count] of dp) {\n                nextDp.set(total + num, (nextDp.get(total + num) || 0) + count);\n                nextDp.set(total - num, (nextDp.get(total - num) || 0) + count);\n            }\n            dp = nextDp;\n        }\n        return dp.get(target) || 0;\n    }\n}",
+        "typescript": "class Solution {\n    /**\n     * @param {number[]} nums\n     * @param {number} target\n     * @return {number}\n     */\n    findTargetSumWays(nums: number[], target: number): number {\n        let dp = new Map<number, number>();\n        dp.set(0, 1);\n\n        for (let num of nums) {\n            let nextDp = new Map<number, number>();\n            for (let [total, count] of dp) {\n                nextDp.set(total + num, (nextDp.get(total + num) || 0) + count);\n                nextDp.set(total - num, (nextDp.get(total - num) || 0) + count);\n            }\n            dp = nextDp;\n        }\n        return dp.get(target) || 0;\n    }\n}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "coin-change",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/coin-change.md",
+  "video": "https://www.youtube.com/watch?v=H9bfqozjoqs",
+  "methods": [
+    {
+      "name": "Recursion",
+      "origin": "NeetCode",
+      "idea": "This is the **pure recursive brute-force approach**.\n\nFor a given `amount`, we try **every coin**:\n\n- Pick one coin\n- Solve the remaining subproblem `amount - coin`\n- Take the minimum coins needed among all choices\n\nWe explore **all possible combinations**, which leads to many repeated subproblems and exponential time — this solution is correct but inefficient.\n\nIf no combination reaches exactly `0`, we treat it as invalid using a very large number.",
+      "complexity": "- Time complexity: O(n ^ t)\n- Space complexity: O(t)\n\n> Where n is the length of the array coins and t is the given amount.",
+      "python": "class Solution:\n    def coinChange(self, coins: List[int], amount: int) -> int:\n\n        def dfs(amount):\n            if amount == 0:\n                return 0\n\n            res = 1e9\n            for coin in coins:\n                if amount - coin >= 0:\n                    res = min(res, 1 + dfs(amount - coin))\n            return res\n\n        minCoins = dfs(amount)\n        return -1 if minCoins >= 1e9 else minCoins\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down)",
+      "origin": "NeetCode",
+      "idea": "This is the **optimized version of the brute-force recursion** using **memoization**.\n\nThe key observation is that the same `amount` gets solved **multiple times** in recursion.  \nSo instead of recomputing it, we **store the result** the first time and reuse it.\n\nEach `amount` represents a subproblem:\n\n> _Minimum coins needed to make this amount_",
+      "complexity": "- Time complexity: O(n * t)\n- Space complexity: O(t)\n\n> Where n is the length of the array coins and t is the given amount.",
+      "python": "class Solution:\n    def coinChange(self, coins: List[int], amount: int) -> int:\n        memo = {}\n\n        def dfs(amount):\n            if amount == 0:\n                return 0\n            if amount in memo:\n                return memo[amount]\n\n            res = 1e9\n            for coin in coins:\n                if amount - coin >= 0:\n                    res = min(res, 1 + dfs(amount - coin))\n\n            memo[amount] = res\n            return res\n\n        minCoins = dfs(amount)\n        return -1 if minCoins >= 1e9 else minCoins\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up)",
+      "origin": "NeetCode",
+      "idea": "This is the **bottom-up DP version** of Coin Change.\n\nInstead of asking _“how many coins to make this amount?”_ recursively, we **build answers from smaller amounts to larger ones**.\n\nKey idea:\n\n- If we know the minimum coins to make `a - coin`,\n- then we can make `a` using **1 extra coin**.\n\nSo each amount depends on **previously solved smaller amounts**.",
+      "complexity": "- Time complexity: O(n * t)\n- Space complexity: O(t)\n\n> Where n is the length of the array coins and t is the given amount.",
+      "python": "class Solution:\n    def coinChange(self, coins: List[int], amount: int) -> int:\n        dp = [amount + 1] * (amount + 1)\n        dp[0] = 0\n\n        for a in range(1, amount + 1):\n            for c in coins:\n                if a - c >= 0:\n                    dp[a] = min(dp[a], 1 + dp[a - c])\n        return dp[amount] if dp[amount] != amount + 1 else -1\n"
+    },
+    {
+      "name": "Breadth First Search",
+      "origin": "NeetCode",
+      "idea": "Think of each **amount** as a node in a graph.\n\n- From a current amount `x`, you can go to `x + coin` for every coin.\n- Each edge represents **using one coin**.\n- We want the **minimum number of coins**, which means the **shortest path** from `0` to `amount`.\n\nThis makes the problem a **shortest path in an unweighted graph**, so **Breadth First Search (BFS)** is a natural fit.\n\nBFS explores level by level:\n\n- Level 1 → amounts reachable using 1 coin\n- Level 2 → amounts reachable using 2 coins\n- First time we reach `amount`, we've used the minimum coins.",
+      "complexity": "- Time complexity: O(n * t)\n- Space complexity: O(t)\n\n> Where n is the length of the array coins and t is the given amount.",
+      "python": "class Solution:\n    def coinChange(self, coins: List[int], amount: int) -> int:\n        if amount == 0:\n            return 0\n\n        q = deque([0])\n        seen = [False] * (amount + 1)\n        seen[0] = True\n        res = 0\n\n        while q:\n            res += 1\n            for _ in range(len(q)):\n                cur = q.popleft()\n                for coin in coins:\n                    nxt = cur + coin\n                    if nxt == amount:\n                        return res\n                    if nxt > amount or seen[nxt]:\n                        continue\n                    seen[nxt] = True\n                    q.append(nxt)\n\n        return -1\n"
+    }
+  ],
+  "suggested_method": 3
+}

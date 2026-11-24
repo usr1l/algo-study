@@ -1,0 +1,37 @@
+{
+  "slug": "merge-k-sorted-lists",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/merge-k-sorted-linked-lists.md",
+  "video": "https://www.youtube.com/watch?v=q5a5OiGbT6Q",
+  "methods": [
+    {
+      "name": "Brute Force",
+      "origin": "NeetCode",
+      "idea": "The simplest way to merge all linked lists is to **ignore the list structure**, collect every value, sort them, and then rebuild a single sorted linked list.\nThis doesn't use any clever merging logic — it is purely based on gathering and sorting.\nIt's easy to implement but not efficient because sorting dominates the runtime.",
+      "complexity": "- Time complexity: O(n \\log n)\n- Space complexity: O(n)",
+      "python": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:\n        nodes = []\n        for lst in lists:\n            while lst:\n                nodes.append(lst.val)\n                lst = lst.next\n        nodes.sort()\n\n        res = ListNode(0)\n        cur = res\n        for node in nodes:\n            cur.next = ListNode(node)\n            cur = cur.next\n        return res.next\n"
+    },
+    {
+      "name": "Merge Lists One By One",
+      "origin": "NeetCode",
+      "idea": "Instead of merging all `k` lists at once, we can **merge them one by one**.\n\n- First merge list `0` and list `1` → get a sorted list.\n- Then merge that result with list `2`.\n- Then merge that result with list `3`.\n- Repeat until all lists are merged.\n\nEach merge operation is just like the standard **\"merge two sorted linked lists\"** problem:\n\n- Compare the heads.\n- Attach the smaller one.\n- Move that list's pointer forward.\n- Continue until one list is empty, then attach the rest of the other list.",
+      "complexity": "- Time complexity: O(n * k)\n- Space complexity: O(1)\n\n> Where k is the total number of lists and n is the total number of nodes across k lists.",
+      "python": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:\n        if len(lists) == 0:\n            return None\n\n        for i in range(1, len(lists)):\n            lists[i] = self.mergeList(lists[i - 1], lists[i])\n\n        return lists[-1]\n\n    def mergeList(self, l1, l2):\n        dummy = ListNode()\n        tail = dummy\n\n        while l1 and l2:\n            if l1.val < l2.val:\n                tail.next = l1\n                l1 = l1.next\n            else:\n                tail.next = l2\n                l2 = l2.next\n            tail = tail.next\n        if l1:\n            tail.next = l1\n        if l2:\n            tail.next = l2\n        return dummy.next\n"
+    },
+    {
+      "name": "Heap",
+      "origin": "NeetCode",
+      "idea": "We want to always pick the **smallest current node** among all `k` lists as efficiently as possible.\n\nInstead of scanning all heads every time (which is slow), we can use a **min-heap (priority queue)**:\n\n- Push the head of each non-empty list into the heap.\n- The heap always gives us the node with the **smallest value** on top.\n- We pop that node, attach it to our result list, and then push its `next` node (if it exists) into the heap.\n- Repeat until the heap is empty.\n\nThis way, at every step we choose the globally smallest node in **O(log k)** time, where `k` is the number of lists.",
+      "complexity": "- Time complexity: O(n \\log k)\n- Space complexity: O(k)\n\n> Where k is the total number of lists and n is the total number of nodes across k lists.",
+      "python": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass NodeWrapper:\n    def __init__(self, node):\n        self.node = node\n\n    def __lt__(self, other):\n        return self.node.val < other.node.val\n\nclass Solution:\n    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:\n        if len(lists) == 0:\n            return None\n\n        res = ListNode(0)\n        cur = res\n        minHeap = []\n\n        for lst in lists:\n            if lst is not None:\n                heapq.heappush(minHeap, NodeWrapper(lst))\n\n        while minHeap:\n            node_wrapper = heapq.heappop(minHeap)\n            cur.next = node_wrapper.node\n            cur = cur.next\n\n            if node_wrapper.node.next:\n                heapq.heappush(minHeap, NodeWrapper(node_wrapper.node.next))\n\n        return res.next\n"
+    },
+    {
+      "name": "Divide And Conquer (Iteration)",
+      "origin": "NeetCode",
+      "idea": "This is the **same idea as divide and conquer**, but done **iteratively** instead of using recursion.\n\nWe repeatedly merge the lists in **pairs**:\n\n- In one pass:\n    - Merge list 0 and list 1 -> get M0\n    - Merge list 2 and list 3 -> get M1\n    - Merge list 4 and list 5 -> get M2\n    - ... and so on.\n- After this pass, we have fewer lists (about half as many).\n- Repeat this process on the new list of merged lists until only **one** list remains.\n\nEach pairwise merge is just the usual **merge of two sorted linked lists**.\nBy always merging lists two at a time, the total work is efficient and structured, similar to the merge step in merge sort.",
+      "complexity": "- Time complexity: O(n \\log k)\n- Space complexity: O(k)\n\n> Where k is the total number of lists and n is the total number of nodes across k lists.",
+      "python": "# Definition for singly-linked list.\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n\n    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:\n        if not lists or len(lists) == 0:\n            return None\n\n        while len(lists) > 1:\n            mergedLists = []\n            for i in range(0, len(lists), 2):\n                l1 = lists[i]\n                l2 = lists[i + 1] if (i + 1) < len(lists) else None\n                mergedLists.append(self.mergeList(l1, l2))\n            lists = mergedLists\n        return lists[0]\n\n    def mergeList(self, l1, l2):\n        dummy = ListNode()\n        tail = dummy\n\n        while l1 and l2:\n            if l1.val < l2.val:\n                tail.next = l1\n                l1 = l1.next\n            else:\n                tail.next = l2\n                l2 = l2.next\n            tail = tail.next\n\n        if l1:\n            tail.next = l1\n        if l2:\n            tail.next = l2\n\n        return dummy.next\n"
+    }
+  ],
+  "suggested_method": 4,
+  "local_note": "Local inputs are arrays of values for each list. Return a ListNode chain."
+}

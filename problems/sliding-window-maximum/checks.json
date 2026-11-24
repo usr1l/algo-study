@@ -1,0 +1,69 @@
+[
+  {
+    "args": [
+      [
+        7,
+        6,
+        5,
+        4
+      ],
+      2
+    ],
+    "expected": [
+      7,
+      6,
+      5
+    ],
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      [
+        0,
+        0,
+        -1,
+        0
+      ],
+      3
+    ],
+    "expected": [
+      0,
+      0
+    ],
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      [
+        -7,
+        -1,
+        -7
+      ],
+      1
+    ],
+    "expected": [
+      -7,
+      -1,
+      -7
+    ],
+    "name": "Edge case: Window of one",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        3,
+        -2,
+        1,
+        8,
+        5
+      ],
+      5
+    ],
+    "expected": [
+      8
+    ],
+    "name": "Edge case: Window spans the whole array",
+    "kind": "edge"
+  }
+]

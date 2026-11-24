@@ -1,0 +1,108 @@
+[
+  {
+    "args": [
+      [
+        [
+          0,
+          -5
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "expected": [
+      -2.5
+    ],
+    "name": "Edge case: Even count with a negative value",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        [
+          0,
+          7
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "expected": [
+      7,
+      7
+    ],
+    "name": "Edge case: Consecutive reads without an insert",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "expected": [
+      3
+    ],
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      [
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          -4
+        ],
+        [
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1
+        ],
+        [
+          0,
+          -6
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "expected": [
+      2.0,
+      2,
+      -1.0
+    ],
+    "name": "Internal check 4"
+  }
+]

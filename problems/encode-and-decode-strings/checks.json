@@ -1,0 +1,58 @@
+[
+  {
+    "args": [
+      "encode",
+      [
+        "#",
+        "",
+        "##"
+      ]
+    ],
+    "expected": [
+      "1##0#2###"
+    ],
+    "name": "Edge case: Delimiter inside a payload",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "decode",
+      [
+        "1##0#2###"
+      ]
+    ],
+    "expected": [
+      "#",
+      "",
+      "##"
+    ],
+    "name": "Internal: Decode adjacent empty record"
+  },
+  {
+    "args": [
+      "encode",
+      [
+        "abcdefghijk",
+        "12#"
+      ]
+    ],
+    "expected": [
+      "11#abcdefghijk3#12#"
+    ],
+    "name": "Edge case: Two-digit payload length",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "decode",
+      [
+        "11#abcdefghijk3#12#"
+      ]
+    ],
+    "expected": [
+      "abcdefghijk",
+      "12#"
+    ],
+    "name": "Internal: Decode multi-digit length"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "args": [
+      [
+        4,
+        4,
+        4,
+        4
+      ]
+    ],
+    "expected": 16,
+    "name": "Edge case: All bars equal",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        2,
+        4,
+        6,
+        8
+      ]
+    ],
+    "expected": 12,
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      [
+        8,
+        6,
+        4,
+        2
+      ]
+    ],
+    "expected": 12,
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      [
+        0,
+        5,
+        0,
+        5,
+        5,
+        0
+      ]
+    ],
+    "expected": 10,
+    "name": "Edge case: Zeros separate rectangles",
+    "kind": "edge"
+  }
+]

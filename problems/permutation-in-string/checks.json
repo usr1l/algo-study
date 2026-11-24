@@ -1,0 +1,36 @@
+[
+  {
+    "args": [
+      "ab",
+      "bbba"
+    ],
+    "expected": true,
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      "aaa",
+      "aaabaa"
+    ],
+    "expected": true,
+    "name": "Edge case: Repeated letters in the pattern",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "abc",
+      "aaaaab"
+    ],
+    "expected": false,
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      "zz",
+      "z"
+    ],
+    "expected": false,
+    "name": "Edge case: Pattern longer than text",
+    "kind": "edge"
+  }
+]

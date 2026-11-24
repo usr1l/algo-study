@@ -1,0 +1,66 @@
+[
+  {
+    "args": [
+      [
+        2,
+        0,
+        2
+      ],
+      [
+        1,
+        2,
+        1
+      ]
+    ],
+    "expected": 2,
+    "name": "Internal: Only the last start works"
+  },
+  {
+    "args": [
+      [
+        0,
+        4,
+        0
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "expected": 1,
+    "name": "Edge case: Only one station has spare fuel",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        3,
+        1
+      ]
+    ],
+    "expected": -1,
+    "name": "Edge case: Insufficient total fuel",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        6,
+        2
+      ],
+      [
+        1,
+        5
+      ]
+    ],
+    "expected": 0,
+    "name": "Internal: Two-station balance"
+  }
+]

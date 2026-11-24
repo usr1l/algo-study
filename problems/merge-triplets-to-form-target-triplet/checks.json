@@ -1,0 +1,101 @@
+[
+  {
+    "args": [
+      [
+        [
+          1,
+          3,
+          3
+        ],
+        [
+          3,
+          2,
+          1
+        ],
+        [
+          2,
+          2,
+          5
+        ]
+      ],
+      [
+        3,
+        3,
+        3
+      ]
+    ],
+    "expected": true,
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      [
+        [
+          4,
+          1,
+          1
+        ],
+        [
+          1,
+          4,
+          1
+        ],
+        [
+          1,
+          1,
+          4
+        ]
+      ],
+      [
+        3,
+        3,
+        3
+      ]
+    ],
+    "expected": false,
+    "name": "Edge case: Overshooting candidates",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      [
+        2,
+        2,
+        2
+      ]
+    ],
+    "expected": true,
+    "name": "Edge case: One triplet already equals the target",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        [
+          1,
+          3,
+          5
+        ],
+        [
+          2,
+          3,
+          4
+        ]
+      ],
+      [
+        2,
+        3,
+        5
+      ]
+    ],
+    "expected": true,
+    "name": "Internal check 4"
+  }
+]

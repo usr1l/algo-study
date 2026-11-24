@@ -1,0 +1,80 @@
+[
+  {
+    "args": [
+      4,
+      [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    ],
+    "expected": true,
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      4,
+      [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    ],
+    "expected": false,
+    "name": "Edge case: Prerequisite cycle",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      5,
+      [
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    ],
+    "expected": true,
+    "name": "Edge case: Diamond-shaped prerequisite graph",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      2,
+      [
+        [
+          1,
+          0
+        ]
+      ]
+    ],
+    "expected": true,
+    "name": "Internal check 4"
+  }
+]

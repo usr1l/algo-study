@@ -7,4 +7,10 @@
 # Example: {"args": [[4, -2, 7, 4]], "expected": true}
 
 def containsDuplicate(nums):
-    raise NotImplementedError("Write your solution here")
+    map = {}   
+    for num in nums:
+        if num in map:
+            return True
+        else:
+            map[num] = True
+    return False

@@ -1,0 +1,30 @@
+{
+  "slug": "reverse-bits",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/reverse-bits.md",
+  "video": "https://www.youtube.com/watch?v=UcoN6UjAI64",
+  "methods": [
+    {
+      "name": "Brute Force",
+      "origin": "NeetCode",
+      "idea": "We are given a **32-bit unsigned integer**, and we need to **reverse its bits**.\n\nThe most straightforward way to think about this problem is:\n\n- Read the bits of the number from **right to left**\n- Build a new number by placing those bits from **left to right**\n\nIn simpler terms:\n\n- Extract each bit one by one\n- Reverse their order\n- Reconstruct the number from the reversed bits\n\nThis brute force approach closely follows how humans would solve the problem manually, making it **easy to understand**, though not the most optimal.",
+      "complexity": "- Time complexity: O(1)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def reverseBits(self, n: int) -> int:\n        binary = \"\"\n        for i in range(32):\n            if n & (1 << i):\n                binary += \"1\"\n            else:\n                binary += \"0\"\n\n        res = 0\n        for i, bit in enumerate(binary[::-1]):\n            if bit == \"1\":\n                res |= (1 << i)\n\n        return res\n"
+    },
+    {
+      "name": "Bit Manipulation",
+      "origin": "NeetCode",
+      "idea": "We are given a **32-bit unsigned integer** and need to **reverse all its bits**.\n\nInstead of storing bits in a string or array, we can do this directly using **bit manipulation**:\n\n- Extract each bit from the original number starting from the least significant bit\n- Place that bit into the correct reversed position in the result\n- Repeat this for all 32 bits\n\nThis approach avoids extra memory and works directly at the **bit level**, making it both clean and efficient.",
+      "complexity": "- Time complexity: O(1)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def reverseBits(self, n: int) -> int:\n        res = 0\n        for i in range(32):\n            bit = (n >> i) & 1\n            res += (bit << (31 - i))\n        return res\n"
+    },
+    {
+      "name": "Bit Manipulation (Optimal)",
+      "origin": "NeetCode",
+      "idea": "We are given a **32-bit unsigned integer** and need to **reverse its bits**.\n\nInstead of reversing bits one-by-one, we can do this **much faster** by using a classic bit-manipulation trick called **bitwise divide and conquer**.\n\nThe key idea is:\n\n- Reverse bits in **large blocks first**\n- Then gradually reverse **smaller and smaller blocks**\n- Until all individual bits are reversed\n\nThis works because reversing bits is equivalent to:\n\n- swapping the left half with the right half\n- then swapping bytes\n- then nibbles (4 bits)\n- then pairs\n- finally single bits\n\nEach step rearranges bits closer to their final reversed positions.",
+      "complexity": "- Time complexity: O(1)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def reverseBits(self, n: int) -> int:\n        res = n\n        res = (res >> 16) | (res << 16) & 0xFFFFFFFF\n        res = ((res & 0xff00ff00) >> 8) | ((res & 0x00ff00ff) << 8)\n        res = ((res & 0xf0f0f0f0) >> 4) | ((res & 0x0f0f0f0f) << 4)\n        res = ((res & 0xcccccccc) >> 2) | ((res & 0x33333333) << 2)\n        res = ((res & 0xaaaaaaaa) >> 1) | ((res & 0x55555555) << 1)\n        return res & 0xFFFFFFFF\n"
+    }
+  ],
+  "suggested_method": 2,
+  "local_note": "Interpret both input and output as unsigned 32-bit values. Java uses a long for the JSON interface."
+}

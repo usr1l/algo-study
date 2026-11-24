@@ -1,0 +1,32 @@
+[
+  {
+    "args": [
+      "cbbdc"
+    ],
+    "expected": "bb",
+    "name": "Edge case: Even-length best palindrome",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "racecarx"
+    ],
+    "expected": "racecar",
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      "aacabdkacaa"
+    ],
+    "expected": "aca",
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      "xyzzzzw"
+    ],
+    "expected": "zzzz",
+    "name": "Edge case: Run of equal letters",
+    "kind": "edge"
+  }
+]

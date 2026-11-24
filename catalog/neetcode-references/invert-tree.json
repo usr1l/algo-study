@@ -1,0 +1,29 @@
+{
+  "slug": "invert-tree",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/invert-a-binary-tree.md",
+  "video": "https://www.youtube.com/watch?v=OnSn2XEQ4MY",
+  "methods": [
+    {
+      "name": "Breadth First Search",
+      "origin": "NeetCode",
+      "idea": "To invert (mirror) a binary tree, every node must swap its **left** and **right** children. Using **Breadth-First Search (BFS)**, we process the tree level-by-level:\n\n- Start from the root.\n- For each node, **swap** its children.\n- Then push the (new) left and right children into the queue.\n- Continue until every node has been processed.\n\nThis approach ensures that every node is visited exactly once and inverted immediately when encountered.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def invertTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:\n        if not root:\n            return None\n        queue = deque([root])\n        while queue:\n            node = queue.popleft()\n            node.left, node.right = node.right, node.left\n            if node.left:\n                queue.append(node.left)\n            if node.right:\n                queue.append(node.right)\n        return root\n"
+    },
+    {
+      "name": "Depth First Search",
+      "origin": "NeetCode",
+      "idea": "Inverting a binary tree means swapping every node’s left and right subtree.  \nWith **Depth-First Search (DFS)**, we use recursion to invert the tree in a **top-down** manner:\n\n- At each node, **swap** the left and right children.\n- Then recursively invert the left subtree.\n- Recursively invert the right subtree.\n\nBecause every subtree is itself a smaller binary tree, recursion naturally handles this structure.  \nThe inversion happens during the descent of the recursion, and each subtree becomes correctly mirrored.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n) for recursion stack.",
+      "python": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def invertTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:\n        if not root: return None\n\n        root.left, root.right = root.right, root.left\n\n        self.invertTree(root.left)\n        self.invertTree(root.right)\n\n        return root\n"
+    },
+    {
+      "name": "Iterative DFS",
+      "origin": "NeetCode",
+      "idea": "Iterative DFS inverts a binary tree using an explicit stack instead of recursion.  \nThe idea is the same as recursive DFS:\n\n- Visit a node.\n- Swap its left and right children.\n- Continue the process for its children.\n\nBut instead of the call stack, we use our own **stack data structure**.\n\nThe process is:\n\n1. Push the root into the stack.\n2. Pop the top node, **swap its children**.\n3. Push its children onto the stack (if they exist).\n4. Continue until the stack is empty.\n\nThis simulates the recursive DFS in an iterative manner and works well when recursion depth may be too large.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def invertTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:\n        if not root:\n            return None\n        stack = [root]\n        while stack:\n            node = stack.pop()\n            node.left, node.right = node.right, node.left\n            if node.left:\n                stack.append(node.left)\n            if node.right:\n                stack.append(node.right)\n        return root\n"
+    }
+  ],
+  "suggested_method": 3
+}

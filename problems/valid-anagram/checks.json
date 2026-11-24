@@ -1,0 +1,54 @@
+[
+  {
+    "args": [
+      "aab",
+      "aba"
+    ],
+    "expected": true,
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      "aba",
+      "abb"
+    ],
+    "expected": false,
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      "xxxxxxxxxxxxxxxy",
+      "yxxxxxxxxxxxxxxx"
+    ],
+    "expected": true,
+    "name": "Edge case: One different letter among many repeats",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "abbc",
+      "abc"
+    ],
+    "expected": false,
+    "name": "Edge case: Unequal lengths",
+    "kind": "edge"
+  },
+  {
+    "name": "Edge case: One matching letter",
+    "kind": "edge",
+    "args": [
+      "z",
+      "z"
+    ],
+    "expected": true
+  },
+  {
+    "name": "Edge case: One differing letter",
+    "kind": "edge",
+    "args": [
+      "z",
+      "a"
+    ],
+    "expected": false
+  }
+]

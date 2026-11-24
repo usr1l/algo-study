@@ -1,0 +1,88 @@
+[
+  {
+    "args": [
+      [
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ]
+      ]
+    ],
+    "expected": 2,
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ]
+    ],
+    "expected": 0,
+    "name": "Edge case: Touching endpoints are compatible",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        [
+          7,
+          8
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          3,
+          5
+        ]
+      ]
+    ],
+    "expected": 1,
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      [
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    ],
+    "expected": 2,
+    "name": "Edge case: Duplicate intervals",
+    "kind": "edge"
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "walkthrough": {
+    "video": "https://www.youtube.com/watch?v=vzdNOK2oB2E",
+    "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/python/0049-group-anagrams.py",
+    "note": "",
+    "python": "class Solution:\n    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:\n        groups = {}\n\n        # Iterate over strings\n        for s in strs: # O(m)\n            count = {}\n\n            # Count frequency of each character\n            for char in s: # O(n)\n                count[char] = count.get(char, 0) + 1\n\n            # Convert count Dict to List, sort it, and then convert to Tuple (we cannot use dicts or lists as keys in a hashmap)\n            tup = tuple(sorted(count.items())) # O(1) because there is limited amount of possible keys in the alphabet -> O(26) + O(26*log26) + O(26)\n\n            if tup in groups:\n                groups[tup].append(s)\n            else:\n                groups[tup] = [s] \n            \n        return list(groups.values())\n    \n    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:\n        ans = collections.defaultdict(list)\n\n        for s in strs:\n            count = [0] * 26\n            for c in s:\n                count[ord(c) - ord(\"a\")] += 1\n            ans[tuple(count)].append(s)\n        return list(ans.values())"
+  },
+  "methods": [
+    {
+      "name": "Hash Table",
+      "idea": "Instead of sorting each string, we can represent every string by the frequency of its characters.\nSince the problem uses lowercase English letters, a fixed-size array of length `26` can capture how many times each character appears.\nTwo strings are anagrams if and only if their frequency arrays are identical.\nBy using this frequency array (converted to a tuple so it can be a dictionary key), we can group all strings that share the same character counts.",
+      "complexity": "- Time complexity: O(m * n)\n- Space complexity:\n    - O(m) auxiliary space, excluding the returned output.\n    - O(m * n) total space if the output groups are counted.\n\n> Where m is the number of strings and n is the length of the longest string.",
+      "walkthrough": false,
+      "adaptation": "",
+      "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/anagram-groups.md#2-hash-table",
+      "code": {
+        "python": "class Solution:\n    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:\n        res = defaultdict(list)\n        for s in strs:\n            count = [0] * 26\n            for c in s:\n                count[ord(c) - ord('a')] += 1\n            res[tuple(count)].append(s)\n        return list(res.values())",
+        "java": "public class Solution {\n    public List<List<String>> groupAnagrams(String[] strs) {\n        Map<String, List<String>> res = new HashMap<>();\n        for (String s : strs) {\n            int[] count = new int[26];\n            for (char c : s.toCharArray()) {\n                count[c - 'a']++;\n            }\n            String key = Arrays.toString(count);\n            res.putIfAbsent(key, new ArrayList<>());\n            res.get(key).add(s);\n        }\n        return new ArrayList<>(res.values());\n    }\n}",
+        "javascript": "class Solution {\n    /**\n     * @param {string[]} strs\n     * @return {string[][]}\n     */\n    groupAnagrams(strs) {\n        const res = {};\n        for (let s of strs) {\n            const count = new Array(26).fill(0);\n            for (let c of s) {\n                count[c.charCodeAt(0) - 'a'.charCodeAt(0)] += 1;\n            }\n            const key = count.join(',');\n            if (!res[key]) {\n                res[key] = [];\n            }\n            res[key].push(s);\n        }\n        return Object.values(res);\n    }\n}",
+        "typescript": "class Solution {\n    /**\n     * @param {string[]} strs\n     * @return {string[][]}\n     */\n    groupAnagrams(strs: string[]): string[][] {\n        const res: { [key: string]: string[] } = {};\n        for (let s of strs) {\n            const count: number[] = new Array(26).fill(0);\n            for (let c of s) {\n                count[c.charCodeAt(0) - 'a'.charCodeAt(0)] += 1;\n            }\n            const key = count.join(',');\n            if (!res[key]) {\n                res[key] = [];\n            }\n            res[key].push(s);\n        }\n        return Object.values(res);\n    }\n}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "args": [
+      [
+        "aa",
+        "ab"
+      ],
+      "aaaa"
+    ],
+    "expected": false,
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      [
+        "xyq"
+      ],
+      "qyx"
+    ],
+    "expected": true,
+    "name": "Edge case: Path moves backwards on one row",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        "ab",
+        "cd"
+      ],
+      "acdb"
+    ],
+    "expected": true,
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      [
+        "z"
+      ],
+      "zz"
+    ],
+    "expected": false,
+    "name": "Edge case: Word longer than board",
+    "kind": "edge"
+  }
+]

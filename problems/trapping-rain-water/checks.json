@@ -1,0 +1,56 @@
+[
+  {
+    "args": [
+      [
+        7,
+        0,
+        0,
+        7
+      ]
+    ],
+    "expected": 14,
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    ],
+    "expected": 0,
+    "name": "Edge case: Strictly rising heights",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        5,
+        4,
+        3,
+        2,
+        1
+      ]
+    ],
+    "expected": 0,
+    "name": "Edge case: Strictly falling heights",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        4,
+        1,
+        3,
+        0,
+        2,
+        5
+      ]
+    ],
+    "expected": 10,
+    "name": "Internal check 4"
+  }
+]

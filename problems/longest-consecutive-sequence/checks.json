@@ -1,0 +1,57 @@
+[
+  {
+    "args": [
+      [
+        -4,
+        -2,
+        -3,
+        5,
+        -1
+      ]
+    ],
+    "expected": 4,
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      [
+        7,
+        7,
+        8,
+        10,
+        9,
+        8
+      ]
+    ],
+    "expected": 4,
+    "name": "Edge case: Repeated values inside a run",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        -8,
+        9,
+        3
+      ]
+    ],
+    "expected": 1,
+    "name": "Edge case: No adjacent values",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        1,
+        0,
+        -1,
+        2,
+        12,
+        13,
+        14
+      ]
+    ],
+    "expected": 4,
+    "name": "Internal check 4"
+  }
+]

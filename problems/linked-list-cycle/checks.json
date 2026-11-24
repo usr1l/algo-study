@@ -1,0 +1,52 @@
+[
+  {
+    "args": [
+      [
+        1,
+        2,
+        2,
+        -1
+      ],
+      0
+    ],
+    "expected": true,
+    "name": "Internal: Reachable self-loop"
+  },
+  {
+    "args": [
+      [
+        0,
+        -1
+      ],
+      1
+    ],
+    "expected": false,
+    "name": "Edge case: Cycle outside the reachable list",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        3,
+        -1,
+        0,
+        2
+      ],
+      2
+    ],
+    "expected": true,
+    "name": "Internal: Entry inside cycle"
+  },
+  {
+    "args": [
+      [
+        0,
+        1
+      ],
+      -1
+    ],
+    "expected": false,
+    "name": "Edge case: Empty head with allocated nodes",
+    "kind": "edge"
+  }
+]

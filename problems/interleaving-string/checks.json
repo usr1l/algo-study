@@ -1,0 +1,40 @@
+[
+  {
+    "args": [
+      "aa",
+      "ab",
+      "aaba"
+    ],
+    "expected": true,
+    "name": "Edge case: Ambiguous repeated letters",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "aa",
+      "ab",
+      "abaa"
+    ],
+    "expected": true,
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      "ab",
+      "xy",
+      "aybx"
+    ],
+    "expected": false,
+    "name": "Edge case: Correct letters in the wrong order",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "abc",
+      "xy",
+      "axbyc"
+    ],
+    "expected": true,
+    "name": "Internal check 4"
+  }
+]

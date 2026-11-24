@@ -1,0 +1,83 @@
+[
+  {
+    "args": [
+      [
+        "aa",
+        "ab"
+      ],
+      [
+        "aaaa",
+        "aaa",
+        "ba",
+        "aba"
+      ]
+    ],
+    "expected": [
+      "aaa",
+      "ba",
+      "aba"
+    ],
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      [
+        "xyq"
+      ],
+      [
+        "xy",
+        "yx",
+        "qx",
+        "xyq"
+      ]
+    ],
+    "expected": [
+      "xy",
+      "yx",
+      "xyq"
+    ],
+    "name": "Edge case: Single row",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        "a",
+        "b",
+        "c"
+      ],
+      [
+        "abc",
+        "ac",
+        "cb"
+      ]
+    ],
+    "expected": [
+      "abc",
+      "cb"
+    ],
+    "name": "Edge case: Single column",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        "go",
+        "at"
+      ],
+      [
+        "goat",
+        "got",
+        "go",
+        "ga",
+        "gag"
+      ]
+    ],
+    "expected": [
+      "got",
+      "go",
+      "ga"
+    ],
+    "name": "Internal check 4"
+  }
+]

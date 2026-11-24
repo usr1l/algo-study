@@ -1,0 +1,85 @@
+[
+  {
+    "args": [
+      [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ]
+    ],
+    "expected": 1,
+    "name": "Edge case: Diagonal cells do not connect",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        [
+          1,
+          1,
+          0,
+          1,
+          1
+        ]
+      ]
+    ],
+    "expected": 2,
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "expected": 2,
+    "name": "Edge case: Single column",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    ],
+    "expected": 8,
+    "name": "Internal check 4"
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "slug": "last-stone-weight",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/last-stone-weight.md",
+  "video": "https://www.youtube.com/watch?v=B-QCq79-Vfw",
+  "methods": [
+    {
+      "name": "Sorting",
+      "origin": "NeetCode",
+      "idea": "You always need to smash the **two heaviest stones** together.  \nA simple way to ensure this is:\n\n1. **Sort the list of stones** so the heaviest stones are at the end.\n2. Remove the last two stones (the largest values).\n3. Smash them:\n    - If they are equal → both disappear.\n    - If they are different → the difference becomes a new stone.\n4. Insert the new stone (if any) back into the list.\n5. Repeat until at most one stone remains.\n\nSorting each time is not the most efficient approach, but it is straightforward and easy to implement.",
+      "complexity": "- Time complexity: O(n ^ 2 \\log n)\n- Space complexity: O(1) or O(n) depending on the sorting algorithm.",
+      "python": "class Solution:\n    def lastStoneWeight(self, stones: List[int]) -> int:\n\n        while len(stones) > 1:\n            stones.sort()\n            cur = stones.pop() - stones.pop()\n            if cur:\n                stones.append(cur)\n\n        return stones[0] if stones else 0\n"
+    },
+    {
+      "name": "Binary Search",
+      "origin": "NeetCode",
+      "idea": "We always smash the **two heaviest stones**.  \nIf we keep the stones in **sorted order**, the two heaviest are at the **end** of the array, so we can pick them easily.\n\nAfter smashing:\n\n- We remove the two heaviest stones.\n- If they are different, their **difference** becomes a new stone.\n- To keep the array sorted, we need to insert this new stone at the **correct position**.\n\nInstead of scanning linearly to find the position, we use **binary search** to quickly find where this new stone should go in the sorted list, and then shift elements to insert it there. This keeps the list sorted for the next iteration.",
+      "complexity": "- Time complexity: O(n ^ 2)\n- Space complexity: O(1) or O(n) depending on the sorting algorithm.",
+      "python": "class Solution:\n    def lastStoneWeight(self, stones: List[int]) -> int:\n        stones.sort()\n        n = len(stones)\n\n        while n > 1:\n            cur = stones.pop() - stones.pop()\n            n -= 2\n            if cur > 0:\n                l, r = 0, n\n                while l < r:\n                    mid = (l + r) // 2\n                    if stones[mid] < cur:\n                        l = mid + 1\n                    else:\n                        r = mid\n                pos = l\n                n += 1\n                stones.append(0)\n                for i in range(n - 1, pos, -1):\n                    stones[i] = stones[i - 1]\n                stones[pos] = cur\n\n        return stones[0] if n > 0 else 0\n"
+    },
+    {
+      "name": "Heap",
+      "origin": "NeetCode",
+      "idea": "We always need to repeatedly remove the **two heaviest stones**.  \nA **max-heap** is perfect for this because it lets us efficiently extract the largest values.\n\nMost languages provide **min-heaps**, so a common trick is to **store negative values**.  \nThis makes the smallest (most negative) value represent the _largest_ stone.\n\nProcess:\n\n1. Convert all stones to negative and build a heap.\n2. Repeatedly pop the two smallest (i.e., the two heaviest stones).\n3. Smash them:\n    - If equal → both are destroyed.\n    - If different → push the negative of their difference back into the heap.\n4. When one or zero stones remain, return the remaining weight or `0`.",
+      "complexity": "- Time complexity: O(n \\log n)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def lastStoneWeight(self, stones: List[int]) -> int:\n        stones = [-s for s in stones]\n        heapq.heapify(stones)\n\n        while len(stones) > 1:\n            first = heapq.heappop(stones)\n            second = heapq.heappop(stones)\n            if second > first:\n                heapq.heappush(stones, first - second)\n\n        stones.append(0)\n        return abs(stones[0])\n"
+    },
+    {
+      "name": "Bucket Sort",
+      "origin": "NeetCode",
+      "idea": "Since all stone values lie within a **limited numeric range**, we can avoid sorting or using a heap by using **bucket sort / frequency counting**.\n\nInstead of tracking every stone individually, we store how many stones exist for each possible weight.\n\nKey ideas:\n\n- Let `bucket[w]` store how many stones of weight `w` we have.\n- We repeatedly look for the **heaviest available stone**.\n- When smashing stones of weights `a` and `b`:\n    - If `a == b`, they cancel out.\n    - If different, the leftover stone `a - b` gets added back into the bucket.\n- We continue until only one non-zero weight remains.\n\nThis works because bucket operations (increment, decrement, scanning) are efficient when the weight range is manageable.",
+      "complexity": "- Time complexity: O(n + w)\n- Space complexity: O(w)\n\n> Where n is the length of the stones array and w is the maximum value in the stones array.",
+      "python": "class Solution:\n    def lastStoneWeight(self, stones: List[int]) -> int:\n\n        maxStone = max(stones)\n        bucket = [0] * (maxStone + 1)\n        for stone in stones:\n            bucket[stone] += 1\n\n        first = second = maxStone\n        while first > 0:\n            if bucket[first] % 2 == 0:\n                first -= 1\n                continue\n\n            j = min(first - 1, second)\n            while j > 0 and bucket[j] == 0:\n                j -= 1\n\n            if j == 0:\n                return first\n            second = j\n            bucket[first] -= 1\n            bucket[second] -= 1\n            bucket[first - second] += 1\n            first = max(first - second, second)\n        return first\n"
+    }
+  ],
+  "suggested_method": 3
+}

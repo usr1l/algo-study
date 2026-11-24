@@ -1,0 +1,32 @@
+[
+  {
+    "args": [
+      -2147483412
+    ],
+    "expected": -2143847412,
+    "name": "Edge case: Negative value near the signed limit",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      10020
+    ],
+    "expected": 2001,
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      -600
+    ],
+    "expected": -6,
+    "name": "Edge case: Negative trailing zeros",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      1463847412
+    ],
+    "expected": 2147483641,
+    "name": "Internal check 4"
+  }
+]

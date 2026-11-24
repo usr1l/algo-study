@@ -1,0 +1,32 @@
+[
+  {
+    "args": [
+      31
+    ],
+    "expected": 5,
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      128
+    ],
+    "expected": 1,
+    "name": "Edge case: Power of two",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      1025
+    ],
+    "expected": 2,
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      1431655765
+    ],
+    "expected": 16,
+    "name": "Edge case: Alternating bits",
+    "kind": "edge"
+  }
+]

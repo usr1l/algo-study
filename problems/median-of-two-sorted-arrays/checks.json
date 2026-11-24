@@ -1,0 +1,59 @@
+[
+  {
+    "args": [
+      [
+        1,
+        2,
+        9
+      ],
+      [
+        7
+      ]
+    ],
+    "expected": 4.5,
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      [],
+      [
+        4,
+        8
+      ]
+    ],
+    "expected": 6.0,
+    "name": "Edge case: First array is empty",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        -5,
+        -3
+      ],
+      [
+        -4,
+        -2,
+        12
+      ]
+    ],
+    "expected": -3,
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      [
+        4,
+        4
+      ],
+      [
+        4,
+        4,
+        8
+      ]
+    ],
+    "expected": 4,
+    "name": "Edge case: Repeated median",
+    "kind": "edge"
+  }
+]

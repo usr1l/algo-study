@@ -1,0 +1,37 @@
+{
+  "slug": "meeting-rooms-ii",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/meeting-schedule-ii.md",
+  "video": "https://www.youtube.com/watch?v=FdzJmTCVyJU",
+  "methods": [
+    {
+      "name": "Min Heap",
+      "origin": "NeetCode",
+      "idea": "We want to find the **minimum number of meeting rooms** required so that no meetings overlap.\n\nA useful way to think about this is:\n\n- each meeting needs a room from its start time to its end time\n- if a meeting starts **after or at the same time** another meeting ends, they can share the **same room**\n- otherwise, we need a **new room**\n\nTo efficiently track room availability, we use a **min heap**:\n\n- the heap stores the **end times** of meetings currently occupying rooms\n- the smallest end time is always at the top, representing the room that frees up the earliest\n\nAs we process meetings in order of start time:\n\n- if the earliest-ending meeting finishes before the current one starts, we can reuse that room\n- otherwise, we must allocate a new room\n\nThe maximum size the heap reaches is the number of rooms needed.",
+      "complexity": "- Time complexity: O(n \\log n)\n- Space complexity: O(n)",
+      "python": "\"\"\"\nDefinition of Interval:\nclass Interval(object):\n    def __init__(self, start, end):\n        self.start = start\n        self.end = end\n\"\"\"\n\nclass Solution:\n    def minMeetingRooms(self, intervals: List[Interval]) -> int:\n        intervals.sort(key=lambda x: x.start)\n        min_heap = []\n\n        for interval in intervals:\n            if min_heap and min_heap[0] <= interval.start:\n                heapq.heappop(min_heap)\n            heapq.heappush(min_heap, interval.end)\n\n        return len(min_heap)\n"
+    },
+    {
+      "name": "Sweep Line Algorithm",
+      "origin": "NeetCode",
+      "idea": "We want to find the **minimum number of meeting rooms** needed so that no meetings overlap.\n\nInstead of assigning rooms directly, we can look at the problem as a **timeline**:\n\n- every meeting **starts** at a certain time\n- every meeting **ends** at a certain time\n\nAt any point in time, the number of rooms required is simply:\n\n> the number of meetings happening at that moment\n\nThe sweep line technique helps us track how this number changes over time by processing all start and end events in order.",
+      "complexity": "- Time complexity: O(n \\log n)\n- Space complexity: O(n)",
+      "python": "\"\"\"\nDefinition of Interval:\nclass Interval(object):\n    def __init__(self, start, end):\n        self.start = start\n        self.end = end\n\"\"\"\n\nclass Solution:\n    def minMeetingRooms(self, intervals: List[Interval]) -> int:\n        mp = defaultdict(int)\n        for i in intervals:\n            mp[i.start] += 1\n            mp[i.end] -= 1\n        prev = 0\n        res = 0\n        for i in sorted(mp.keys()):\n            prev += mp[i]\n            res = max(res, prev)\n        return res\n"
+    },
+    {
+      "name": "Two Pointers",
+      "origin": "NeetCode",
+      "idea": "We want to find the **minimum number of meeting rooms** required so that no meetings overlap.\n\nInstead of tracking whole intervals, we can separate the problem into two simpler timelines:\n\n- one list of **all start times**\n- one list of **all end times**\n\nIf we process these timelines in order:\n\n- whenever a meeting **starts before another one ends**, we need a **new room**\n- whenever a meeting **ends before or at the same time another starts**, a room becomes **free**\n\nBy moving two pointers over the sorted start and end times, we can track how many meetings are happening at the same time.\n\nThe maximum number of simultaneous meetings at any moment is exactly the number of rooms we need.",
+      "complexity": "- Time complexity: O(n \\log n)\n- Space complexity: O(n)",
+      "python": "\"\"\"\nDefinition of Interval:\nclass Interval(object):\n    def __init__(self, start, end):\n        self.start = start\n        self.end = end\n\"\"\"\n\nclass Solution:\n    def minMeetingRooms(self, intervals: List[Interval]) -> int:\n        start = sorted([i.start for i in intervals])\n        end = sorted([i.end for i in intervals])\n\n        res = count = 0\n        s = e = 0\n        while s < len(intervals):\n            if start[s] < end[e]:\n                s += 1\n                count += 1\n            else:\n                e += 1\n                count -= 1\n            res = max(res, count)\n        return res\n"
+    },
+    {
+      "name": "Greedy",
+      "origin": "NeetCode",
+      "idea": "We want to find the **minimum number of meeting rooms** required so that no meetings overlap.\n\nInstead of thinking in terms of rooms directly, we can think in terms of **events on a timeline**:\n\n- when a meeting **starts**, we need **one more room**\n- when a meeting **ends**, one room is **freed**\n\nSo the problem reduces to:\n\n> What is the **maximum number of meetings happening at the same time**?\n\nIf we track how the number of active meetings changes over time, the maximum value we ever reach is exactly the number of rooms we need.\n\nThis greedy approach works by:\n\n- converting each meeting into two events (start and end)\n- sorting all events by time\n- sweeping from left to right while counting active meetings",
+      "complexity": "- Time complexity: O(n \\log n)\n- Space complexity: O(n)",
+      "python": "\"\"\"\nDefinition of Interval:\nclass Interval(object):\n    def __init__(self, start, end):\n        self.start = start\n        self.end = end\n\"\"\"\n\nclass Solution:\n    def minMeetingRooms(self, intervals: List[Interval]) -> int:\n        time = []\n        for i in intervals:\n            time.append((i.start, 1))\n            time.append((i.end, -1))\n\n        time.sort(key=lambda x: (x[0], x[1]))\n\n        res = count = 0\n        for t in time:\n            count += t[1]\n            res = max(res, count)\n        return res\n"
+    }
+  ],
+  "suggested_method": 3,
+  "local_note": "Local intervals are [start, end] pairs. A room can be reused at its ending time."
+}

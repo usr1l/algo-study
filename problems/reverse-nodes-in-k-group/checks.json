@@ -1,0 +1,80 @@
+[
+  {
+    "args": [
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      2
+    ],
+    "expected": [
+      2,
+      1,
+      4,
+      3,
+      6,
+      5
+    ],
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      [
+        1,
+        1,
+        2,
+        3,
+        4
+      ],
+      4
+    ],
+    "expected": [
+      3,
+      2,
+      1,
+      1,
+      4
+    ],
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      [
+        -3,
+        5,
+        4
+      ],
+      1
+    ],
+    "expected": [
+      -3,
+      5,
+      4
+    ],
+    "name": "Edge case: Group size one",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        0,
+        9,
+        1,
+        8
+      ],
+      4
+    ],
+    "expected": [
+      8,
+      1,
+      9,
+      0
+    ],
+    "name": "Edge case: Group size equals list length",
+    "kind": "edge"
+  }
+]

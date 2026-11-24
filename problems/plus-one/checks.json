@@ -1,0 +1,65 @@
+[
+  {
+    "args": [
+      [
+        9,
+        0,
+        9
+      ]
+    ],
+    "expected": [
+      9,
+      1,
+      0
+    ],
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      [
+        8,
+        9,
+        9
+      ]
+    ],
+    "expected": [
+      9,
+      0,
+      0
+    ],
+    "name": "Edge case: Carry through trailing nines",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        9,
+        9,
+        9,
+        9
+      ]
+    ],
+    "expected": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "name": "Edge case: Carry adds a digit",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        4,
+        2
+      ]
+    ],
+    "expected": [
+      4,
+      3
+    ],
+    "name": "Internal check 4"
+  }
+]

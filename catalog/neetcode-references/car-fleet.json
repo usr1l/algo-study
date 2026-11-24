@@ -1,0 +1,29 @@
+{
+  "slug": "car-fleet",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/car-fleet.md",
+  "video": "https://www.youtube.com/watch?v=Pr6T-3yB9RM",
+  "methods": [
+    {
+      "name": "Stack",
+      "origin": "NeetCode",
+      "idea": "Cars that start closer to the target are processed first.  \nFor each car, we compute the **time** it will take to reach the target.  \nIf a car behind reaches the target **no faster** than the car in front, it will eventually catch up and join the same fleet.  \nSo we only keep the car’s time if it forms a **new** fleet; otherwise, it merges with the previous one.  \nUsing a stack helps us easily compare each car’s time with the fleet ahead of it.",
+      "complexity": "- Time complexity: O(n \\log n)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def carFleet(self, target: int, position: List[int], speed: List[int]) -> int:\n        pair = [(p, s) for p, s in zip(position, speed)]\n        pair.sort(reverse=True)\n        stack = []\n        for p, s in pair:  # Reverse Sorted Order\n            stack.append((target - p) / s)\n            if len(stack) >= 2 and stack[-1] <= stack[-2]:\n                stack.pop()\n        return len(stack)\n"
+    },
+    {
+      "name": "Iteration",
+      "origin": "NeetCode",
+      "idea": "After sorting cars from closest to the target to farthest, we calculate how long each one needs to reach the target.  \nA car forms a **new fleet** only if it takes **longer** than the fleet in front of it.  \nIf it takes the same time or less, it will eventually catch up and merge into that fleet.  \nSo instead of using a stack, we just keep track of the most recent fleet time.",
+      "complexity": "- Time complexity: O(n \\log n)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def carFleet(self, target: int, position: List[int], speed: List[int]) -> int:\n        pair = [(p, s) for p, s in zip(position, speed)]\n        pair.sort(reverse=True)\n\n        fleets = 1\n        prevTime = (target - pair[0][0]) / pair[0][1]\n        for i in range(1, len(pair)):\n            currCar = pair[i]\n            currTime = (target - currCar[0]) / currCar[1]\n            if currTime > prevTime:\n                fleets += 1\n                prevTime = currTime\n        return fleets\n"
+    },
+    {
+      "name": "Arrival-time prefix records",
+      "origin": "LeetCode Practice",
+      "idea": "Sort cars nearest to the target first. Count strict arrival-time records using prefix maxima. Equal arrival times belong to the same fleet.",
+      "complexity": "O(n log n) time and O(n) space.",
+      "python": "from itertools import accumulate\nfrom fractions import Fraction\n\n\ndef carFleet(target, position, speed):\n    cars = sorted(zip(position, speed), reverse=True)\n    times = [Fraction(target - p, v) for p, v in cars]\n    previous = accumulate(times, max, initial=0)\n    return sum(t > limit for t, limit in zip(times, previous))\n"
+    }
+  ],
+  "suggested_method": 2
+}

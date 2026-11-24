@@ -1,0 +1,36 @@
+{
+  "slug": "number-of-1-bits",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/number-of-one-bits.md",
+  "video": "https://www.youtube.com/watch?v=5Km3utixwZs",
+  "methods": [
+    {
+      "name": "Bit Mask - I",
+      "origin": "NeetCode",
+      "idea": "We are asked to count how many **`1` bits** are present in the binary representation of an integer `n`.  \nThis value is also known as the **Hamming Weight** or **population count**.\n\nA straightforward way to do this is to:\n\n- check each bit position one by one\n- see whether that bit is set (`1`) or not (`0`)\n\nSince integers are typically represented using **32 bits**, we can safely check all 32 bit positions.\n\nAt each position:\n\n- create a mask with a single `1` at that position using `1 << i`\n- use bitwise AND (`&`) to test whether that bit is set in `n`",
+      "complexity": "- Time complexity: O(1)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def hammingWeight(self, n: int) -> int:\n        res = 0\n        for i in range(32):\n            if (1 << i) & n:\n                res += 1\n        return res\n"
+    },
+    {
+      "name": "Bit Mask - II",
+      "origin": "NeetCode",
+      "idea": "We want to count the number of `1` bits in the binary representation of an integer `n`.\n\nInstead of checking every bit position explicitly, we can:\n\n- look at the **least significant bit** of `n`\n- then **shift the number right** to bring the next bit into that position\n\nAt each step:\n\n- `n & 1` tells us whether the current least significant bit is `1`\n- shifting `n` right by one (`n >>= 1`) moves us to the next bit\n\nWe repeat this until `n` becomes `0`.",
+      "complexity": "- Time complexity: O(1)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def hammingWeight(self, n: int) -> int:\n        res = 0\n        while n:\n            res += 1 if n & 1 else 0\n            n >>= 1\n        return res\n"
+    },
+    {
+      "name": "Bit Mask (Optimal)",
+      "origin": "NeetCode",
+      "idea": "We want to count the number of `1` bits in the binary representation of an integer `n` (Hamming Weight).\n\nA very efficient trick comes from this key observation:\n\n- Subtracting `1` from a number **flips the rightmost `1` bit to `0`** and turns all bits to its right into `1`\n- Performing `n & (n - 1)` **removes the rightmost `1` bit** from `n`\n\nSo every time we do:\n`n = n & (n - 1)` we eliminate exactly **one `1` bit**.\n\nThis means:\n\n- the number of iterations equals the number of `1` bits\n- we don’t waste time checking bits that are `0`\n\nThat’s why this approach is considered optimal.",
+      "complexity": "- Time complexity: O(1)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def hammingWeight(self, n: int) -> int:\n        res = 0\n        while n:\n            n &= n - 1\n            res += 1\n        return res\n"
+    },
+    {
+      "name": "Built-In Function",
+      "origin": "NeetCode",
+      "idea": "We want to find the **Hamming Weight** of a number, which means counting how many `1` bits are present in its binary representation.\n\nMost programming languages provide:\n\n- a way to convert a number into **binary form**, or\n- a built-in utility to **count set bits**\n\nInstead of manually checking each bit using bit manipulation, we can rely on these built-in features. This makes the solution **short, easy to understand, and less error-prone**, especially for beginners.\n\nThis approach focuses on **clarity and simplicity**, not on low-level optimizations.",
+      "complexity": "- Time complexity: O(1)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def hammingWeight(self, n: int) -> int:\n        return bin(n).count('1')\n"
+    }
+  ],
+  "suggested_method": 3
+}

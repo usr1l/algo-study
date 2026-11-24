@@ -1,0 +1,119 @@
+[
+  {
+    "args": [
+      [
+        "get"
+      ],
+      [
+        "p"
+      ],
+      [
+        ""
+      ],
+      [
+        8
+      ]
+    ],
+    "expected": [
+      ""
+    ],
+    "name": "Edge case: Read before any write",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        "set",
+        "get"
+      ],
+      [
+        "p",
+        "p"
+      ],
+      [
+        "one",
+        ""
+      ],
+      [
+        1,
+        9
+      ]
+    ],
+    "expected": [
+      "one"
+    ],
+    "name": "Edge case: One stored version",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        "set",
+        "set",
+        "get",
+        "get"
+      ],
+      [
+        "a",
+        "b",
+        "a",
+        "b"
+      ],
+      [
+        "1",
+        "2",
+        "",
+        ""
+      ],
+      [
+        2,
+        3,
+        3,
+        1
+      ]
+    ],
+    "expected": [
+      "1",
+      ""
+    ],
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      [
+        "set",
+        "set",
+        "get",
+        "get",
+        "get"
+      ],
+      [
+        "x",
+        "x",
+        "x",
+        "x",
+        "x"
+      ],
+      [
+        "a",
+        "b",
+        "",
+        "",
+        ""
+      ],
+      [
+        2,
+        10,
+        9,
+        10,
+        11
+      ]
+    ],
+    "expected": [
+      "a",
+      "b",
+      "b"
+    ],
+    "name": "Internal check 4"
+  }
+]

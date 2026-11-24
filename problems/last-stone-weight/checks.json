@@ -1,0 +1,50 @@
+[
+  {
+    "args": [
+      [
+        8,
+        8
+      ]
+    ],
+    "expected": 0,
+    "name": "Edge case: Two equal stones cancel",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        9,
+        3,
+        3,
+        3
+      ]
+    ],
+    "expected": 0,
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      [
+        1,
+        3,
+        7
+      ]
+    ],
+    "expected": 3,
+    "name": "Edge case: One heavy stone outlasts the others",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        13,
+        10,
+        7,
+        4,
+        1
+      ]
+    ],
+    "expected": 1,
+    "name": "Internal check 4"
+  }
+]

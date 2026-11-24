@@ -14,7 +14,7 @@ import sys
 import tempfile
 import time
 
-from . import comparison
+from . import comparison, solution_history
 
 FILES = {"python": "solution.py", "javascript": "solution.js",
          "typescript": "solution.ts", "java": "Solution.java"}
@@ -179,12 +179,16 @@ def get_problem(root, slug):
     return problem
 
 
-def list_problems(root, on_error=None):
-    result = []
+def curriculum(root):
     manifest = Path(root) / "catalog/neetcode150.json"
     entries = json.loads(manifest.read_text(encoding="utf-8"))["problems"] if manifest.is_file() else []
-    curriculum = {row["slug"]: row for row in entries}
-    order = {slug: index for index, slug in enumerate(curriculum)}
+    return {row["slug"]: row for row in entries}
+
+
+def list_problems(root, on_error=None):
+    result = []
+    bundled = curriculum(root)
+    order = {slug: index for index, slug in enumerate(bundled)}
     for file in sorted((Path(root) / "problems").glob("*/problem.json")):
         if file.parent.name.startswith("."):
             continue
@@ -196,7 +200,7 @@ def list_problems(root, on_error=None):
             on_error(error)
             continue
         item = {key: problem[key] for key in ("slug", "title", "difficulty", "tags")}
-        if entry := curriculum.get(problem["slug"]):
+        if entry := bundled.get(problem["slug"]):
             item.update({key: entry[key] for key in ("title", "difficulty", "topic", "url")})
         result.append(item)
     return sorted(result, key=lambda item: order.get(item["slug"], len(order)))
@@ -358,7 +362,13 @@ def _prepare(source, language, problem, temp):
     entry = problem["entrypoint"]
     signature = [problem["returns"], problem["compare"], *(p["type"] for p in problem["parameters"])]
     if language == "java":
-        _run_command([_jdk("javac"), "-encoding", "UTF-8", "-d", str(temp), str(source),
+        compiled_source = temp / FILES["java"]
+        imports = ("import java.util.*; import java.math.*; import java.io.*; import java.util.stream.*; "
+                   "import java.util.function.*; import java.util.regex.*; import javafx.util.*; ")
+        compiled_source.write_text(imports + source.read_text(encoding="utf-8"), encoding="utf-8")
+        javafx = RUNNERS.parent / "vendor/javafx/javafx"
+        _run_command([_jdk("javac"), "-encoding", "UTF-8", "-d", str(temp), str(compiled_source),
+                      str(javafx / "util/Pair.java"), str(javafx / "beans/NamedArg.java"),
                       str(RUNNERS / "Nodes.java"), str(RUNNERS / "StudyRunner.java")], source.parent, b"", COMPILE_TIMEOUT)
         return [_jdk("java"), "-Xmx256m", "-cp", str(temp), "StudyRunner", entry, str(temp / "result"), *signature]
     if language == "python":
@@ -366,14 +376,20 @@ def _prepare(source, language, problem, temp):
     node = shutil.which("node")
     if not node:
         raise RuntimeError("JavaScript and TypeScript require Node.js (tested on Node 22)")
+    dependencies = RUNNERS.parents[1] / "node_modules"
+    if not (dependencies / "@datastructures-js/priority-queue").is_dir():
+        raise RuntimeError("Install the judge libraries: run npm ci in the LeetCode Practice repository.")
     if language == "typescript":
-        compiler = RUNNERS.parents[1] / "node_modules/typescript/bin/tsc"
+        compiler = dependencies / "typescript/bin/tsc"
         if not compiler.is_file():
-            raise RuntimeError("Install the pinned TypeScript compiler: run npm ci in the Algo Study repository")
+            raise RuntimeError("Install the pinned TypeScript compiler: run npm ci in the LeetCode Practice repository")
         _run_command([node, str(compiler), "--strict", "--noEmitOnError", "--skipLibCheck",
                       "--target", "ES2022", "--module", "CommonJS", "--pretty", "false",
-                      "--rootDir", str(source.parent), "--outDir", str(temp), str(RUNNERS / "nodes.d.ts"), str(source)],
+                      "--baseUrl", str(dependencies), "--typeRoots", str(dependencies / "@types"),
+                      "--rootDir", str(source.parent), "--outDir", str(temp), str(RUNNERS / "nodes.d.ts"),
+                      str(RUNNERS / "prelude.d.ts"), str(source)],
                      source.parent, b"", COMPILE_TIMEOUT)
+        (temp / "node_modules").symlink_to(dependencies, target_is_directory=True)
         (temp / "package.json").write_text('{"type":"commonjs"}', encoding="utf-8")
         source = temp / source.with_suffix(".js").name
     return [node, str(RUNNERS / "node_runner.mjs"), str(source), entry, str(temp / "result"), *signature]
@@ -407,8 +423,7 @@ def _invoke(command, source, language, problem, temp, args):
     return row
 
 
-def _execute(root, problem, language, inputs):
-    source = solution_path(root, problem["slug"], language).resolve()
+def _execute(source, problem, language, inputs):
     with tempfile.TemporaryDirectory(prefix="algo-study-") as tmp:
         temp = Path(tmp)
         command = _prepare(source, language, problem, temp)
@@ -420,20 +435,48 @@ def run_probe(root, slug, language, args):
     language = canonical_language(language)
     validate_args(problem, args)
     try:
-        return _execute(root, problem, language, [args])[0]
+        return _execute(solution_path(root, slug, language).resolve(), problem, language, [args])[0]
     except (OSError, RuntimeError) as error:
         return {"error": str(error)}
+
+
+def case_bank(root, problem):
+    path = Path(root) / "problems" / problem["slug"] / "checks.json"
+    if not path.is_file():
+        return []
+    cases = json.loads(path.read_text(encoding="utf-8"))
+    validate_cases(problem, cases)
+    return cases
+
+
+def internal_cases(root, problem):
+    cases = case_bank(root, problem)
+    # A saved generated fixture can be promoted to the visible suite.
+    visible = {(json.dumps(case["args"]), json.dumps(case["expected"])) for case in problem["cases"]}
+    return [case for case in cases if (json.dumps(case["args"]), json.dumps(case["expected"])) not in visible]
 
 
 def run_problem(root, slug, language, cases=None):
     problem = get_problem(root, slug)
     language = canonical_language(language)
-    if cases is None:
-        cases = problem["cases"]
+    full_suite = cases is None
+    if full_suite:
+        cases = [*problem["cases"], *internal_cases(root, problem)]
     else:
         validate_cases(problem, cases)
     try:
-        rows = _execute(root, problem, language, [case["args"] for case in cases])
+        source = solution_path(root, slug, language).resolve()
+        inputs = [case["args"] for case in cases]
+        if full_suite:
+            # Editors can replace the working file between cases. Judge and archive the
+            # same bytes. A sibling source keeps Python and Node relative imports working.
+            code = source.read_bytes()
+            with tempfile.NamedTemporaryFile(dir=source.parent, prefix=".algo-study-run-", suffix=source.suffix) as copy:
+                copy.write(code)
+                copy.flush()
+                rows = _execute(Path(copy.name), problem, language, inputs)
+        else:
+            rows = _execute(source, problem, language, inputs)
     except (OSError, RuntimeError) as error:
         return {"passed": False, "results": [], "error": str(error)}
     for i, (case, row) in enumerate(zip(cases, rows), 1):
@@ -442,4 +485,10 @@ def run_problem(root, slug, language, cases=None):
             expected = _canonical_node(expected, problem["returns"])
         passed = "error" not in row and comparison.matches(problem["compare"], actual, expected, case["args"])
         row.update(name=case.get("name", f"Case {i}"), args=case["args"], expected=expected, passed=passed)
-    return {"passed": all(row["passed"] for row in rows), "results": rows}
+    report = {"passed": all(row["passed"] for row in rows), "results": rows}
+    if full_suite and report["passed"]:
+        try:
+            report["history_entry"] = solution_history.record(root, slug, language, code, len(rows))
+        except (OSError, RuntimeError) as error:
+            report["history_error"] = str(error)
+    return report

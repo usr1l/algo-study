@@ -1,0 +1,30 @@
+{
+  "slug": "encode-and-decode-strings",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/string-encode-and-decode.md",
+  "video": "https://www.youtube.com/watch?v=B1k_sxOSgv8",
+  "methods": [
+    {
+      "name": "Encoding & Decoding",
+      "origin": "NeetCode",
+      "idea": "To encode a list of strings into a single string, we need a way to store each string so that we can later separate them correctly during decoding.\nA simple and reliable strategy is to record the **length of each string** first, followed by a special separator, and then append all the strings together.\nDuring decoding, we can read the recorded lengths to know exactly how many characters to extract for each original string.\nThis avoids any issues with special characters, commas, or symbols inside the strings because the lengths tell us precisely where each string starts and ends.",
+      "complexity": "- Time complexity: O(m + n) for each encode() and decode() function calls.\n- Space complexity: O(m + n) for each encode() and decode() function calls.\n\n> Where m is the sum of lengths of all the strings and n is the number of strings.",
+      "python": "class Solution:\n    def encode(self, strs: List[str]) -> str:\n        if not strs:\n            return \"\"\n        sizes, res = [], []\n        for s in strs:\n            sizes.append(len(s))\n        for sz in sizes:\n            res.append(str(sz))\n            res.append(',')\n        res.append('#')\n        res.extend(strs)\n        return ''.join(res)\n\n    def decode(self, s: str) -> List[str]:\n        if not s:\n            return []\n        sizes, res, i = [], [], 0\n        while s[i] != '#':\n            j = i\n            while s[j] != ',':\n                j += 1\n            sizes.append(int(s[i:j]))\n            i = j + 1\n        i += 1\n        for sz in sizes:\n            res.append(s[i:i + sz])\n            i += sz\n        return res\n"
+    },
+    {
+      "name": "Encoding & Decoding (Optimal)",
+      "origin": "NeetCode",
+      "idea": "Instead of storing all string lengths first and then appending the strings, we can directly attach each string to its length.  \nFor every string, we write **`length#string`**.  \nThe `#` character acts as a clear boundary between the length and the actual content, and using the length ensures we know exactly how many characters to read—no matter what characters appear in the string itself.  \nDuring decoding, we simply read characters until we reach `#` to find the length, then extract exactly that many characters as the string.  \nThis approach is both simpler and more efficient because it avoids building separate sections for lengths and content.",
+      "complexity": "- Time complexity: O(m + n) for each encode() and decode() function calls.\n- Space complexity: O(m + n) for each encode() and decode() function calls.\n\n> Where m is the sum of lengths of all the strings and n is the number of strings.",
+      "python": "class Solution:\n\n    def encode(self, strs: List[str]) -> str:\n        res = []\n        for s in strs:\n            res.append(str(len(s)))\n            res.append(\"#\")\n            res.append(s)\n        return \"\".join(res)\n\n    def decode(self, s: str) -> List[str]:\n        res = []\n        i = 0\n\n        while i < len(s):\n            j = i\n            while s[j] != '#':\n                j += 1\n            length = int(s[i:j])\n            i = j + 1\n            j = i + length\n            res.append(s[i:j])\n            i = j\n\n        return res\n"
+    },
+    {
+      "name": "Streaming wire parser",
+      "origin": "LeetCode Practice",
+      "idea": "Maintain length and payload states while consuming the specified length-prefixed wire format. Hash signs inside a payload are ordinary characters.",
+      "complexity": "O(C + n) time and space for C characters across n strings.",
+      "python": "def stringCodec(mode, values):\n    if mode == \"encode\":\n        return [\"\".join(f\"{len(s)}#{s}\" for s in values)]\n    result, payload = [], []\n    length = 0\n    remaining = 0\n    for char in values[0]:\n        if remaining:\n            payload.append(char)\n            remaining -= 1\n            if remaining == 0:\n                result.append(\"\".join(payload))\n                payload.clear()\n        elif char == \"#\":\n            remaining, length = length, 0\n            if not remaining:\n                result.append(\"\")\n        else:\n            length = 10 * length + int(char)\n    return result\n"
+    }
+  ],
+  "suggested_method": 2,
+  "local_note": "The local wire format is decimal length, then #, then payload. Return [wire] on encode. The first upstream method illustrates another wire format."
+}

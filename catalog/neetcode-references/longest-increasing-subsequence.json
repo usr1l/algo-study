@@ -1,0 +1,36 @@
+{
+  "slug": "longest-increasing-subsequence",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/longest-increasing-subsequence.md",
+  "video": "https://www.youtube.com/watch?v=cjWnW0hdF1Y",
+  "methods": [
+    {
+      "name": "Recursion",
+      "origin": "NeetCode",
+      "idea": "To find the longest increasing subsequence, we consider each element and decide whether to include it. We can only include an element if it's larger than the previous one in our subsequence. This gives us two choices at each step: skip the current element or include it (if valid). We explore all possibilities recursively and return the maximum length found.",
+      "complexity": "- Time complexity: O(2 ^ n)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def lengthOfLIS(self, nums: List[int]) -> int:\n\n        def dfs(i, j):\n            if i == len(nums):\n                return 0\n\n            LIS = dfs(i + 1, j) # not include\n\n            if j == -1 or nums[j] < nums[i]:\n                LIS = max(LIS, 1 + dfs(i + 1, i)) # include\n\n            return LIS\n\n        return dfs(0, -1)\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up) - I",
+      "origin": "NeetCode",
+      "idea": "This is the iterative version of the two-dimensional memoization approach. We fill a 2D table `dp[i][j]` from right to left. The value represents the longest increasing subsequence considering elements from index `i` onward, given that the last included element was at index `j` (or no element if `j == -1`).",
+      "complexity": "- Time complexity: O(n ^ 2)\n- Space complexity: O(n ^ 2)",
+      "python": "class Solution:\n    def lengthOfLIS(self, nums):\n        n = len(nums)\n        dp = [[0] * (n + 1) for _ in range(n + 1)]\n\n        for i in range(n - 1, -1, -1):\n            for j in range(i - 1, -2, -1):\n                LIS = dp[i + 1][j + 1]  # Not including nums[i]\n\n                if j == -1 or nums[j] < nums[i]:\n                    LIS = max(LIS, 1 + dp[i + 1][i + 1])  # Including nums[i]\n\n                dp[i][j + 1] = LIS\n\n        return dp[0][0]\n"
+    },
+    {
+      "name": "Segment Tree",
+      "origin": "NeetCode",
+      "idea": "We can use a segment tree to efficiently query the maximum LIS length among all elements smaller than the current one. First, we compress the values to indices. Then, for each element, we query the segment tree for the maximum LIS among all values less than the current value, add 1, and update the segment tree at the current value's position.",
+      "complexity": "- Time complexity: O(n \\log n)\n- Space complexity: O(n)",
+      "python": "from bisect import bisect_left\nclass SegmentTree:\n    def __init__(self, N):\n        self.n = N\n        while (self.n & (self.n - 1)) != 0:\n            self.n += 1\n        self.tree = [0] * (2 * self.n)\n\n    def update(self, i, val):\n        self.tree[self.n + i] = val\n        j = (self.n + i) >> 1\n        while j >= 1:\n            self.tree[j] = max(self.tree[j << 1], self.tree[j << 1 | 1])\n            j >>= 1\n\n    def query(self, l, r):\n        if l > r:\n            return 0\n        res = float('-inf')\n        l += self.n\n        r += self.n + 1\n        while l < r:\n            if l & 1:\n                res = max(res, self.tree[l])\n                l += 1\n            if r & 1:\n                r -= 1\n                res = max(res, self.tree[r])\n            l >>= 1\n            r >>= 1\n        return res\n\nclass Solution:\n    def lengthOfLIS(self, nums: List[int]) -> int:\n        def compress(arr):\n            sortedArr = sorted(set(arr))\n            order = []\n            for num in arr:\n                order.append(bisect_left(sortedArr, num))\n            return order\n\n        nums = compress(nums)\n        n = len(nums)\n        segTree = SegmentTree(n)\n\n        LIS = 0\n        for num in nums:\n            curLIS = segTree.query(0, num - 1) + 1\n            segTree.update(num, curLIS)\n            LIS = max(LIS, curLIS)\n        return LIS\n"
+    },
+    {
+      "name": "Dynamic Programming + Binary Search",
+      "origin": "NeetCode",
+      "idea": "We maintain an array `dp` where `dp[i]` is the smallest ending element of all increasing subsequences of length `i + 1`. This array stays sorted. For each new element, if it's larger than the last element in `dp`, it extends the longest subsequence. Otherwise, we use binary search to find the position where it can replace an element, keeping the array optimal for future extensions.",
+      "complexity": "- Time complexity: O(n \\log n)\n- Space complexity: O(n)",
+      "python": "from bisect import bisect_left\nclass Solution:\n    def lengthOfLIS(self, nums: List[int]) -> int:\n        dp = []\n        dp.append(nums[0])\n\n        LIS = 1\n        for i in range(1, len(nums)):\n            if dp[-1] < nums[i]:\n                dp.append(nums[i])\n                LIS += 1\n                continue\n\n            idx = bisect_left(dp, nums[i])\n            dp[idx] = nums[i]\n\n        return LIS\n"
+    }
+  ],
+  "suggested_method": 4
+}

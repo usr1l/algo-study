@@ -1,0 +1,38 @@
+{
+  "walkthrough": {
+    "video": "https://www.youtube.com/watch?v=KLlXCFG5TnA",
+    "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/python/0001-two-sum.py",
+    "note": "",
+    "python": "class Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        prevMap = {}  # val -> index\n\n        for i, n in enumerate(nums):\n            diff = target - n\n            if diff in prevMap:\n                return [prevMap[diff], i]\n            prevMap[n] = i"
+  },
+  "methods": [
+    {
+      "name": "Hash Map (One Pass)",
+      "idea": "We can solve the problem in a single pass by iterating through the array and checking if the complement of the current element exists in the hash map.\n\nIf it does, we return the indices of the current element and its complement. If not, we store the current element in the hash map. This guarantees that we will never use the same element twice, but we still check every element in the array.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "walkthrough": true,
+      "adaptation": "",
+      "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/two-integer-sum.md#4-hash-map-one-pass",
+      "code": {
+        "python": "class Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        prevMap = {}  # val -> index\n\n        for i, n in enumerate(nums):\n            diff = target - n\n            if diff in prevMap:\n                return [prevMap[diff], i]\n            prevMap[n] = i",
+        "java": "public class Solution {\n    public int[] twoSum(int[] nums, int target) {\n        HashMap<Integer, Integer> prevMap = new HashMap<>();\n\n        for (int i = 0; i < nums.length; i++) {\n            int num = nums[i];\n            int diff = target - num;\n\n            if (prevMap.containsKey(diff)) {\n                return new int[] { prevMap.get(diff), i };\n            }\n\n            prevMap.put(num, i);\n        }\n\n        return new int[] {};\n    }\n}",
+        "javascript": "class Solution {\n    /**\n     * @param {number[]} nums\n     * @param {number} target\n     * @return {number[]}\n     */\n    twoSum(nums, target) {\n        const prevMap = new Map();\n\n        for (let i = 0; i < nums.length; i++) {\n            const diff = target - nums[i];\n            if (prevMap.has(diff)) {\n                return [prevMap.get(diff), i];\n            }\n\n            prevMap.set(nums[i], i);\n        }\n\n        return [];\n    }\n}",
+        "typescript": "class Solution {\n    /**\n     * @param {number[]} nums\n     * @param {number} target\n     * @return {number[]}\n     */\n    twoSum(nums: number[], target: number): number[] {\n        const prevMap = new Map<number, number>();\n\n        for (let i = 0; i < nums.length; i++) {\n            const diff = target - nums[i];\n            if (prevMap.has(diff)) {\n                return [prevMap.get(diff)!, i];\n            }\n\n            prevMap.set(nums[i], i);\n        }\n\n        return [];\n    }\n}"
+      }
+    },
+    {
+      "name": "Hash Map (Two Pass)",
+      "idea": "We can use a hash map to store the value and index of each element in the array. Then, we can iterate through the array and check if the complement of the current element exists in the hash map. The complement must be at a different index, because we can't use the same element twice.\n\nBy using a hashmap, we can achieve a time complexity of `O(n)` because the insertion and lookup time of a hashmap is `O(1)`.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "walkthrough": false,
+      "adaptation": "",
+      "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/two-integer-sum.md#3-hash-map-two-pass",
+      "code": {
+        "python": "class Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        indices = {}  # val -> index\n\n        for i, n in enumerate(nums):\n            indices[n] = i\n\n        for i, n in enumerate(nums):\n            diff = target - n\n            if diff in indices and indices[diff] != i:\n                return [i, indices[diff]]\n        return []",
+        "java": "public class Solution {\n    public int[] twoSum(int[] nums, int target) {\n        Map<Integer, Integer> indices = new HashMap<>();  // val -> index\n\n        for (int i = 0; i < nums.length; i++) {\n            indices.put(nums[i], i);\n        }\n\n        for (int i = 0; i < nums.length; i++) {\n            int diff = target - nums[i];\n            if (indices.containsKey(diff) && indices.get(diff) != i) {\n                return new int[]{i, indices.get(diff)};\n            }\n        }\n\n        return new int[0];\n    }\n}",
+        "javascript": "class Solution {\n    /**\n     * @param {number[]} nums\n     * @param {number} target\n     * @return {number[]}\n     */\n    twoSum(nums, target) {\n        const indices = {}; // val -> index\n\n        for (let i = 0; i < nums.length; i++) {\n            indices[nums[i]] = i;\n        }\n\n        for (let i = 0; i < nums.length; i++) {\n            let diff = target - nums[i];\n            if (indices[diff] !== undefined && indices[diff] !== i) {\n                return [i, indices[diff]];\n            }\n        }\n\n        return [];\n    }\n}",
+        "typescript": "class Solution {\n    /**\n     * @param {number[]} nums\n     * @param {number} target\n     * @return {number[]}\n     */\n    twoSum(nums: number[], target: number): number[] {\n        const indices: { [key: number]: number } = {}; // val -> index\n\n        for (let i = 0; i < nums.length; i++) {\n            indices[nums[i]] = i;\n        }\n\n        for (let i = 0; i < nums.length; i++) {\n            let diff = target - nums[i];\n            if (indices[diff] !== undefined && indices[diff] !== i) {\n                return [i, indices[diff]];\n            }\n        }\n\n        return [];\n    }\n}"
+      }
+    }
+  ]
+}

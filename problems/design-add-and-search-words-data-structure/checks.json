@@ -1,0 +1,89 @@
+[
+  {
+    "args": [
+      [
+        "addWord",
+        "search",
+        "search"
+      ],
+      [
+        "ab",
+        "..",
+        "..."
+      ]
+    ],
+    "expected": [
+      true,
+      false
+    ],
+    "name": "Edge case: Wildcard search with one word",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        "addWord",
+        "addWord",
+        "search",
+        "search"
+      ],
+      [
+        "abc",
+        "acc",
+        "a.c",
+        "a.d"
+      ]
+    ],
+    "expected": [
+      true,
+      false
+    ],
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      [
+        "addWord",
+        "addWord",
+        "search",
+        "search"
+      ],
+      [
+        "x",
+        "xx",
+        "x.",
+        ".x."
+      ]
+    ],
+    "expected": [
+      true,
+      false
+    ],
+    "name": "Edge case: Wildcards spanning stored words",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        "addWord",
+        "addWord",
+        "search",
+        "search",
+        "search"
+      ],
+      [
+        "mm",
+        "nn",
+        "m.",
+        ".m",
+        "mn"
+      ]
+    ],
+    "expected": [
+      true,
+      true,
+      false
+    ],
+    "name": "Internal check 4"
+  }
+]

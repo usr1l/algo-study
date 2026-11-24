@@ -1,0 +1,36 @@
+{
+  "slug": "network-delay-time",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/network-delay-time.md",
+  "video": "https://www.youtube.com/watch?v=EaphyqKU4PQ",
+  "methods": [
+    {
+      "name": "Depth First Search",
+      "origin": "NeetCode",
+      "idea": "We want to know **how long it takes for a signal to reach all nodes** starting from node `k`.\n\nUsing **DFS**, we try all possible paths from `k` and keep track of the **minimum time** needed to reach each node.\n\n- If we reach a node with a **better (smaller) time**, we update it.\n- If the current path is already worse than a known path, we stop exploring it (pruning).\n\nAfter exploring all reachable paths:\n\n- The answer is the **maximum time** among all nodes (last node to receive the signal).\n- If any node is unreachable, return `-1`.",
+      "complexity": "- Time complexity: O(V * E)\n- Space complexity: O(V + E)\n\n> Where V is the number of vertices and E is the number of edges.",
+      "python": "class Solution:\n    def networkDelayTime(self, times: List[List[int]], n: int, k: int) -> int:\n        adj = defaultdict(list)\n        for u, v, w in times:\n            adj[u].append((v, w))\n\n        dist = {node: float(\"inf\") for node in range(1, n + 1)}\n\n        def dfs(node, time):\n            if time >= dist[node]:\n                return\n\n            dist[node] = time\n            for nei, w in adj[node]:\n                dfs(nei, time + w)\n\n        dfs(k, 0)\n        res = max(dist.values())\n        return res if res < float('inf') else -1\n"
+    },
+    {
+      "name": "Floyd Warshall Algorithm",
+      "origin": "NeetCode",
+      "idea": "We want the **shortest time between every pair of nodes** so that we can easily know how long it takes for the signal to reach all nodes starting from `k`.\n\n**Floyd–Warshall** is an _all-pairs shortest path_ algorithm:\n\n- It repeatedly tries to improve the shortest path between every `(i, j)` by allowing an intermediate node `mid`.\n- After processing all intermediates, `dist[i][j]` stores the shortest time from `i` to `j`.\n\nOnce all shortest paths are known:\n\n- Look at the row corresponding to the starting node `k`.\n- The **maximum value in that row** is the time when the last node receives the signal.\n- If any node is unreachable (distance = ∞), return `-1`.",
+      "complexity": "- Time complexity: O(V ^ 3)\n- Space complexity: O(V ^ 2)\n\n> Where V is the number of vertices.",
+      "python": "class Solution:\n    def networkDelayTime(self, times: List[List[int]], n: int, k: int) -> int:\n        inf = float('inf')\n        dist = [[inf] * n for _ in range(n)]\n\n        for u, v, w in times:\n            dist[u-1][v-1] = w\n        for i in range(n):\n            dist[i][i] = 0\n\n        for mid in range(n):\n            for i in range(n):\n                for j in range(n):\n                    dist[i][j] = min(dist[i][j], dist[i][mid] + dist[mid][j])\n\n        res = max(dist[k-1])\n        return res if res < inf else -1\n"
+    },
+    {
+      "name": "Bellman Ford Algorithm",
+      "origin": "NeetCode",
+      "idea": "We want the **shortest time for a signal to reach every node** starting from node `k`.\n\n**Bellman–Ford** works by:\n\n- Relaxing (updating) all edges repeatedly.\n- Each relaxation tries to improve the shortest distance to a node using one more edge.\n- After `n - 1` rounds, all shortest paths are guaranteed to be found (because the longest simple path has at most `n - 1` edges).\n\nOnce distances are finalized:\n\n- The **maximum distance** tells us when the last node receives the signal.\n- If any node is still unreachable (`∞`), return `-1`.",
+      "complexity": "- Time complexity: O(V * E)\n- Space complexity: O(V)\n\n> Where V is the number of vertices and E is the number of edges.",
+      "python": "class Solution:\n    def networkDelayTime(self, times: List[List[int]], n: int, k: int) -> int:\n        dist = [float('inf')] * n\n        dist[k - 1] = 0\n        for _ in range(n - 1):\n            for u, v, w in times:\n                if dist[u - 1] + w < dist[v - 1]:\n                    dist[v - 1] = dist[u - 1] + w\n        max_dist = max(dist)\n        return max_dist if max_dist < float('inf') else -1\n"
+    },
+    {
+      "name": "Dijkstra's Algorithm",
+      "origin": "NeetCode",
+      "idea": "**Dijkstra's Algorithm** finds the shortest time from the source node `k` to all other nodes when all edge weights are **non-negative**.\n\nThe key idea:\n\n- Always expand the node that currently has the **smallest known time**\n- Once a node is picked from the min-heap, its shortest time is **final**\n- Use a **min-heap (priority queue)** to always process the closest node next\n\nBy doing this, we gradually spread the signal in increasing order of time.",
+      "complexity": "- Time complexity: O(E \\log V)\n- Space complexity: O(V + E)\n\n> Where V is the number of vertices and E is the number of edges.",
+      "python": "class Solution:\n    def networkDelayTime(self, times: List[List[int]], n: int, k: int) -> int:\n        edges = collections.defaultdict(list)\n        for u, v, w in times:\n            edges[u].append((v, w))\n\n        minHeap = [(0, k)]\n        visit = set()\n        t = 0\n        while minHeap:\n            w1, n1 = heapq.heappop(minHeap)\n            if n1 in visit:\n                continue\n            visit.add(n1)\n            t = w1\n\n            for n2, w2 in edges[n1]:\n                if n2 not in visit:\n                    heapq.heappush(minHeap, (w1 + w2, n2))\n        return t if len(visit) == n else -1\n"
+    }
+  ],
+  "suggested_method": 4
+}

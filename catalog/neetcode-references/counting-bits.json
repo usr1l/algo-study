@@ -1,0 +1,36 @@
+{
+  "slug": "counting-bits",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/counting-bits.md",
+  "video": "https://www.youtube.com/watch?v=RyBM56RIWrM",
+  "methods": [
+    {
+      "name": "Bit Manipulation - I",
+      "origin": "NeetCode",
+      "idea": "For every number from `0` to `n`, we want to compute how many `1` bits appear in its binary representation.\n\nThis **bit manipulation** approach checks each bit position individually:\n\n- Integers are typically represented using **32 bits**\n- For each number, we test whether the bit at position `i` is set using a bit mask\n\nAlthough this solution is not optimal, it clearly demonstrates how bitwise operations work at a low level.",
+      "complexity": "- Time complexity: O(n \\log n)\n- Space complexity:\n    - O(1) extra space.\n    - O(n) space for the output array.",
+      "python": "class Solution:\n    def countBits(self, n: int) -> List[int]:\n        res = []\n        for num in range(n + 1):\n            one = 0\n            for i in range(32):\n                if num & (1 << i):\n                    one += 1\n            res.append(one)\n        return res\n"
+    },
+    {
+      "name": "Bit Manipulation - II",
+      "origin": "NeetCode",
+      "idea": "To count the number of `1` bits efficiently, we can use **Brian Kernighan’s Algorithm**.\n\nThe key observation:\n\n- The operation `n & (n - 1)` **removes the lowest set bit** from `n`\n- Repeating this until `n` becomes `0` counts how many `1` bits are present\n\nThis avoids checking all 32 bits for every number.",
+      "complexity": "- Time complexity: O(n \\log n)\n- Space complexity:\n    - O(1) extra space.\n    - O(n) space for the output array.",
+      "python": "class Solution:\n    def countBits(self, n: int) -> List[int]:\n        res = [0] * (n + 1)\n        for i in range(1, n + 1):\n            num = i\n            while num != 0:\n                res[i] += 1\n                num &= (num - 1)\n        return res\n"
+    },
+    {
+      "name": "Bit Manipulation (DP)",
+      "origin": "NeetCode",
+      "idea": "We want to compute the number of set bits (`1`s) for **all numbers from `0` to `n`** efficiently.\n\nA key observation from binary representation is:\n\n- Numbers repeat their bit patterns every time we reach a **power of two**\n- When a number is a power of two, it has **exactly one `1` bit**\n- Any number `i` can be written as:\n  **`i = highestPowerOfTwo ≤ i + remainder`**\n\nSo, the number of set bits in `i` is:\n\n> **1 (for the highest power of two) + number of set bits in the remainder**\n\nThis allows us to build the solution incrementally using **Dynamic Programming**, reusing results we have already computed.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity:\n    - O(1) extra space.\n    - O(n) space for the output array.",
+      "python": "class Solution:\n    def countBits(self, n: int) -> List[int]:\n        dp = [0] * (n + 1)\n        offset = 1\n\n        for i in range(1, n + 1):\n            if offset * 2 == i:\n                offset = i\n            dp[i] = 1 + dp[i - offset]\n        return dp\n"
+    },
+    {
+      "name": "Bit Manipulation (Optimal)",
+      "origin": "NeetCode",
+      "idea": "We want to find the number of set bits (`1`s) in every number from `0` to `n`.\n\nA very important observation from binary representation is:\n\n- Right-shifting a number by 1 (`i >> 1`) removes the **least significant bit**\n- `(i & 1)` tells us whether the last bit of `i` is `1` or `0`\n\nSo, the number of set bits in `i` can be built from a **smaller number**:\n\n> **setBits(i) = setBits(i >> 1) + (i & 1)**\n\nThis means each result depends only on a previously computed value, making it a perfect fit for **Dynamic Programming**.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity:\n    - O(1) extra space.\n    - O(n) space for the output array.",
+      "python": "class Solution:\n    def countBits(self, n: int) -> List[int]:\n        dp = [0] * (n + 1)\n        for i in range(n + 1):\n            dp[i] = dp[i >> 1] + (i & 1)\n        return dp\n"
+    }
+  ],
+  "suggested_method": 4
+}

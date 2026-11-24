@@ -1,0 +1,50 @@
+[
+  {
+    "args": [
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "expected": 3,
+    "name": "Edge case: All values one",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        0,
+        4,
+        0,
+        2
+      ]
+    ],
+    "expected": 12,
+    "name": "Edge case: Zero-valued balloons",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        6,
+        2,
+        6
+      ]
+    ],
+    "expected": 114,
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      [
+        2,
+        1,
+        5,
+        2
+      ]
+    ],
+    "expected": 36,
+    "name": "Internal check 4"
+  }
+]

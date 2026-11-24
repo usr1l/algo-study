@@ -1,0 +1,30 @@
+{
+  "slug": "powx-n",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/pow-x-n.md",
+  "video": "https://www.youtube.com/watch?v=g9YQyYi4IQQ",
+  "methods": [
+    {
+      "name": "Brute Force",
+      "origin": "NeetCode",
+      "idea": "We are asked to compute \\( x^n \\), where:\n\n- `x` is a floating-point number\n- `n` can be **positive, zero, or negative**\n\nThe most straightforward way to think about exponentiation is:\n\n- multiplying `x` by itself `n` times\n\nThis brute force approach directly follows the mathematical definition of power:\n\n- if `n` is positive → multiply `x` repeatedly\n- if `n` is zero → the result is always `1`\n- if `n` is negative → compute \\( x^{|n|} \\) and take its reciprocal\n\nAlthough this method is not efficient for large `n`, it is very easy to understand and is a good starting point.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def myPow(self, x: float, n: int) -> float:\n        if x == 0:\n            return 0\n        if n == 0:\n            return 1\n\n        res = 1\n        for i in range(abs(n)):\n            res *= x\n        return res if n >= 0 else 1 / res\n"
+    },
+    {
+      "name": "Binary Exponentiation (Recursive)",
+      "origin": "NeetCode",
+      "idea": "Computing \\( x^n \\) by multiplying `x` repeatedly works, but it becomes very slow when `n` is large.\n\nA much better idea is to use **binary exponentiation**, which is based on these observations:\n\n- If `n` is even:\n    - \\( x^n = (x^2)^{n/2} \\)\n- If `n` is odd:\n    - \\( x^n = x \\times (x^2)^{(n-1)/2} \\)\n\nThis means we can:\n\n- **halve the exponent** at each step\n- **square the base** accordingly\n\nBy doing this recursively, the number of multiplications reduces from `O(n)` to `O(log n)`.\n\nWe also handle negative powers by:\n\n- computing \\( x^{|n|} \\)\n- taking the reciprocal if `n` is negative",
+      "complexity": "- Time complexity: O(\\log n)\n- Space complexity: O(\\log n) for recursion stack.",
+      "python": "class Solution:\n    def myPow(self, x: float, n: int) -> float:\n        def helper(x, n):\n            if x == 0:\n                return 0\n            if n == 0:\n                return 1\n\n            res = helper(x * x, n // 2)\n            return x * res if n % 2 else res\n\n        res = helper(x, abs(n))\n        return res if n >= 0 else 1 / res\n"
+    },
+    {
+      "name": "Binary Exponentiation (Iterative)",
+      "origin": "NeetCode",
+      "idea": "We want to compute \\( x^n \\) efficiently, even when `n` is very large (positive or negative).\n\nThe brute force approach multiplies `x` repeatedly and takes **O(n)** time, which is too slow.\nInstead, we use **binary exponentiation**, which reduces the time complexity to **O(log n)**.\n\nThe key ideas are:\n\n- Any number `n` can be written in binary\n- If the current `power` is **odd**, we must include one extra `x` in the result\n- We repeatedly:\n    - square the base (`x = x * x`)\n    - halve the exponent (`power = power // 2`)\n\nFor negative powers:\n\n- \\( x^n = \\frac{1}{x^{|n|}} \\)\n- so we compute using `abs(n)` and take the reciprocal at the end if needed\n\nThis iterative version avoids recursion and works efficiently with constant extra space.",
+      "complexity": "- Time complexity: O(\\log n)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def myPow(self, x: float, n: int) -> float:\n        if x == 0:\n            return 0\n        if n == 0:\n            return 1\n\n        res = 1\n        power = abs(n)\n\n        while power:\n            if power & 1:\n                res *= x\n            x *= x\n            power >>= 1\n\n        return res if n >= 0 else 1 / res\n"
+    }
+  ],
+  "suggested_method": 3,
+  "local_note": "The local task requires logarithmically many steps, including for negative exponents."
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "longest-consecutive-sequence",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/longest-consecutive-sequence.md",
+  "video": "https://www.youtube.com/watch?v=P6RZZMu_maU",
+  "methods": [
+    {
+      "name": "Brute Force (May Exceed Time Limit)",
+      "origin": "NeetCode",
+      "idea": "A consecutive sequence grows by checking whether the next number (`num + 1`, `num + 2`, …) exists in the set.\nThe brute-force approach simply starts from every number in the list and tries to extend a consecutive streak as far as possible.\nFor each number, we repeatedly check if the next number exists, increasing the streak length until the sequence breaks.\nEven though this method works, it does unnecessary repeated work because many sequences get recomputed multiple times.",
+      "complexity": "- Time complexity: O(n ^ 2)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def longestConsecutive(self, nums: List[int]) -> int:\n        res = 0\n        store = set(nums)\n\n        for num in nums:\n            streak, curr = 0, num\n            while curr in store:\n                streak += 1\n                curr += 1\n            res = max(res, streak)\n        return res\n"
+    },
+    {
+      "name": "Sorting",
+      "origin": "NeetCode",
+      "idea": "If we sort the numbers first, then all consecutive values will appear next to each other.  \nThis makes it easy to walk through the sorted list and count how long each consecutive sequence is.  \nWe simply move forward while the current number matches the expected next value in the sequence.  \nDuplicates don’t affect the result—they are just skipped—while gaps reset the streak count.  \nThis approach is simpler and more organized than the brute force method because sorting places all potential sequences in order.",
+      "complexity": "- Time complexity: O(n \\log n)\n- Space complexity: O(1) or O(n) depending on the sorting algorithm.",
+      "python": "class Solution:\n    def longestConsecutive(self, nums: List[int]) -> int:\n        if not nums:\n            return 0\n        res = 0\n        nums.sort()\n\n        curr, streak = nums[0], 0\n        i = 0\n        while i < len(nums):\n            if curr != nums[i]:\n                curr = nums[i]\n                streak = 0\n            while i < len(nums) and nums[i] == curr:\n                i += 1\n            streak += 1\n            curr += 1\n            res = max(res, streak)\n        return res\n"
+    },
+    {
+      "name": "Hash Set",
+      "origin": "NeetCode",
+      "idea": "To avoid repeatedly recounting the same sequences, we only want to start counting when we find the **beginning** of a consecutive sequence.\nA number is the start of a sequence if `num - 1` is **not** in the set.\nThis guarantees that each consecutive sequence is counted exactly once.\n\nOnce we identify such a starting number, we simply keep checking if `num + 1`, `num + 2`, … exist in the set and extend the streak as far as possible.\nThis makes the solution efficient and clean because each number contributes to the sequence only one time.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def longestConsecutive(self, nums: List[int]) -> int:\n        numSet = set(nums)\n        longest = 0\n\n        for num in numSet:\n            if (num - 1) not in numSet:\n                length = 1\n                while (num + length) in numSet:\n                    length += 1\n                longest = max(length, longest)\n        return longest\n"
+    },
+    {
+      "name": "Hash Map",
+      "origin": "NeetCode",
+      "idea": "When we place a new number into the map, it may connect two existing sequences or extend one of them.\nInstead of scanning forward or backward, we only look at the lengths stored at the **neighbors**:\n\n- `mp[num - 1]` gives the length of the sequence ending right before `num`\n- `mp[num + 1]` gives the length of the sequence starting right after `num`\n\nBy adding these together and including the current number, we know the total length of the new merged sequence.\nWe then update the **left boundary** and **right boundary** of this sequence so the correct length can be retrieved later.\nThis keeps the whole operation very efficient and avoids repeated work.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def longestConsecutive(self, nums: List[int]) -> int:\n        mp = defaultdict(int)\n        res = 0\n\n        for num in nums:\n            if not mp[num]:\n                mp[num] = mp[num - 1] + mp[num + 1] + 1\n                mp[num - mp[num - 1]] = mp[num]\n                mp[num + mp[num + 1]] = mp[num]\n                res = max(res, mp[num])\n        return res\n"
+    }
+  ],
+  "suggested_method": 3
+}

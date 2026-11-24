@@ -1,0 +1,53 @@
+[
+  {
+    "args": [
+      [
+        9,
+        1,
+        8,
+        1
+      ]
+    ],
+    "expected": 2,
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "expected": 0,
+    "name": "Edge case: All steps free",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        7,
+        2,
+        3,
+        11,
+        1
+      ]
+    ],
+    "expected": 6,
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      [
+        1,
+        100,
+        1,
+        1,
+        100
+      ]
+    ],
+    "expected": 3,
+    "name": "Edge case: Skip expensive steps with a two-step jump",
+    "kind": "edge"
+  }
+]

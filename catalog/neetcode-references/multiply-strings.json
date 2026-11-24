@@ -1,0 +1,29 @@
+{
+  "slug": "multiply-strings",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/multiply-strings.md",
+  "video": "https://www.youtube.com/watch?v=1vZswirL8Y8",
+  "methods": [
+    {
+      "name": "Multiplication & Addition",
+      "origin": "NeetCode",
+      "idea": "This approach mimics how we multiply numbers by hand. We multiply the larger number by each digit of the smaller number (starting from the rightmost digit), shifting the result appropriately by appending zeros. Then we add all these partial products together. This simulates the grade-school multiplication algorithm but operates entirely on strings to handle arbitrarily large numbers.",
+      "complexity": "- Time complexity: O(min(m, n) * (m + n))\n- Space complexity: O(m + n)\n\n> Where m is the length of the string num1 and n is the length of the string num2.",
+      "python": "class Solution:\n    def multiply(self, num1: str, num2: str) -> str:\n        if num1 == \"0\" or num2 == \"0\":\n            return \"0\"\n\n        if len(num1) < len(num2):\n            return self.multiply(num2, num1)\n\n        res, zero = \"\", 0\n        for i in range(len(num2) - 1, -1, -1):\n            cur = self.mul(num1, num2[i], zero)\n            res = self.add(res, cur)\n            zero += 1\n\n        return res\n\n    def mul(self, s: str, d: str, zero: int) -> str:\n        i, carry = len(s) - 1, 0\n        d = int(d)\n        cur = []\n\n        while i >= 0 or carry:\n            n = int(s[i]) if i >= 0 else 0\n            prod = n * d + carry\n            cur.append(str(prod % 10))\n            carry = prod // 10\n            i -= 1\n\n        return ''.join(cur[::-1]) + '0' * zero\n\n    def add(self, num1: str, num2: str) -> str:\n        i, j, carry = len(num1) - 1, len(num2) - 1, 0\n        res = []\n\n        while i >= 0 or j >= 0 or carry:\n            n1 = int(num1[i]) if i >= 0 else 0\n            n2 = int(num2[j]) if j >= 0 else 0\n            total = n1 + n2 + carry\n            res.append(str(total % 10))\n            carry = total // 10\n            i -= 1\n            j -= 1\n\n        return ''.join(res[::-1])\n"
+    },
+    {
+      "name": "Multiplication",
+      "origin": "NeetCode",
+      "idea": "Instead of generating partial products and adding them as separate strings, we can use a single result array to accumulate all digit multiplications in place. When we multiply digit `i` of `num1` by digit `j` of `num2`, the result contributes to position `i + j` in the final answer. By reversing both strings first, we can work with indices that naturally align with place values. After processing all digit pairs, we handle carries and convert the result array back to a string.",
+      "complexity": "- Time complexity: O(m * n)\n- Space complexity: O(m + n)\n\n> Where m is the length of the string num1 and n is the length of the string num2.",
+      "python": "class Solution:\n    def multiply(self, num1: str, num2: str) -> str:\n        if \"0\" in [num1, num2]:\n            return \"0\"\n\n        res = [0] * (len(num1) + len(num2))\n        num1, num2 = num1[::-1], num2[::-1]\n        for i1 in range(len(num1)):\n            for i2 in range(len(num2)):\n                digit = int(num1[i1]) * int(num2[i2])\n                res[i1 + i2] += digit\n                res[i1 + i2 + 1] += res[i1 + i2] // 10\n                res[i1 + i2] = res[i1 + i2] % 10\n\n        res, beg = res[::-1], 0\n        while beg < len(res) and res[beg] == 0:\n            beg += 1\n        res = map(str, res[beg:])\n        return \"\".join(res)\n"
+    },
+    {
+      "name": "Decimal doubling and halving",
+      "origin": "LeetCode Practice",
+      "idea": "Repeatedly halve one decimal operand and double the other. Add the doubled value when the halved operand is odd. All arithmetic uses individual digits.",
+      "complexity": "O(n(m + n)) digit operations and O(m + n) space for operand lengths n and m.",
+      "python": "def multiply(a, b):\n    def add(x, y):\n        carry, digits = 0, []\n        i, j = len(x) - 1, len(y) - 1\n        while i >= 0 or j >= 0 or carry:\n            if i >= 0:\n                carry += int(x[i])\n                i -= 1\n            if j >= 0:\n                carry += int(y[j])\n                j -= 1\n            carry, digit = divmod(carry, 10)\n            digits.append(str(digit))\n        return \"\".join(reversed(digits))\n\n    result = \"0\"\n    while a != \"0\":\n        if int(a[-1]) % 2:\n            result = add(result, b)\n        carry, half = 0, []\n        for char in a:\n            digit, carry = divmod(carry * 10 + int(char), 2)\n            half.append(str(digit))\n        a = \"\".join(half).lstrip(\"0\") or \"0\"\n        b = add(b, b)\n    return result\n"
+    }
+  ],
+  "suggested_method": 2
+}

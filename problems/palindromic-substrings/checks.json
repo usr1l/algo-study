@@ -1,0 +1,32 @@
+[
+  {
+    "args": [
+      "abcde"
+    ],
+    "expected": 5,
+    "name": "Edge case: All characters different",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "abab"
+    ],
+    "expected": 6,
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      "zzzz"
+    ],
+    "expected": 10,
+    "name": "Edge case: All characters equal",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "abccbab"
+    ],
+    "expected": 11,
+    "name": "Internal check 4"
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "slug": "balanced-binary-tree",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/balanced-binary-tree.md",
+  "video": "https://www.youtube.com/watch?v=QfJsau0ItOY",
+  "methods": [
+    {
+      "name": "Brute Force",
+      "origin": "NeetCode",
+      "idea": "A tree is balanced if **every node’s left and right subtree heights differ by at most 1**.\n\nThe brute-force approach directly follows the definition:\n\n- For every node, compute the height of its left subtree.\n- Compute the height of its right subtree.\n- Check if their difference is ≤ 1.\n- Recursively repeat this check for all nodes.",
+      "complexity": "- Time complexity: O(n ^ 2)\n- Space complexity: O(n)",
+      "python": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def isBalanced(self, root: Optional[TreeNode]) -> bool:\n        if not root:\n            return True\n\n        left = self.height(root.left)\n        right = self.height(root.right)\n        if abs(left - right) > 1:\n            return False\n        return self.isBalanced(root.left) and self.isBalanced(root.right)\n\n    def height(self, root: Optional[TreeNode]) -> int:\n        if not root:\n            return 0\n\n        return 1 + max(self.height(root.left), self.height(root.right))\n"
+    },
+    {
+      "name": "Depth First Search",
+      "origin": "NeetCode",
+      "idea": "The brute-force solution wastes time by repeatedly recomputing subtree heights.  \nWe fix this by doing **one DFS that returns two things at once** for every node:\n\n1. **Is the subtree balanced?** (`True`/`False`)\n2. **What is its height?**\n\nThis way, each subtree is processed only once.  \nIf at any node the height difference > 1, we mark it as unbalanced and stop worrying about deeper levels.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(h)\n    - Best Case ([balanced tree](https://www.geeksforgeeks.org/balanced-binary-tree/)): O(log(n))\n    - Worst Case ([degenerate tree](https://www.geeksforgeeks.org/introduction-to-degenerate-binary-tree/)): O(n)\n\n> Where n is the number of nodes in the tree and h is the height of the tree.",
+      "python": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def isBalanced(self, root: Optional[TreeNode]) -> bool:\n        def dfs(root):\n            if not root:\n                return [True, 0]\n\n            left, right = dfs(root.left), dfs(root.right)\n            balanced = left[0] and right[0] and abs(left[1] - right[1]) <= 1\n            return [balanced, 1 + max(left[1], right[1])]\n\n        return dfs(root)[0]\n"
+    },
+    {
+      "name": "Iterative DFS",
+      "origin": "NeetCode",
+      "idea": "The recursive DFS solution computes height and balance in one postorder traversal.  \nThis iterative version does **the same thing**, but simulates recursion using a stack.\n\nThe idea:\n\n- We must visit each node **after** its children (postorder).\n- Once both children of a node are processed, we already know their heights.\n- Then we:\n    1. Check if the height difference ≤ `1`\n    2. Save the node's height (`1 + max(left, right)`)\n\nIf any node is unbalanced, return `false` immediately.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def isBalanced(self, root):\n        stack = []\n        node = root\n        last = None\n        depths = {}\n\n        while stack or node:\n            if node:\n                stack.append(node)\n                node = node.left\n            else:\n                node = stack[-1]\n                if not node.right or last == node.right:\n                    stack.pop()\n                    left = depths.get(node.left, 0)\n                    right = depths.get(node.right, 0)\n\n                    if abs(left - right) > 1:\n                        return False\n\n                    depths[node] = 1 + max(left, right)\n                    last = node\n                    node = None\n                else:\n                    node = node.right\n\n        return True\n"
+    }
+  ],
+  "suggested_method": 2
+}

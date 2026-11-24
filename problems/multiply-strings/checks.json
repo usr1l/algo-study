@@ -1,0 +1,36 @@
+[
+  {
+    "args": [
+      "1002",
+      "30"
+    ],
+    "expected": "30060",
+    "name": "Edge case: Zero inside a factor",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "7",
+      "0"
+    ],
+    "expected": "0",
+    "name": "Edge case: Multiplication by zero",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "511",
+      "27"
+    ],
+    "expected": "13797",
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      "8181",
+      "909"
+    ],
+    "expected": "7436529",
+    "name": "Internal check 4"
+  }
+]

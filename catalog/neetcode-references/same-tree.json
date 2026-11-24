@@ -1,0 +1,29 @@
+{
+  "slug": "same-tree",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/same-binary-tree.md",
+  "video": "https://www.youtube.com/watch?v=vRbbcKXCxOw",
+  "methods": [
+    {
+      "name": "Depth First Search",
+      "origin": "NeetCode",
+      "idea": "Two binary trees are the same if:\n\n1. Their structure is identical.\n2. Their corresponding nodes have the same values.\n\nSo at every position:\n\n- If both nodes are `null` → they match.\n- If one is `null` but the other isn't → mismatch.\n- If both exist but values differ → mismatch.\n- Otherwise, compare their left subtrees and right subtrees recursively.\n\nThis is a direct structural + value-based DFS comparison.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(h)\n    - Best Case ([balanced tree](https://www.geeksforgeeks.org/balanced-binary-tree/)): O(log(n))\n    - Worst Case ([degenerate tree](https://www.geeksforgeeks.org/introduction-to-degenerate-binary-tree/)): O(n)\n\n> Where n is the number of nodes in the tree and h is the height of the tree.",
+      "python": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def isSameTree(self, p: Optional[TreeNode], q: Optional[TreeNode]) -> bool:\n        if not p and not q:\n            return True\n        if p and q and p.val == q.val:\n            return self.isSameTree(p.left, q.left) and self.isSameTree(p.right, q.right)\n        else:\n            return False\n"
+    },
+    {
+      "name": "Iterative DFS",
+      "origin": "NeetCode",
+      "idea": "Instead of using recursion, we can use an explicit stack to compare the two trees.\nEach stack entry contains a pair of nodes—one from each tree—that should match.\n\nFor every pair:\n\n- If both are `null`, they match → continue.\n- If only one is `null`, or their values differ → trees are not the same.\n- If they match, push their children in the same order:\n    - Left child pair\n    - Right child pair\n\nIf we finish processing all pairs with no mismatch, the trees are identical.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def isSameTree(self, p: Optional[TreeNode], q: Optional[TreeNode]) -> bool:\n        stack = [(p, q)]\n\n        while stack:\n            node1, node2 = stack.pop()\n\n            if not node1 and not node2:\n                continue\n            if not node1 or not node2 or node1.val != node2.val:\n                return False\n\n            stack.append((node1.right, node2.right))\n            stack.append((node1.left, node2.left))\n\n        return True\n"
+    },
+    {
+      "name": "Breadth First Search",
+      "origin": "NeetCode",
+      "idea": "BFS (level-order traversal) lets us compare the two trees **level by level**.\nWe maintain two queues—one for each tree. At every step, we remove a pair of nodes\nthat should match:\n\n- If both nodes are `null`, they match → continue.\n- If only one is `null`, or their values differ → trees are not the same.\n- If they match, we push their children into their respective queues\n  **in the same order**: left child first, then right child.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def isSameTree(self, p: Optional[TreeNode], q: Optional[TreeNode]) -> bool:\n        q1 = deque([p])\n        q2 = deque([q])\n\n        while q1 and q2:\n            for _ in range(len(q1)):\n                nodeP = q1.popleft()\n                nodeQ = q2.popleft()\n\n                if nodeP is None and nodeQ is None:\n                    continue\n                if nodeP is None or nodeQ is None or nodeP.val != nodeQ.val:\n                    return False\n\n                q1.append(nodeP.left)\n                q1.append(nodeP.right)\n                q2.append(nodeQ.left)\n                q2.append(nodeQ.right)\n\n        return True\n"
+    }
+  ],
+  "suggested_method": 1
+}

@@ -1,0 +1,29 @@
+{
+  "slug": "graph-valid-tree",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/valid-tree.md",
+  "video": "https://www.youtube.com/watch?v=bXsUuownnoQ",
+  "methods": [
+    {
+      "name": "Cycle Detection (DFS)",
+      "origin": "NeetCode",
+      "idea": "A graph is a **valid tree** if:\n\n1. It has **no cycles**\n2. It is **fully connected**\n\nUsing **DFS**, we can detect cycles by checking if we visit a node again **from a path other than its parent**.  \nAlso, a tree with `n` nodes must have **exactly `n - 1` edges** — otherwise it’s invalid.",
+      "complexity": "- Time complexity: O(V + E)\n- Space complexity: O(V + E)\n\n> Where V is the number vertices and E is the number of edges in the graph.",
+      "python": "class Solution:\n    def validTree(self, n: int, edges: List[List[int]]) -> bool:\n        if len(edges) > (n - 1):\n            return False\n\n        adj = [[] for _ in range(n)]\n        for u, v in edges:\n            adj[u].append(v)\n            adj[v].append(u)\n\n        visit = set()\n        def dfs(node, par):\n            if node in visit:\n                return False\n\n            visit.add(node)\n            for nei in adj[node]:\n                if nei == par:\n                    continue\n                if not dfs(nei, node):\n                    return False\n            return True\n\n        return dfs(0, -1) and len(visit) == n\n"
+    },
+    {
+      "name": "Breadth First Search",
+      "origin": "NeetCode",
+      "idea": "A graph is a **valid tree** if:\n\n1. It has **no cycles**\n2. It is **fully connected**\n\nUsing **BFS**, we traverse the graph level by level.\n\n- If we ever reach a node that was **already visited (and is not the parent)** → a **cycle** exists.\n- After BFS, if **all nodes are visited**, the graph is connected.\n\nAlso, a tree with `n` nodes can have **at most `n - 1` edges**.",
+      "complexity": "- Time complexity: O(V + E)\n- Space complexity: O(V + E)\n\n> Where V is the number vertices and E is the number of edges in the graph.",
+      "python": "class Solution:\n    def validTree(self, n: int, edges: List[List[int]]) -> bool:\n        if len(edges) > n - 1:\n            return False\n\n        adj = [[] for _ in range(n)]\n        for u, v in edges:\n            adj[u].append(v)\n            adj[v].append(u)\n\n        visit = set()\n        q = deque([(0, -1)])  # (current node, parent node)\n        visit.add(0)\n\n        while q:\n            node, parent = q.popleft()\n            for nei in adj[node]:\n                if nei == parent:\n                    continue\n                if nei in visit:\n                    return False\n                visit.add(nei)\n                q.append((nei, node))\n\n        return len(visit) == n\n"
+    },
+    {
+      "name": "Disjoint Set Union",
+      "origin": "NeetCode",
+      "idea": "A graph is a **valid tree** if:\n\n1. It has **no cycles**\n2. It is **fully connected**\n\nUsing **Disjoint Set Union (Union-Find)**:\n\n- Each node starts in its **own component**\n- When we connect two nodes:\n    - If they are already in the **same component**, adding this edge creates a **cycle**\n    - Otherwise, we **merge** their components\n- In the end, a valid tree must have **exactly one connected component**\n\nAlso, a tree with `n` nodes can have **at most `n - 1` edges**.",
+      "complexity": "- Time complexity: O(V + (E * α(V)))\n- Space complexity: O(V)\n\n> Where V is the number of vertices and E is the number of edges in the graph. α() is used for amortized complexity.",
+      "python": "class DSU:\n    def __init__(self, n):\n        self.comps = n\n        self.Parent = list(range(n + 1))\n        self.Size = [1] * (n + 1)\n\n    def find(self, node):\n        if self.Parent[node] != node:\n            self.Parent[node] = self.find(self.Parent[node])\n        return self.Parent[node]\n\n    def union(self, u, v):\n        pu = self.find(u)\n        pv = self.find(v)\n        if pu == pv:\n            return False\n\n        self.comps -= 1\n        if self.Size[pu] < self.Size[pv]:\n            pu, pv = pv, pu\n        self.Size[pu] += self.Size[pv]\n        self.Parent[pv] = pu\n        return True\n\n    def components(self):\n        return self.comps\n\nclass Solution:\n    def validTree(self, n: int, edges: List[List[int]]) -> bool:\n        if len(edges) > n - 1:\n            return False\n\n        dsu = DSU(n)\n        for u, v in edges:\n            if not dsu.union(u, v):\n                return False\n        return dsu.components() == 1\n"
+    }
+  ],
+  "suggested_method": 3
+}

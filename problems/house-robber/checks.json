@@ -1,0 +1,53 @@
+[
+  {
+    "args": [
+      [
+        10,
+        1,
+        1,
+        10
+      ]
+    ],
+    "expected": 20,
+    "name": "Edge case: Both endpoints are best",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        4,
+        8,
+        6,
+        3,
+        9
+      ]
+    ],
+    "expected": 19,
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      [
+        6,
+        1
+      ]
+    ],
+    "expected": 6,
+    "name": "Edge case: Only two houses",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        3,
+        4,
+        2,
+        1,
+        9,
+        1
+      ]
+    ],
+    "expected": 14,
+    "name": "Internal check 4"
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/buy-and-sell-crypto-with-cooldown.md",
+  "video": "https://www.youtube.com/watch?v=I7j0F7AHpb8",
+  "methods": [
+    {
+      "name": "Recursion",
+      "origin": "NeetCode",
+      "idea": "This problem is about deciding the best days to buy and sell a stock to maximize profit, with one important rule: **after selling a stock, you must wait one day before buying again (cooldown)**.\n\nAt every day, we have two possible states:\n\n- we are **allowed to buy** (we are not holding a stock)\n- we are **allowed to sell** (we are currently holding a stock)\n\nUsing recursion, we try **all possible decisions** starting from day `0` and choose the one that gives the maximum profit.\nAt each step, we either:\n\n- take an action (buy or sell), or\n- skip the day (cooldown)\n\nThe recursive function represents:\n**\"What is the maximum profit we can make starting from day `i`, given whether we are allowed to buy or not?\"**",
+      "complexity": "- Time complexity: O(2 ^ n)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n\n        def dfs(i, buying):\n            if i >= len(prices):\n                return 0\n\n            cooldown = dfs(i + 1, buying)\n            if buying:\n                buy = dfs(i + 1, not buying) - prices[i]\n                return max(buy, cooldown)\n            else:\n                sell = dfs(i + 2, not buying) + prices[i]\n                return max(sell, cooldown)\n\n        return dfs(0, True)\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down)",
+      "origin": "NeetCode",
+      "idea": "This problem asks for the maximum profit from buying and selling stocks, with the restriction that **after selling a stock, you must wait one day before buying again (cooldown)**.\n\nThe recursive solution tries all possible choices, but it repeats the same calculations many times. To make it efficient, we use **Dynamic Programming (Top-Down)** with memoization.\n\nWe define a state using:\n\n- the current day `i`\n- whether we are allowed to buy (`buying = true`) or must sell (`buying = false`)\n\nFor each state, we store the best profit we can achieve so that we never compute it again.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n        dp = {}  # key=(i, buying) val=max_profit\n\n        def dfs(i, buying):\n            if i >= len(prices):\n                return 0\n            if (i, buying) in dp:\n                return dp[(i, buying)]\n\n            cooldown = dfs(i + 1, buying)\n            if buying:\n                buy = dfs(i + 1, not buying) - prices[i]\n                dp[(i, buying)] = max(buy, cooldown)\n            else:\n                sell = dfs(i + 2, not buying) + prices[i]\n                dp[(i, buying)] = max(sell, cooldown)\n            return dp[(i, buying)]\n\n        return dfs(0, True)\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up)",
+      "origin": "NeetCode",
+      "idea": "This problem is about maximizing stock trading profit with a **cooldown rule**:  \nafter selling a stock, you must wait **one full day** before buying again.\n\nInstead of using recursion, we solve this using **bottom-up dynamic programming**, where we build the solution starting from the **last day** and move backward to day `0`.\n\nAt every day, we only care about two possible states:\n\n- **buying = true** → we do not own a stock and are allowed to buy\n- **buying = false** → we currently own a stock and are allowed to sell\n\nFor each day and state, we compute the **maximum profit possible from that point onward** and store it in a table.  \nThis way, future decisions are already known when we process earlier days.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n        n = len(prices)\n        dp = [[0] * 2 for _ in range(n + 1)]\n\n        for i in range(n - 1, -1, -1):\n            for buying in [True, False]:\n                if buying:\n                    buy = dp[i + 1][False] - prices[i] if i + 1 < n else -prices[i]\n                    cooldown = dp[i + 1][True] if i + 1 < n else 0\n                    dp[i][1] = max(buy, cooldown)\n                else:\n                    sell = dp[i + 2][True] + prices[i] if i + 2 < n else prices[i]\n                    cooldown = dp[i + 1][False] if i + 1 < n else 0\n                    dp[i][0] = max(sell, cooldown)\n\n        return dp[0][1]\n"
+    },
+    {
+      "name": "Dynamic Programming (Space Optimized)",
+      "origin": "NeetCode",
+      "idea": "This problem follows the same idea as the previous dynamic programming solutions:  \nwe want to maximize profit while respecting the **cooldown rule** (after selling, we must wait one day before buying again).\n\nIn the bottom-up DP approach, we only ever use values from the **next day** and the **day after next**. That means we do not need a full DP table — we can **compress the state** into a few variables.\n\nInstead of storing results for every day, we keep track of:\n\n- the best profit if we are allowed to buy on the next day\n- the best profit if we are allowed to sell on the next day\n- the best profit if we are allowed to buy two days ahead (needed for cooldown)\n\nBy updating these values while iterating backward, we achieve the same result using constant space.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n        n = len(prices)\n        dp1_buy, dp1_sell = 0, 0\n        dp2_buy = 0\n\n        for i in range(n - 1, -1, -1):\n            dp_buy = max(dp1_sell - prices[i], dp1_buy)\n            dp_sell = max(dp2_buy + prices[i], dp1_sell)\n            dp2_buy = dp1_buy\n            dp1_buy, dp1_sell = dp_buy, dp_sell\n\n        return dp1_buy\n"
+    }
+  ],
+  "suggested_method": 4
+}

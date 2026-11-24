@@ -1,0 +1,29 @@
+{
+  "slug": "diameter-of-binary-tree",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/binary-tree-diameter.md",
+  "video": "https://www.youtube.com/watch?v=bkxqA8Rfv04",
+  "methods": [
+    {
+      "name": "Brute Force",
+      "origin": "NeetCode",
+      "idea": "For any node in a tree, the longest path that goes **through** it is:\n\n- height of left subtree + height of right subtree\n\nSo to find the tree’s diameter, we check this value **for every node**.  \nWe also compare it with the best diameter found in the left and right subtrees.",
+      "complexity": "- Time complexity: O(n ^ 2)\n- Space complexity: O(n)",
+      "python": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def diameterOfBinaryTree(self, root: Optional[TreeNode]) -> int:\n        if not root:\n            return 0\n\n        leftHeight = self.maxHeight(root.left)\n        rightHeight = self.maxHeight(root.right)\n        diameter = leftHeight + rightHeight\n        sub = max(self.diameterOfBinaryTree(root.left),\n                  self.diameterOfBinaryTree(root.right))\n        return max(diameter, sub)\n\n\n    def maxHeight(self, root: Optional[TreeNode]) -> int:\n        if not root:\n            return 0\n\n        return 1 + max(self.maxHeight(root.left), self.maxHeight(root.right))\n"
+    },
+    {
+      "name": "Depth First Search",
+      "origin": "NeetCode",
+      "idea": "The diameter of a binary tree is the **longest path between any two nodes**.  \nThis path _must go through some node_, and at that node the path length is:\n\n- (left subtree height) + (right subtree height)\n\nSo while doing a DFS to compute heights, we can simultaneously track the\nmaximum `left + right` seen so far.\nThis gives the diameter in one pass without recomputing heights.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(h)\n    - Best Case ([balanced tree](https://www.geeksforgeeks.org/balanced-binary-tree/)): O(log(n))\n    - Worst Case ([degenerate tree](https://www.geeksforgeeks.org/introduction-to-degenerate-binary-tree/)): O(n)\n\n> Where n is the number of nodes in the tree and h is the height of the tree.",
+      "python": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def diameterOfBinaryTree(self, root: Optional[TreeNode]) -> int:\n        res = 0\n\n        def dfs(root):\n            nonlocal res\n\n            if not root:\n                return 0\n            left = dfs(root.left)\n            right = dfs(root.right)\n            res = max(res, left + right)\n\n            return 1 + max(left, right)\n\n        dfs(root)\n        return res\n"
+    },
+    {
+      "name": "Iterative DFS",
+      "origin": "NeetCode",
+      "idea": "Recursive DFS is the easiest way to compute diameter, but it uses the call stack.\nWe can simulate the same behavior **iteratively** using our own stack.\n\nWe perform a **post-order traversal**:\n\n- Visit left subtree\n- Visit right subtree\n- Then process the current node\n\nFor each node, we store in a map:\n\n- its **height**\n- its **best diameter**\n\nAfter both children are processed, we can compute:\n\n- `height = 1 + max(leftHeight, rightHeight)`\n- `diameter = max(leftHeight + rightHeight, leftDiameter, rightDiameter)`\n\nThis means every node is processed exactly once.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def diameterOfBinaryTree(self, root: Optional[TreeNode]) -> int:\n        stack = [root]\n        mp = {None: (0, 0)}\n\n        while stack:\n            node = stack[-1]\n\n            if node.left and node.left not in mp:\n                stack.append(node.left)\n            elif node.right and node.right not in mp:\n                stack.append(node.right)\n            else:\n                node = stack.pop()\n\n                leftHeight, leftDiameter = mp[node.left]\n                rightHeight, rightDiameter = mp[node.right]\n\n                mp[node] = (1 + max(leftHeight, rightHeight),\n                           max(leftHeight + rightHeight, leftDiameter, rightDiameter))\n\n        return mp[root][1]\n"
+    }
+  ],
+  "suggested_method": 2
+}

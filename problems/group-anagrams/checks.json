@@ -1,0 +1,90 @@
+[
+  {
+    "args": [
+      [
+        "ab",
+        "ba",
+        "b",
+        "ab"
+      ]
+    ],
+    "expected": [
+      [
+        "ab",
+        "ba",
+        "ab"
+      ],
+      [
+        "b"
+      ]
+    ],
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      [
+        "",
+        "",
+        "r"
+      ]
+    ],
+    "expected": [
+      [
+        "",
+        ""
+      ],
+      [
+        "r"
+      ]
+    ],
+    "name": "Edge case: Repeated empty words",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        "ab",
+        "abb",
+        "bba",
+        "ba"
+      ]
+    ],
+    "expected": [
+      [
+        "ab",
+        "ba"
+      ],
+      [
+        "abb",
+        "bba"
+      ]
+    ],
+    "name": "Edge case: Same letters with different multiplicities",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        "w",
+        "z",
+        "a",
+        "aa"
+      ]
+    ],
+    "expected": [
+      [
+        "w"
+      ],
+      [
+        "z"
+      ],
+      [
+        "a"
+      ],
+      [
+        "aa"
+      ]
+    ],
+    "name": "Internal check 4"
+  }
+]

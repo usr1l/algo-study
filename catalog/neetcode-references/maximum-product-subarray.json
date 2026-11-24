@@ -1,0 +1,36 @@
+{
+  "slug": "maximum-product-subarray",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/maximum-product-subarray.md",
+  "video": "https://www.youtube.com/watch?v=lXVy6YWFcRM",
+  "methods": [
+    {
+      "name": "Brute Force",
+      "origin": "NeetCode",
+      "idea": "A **subarray product** can change drastically because of:\n\n- **Negative numbers** → can flip max to min and vice-versa\n- **Zero** → resets the product\n\nIn brute force, we:\n\n- Fix a starting index\n- Keep multiplying elements to the right\n- Track the maximum product seen\n\nThis works because every possible contiguous subarray is explicitly evaluated.",
+      "complexity": "- Time complexity: O(n ^ 2)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def maxProduct(self, nums: List[int]) -> int:\n        res = nums[0]\n\n        for i in range(len(nums)):\n            cur = nums[i]\n            res = max(res, cur)\n            for j in range(i + 1, len(nums)):\n                cur *= nums[j]\n                res = max(res, cur)\n\n        return res\n"
+    },
+    {
+      "name": "Sliding Window",
+      "origin": "NeetCode",
+      "idea": "The maximum-product subarray problem is tricky because:\n\n- A **negative** number flips the sign (a very small negative can become a very large positive after another negative).\n- A **zero** breaks any product (anything crossing a zero becomes 0).\n\nSo we can treat the array as **separate segments split by zeros**.  \nInside one zero-free segment:\n\n- If the count of negative numbers is **even**, the product of the whole segment is positive → usually the best.\n- If the count is **odd**, we must **drop either the prefix up to the first negative** or **the suffix after the last negative** to make the remaining product have an even number of negatives.\n\nThis “sliding window” idea maintains a window that contains an allowed number of negatives (even), shrinking from the left when we exceed that.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def maxProduct(self, nums: List[int]) -> int:\n        A = []\n        cur = []\n        res = float('-inf')\n\n        for num in nums:\n            res = max(res, num)\n            if num == 0:\n                if cur:\n                    A.append(cur)\n                cur = []\n            else:\n                cur.append(num)\n\n        if cur:\n            A.append(cur)\n\n        for sub in A:\n            negs = sum(1 for i in sub if i < 0)\n            prod = 1\n            need = negs if negs % 2 == 0 else negs - 1\n            negs = 0\n            j = 0\n\n            for i in range(len(sub)):\n                prod *= sub[i]\n                if sub[i] < 0:\n                    negs += 1\n                    while negs > need:\n                        prod //= sub[j]\n                        if sub[j] < 0:\n                            negs -= 1\n                        j += 1\n                if j <= i:\n                    res = max(res, prod)\n\n        return res\n"
+    },
+    {
+      "name": "Kadane's Algorithm",
+      "origin": "NeetCode",
+      "idea": "This is the **Kadane-style solution adapted for products**.\n\nIn the classic maximum-sum subarray, we only track one value (current max sum).  \nFor products, that’s **not enough** because:\n\n- A **negative × negative = positive**\n- A very small (negative) product can suddenly become the **maximum** after multiplying by another negative.\n\nSo at every index, we must track **two values**:\n\n- `curMax`: maximum product ending at this index.\n- `curMin`: minimum product ending at this index.\n\nWhy `curMin` matters:\n\n- If the current number is negative, multiplying it with `curMin` might produce a new maximum.\n\nZeros are naturally handled because choosing `num` alone can reset the product.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def maxProduct(self, nums: List[int]) -> int:\n        res = nums[0]\n        curMin, curMax = 1, 1\n\n        for num in nums:\n            tmp = curMax * num\n            curMax = max(num * curMax, num * curMin, num)\n            curMin = min(tmp, num * curMin, num)\n            res = max(res, curMax)\n        return res\n"
+    },
+    {
+      "name": "Prefix & Suffix",
+      "origin": "NeetCode",
+      "idea": "The key idea is that the **maximum product subarray must appear as either**:\n\n- a **prefix product** of some segment, or\n- a **suffix product** of some segment.\n\nWhy this works:\n\n- Negative numbers flip signs. If a subarray has an **even number of negatives**, the full product is positive.\n- If it has an **odd number of negatives**, removing either:\n    - the prefix up to the first negative, or\n    - the suffix after the last negative  \n      will give the maximum product.\n- Zeros break subarrays completely, so products must restart after a zero.\n\nBy scanning:\n\n- once from **left to right** (prefix)\n- once from **right to left** (suffix)\n\nwe implicitly consider all valid subarrays without explicitly tracking negatives.\n\nThe `(prefix or 1)` trick resets the product after encountering `0`.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def maxProduct(self, nums: List[int]) -> int:\n        n, res = len(nums), nums[0]\n        prefix = suffix = 0\n\n        for i in range(n):\n            prefix = nums[i] * (prefix or 1)\n            suffix = nums[n - 1 - i] * (suffix or 1)\n            res = max(res, max(prefix, suffix))\n        return res\n"
+    }
+  ],
+  "suggested_method": 3
+}

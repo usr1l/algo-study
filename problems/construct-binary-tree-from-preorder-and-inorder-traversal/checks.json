@@ -1,0 +1,91 @@
+[
+  {
+    "args": [
+      [
+        3,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        3
+      ]
+    ],
+    "expected": [
+      3,
+      2,
+      null,
+      1
+    ],
+    "name": "Edge case: Left-only tree",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        0,
+        -4,
+        7
+      ],
+      [
+        -4,
+        0,
+        7
+      ]
+    ],
+    "expected": [
+      0,
+      -4,
+      7
+    ],
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      [
+        7,
+        2,
+        5,
+        8
+      ],
+      [
+        2,
+        5,
+        7,
+        8
+      ]
+    ],
+    "expected": [
+      7,
+      2,
+      8,
+      null,
+      5
+    ],
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      [
+        11,
+        15,
+        21
+      ],
+      [
+        11,
+        15,
+        21
+      ]
+    ],
+    "expected": [
+      11,
+      null,
+      15,
+      null,
+      21
+    ],
+    "name": "Edge case: Right-only tree",
+    "kind": "edge"
+  }
+]

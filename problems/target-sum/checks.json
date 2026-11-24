@@ -1,0 +1,51 @@
+[
+  {
+    "args": [
+      [
+        0,
+        0,
+        2
+      ],
+      2
+    ],
+    "expected": 4,
+    "name": "Edge case: Zeros multiply the number of choices",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        2,
+        3
+      ],
+      0
+    ],
+    "expected": 0,
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      [
+        1,
+        2,
+        3
+      ],
+      -2
+    ],
+    "expected": 1,
+    "name": "Edge case: Negative target",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        4,
+        4,
+        4
+      ],
+      4
+    ],
+    "expected": 3,
+    "name": "Internal check 4"
+  }
+]

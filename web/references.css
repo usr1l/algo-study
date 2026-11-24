@@ -1,19 +1,14 @@
-.reference-actions,
 .reference-chips {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem;
 }
-.reference-actions button {
-  padding: 0.28rem 0.55rem;
-}
 #pending-references {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  height: 2.95rem;
-  padding-inline: 0.55rem;
+  padding: 0.5rem 0.65rem 0;
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: thin;
@@ -37,9 +32,9 @@
   max-width: 100%;
   overflow: hidden;
   border-radius: 0.35rem;
-  background: #e7f0ea;
-  color: #234c39;
-  border: 1px solid #b7cbbd;
+  background: var(--tint);
+  color: var(--green);
+  border: 1px solid var(--edge);
 }
 .reference-chip button {
   min-height: 1.7rem;
@@ -80,3 +75,9 @@
   margin: 0;
   overflow-x: auto;
 }
+
+.reference-chip .image-reference { display: inline-flex; align-items: center; gap: 0.35rem; min-width: 0; }
+.image-reference span { overflow: hidden; text-overflow: ellipsis; }
+.reference-thumbnail { width: 1.55rem; height: 1.55rem; flex: none; object-fit: contain; border-radius: 0.15rem; }
+.tutor.file-over { outline: 2px dashed var(--focus); outline-offset: -3px; }
+.tutor.file-over .composer-box { background: var(--tint); }

@@ -1,0 +1,36 @@
+[
+  {
+    "args": [
+      "banana",
+      "ananas"
+    ],
+    "expected": 5,
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      "abc",
+      "def"
+    ],
+    "expected": 0,
+    "name": "Edge case: No common characters",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "aaaa",
+      "aa"
+    ],
+    "expected": 2,
+    "name": "Edge case: Repeated characters",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "xzay",
+      "axyz"
+    ],
+    "expected": 2,
+    "name": "Internal check 4"
+  }
+]

@@ -1,0 +1,51 @@
+[
+  {
+    "args": [
+      [
+        2,
+        3,
+        4,
+        1
+      ]
+    ],
+    "expected": 1,
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      [
+        -4,
+        -1,
+        2,
+        3
+      ]
+    ],
+    "expected": -4,
+    "name": "Edge case: Array has no rotation",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        3,
+        7,
+        9,
+        -10,
+        -5
+      ]
+    ],
+    "expected": -10,
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      [
+        220,
+        200
+      ]
+    ],
+    "expected": 200,
+    "name": "Edge case: Two reversed elements",
+    "kind": "edge"
+  }
+]

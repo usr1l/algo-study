@@ -1,0 +1,37 @@
+{
+  "slug": "product-of-array-except-self",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/products-of-array-discluding-self.md",
+  "video": "https://www.youtube.com/watch?v=bNvIQI2wAjk",
+  "methods": [
+    {
+      "name": "Brute Force",
+      "origin": "NeetCode",
+      "idea": "For each position in the array, we can compute the product of all other elements by multiplying every value except the one at the current index.\nThis directly follows the problem statement and is the most straightforward approach:\n**for each index, multiply all elements except itself.**\nAlthough simple, this method is inefficient because it repeats a full pass through the array for every element.",
+      "complexity": "- Time complexity: O(n ^ 2)\n- Space complexity:\n    - O(1) extra space.\n    - O(n) space for the output array.",
+      "python": "class Solution:\n    def productExceptSelf(self, nums: List[int]) -> List[int]:\n        n = len(nums)\n        res = [0] * n\n\n        for i in range(n):\n            prod = 1\n            for j in range(n):\n                if i == j:\n                    continue\n                prod *= nums[j]\n\n            res[i] = prod\n        return res\n"
+    },
+    {
+      "name": "Division",
+      "origin": "NeetCode",
+      "idea": "This approach works by using a simple idea:\nIf we know the **product of all non-zero numbers**, we can easily compute the answer for each position using division — as long as there are no division-by-zero issues.\n\nSo we first check how many zeros the array has:\n\n- If there are **two or more zeros**, then every product will include at least one zero → the entire `res` is all zeros.\n- If there is **exactly one zero**, then only the position containing that zero will get the product of all non-zero numbers. All other positions become `0`.\n- If there are **no zeros**, we can safely do:\n  **result[i] = total_product // nums[i]**",
+      "complexity": "- Time complexity: O(n)\n- Space complexity:\n    - O(1) extra space.\n    - O(n) space for the output array.",
+      "python": "class Solution:\n    def productExceptSelf(self, nums: List[int]) -> List[int]:\n        prod, zero_cnt = 1, 0\n        for num in nums:\n            if num:\n                prod *= num\n            else:\n                zero_cnt +=  1\n        if zero_cnt > 1: return [0] * len(nums)\n\n        res = [0] * len(nums)\n        for i, c in enumerate(nums):\n            if zero_cnt: res[i] = 0 if c else prod\n            else: res[i] = prod // c\n        return res\n"
+    },
+    {
+      "name": "Prefix & Suffix",
+      "origin": "NeetCode",
+      "idea": "For each index, we need the product of all elements **before it** and all elements **after it**.\nInstead of recomputing the product repeatedly, we can pre-compute two helpful arrays:\n\n- **Prefix product**: `pref[i]` = product of all elements to the left of `i`\n- **Suffix product**: `suff[i]` = product of all elements to the right of `i`\n\nThen, the final answer for each index is simply:\n\n**result[i] = pref[i] × suff[i]**\n\nThis works because:\n\n- The `pref` handles everything before the index\n- The `suff` handles everything after the index\n\nBoth pieces together form the product of all numbers except the one at that position.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def productExceptSelf(self, nums: List[int]) -> List[int]:\n        n = len(nums)\n        res = [0] * n\n        pref = [0] * n\n        suff = [0] * n\n\n        pref[0] = suff[n - 1] = 1\n        for i in range(1, n):\n            pref[i] = nums[i - 1] * pref[i - 1]\n        for i in range(n - 2, -1, -1):\n            suff[i] = nums[i + 1] * suff[i + 1]\n        for i in range(n):\n            res[i] = pref[i] * suff[i]\n        return res\n"
+    },
+    {
+      "name": "Prefix & Suffix (Optimal)",
+      "origin": "NeetCode",
+      "idea": "We can compute the product of all elements except the current one **without using extra prefix and suffix arrays**.\nInstead, we reuse the result array and build the answer in two simple passes:\n\n- In the **first pass**, we fill `res[i]` with the product of all elements to the left of `i` (prefix product).\n- In the **second pass**, we multiply each `res[i]` with the product of all elements to the right of `i` (`postfix` product).\n\nBy maintaining two running values — `prefix` and `postfix` — we avoid the need for separate `pref` and `suff` arrays.\nThis gives us the same logic as the previous method, but with **O(1) extra space**.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity:\n    - O(1) extra space.\n    - O(n) space for the output array.",
+      "python": "class Solution:\n    def productExceptSelf(self, nums: List[int]) -> List[int]:\n        res = [1] * (len(nums))\n\n        prefix = 1\n        for i in range(len(nums)):\n            res[i] = prefix\n            prefix *= nums[i]\n        postfix = 1\n        for i in range(len(nums) - 1, -1, -1):\n            res[i] *= postfix\n            postfix *= nums[i]\n        return res\n"
+    }
+  ],
+  "suggested_method": 4,
+  "local_note": "The local prompt requires a division-free solution. Division is included for comparison."
+}

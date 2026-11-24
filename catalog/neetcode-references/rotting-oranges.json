@@ -1,0 +1,29 @@
+{
+  "slug": "rotting-oranges",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/rotting-fruit.md",
+  "video": "https://www.youtube.com/watch?v=y704fEOx0s0",
+  "methods": [
+    {
+      "name": "Breadth First Search",
+      "origin": "NeetCode",
+      "idea": "This is a **multi-source BFS** problem.\n\nAll **rotten oranges (2)** start spreading rot **at the same time** to their neighboring fresh oranges (1).\nEach BFS level represents **1 minute**.\nIf a fresh orange is reached, it becomes rotten in the next minute.\n\nKey ideas:\n\n- Start BFS from **all rotten oranges together**\n- Count how many **fresh oranges** exist\n- Each BFS layer = one unit of time\n- If any fresh orange is left at the end → answer is `-1`",
+      "complexity": "- Time complexity: O(m * n)\n- Space complexity: O(m * n)\n\n> Where m is the number of rows and n is the number of columns in the grid.",
+      "python": "class Solution:\n    def orangesRotting(self, grid: List[List[int]]) -> int:\n        q = collections.deque()\n        fresh = 0\n        time = 0\n\n        for r in range(len(grid)):\n            for c in range(len(grid[0])):\n                if grid[r][c] == 1:\n                    fresh += 1\n                if grid[r][c] == 2:\n                    q.append((r, c))\n\n        directions = [[0, 1], [0, -1], [1, 0], [-1, 0]]\n        while fresh > 0 and q:\n            length = len(q)\n            for i in range(length):\n                r, c = q.popleft()\n\n                for dr, dc in directions:\n                    row, col = r + dr, c + dc\n                    if (row in range(len(grid))\n                        and col in range(len(grid[0]))\n                        and grid[row][col] == 1\n                    ):\n                        grid[row][col] = 2\n                        q.append((row, col))\n                        fresh -= 1\n            time += 1\n        return time if fresh == 0 else -1\n"
+    },
+    {
+      "name": "Breadth First Search (No Queue)",
+      "origin": "NeetCode",
+      "idea": "This is still **BFS by levels**, but instead of using a queue, we simulate \"minutes\" with **grid marking**.\n\nThink of each loop iteration as **1 minute**:\n\n- Cells with value **2** are the oranges that are rotten _at the start of this minute_.\n- Any fresh neighbor they rot during this minute is temporarily marked as **3** (meaning \"will become rotten next minute\").\n- After scanning the whole grid, we convert all **3 → 2** to prepare for the next minute.\n\nWhy use `3`?\n\n- To prevent a newly rotted orange from spreading in the **same minute** (which would incorrectly speed up time).\n\nIf during a minute **no fresh orange becomes 3**, but `fresh` still exists, then rot can't spread anymore → return `-1`.",
+      "complexity": "- Time complexity: O((m * n) ^ 2)\n- Space complexity: O(1)\n\n> Where m is the number of rows and n is the number of columns in the grid.",
+      "python": "class Solution:\n    def orangesRotting(self, grid: List[List[int]]) -> int:\n        ROWS, COLS = len(grid), len(grid[0])\n        fresh = 0\n        time = 0\n\n        for r in range(ROWS):\n            for c in range(COLS):\n                if grid[r][c] == 1:\n                    fresh += 1\n\n        directions = [[0, 1], [0, -1], [1, 0], [-1, 0]]\n\n        while fresh > 0:\n            flag = False\n            for r in range(ROWS):\n                for c in range(COLS):\n                    if grid[r][c] == 2:\n                        for dr, dc in directions:\n                            row, col = r + dr, c + dc\n                            if (row in range(ROWS) and\n                                col in range(COLS) and\n                                grid[row][col] == 1):\n                                grid[row][col] = 3\n                                fresh -= 1\n                                flag = True\n\n            if not flag:\n                return -1\n\n            for r in range(ROWS):\n                for c in range(COLS):\n                    if grid[r][c] == 3:\n                        grid[r][c] = 2\n\n            time += 1\n\n        return time\n"
+    },
+    {
+      "name": "Multi-source shortest paths",
+      "origin": "LeetCode Practice",
+      "idea": "Model fresh cells as vertices. Compute their minimum arrival times from all rotten cells with a min-heap. Unreached fresh cells make the answer impossible.",
+      "complexity": "O(rc log(rc)) time and O(rc) space for an r by c grid.",
+      "python": "import heapq\n\n\ndef orangesRotting(grid):\n    heap = [(0, r, c) for r, row in enumerate(grid) for c, v in enumerate(row) if v == 2]\n    heapq.heapify(heap)\n    seen = set()\n    fresh = sum(row.count(1) for row in grid)\n    last = 0\n    while heap:\n        time, r, c = heapq.heappop(heap)\n        if (r, c) in seen:\n            continue\n        seen.add((r, c))\n        if grid[r][c] == 1:\n            fresh -= 1\n            last = time\n        for nr, nc in ((r - 1, c), (r + 1, c), (r, c - 1), (r, c + 1)):\n            if (\n                0 <= nr < len(grid)\n                and 0 <= nc < len(grid[0])\n                and grid[nr][nc] == 1\n                and (nr, nc) not in seen\n            ):\n                heapq.heappush(heap, (time + 1, nr, nc))\n    return -1 if fresh else last\n"
+    }
+  ],
+  "suggested_method": 1
+}

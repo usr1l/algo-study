@@ -1,0 +1,79 @@
+[
+  {
+    "args": [
+      [
+        0,
+        -3,
+        8,
+        null,
+        -1,
+        4,
+        null
+      ],
+      [
+        0,
+        -3,
+        8,
+        null,
+        -1,
+        4,
+        null
+      ]
+    ],
+    "expected": true,
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        null,
+        3
+      ]
+    ],
+    "expected": false,
+    "name": "Edge case: Equal values on opposite branches",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        8,
+        7,
+        9
+      ],
+      [
+        8,
+        7,
+        6
+      ]
+    ],
+    "expected": false,
+    "name": "Edge case: One different leaf",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        5,
+        null,
+        4,
+        null,
+        3,
+        null,
+        2
+      ],
+      [
+        5,
+        null,
+        4
+      ]
+    ],
+    "expected": false,
+    "name": "Internal check 4"
+  }
+]

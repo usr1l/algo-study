@@ -1,0 +1,50 @@
+[
+  {
+    "args": [
+      [
+        -3,
+        4,
+        4,
+        0,
+        -3
+      ]
+    ],
+    "expected": 0,
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      [
+        17
+      ]
+    ],
+    "expected": 17,
+    "name": "Edge case: Single element",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        -1,
+        0,
+        0
+      ]
+    ],
+    "expected": -1,
+    "name": "Edge case: Negative unique value",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        8,
+        5,
+        1,
+        5,
+        8
+      ]
+    ],
+    "expected": 1,
+    "name": "Internal check 4"
+  }
+]

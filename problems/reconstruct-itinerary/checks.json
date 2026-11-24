@@ -1,0 +1,114 @@
+[
+  {
+    "args": [
+      [
+        [
+          "JFK",
+          "BBB"
+        ],
+        [
+          "BBB",
+          "JFK"
+        ],
+        [
+          "JFK",
+          "AAA"
+        ],
+        [
+          "AAA",
+          "JFK"
+        ]
+      ]
+    ],
+    "expected": [
+      "JFK",
+      "AAA",
+      "JFK",
+      "BBB",
+      "JFK"
+    ],
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      [
+        [
+          "JFK",
+          "AAA"
+        ],
+        [
+          "JFK",
+          "BBB"
+        ],
+        [
+          "BBB",
+          "JFK"
+        ]
+      ]
+    ],
+    "expected": [
+      "JFK",
+      "BBB",
+      "JFK",
+      "AAA"
+    ],
+    "name": "Edge case: Lexical choice can lead to a dead end",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        [
+          "JFK",
+          "ORD"
+        ],
+        [
+          "ORD",
+          "JFK"
+        ],
+        [
+          "JFK",
+          "ORD"
+        ]
+      ]
+    ],
+    "expected": [
+      "JFK",
+      "ORD",
+      "JFK",
+      "ORD"
+    ],
+    "name": "Edge case: Duplicate tickets",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        [
+          "JFK",
+          "SFO"
+        ],
+        [
+          "SFO",
+          "PDX"
+        ],
+        [
+          "PDX",
+          "SFO"
+        ],
+        [
+          "SFO",
+          "LAX"
+        ]
+      ]
+    ],
+    "expected": [
+      "JFK",
+      "SFO",
+      "PDX",
+      "SFO",
+      "LAX"
+    ],
+    "name": "Internal check 4"
+  }
+]

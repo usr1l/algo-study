@@ -1,0 +1,72 @@
+[
+  {
+    "args": [
+      [
+        [
+          2,
+          4,
+          8
+        ],
+        [
+          9,
+          14,
+          24
+        ]
+      ],
+      9
+    ],
+    "expected": true,
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      [
+        [
+          3
+        ],
+        [
+          8
+        ],
+        [
+          13
+        ]
+      ],
+      12
+    ],
+    "expected": false,
+    "name": "Edge case: Single column",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        [
+          5,
+          7,
+          12
+        ]
+      ],
+      12
+    ],
+    "expected": true,
+    "name": "Edge case: Single row",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        [
+          -6,
+          -2
+        ],
+        [
+          0,
+          11
+        ]
+      ],
+      -7
+    ],
+    "expected": false,
+    "name": "Internal check 4"
+  }
+]

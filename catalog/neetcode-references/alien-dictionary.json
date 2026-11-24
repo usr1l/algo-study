@@ -1,0 +1,30 @@
+{
+  "slug": "alien-dictionary",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/foreign-dictionary.md",
+  "video": "https://www.youtube.com/watch?v=6kTZYvNNyps",
+  "methods": [
+    {
+      "name": "Depth First Search",
+      "origin": "NeetCode",
+      "idea": "The words are already sorted in an unknown alphabet order.  \nSo when you compare two **adjacent** words, the **first position where they differ** tells you a rule about letter order:\n\n- If `w1[j] != w2[j]`, then `w1[j]` must come **before** `w2[j]` in the alien alphabet (`w1[j]` -> `w2[j]`).\n\nAll these rules form a **directed graph** (letters = nodes, “comes before” = directed edge).  \nNow the problem becomes: **find a topological ordering** of this graph.\n\nDFS helps in two ways:\n\n- Build the ordering (postorder append).\n- Detect cycles (if there’s a cycle, no valid alphabet exists).\n\nAlso, special invalid case:\n\n- If `w1` is longer but `w2` is a prefix of `w1` (like `\"abc\"` before `\"ab\"`), that's impossible - return `\"\"`.",
+      "complexity": "- Time complexity: O(N + V + E)\n- Space complexity: O(V + E)\n\n> Where V is the number of unique characters, E is the number of edges and N is the sum of lengths of all the strings.",
+      "python": "class Solution:\n    def foreignDictionary(self, words: List[str]) -> str:\n        adj = {c: set() for w in words for c in w}\n\n        for i in range(len(words) - 1):\n            w1, w2 = words[i], words[i + 1]\n            minLen = min(len(w1), len(w2))\n            if len(w1) > len(w2) and w1[:minLen] == w2[:minLen]:\n                return \"\"\n            for j in range(minLen):\n                if w1[j] != w2[j]:\n                    adj[w1[j]].add(w2[j])\n                    break\n\n        visited = {}\n        res = []\n\n        def dfs(char):\n            if char in visited:\n                return visited[char]\n\n            visited[char] = True\n\n            for neighChar in adj[char]:\n                if dfs(neighChar):\n                    return True\n\n            visited[char] = False\n            res.append(char)\n\n        for char in adj:\n            if dfs(char):\n                return \"\"\n\n        res.reverse()\n        return \"\".join(res)\n"
+    },
+    {
+      "name": "Topological Sort (Kahn's Algorithm)",
+      "origin": "NeetCode",
+      "idea": "From the sorted alien words, each pair of adjacent words gives you a **letter-order rule** at the first mismatching character:\n\n- if `w1[j] != w2[j]`, then `w1[j]` -> `w2[j]` (meaning `w1[j]` comes before `w2[j]`).\n\nThese rules form a **directed graph**. The alien alphabet is just a **topological ordering** of this graph.\n\nKahn's algorithm (BFS topological sort) works by:\n\n- Counting how many prerequisites each letter has (`indegree`).\n- Always picking letters with `indegree = 0` (no unmet prerequisites) and \"removing\" them from the graph.\n\nIf there's a **cycle**, some letters will never reach `indegree` `0`, so we won't be able to output all letters.\n\nAlso invalid input case:\n\n- If a longer word comes before its own prefix (e.g., `\"abc\"` before `\"ab\"`), ordering is impossible.",
+      "complexity": "- Time complexity: O(N + V + E)\n- Space complexity: O(V + E)\n\n> Where V is the number of unique characters, E is the number of edges and N is the sum of lengths of all the strings.",
+      "python": "class Solution:\n    def foreignDictionary(self, words):\n        adj = {c: set() for w in words for c in w}\n        indegree = {c: 0 for c in adj}\n\n        for i in range(len(words) - 1):\n            w1, w2 = words[i], words[i + 1]\n            minLen = min(len(w1), len(w2))\n            if len(w1) > len(w2) and w1[:minLen] == w2[:minLen]:\n                return \"\"\n            for j in range(minLen):\n                if w1[j] != w2[j]:\n                    if w2[j] not in adj[w1[j]]:\n                        adj[w1[j]].add(w2[j])\n                        indegree[w2[j]] += 1\n                    break\n\n        q = deque([c for c in indegree if indegree[c] == 0])\n        res = []\n\n        while q:\n            char = q.popleft()\n            res.append(char)\n            for neighbor in adj[char]:\n                indegree[neighbor] -= 1\n                if indegree[neighbor] == 0:\n                    q.append(neighbor)\n\n        if len(res) != len(indegree):\n            return \"\"\n\n        return \"\".join(res)\n"
+    },
+    {
+      "name": "Enumerate candidate alphabets",
+      "origin": "LeetCode Practice",
+      "idea": "For a very small alphabet, try each ordering and accept one that sorts the given list, including the prefix rule. This serves as a brute-force oracle.",
+      "complexity": "O(A! L) time for A letters and L input characters.",
+      "python": "from itertools import permutations\n\n\ndef alienOrder(words):\n    alphabet = sorted(set(\"\".join(words)))\n    for order in permutations(alphabet):\n        rank = {c: i for i, c in enumerate(order)}\n        keys = [tuple(rank[c] for c in word) for word in words]\n        if all(a <= b for a, b in zip(keys, keys[1:])):\n            return \"\".join(order)\n    return \"\"\n"
+    }
+  ],
+  "suggested_method": 2,
+  "local_note": "The upstream method is named foreignDictionary. The local entrypoint is alienOrder."
+}

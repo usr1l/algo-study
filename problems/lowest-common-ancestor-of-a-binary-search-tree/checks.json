@@ -1,0 +1,88 @@
+[
+  {
+    "args": [
+      [
+        8,
+        4,
+        13,
+        2,
+        6,
+        10,
+        16,
+        null,
+        null,
+        5,
+        7
+      ],
+      2,
+      7
+    ],
+    "expected": 4,
+    "name": "Edge case: Both keys in the left subtree",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        8,
+        4,
+        13,
+        2,
+        6,
+        10,
+        16,
+        null,
+        null,
+        5,
+        7
+      ],
+      8,
+      16
+    ],
+    "expected": 8,
+    "name": "Edge case: Root is one of the queried nodes",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        8,
+        4,
+        13,
+        2,
+        6,
+        10,
+        16,
+        null,
+        null,
+        5,
+        7
+      ],
+      10,
+      16
+    ],
+    "expected": 13,
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      [
+        8,
+        4,
+        13,
+        2,
+        6,
+        10,
+        16,
+        null,
+        null,
+        5,
+        7
+      ],
+      4,
+      6
+    ],
+    "expected": 4,
+    "name": "Internal check 4"
+  }
+]

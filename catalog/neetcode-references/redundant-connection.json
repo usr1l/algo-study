@@ -1,0 +1,36 @@
+{
+  "slug": "redundant-connection",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/redundant-connection.md",
+  "video": "https://www.youtube.com/watch?v=FXWRE67PLL0",
+  "methods": [
+    {
+      "name": "Cycle Detection (DFS)",
+      "origin": "NeetCode",
+      "idea": "A **tree** cannot contain a cycle.\nWhile adding edges one by one, the **first edge that creates a cycle** is the redundant connection.\n\nFor each new edge `(u, v)`:\n\n- Temporarily add it to the graph\n- Run `dfs` to check if a cycle exists\n- If `dfs` revisits a node (not coming from its parent), a cycle is formed\n  → that edge is the answer",
+      "complexity": "- Time complexity: O(E * (V + E))\n- Space complexity: O(V + E)\n\n> Where V is the number of vertices and E is the number of edges in the graph.",
+      "python": "class Solution:\n    def findRedundantConnection(self, edges: List[List[int]]) -> List[int]:\n        n = len(edges)\n        adj = [[] for _ in range(n + 1)]\n\n        def dfs(node, par):\n            if visit[node]:\n                return True\n\n            visit[node] = True\n            for nei in adj[node]:\n                if nei == par:\n                    continue\n                if dfs(nei, node):\n                    return True\n            return False\n\n        for u, v in edges:\n            adj[u].append(v)\n            adj[v].append(u)\n            visit = [False] * (n + 1)\n\n            if dfs(u, -1):\n                return [u, v]\n        return []\n"
+    },
+    {
+      "name": "Depth First Search (Optimal)",
+      "origin": "NeetCode",
+      "idea": "Instead of checking for a cycle **after every edge**, we build the whole graph once and find the **cycle nodes** in a single `dfs`.\n\nKey idea:\n\n- In an undirected graph made from `n` edges on `n` nodes, there is exactly **one cycle**.\n- During `dfs`, if we reach a node that is already `visited`, we just found the **start of the cycle**.\n- While recursion \"unwinds\" back, we mark every node on that return path as part of the cycle, until we come back to the cycle start.\n\nAfter we have the set `cycle` (all nodes that lie on the cycle):\n\n- The redundant edge must connect **two cycle nodes**.\n- The problem asks for the edge that appears **last** in the input among the cycle edges,\n  so we scan edges from the end and return the first edge `(u, v)` where `u` and `v` are both in `cycle`.",
+      "complexity": "- Time complexity: O(V + E)\n- Space complexity: O(V + E)\n\n> Where V is the number of vertices and E is the number of edges in the graph.",
+      "python": "class Solution:\n    def findRedundantConnection(self, edges: List[List[int]]) -> List[int]:\n        n = len(edges)\n        adj = [[] for _ in range(n + 1)]\n        for u, v in edges:\n            adj[u].append(v)\n            adj[v].append(u)\n\n        visit = [False] * (n + 1)\n        cycle = set()\n        cycleStart = -1\n\n        def dfs(node, par):\n            nonlocal cycleStart\n            if visit[node]:\n                cycleStart = node\n                return True\n\n            visit[node] = True\n            for nei in adj[node]:\n                if nei == par:\n                    continue\n                if dfs(nei, node):\n                    if cycleStart != -1:\n                        cycle.add(node)\n                    if node == cycleStart:\n                        cycleStart = -1\n                    return True\n            return False\n\n        dfs(1, -1)\n\n        for u, v in reversed(edges):\n            if u in cycle and v in cycle:\n                return [u, v]\n\n        return []\n"
+    },
+    {
+      "name": "Topological Sort (Kahn's Algorithm)",
+      "origin": "NeetCode",
+      "idea": "This uses the **\"peel off leaves\"** idea (often called topological trimming).\nEven though the graph is undirected, we can still remove nodes with degree `1` repeatedly:\n\n- Nodes with degree `1` **cannot** be inside a cycle (a cycle needs every node to have degree ≥ 2).\n- So we push all degree-1 nodes into a queue and remove them.\n- When we remove a node, its neighbor's degree decreases; that neighbor might become a new leaf (degree 1), so we remove it next.\n- After this process finishes, the only nodes left with degree > 0 are exactly the **cycle nodes**.\n\nFinally, the redundant edge must be an edge whose both ends are still in the cycle.\nBecause we need the **last such edge** in input order, we scan `edges` in reverse and return the first edge connecting two remaining cycle nodes.",
+      "complexity": "- Time complexity: O(V + E)\n- Space complexity: O(V + E)\n\n> Where V is the number of vertices and E is the number of edges in the graph.",
+      "python": "class Solution:\n    def findRedundantConnection(self, edges: List[List[int]]) -> List[int]:\n        n = len(edges)\n        indegree = [0] * (n + 1)\n        adj = [[] for _ in range(n + 1)]\n        for u, v in edges:\n            adj[u].append(v)\n            adj[v].append(u)\n            indegree[u] += 1\n            indegree[v] += 1\n\n        q = deque()\n        for i in range(1, n + 1):\n            if indegree[i] == 1:\n                q.append(i)\n\n        while q:\n            node = q.popleft()\n            indegree[node] -= 1\n            for nei in adj[node]:\n                indegree[nei] -= 1\n                if indegree[nei] == 1:\n                    q.append(nei)\n\n        for u, v in reversed(edges):\n            if indegree[u] == 2 and indegree[v]:\n                return [u, v]\n        return []\n"
+    },
+    {
+      "name": "Disjoint Set Union",
+      "origin": "NeetCode",
+      "idea": "Use **Disjoint Set Union (Union-Find)** to track connected components while adding edges one by one.\n\n- Initially, every node is its own component.\n- When we add an edge `(u, v)`:\n    - If `u` and `v` are already in the **same component**, adding this edge creates a **cycle**.\n    - That edge is exactly the **redundant connection**.\n- If they are in different components, we safely merge them.\n\nBecause edges are processed in order, the **first edge that fails to union** is the answer.",
+      "complexity": "- Time complexity: O(V + (E * α(V)))\n- Space complexity: O(V)\n\n> Where V is the number of vertices and E is the number of edges in the graph. α() is used for amortized complexity.",
+      "python": "class Solution:\n    def findRedundantConnection(self, edges: List[List[int]]) -> List[int]:\n        par = [i for i in range(len(edges) + 1)]\n        rank = [1] * (len(edges) + 1)\n\n        def find(n):\n            p = par[n]\n            while p != par[p]:\n                par[p] = par[par[p]]\n                p = par[p]\n            return p\n\n        def union(n1, n2):\n            p1, p2 = find(n1), find(n2)\n\n            if p1 == p2:\n                return False\n            if rank[p1] > rank[p2]:\n                par[p2] = p1\n                rank[p1] += rank[p2]\n            else:\n                par[p1] = p2\n                rank[p2] += rank[p1]\n            return True\n\n        for n1, n2 in edges:\n            if not union(n1, n2):\n                return [n1, n2]\n"
+    }
+  ],
+  "suggested_method": 4
+}

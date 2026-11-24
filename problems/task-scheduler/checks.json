@@ -1,0 +1,62 @@
+[
+  {
+    "args": [
+      [
+        "A",
+        "A",
+        "A",
+        "B",
+        "B"
+      ],
+      3
+    ],
+    "expected": 9,
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      5
+    ],
+    "expected": 5,
+    "name": "Edge case: Every task distinct",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      0
+    ],
+    "expected": 4,
+    "name": "Edge case: Zero cooldown",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        "A",
+        "A",
+        "A",
+        "B",
+        "B",
+        "B",
+        "C",
+        "C"
+      ],
+      2
+    ],
+    "expected": 8,
+    "name": "Internal check 4"
+  }
+]

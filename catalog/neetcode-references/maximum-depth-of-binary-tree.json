@@ -1,0 +1,29 @@
+{
+  "slug": "maximum-depth-of-binary-tree",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/depth-of-binary-tree.md",
+  "video": "https://www.youtube.com/watch?v=hTM3phVI6YQ",
+  "methods": [
+    {
+      "name": "Recursive DFS",
+      "origin": "NeetCode",
+      "idea": "Recursive DFS computes the maximum depth of a binary tree by exploring every node.  \nThe idea is simple:\n\n- The depth of a tree = **1 + maximum depth of its left and right subtrees**.\n- If a node is `None`, its depth is `0`.\n\nSo for each node:\n1. Recursively compute the depth of the left subtree.\n2. Recursively compute the depth of the right subtree.\n3. Take the maximum of the two.\n4. Add `1` for the current node.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(h)\n    - Best Case ([balanced tree](https://www.geeksforgeeks.org/balanced-binary-tree/)): O(log(n))\n    - Worst Case ([degenerate tree](https://www.geeksforgeeks.org/introduction-to-degenerate-binary-tree/)): O(n)\n\n> Where n is the number of nodes in the tree and h is the height of the tree.",
+      "python": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def maxDepth(self, root: Optional[TreeNode]) -> int:\n        if not root:\n            return 0\n\n        return 1 + max(self.maxDepth(root.left), self.maxDepth(root.right))\n"
+    },
+    {
+      "name": "Iterative DFS (Stack)",
+      "origin": "NeetCode",
+      "idea": "Instead of relying on recursion to explore the tree, we can simulate DFS explicitly using a stack.  \nThe stack will store pairs of:\n\n- the current node  \n- the depth of that node in the tree  \n\nEvery time we pop a node from the stack:\n\n- We update the maximum depth seen so far.\n- We push its left and right children onto the stack with depth + 1.\n\nThis approach works like a manual DFS where we keep track of depth ourselves.  \nIt avoids recursion and is useful when recursion depth may become too large.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def maxDepth(self, root: Optional[TreeNode]) -> int:\n        stack = [[root, 1]]\n        res = 0\n\n        while stack:\n            node, depth = stack.pop()\n\n            if node:\n                res = max(res, depth)\n                stack.append([node.left, depth + 1])\n                stack.append([node.right, depth + 1])\n        return res\n"
+    },
+    {
+      "name": "Breadth First Search",
+      "origin": "NeetCode",
+      "idea": "Breadth-First Search (BFS) processes the tree level by level.  \nThis makes it a perfect fit for computing the **maximum depth** because:\n\n- Every iteration of BFS processes one entire level of the tree.\n- So each completed level corresponds to increasing the depth by 1.\n\nWe simply count **how many levels** we traverse until the queue becomes empty.\n\nThink of the queue like a moving frontier:\n\n- Start with the root → depth = 1  \n- Add its children → depth = 2  \n- Add their children → depth = 3  \n- Continue until no nodes remain.\n\nThe number of BFS layers processed is exactly the depth of the tree.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def maxDepth(self, root: Optional[TreeNode]) -> int:\n        q = deque()\n        if root:\n            q.append(root)\n\n        level = 0\n        while q:\n            for i in range(len(q)):\n                node = q.popleft()\n                if node.left:\n                    q.append(node.left)\n                if node.right:\n                    q.append(node.right)\n            level += 1\n        return level\n"
+    }
+  ],
+  "suggested_method": 2
+}

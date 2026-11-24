@@ -1,0 +1,66 @@
+[
+  {
+    "args": [
+      [
+        -2
+      ]
+    ],
+    "expected": [
+      -2
+    ],
+    "name": "Edge case: Single node",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        4,
+        4
+      ]
+    ],
+    "expected": [
+      4,
+      4
+    ],
+    "name": "Edge case: Equal node values",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        0,
+        -3,
+        6,
+        -3
+      ]
+    ],
+    "expected": [
+      -3,
+      6,
+      -3,
+      0
+    ],
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13
+      ]
+    ],
+    "expected": [
+      13,
+      11,
+      7,
+      5,
+      3,
+      2
+    ],
+    "name": "Internal check 4"
+  }
+]

@@ -7,7 +7,7 @@ import tempfile
 from contextlib import contextmanager
 from pathlib import Path
 
-from . import judge
+from . import judge, materials
 
 
 class EditConflict(ValueError):
@@ -40,7 +40,8 @@ def replace_text(path, text):
             temporary.unlink(missing_ok=True)
             raise
     try:
-        temporary.chmod(path.stat().st_mode & 0o777)
+        if path.exists():
+            temporary.chmod(path.stat().st_mode & 0o777)
         temporary.replace(path)
     finally:
         temporary.unlink(missing_ok=True)
@@ -51,7 +52,9 @@ def open_solution(root, slug, language):
     path = judge.solution_path(root, slug, language)
     code = path.read_text(encoding="utf-8")
     return {"problem": problem, "path": str(path.relative_to(root)),
-            "code": code, "revision": revision(code)}
+            "code": code, "revision": revision(code), "references": materials.solutions(root, slug),
+            "hints": materials.offline_hints(root, slug),
+            "internal_case_count": len(judge.internal_cases(root, problem))}
 
 
 def save_solution(root, slug, language, code, original):
@@ -66,12 +69,19 @@ def save_solution(root, slug, language, code, original):
     return revision(code)
 
 
-def add_case(root, slug, args, expected):
+def add_case(root, slug, args, expected, name=None):
     with editing(root):
         problem = judge.get_problem(root, slug)
         case = {"args": args, "expected": expected}
+        if name:
+            if not isinstance(name, str) or len(name) > 160:
+                raise ValueError("Use a case name of at most 160 characters.")
+            case["name"] = name
+        judge.validate_cases(problem, [case])
+        for existing in problem["cases"]:
+            if existing["args"] == args and existing["expected"] == expected:
+                return existing
         problem["cases"].append(case)
-        judge.validate_problem(problem)
         path = root / "problems" / slug / "problem.json"
         replace_text(path, json.dumps(problem, indent=2, ensure_ascii=False) + "\n")
         return case

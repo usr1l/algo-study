@@ -1,0 +1,52 @@
+[
+  {
+    "args": [
+      [
+        2,
+        2,
+        3,
+        5
+      ]
+    ],
+    "expected": false,
+    "name": "Edge case: Even sum without equal split",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        9,
+        2,
+        2,
+        1
+      ]
+    ],
+    "expected": false,
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      [
+        5,
+        5,
+        5,
+        5
+      ]
+    ],
+    "expected": true,
+    "name": "Edge case: Every value equal",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        1,
+        2,
+        4,
+        8
+      ]
+    ],
+    "expected": false,
+    "name": "Internal check 4"
+  }
+]

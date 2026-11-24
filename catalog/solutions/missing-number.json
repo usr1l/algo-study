@@ -1,0 +1,38 @@
+{
+  "walkthrough": {
+    "video": "https://www.youtube.com/watch?v=WnPLSRLSANE",
+    "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/python/0268-missing-number.py",
+    "note": "",
+    "python": "class Solution:\n    def missingNumber(self, nums: List[int]) -> int:\n        res = len(nums)\n\n        for i in range(len(nums)):\n            res += i - nums[i]\n        return res"
+  },
+  "methods": [
+    {
+      "name": "Bitwise XOR",
+      "idea": "We are given `n` distinct numbers from the range `[0, n]`, with **exactly one number missing**.\n\nA very powerful observation comes from the properties of **XOR (⊕)**:\n\n- `a ⊕ a = 0` (a number cancels itself)\n- `a ⊕ 0 = a`\n- XOR is **commutative and associative** (order does not matter)\n\nIf we XOR:\n\n- all numbers from `0` to `n`\n- and all numbers present in the array\n\nEvery number that appears in both places will cancel out, leaving **only the missing number**.\n\nThis allows us to find the answer in **linear time** and **constant space**, without sorting or extra data structures.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(1)",
+      "walkthrough": false,
+      "adaptation": "",
+      "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/missing-number.md#3-bitwise-xor",
+      "code": {
+        "python": "class Solution:\n    def missingNumber(self, nums: List[int]) -> int:\n        n = len(nums)\n        xorr = n\n        for i in range(n):\n            xorr ^= i ^ nums[i]\n        return xorr",
+        "java": "public class Solution {\n    public int missingNumber(int[] nums) {\n        int n = nums.length;\n        int xorr = n;\n        for (int i = 0; i < n; i++) {\n            xorr ^= i ^ nums[i];\n        }\n        return xorr;\n    }\n}",
+        "javascript": "class Solution {\n    /**\n     * @param {number[]} nums\n     * @return {number}\n     */\n    missingNumber(nums) {\n        let n = nums.length;\n        let xorr = n;\n        for (let i = 0; i < n; i++) {\n            xorr ^= i ^ nums[i];\n        }\n        return xorr;\n    }\n}",
+        "typescript": "class Solution {\n    /**\n     * @param {number[]} nums\n     * @return {number}\n     */\n    missingNumber(nums: number[]): number {\n        let n = nums.length;\n        let xorr = n;\n        for (let i = 0; i < n; i++) {\n            xorr ^= i ^ nums[i];\n        }\n        return xorr;\n    }\n}"
+      }
+    },
+    {
+      "name": "Math",
+      "idea": "We are given `n` distinct numbers from the range `[0, n]`, with **exactly one number missing**.\n\nA simple mathematical observation helps here:\n\n- The sum of numbers from `0` to `n` is known\n- If we subtract the sum of the given array from this expected sum, the result must be the missing number\n\nInstead of computing two separate sums, we can combine both ideas into a **single running calculation**, which keeps the logic clean and avoids overflow issues in some languages.\n\nThis approach uses **basic arithmetic**, making it easy to understand and language-independent.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(1)",
+      "walkthrough": true,
+      "adaptation": "",
+      "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/missing-number.md#4-math",
+      "code": {
+        "python": "class Solution:\n    def missingNumber(self, nums: List[int]) -> int:\n        res = len(nums)\n\n        for i in range(len(nums)):\n            res += i - nums[i]\n        return res",
+        "java": "public class Solution {\n    public int missingNumber(int[] nums) {\n        int res = nums.length;\n\n        for (int i = 0; i < nums.length; i++) {\n            res += i - nums[i];\n        }\n        return res;\n    }\n}",
+        "javascript": "class Solution {\n    /**\n     * @param {number[]} nums\n     * @return {number}\n     */\n    missingNumber(nums) {\n        let res = nums.length;\n\n        for (let i = 0; i < nums.length; i++) {\n            res += i - nums[i];\n        }\n        return res;\n    }\n}",
+        "typescript": "class Solution {\n    /**\n     * @param {number[]} nums\n     * @return {number}\n     */\n    missingNumber(nums: number[]): number {\n        let res = nums.length;\n\n        for (let i = 0; i < nums.length; i++) {\n            res += i - nums[i];\n        }\n        return res;\n    }\n}"
+      }
+    }
+  ]
+}

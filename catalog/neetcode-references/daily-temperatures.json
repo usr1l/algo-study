@@ -1,0 +1,29 @@
+{
+  "slug": "daily-temperatures",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/daily-temperatures.md",
+  "video": "https://www.youtube.com/watch?v=cTBiBSnjO3c",
+  "methods": [
+    {
+      "name": "Brute Force",
+      "origin": "NeetCode",
+      "idea": "For each day, we simply look forward to find the next day with a higher temperature.  \nWe compare the current day with every future day until we either find a warmer one or reach the end.  \nIf we find a warmer day, we record how many days it took.  \nIf not, the answer is `0`.  \nThis method is easy to understand but slow because every day may scan many days ahead.",
+      "complexity": "- Time complexity: O(n ^ 2)\n- Space complexity:\n    - O(1) extra space.\n    - O(n) space for the output array.",
+      "python": "class Solution:\n    def dailyTemperatures(self, temperatures: List[int]) -> List[int]:\n        n = len(temperatures)\n        res = []\n\n        for i in range(n):\n            count = 1\n            j = i + 1\n            while j < n:\n                if temperatures[j] > temperatures[i]:\n                    break\n                j += 1\n                count += 1\n            count = 0 if j == n else count\n            res.append(count)\n        return res\n"
+    },
+    {
+      "name": "Stack",
+      "origin": "NeetCode",
+      "idea": "We want to know how long it takes until a warmer day for each temperature.  \nA **stack** helps because it keeps track of days that are still waiting for a warmer temperature.  \nAs we scan forward, whenever we find a temperature higher than the one on top of the stack, it means we just discovered the “next warmer day” for that earlier day.  \nWe pop it, compute the difference in days, and continue.  \nThis way, each day is pushed and popped at most once, making the process efficient.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def dailyTemperatures(self, temperatures: List[int]) -> List[int]:\n        res = [0] * len(temperatures)\n        stack = []  # pair: [temp, index]\n\n        for i, t in enumerate(temperatures):\n            while stack and t > stack[-1][0]:\n                stackT, stackInd = stack.pop()\n                res[stackInd] = i - stackInd\n            stack.append((t, i))\n        return res\n"
+    },
+    {
+      "name": "Dynamic Programming",
+      "origin": "NeetCode",
+      "idea": "Instead of checking every future day one by one, we can **reuse previously computed answers**.  \nIf day `j` is not warmer than day `i`, we don’t need to move forward step-by-step — we can simply **jump** ahead by using the result already stored for day `j`.  \nThis lets us skip many unnecessary comparisons.  \nBy working backward and using these jumps, we efficiently find the next warmer day for each position.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity:\n    - O(1) extra space.\n    - O(n) space for the output array.",
+      "python": "class Solution:\n    def dailyTemperatures(self, temperatures: List[int]) -> List[int]:\n        n = len(temperatures)\n        res = [0] * n\n\n        for i in range(n - 2, -1, -1):\n            j = i + 1\n            while j < n and temperatures[j] <= temperatures[i]:\n                if res[j] == 0:\n                    j = n\n                    break\n                j += res[j]\n\n            if j < n:\n                res[i] = j - i\n        return res\n"
+    }
+  ],
+  "suggested_method": 2
+}

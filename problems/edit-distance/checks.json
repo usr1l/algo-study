@@ -1,0 +1,36 @@
+[
+  {
+    "args": [
+      "ab",
+      "ba"
+    ],
+    "expected": 2,
+    "name": "Edge case: Swapping adjacent letters costs two edits",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "aaa",
+      "aaaaa"
+    ],
+    "expected": 2,
+    "name": "Edge case: Repeated character insertions",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "lime",
+      "time"
+    ],
+    "expected": 1,
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      "slope",
+      "slop"
+    ],
+    "expected": 1,
+    "name": "Internal check 4"
+  }
+]

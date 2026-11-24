@@ -1,0 +1,24 @@
+{
+  "walkthrough": {
+    "video": "https://www.youtube.com/watch?v=I7j0F7AHpb8",
+    "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/python/0309-best-time-to-buy-and-sell-stock-with-cooldown.py",
+    "note": "",
+    "python": "class Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n        # State: Buying or Selling?\n        # If Buy -> i + 1\n        # If Sell -> i + 2\n\n        dp = {}  # key=(i, buying) val=max_profit\n\n        def dfs(i, buying):\n            if i >= len(prices):\n                return 0\n            if (i, buying) in dp:\n                return dp[(i, buying)]\n\n            cooldown = dfs(i + 1, buying)\n            if buying:\n                buy = dfs(i + 1, not buying) - prices[i]\n                dp[(i, buying)] = max(buy, cooldown)\n            else:\n                sell = dfs(i + 2, not buying) + prices[i]\n                dp[(i, buying)] = max(sell, cooldown)\n            return dp[(i, buying)]\n\n        return dfs(0, True)"
+  },
+  "methods": [
+    {
+      "name": "Dynamic Programming (Space Optimized)",
+      "idea": "This problem follows the same idea as the previous dynamic programming solutions:  \nwe want to maximize profit while respecting the **cooldown rule** (after selling, we must wait one day before buying again).\n\nIn the bottom-up DP approach, we only ever use values from the **next day** and the **day after next**. That means we do not need a full DP table — we can **compress the state** into a few variables.\n\nInstead of storing results for every day, we keep track of:\n\n- the best profit if we are allowed to buy on the next day\n- the best profit if we are allowed to sell on the next day\n- the best profit if we are allowed to buy two days ahead (needed for cooldown)\n\nBy updating these values while iterating backward, we achieve the same result using constant space.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(1)",
+      "walkthrough": false,
+      "adaptation": "",
+      "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/buy-and-sell-crypto-with-cooldown.md#4-dynamic-programming-space-optimized",
+      "code": {
+        "python": "class Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n        n = len(prices)\n        dp1_buy, dp1_sell = 0, 0\n        dp2_buy = 0\n\n        for i in range(n - 1, -1, -1):\n            dp_buy = max(dp1_sell - prices[i], dp1_buy)\n            dp_sell = max(dp2_buy + prices[i], dp1_sell)\n            dp2_buy = dp1_buy\n            dp1_buy, dp1_sell = dp_buy, dp_sell\n\n        return dp1_buy",
+        "java": "public class Solution {\n    public int maxProfit(int[] prices) {\n        int n = prices.length;\n        int dp1_buy = 0, dp1_sell = 0;\n        int dp2_buy = 0;\n\n        for (int i = n - 1; i >= 0; i--) {\n            int dp_buy = Math.max(dp1_sell - prices[i], dp1_buy);\n            int dp_sell = Math.max(dp2_buy + prices[i], dp1_sell);\n            dp2_buy = dp1_buy;\n            dp1_buy = dp_buy;\n            dp1_sell = dp_sell;\n        }\n\n        return dp1_buy;\n    }\n}",
+        "javascript": "class Solution {\n    /**\n     * @param {number[]} prices\n     * @return {number}\n     */\n    maxProfit(prices) {\n        const n = prices.length;\n        let dp1_buy = 0,\n            dp1_sell = 0;\n        let dp2_buy = 0;\n\n        for (let i = n - 1; i >= 0; i--) {\n            let dp_buy = Math.max(dp1_sell - prices[i], dp1_buy);\n            let dp_sell = Math.max(dp2_buy + prices[i], dp1_sell);\n            dp2_buy = dp1_buy;\n            dp1_buy = dp_buy;\n            dp1_sell = dp_sell;\n        }\n\n        return dp1_buy;\n    }\n}",
+        "typescript": "class Solution {\n    /**\n     * @param {number[]} prices\n     * @return {number}\n     */\n    maxProfit(prices: number[]): number {\n        const n = prices.length;\n        let dp1_buy = 0,\n            dp1_sell = 0;\n        let dp2_buy = 0;\n\n        for (let i = n - 1; i >= 0; i--) {\n            let dp_buy = Math.max(dp1_sell - prices[i], dp1_buy);\n            let dp_sell = Math.max(dp2_buy + prices[i], dp1_sell);\n            dp2_buy = dp1_buy;\n            dp1_buy = dp_buy;\n            dp1_sell = dp_sell;\n        }\n\n        return dp1_buy;\n    }\n}"
+      }
+    }
+  ]
+}

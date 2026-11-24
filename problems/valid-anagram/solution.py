@@ -5,6 +5,14 @@
 # Two lowercase English strings are anagrams if rearranging all the letters of one produces the other. Return whether that holds, including repeated letters.
 #
 # Example: {"args": ["drawer", "reward"], "expected": true}
+from collections import defaultdict 
+def isAnagram(s, t):    
+    map1, map2 = defaultdict(int), defaultdict(int)
+    if len(s) != len(t):
+        return False
+    
+    count = len(s)
+    frequency = 26 * 
 
-def isAnagram(s, t):
-    raise NotImplementedError("Write your solution here")
+    for i in range
+

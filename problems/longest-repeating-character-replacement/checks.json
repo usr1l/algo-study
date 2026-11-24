@@ -1,0 +1,36 @@
+[
+  {
+    "args": [
+      "ABABBA",
+      0
+    ],
+    "expected": 2,
+    "name": "Edge case: No replacements allowed",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "BBBBACD",
+      2
+    ],
+    "expected": 6,
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      "ABCDE",
+      4
+    ],
+    "expected": 5,
+    "name": "Edge case: Budget covers all but one letter",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "AABBA",
+      1
+    ],
+    "expected": 3,
+    "name": "Internal check 4"
+  }
+]

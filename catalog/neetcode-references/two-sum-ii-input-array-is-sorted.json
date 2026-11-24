@@ -1,0 +1,37 @@
+{
+  "slug": "two-sum-ii-input-array-is-sorted",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/two-integer-sum-ii.md",
+  "video": "https://www.youtube.com/watch?v=cQ1Oz4ckceM",
+  "methods": [
+    {
+      "name": "Brute Force",
+      "origin": "NeetCode",
+      "idea": "Brute force ignores the ordering and simply checks every possible pair.\nFor each index `i`, we look at every index `j > i` and check whether their sum equals the target.  \nThis approach is easy to understand but inefficient because it tries all combinations without using the sorted property.",
+      "complexity": "- Time complexity: O(n ^ 2)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def twoSum(self, numbers: List[int], target: int) -> List[int]:\n        for i in range(len(numbers)):\n            for j in range(i + 1, len(numbers)):\n                if numbers[i] + numbers[j] == target:\n                    return [i + 1, j + 1]\n        return []\n"
+    },
+    {
+      "name": "Binary Search",
+      "origin": "NeetCode",
+      "idea": "Because the array is already sorted, we don’t need to check every pair.  \nFor each number at index `i`, we know exactly what value we need to find:  \n`target - numbers[i]`.  \nSince the array is sorted, we can efficiently search for this value using **binary search** instead of scanning linearly.  \nThis reduces the inner search from **O(n)** to **O(log n)**, making the solution much faster.",
+      "complexity": "- Time complexity: O(n \\log n)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def twoSum(self, numbers: List[int], target: int) -> List[int]:\n        for i in range(len(numbers)):\n            l, r = i + 1, len(numbers) - 1\n            tmp = target - numbers[i]\n            while l <= r:\n                mid = l + (r - l)//2\n                if numbers[mid] == tmp:\n                    return [i + 1, mid + 1]\n                elif numbers[mid] < tmp:\n                    l = mid + 1\n                else:\n                    r = mid - 1\n        return []\n"
+    },
+    {
+      "name": "Hash Map",
+      "origin": "NeetCode",
+      "idea": "Even though the array is sorted, we can still use a hash map to solve the problem efficiently.  \nAs we scan through the list, we compute the needed complement for each number.  \nIf that complement has already been seen earlier (stored in the hash map), then we have found the required pair.  \nOtherwise, we store the current number with its **(1-indexed)** position.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def twoSum(self, numbers: List[int], target: int) -> List[int]:\n        mp = defaultdict(int)\n        for i in range(len(numbers)):\n            tmp = target - numbers[i]\n            if mp[tmp]:\n                return [mp[tmp], i + 1]\n            mp[numbers[i]] = i + 1\n        return []\n"
+    },
+    {
+      "name": "Two Pointers",
+      "origin": "NeetCode",
+      "idea": "Because the array is sorted, we can use two pointers to adjust the sum efficiently.  \nIf the current sum is too big, moving the right pointer left makes the sum smaller.  \nIf the sum is too small, moving the left pointer right makes the sum larger.  \nThis lets us quickly close in on the target without checking every pair.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def twoSum(self, numbers: List[int], target: int) -> List[int]:\n        l, r = 0, len(numbers) - 1\n\n        while l < r:\n            curSum = numbers[l] + numbers[r]\n\n            if curSum > target:\n                r -= 1\n            elif curSum < target:\n                l += 1\n            else:\n                return [l + 1, r + 1]\n        return []\n"
+    }
+  ],
+  "suggested_method": 4,
+  "local_note": "Return increasing one-based indices using constant extra space."
+}

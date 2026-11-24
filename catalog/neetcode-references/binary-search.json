@@ -1,0 +1,36 @@
+{
+  "slug": "binary-search",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/binary-search.md",
+  "video": "https://www.youtube.com/watch?v=s4DPM8ct1pI",
+  "methods": [
+    {
+      "name": "Recursive Binary Search",
+      "origin": "NeetCode",
+      "idea": "Binary search works by repeatedly cutting the search space in half.  \nInstead of scanning the entire array, we check the **middle element**:\n\n- If it’s the target → return the index.\n- If the target is larger → search only in the right half.\n- If the target is smaller → search only in the left half.\n\nThe recursive version simply expresses this idea as a function that keeps calling itself on the appropriate half until the target is found or the range becomes invalid.",
+      "complexity": "- Time complexity: O(\\log n)\n- Space complexity: O(\\log n)",
+      "python": "class Solution:\n    def binary_search(self, l: int, r: int, nums: List[int], target: int) -> int:\n        if l > r:\n            return -1\n        m = l + (r - l) // 2\n\n        if nums[m] == target:\n            return m\n        if nums[m] < target:\n            return self.binary_search(m + 1, r, nums, target)\n        return self.binary_search(l, m - 1, nums, target)\n\n    def search(self, nums: List[int], target: int) -> int:\n        return self.binary_search(0, len(nums) - 1, nums, target)\n"
+    },
+    {
+      "name": "Iterative Binary Search",
+      "origin": "NeetCode",
+      "idea": "Binary search checks the middle element of a sorted array and decides which half to discard.  \nInstead of using recursion, the iterative approach keeps shrinking the search range using a loop.  \nWe adjust the left and right pointers until we either find the target or the pointers cross, meaning the target isn’t present.",
+      "complexity": "- Time complexity: O(\\log n)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def search(self, nums: List[int], target: int) -> int:\n        l, r = 0, len(nums) - 1\n\n        while l <= r:\n            # (l + r) // 2 can lead to overflow\n            m = l + ((r - l) // 2)\n\n            if nums[m] > target:\n                r = m - 1\n            elif nums[m] < target:\n                l = m + 1\n            else:\n                return m\n        return -1\n"
+    },
+    {
+      "name": "Lower Bound",
+      "origin": "NeetCode",
+      "idea": "Lower bound binary search finds the **first index where a value is greater than or equal to the target**.  \nThis means if the target exists in the array, this lower-bound index will point exactly to its first occurrence.  \nSo instead of directly searching for equality, we search for the **leftmost position** where the target _could_ appear, then verify it.\n\nThis approach is especially useful for sorted arrays because it avoids overshooting and naturally handles duplicates.",
+      "complexity": "- Time complexity: O(\\log n)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def search(self, nums: List[int], target: int) -> int:\n        l, r = 0, len(nums)\n\n        while l < r:\n            m = l + ((r - l) // 2)\n            if nums[m] >= target:\n                r = m\n            elif nums[m] < target:\n                l = m + 1\n        return l if (l < len(nums) and nums[l] == target) else -1\n"
+    },
+    {
+      "name": "Built-In Function",
+      "origin": "NeetCode",
+      "idea": "",
+      "complexity": "- Time complexity: O(\\log n)\n- Space complexity: O(1)",
+      "python": "import bisect\nclass Solution:\n    def search(self, nums: List[int], target: int) -> int:\n        index = bisect.bisect_left(nums, target)\n        return index if index < len(nums) and nums[index] == target else -1\n"
+    }
+  ],
+  "suggested_method": 2
+}

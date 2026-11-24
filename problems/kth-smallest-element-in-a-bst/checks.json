@@ -1,0 +1,76 @@
+[
+  {
+    "args": [
+      [
+        8,
+        4,
+        13,
+        2,
+        6,
+        10,
+        16,
+        null,
+        null,
+        5,
+        7
+      ],
+      1
+    ],
+    "expected": 2,
+    "name": "Edge case: Smallest rank",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        8,
+        4,
+        13,
+        2,
+        6,
+        10,
+        16,
+        null,
+        null,
+        5,
+        7
+      ],
+      9
+    ],
+    "expected": 16,
+    "name": "Edge case: Largest rank",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        8,
+        4,
+        13,
+        2,
+        6,
+        10,
+        16,
+        null,
+        null,
+        5,
+        7
+      ],
+      5
+    ],
+    "expected": 7,
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      [
+        -1,
+        -2,
+        0
+      ],
+      2
+    ],
+    "expected": -1,
+    "name": "Internal check 4"
+  }
+]

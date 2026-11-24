@@ -1,0 +1,59 @@
+[
+  {
+    "args": [
+      [
+        10,
+        12,
+        13,
+        1,
+        7
+      ],
+      10
+    ],
+    "expected": 0,
+    "name": "Edge case: Target at first index",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        10,
+        12,
+        13,
+        1,
+        7
+      ],
+      7
+    ],
+    "expected": 4,
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      [
+        10,
+        12,
+        13,
+        1,
+        7
+      ],
+      9
+    ],
+    "expected": -1,
+    "name": "Edge case: Absent target inside rotated range",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        -3,
+        -1,
+        0,
+        2
+      ],
+      -1
+    ],
+    "expected": 1,
+    "name": "Internal check 4"
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "walkthrough": {
+    "video": "https://www.youtube.com/watch?v=hTM3phVI6YQ",
+    "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/python/0104-maximum-depth-of-binary-tree.py",
+    "note": "",
+    "python": "# RECURSIVE DFS\nclass Solution:\n    def maxDepth(self, root: TreeNode) -> int:\n        if not root:\n            return 0\n\n        return 1 + max(self.maxDepth(root.left), self.maxDepth(root.right))\n\n\n# ITERATIVE DFS\nclass Solution:\n    def maxDepth(self, root: TreeNode) -> int:\n        stack = [[root, 1]]\n        res = 0\n\n        while stack:\n            node, depth = stack.pop()\n\n            if node:\n                res = max(res, depth)\n                stack.append([node.left, depth + 1])\n                stack.append([node.right, depth + 1])\n        return res\n\n\n# BFS\nclass Solution:\n    def maxDepth(self, root: TreeNode) -> int:\n        q = deque()\n        if root:\n            q.append(root)\n\n        level = 0\n\n        while q:\n\n            for i in range(len(q)):\n                node = q.popleft()\n                if node.left:\n                    q.append(node.left)\n                if node.right:\n                    q.append(node.right)\n            level += 1\n        return level"
+  },
+  "methods": [
+    {
+      "name": "Recursive DFS",
+      "idea": "",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(h)\n    - Best Case ([balanced tree](https://www.geeksforgeeks.org/balanced-binary-tree/)): O(log(n))\n    - Worst Case ([degenerate tree](https://www.geeksforgeeks.org/introduction-to-degenerate-binary-tree/)): O(n)\n\n> Where n is the number of nodes in the tree and h is the height of the tree.",
+      "walkthrough": false,
+      "adaptation": "",
+      "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/depth-of-binary-tree.md#1-recursive-dfs",
+      "code": {
+        "python": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def maxDepth(self, root: Optional[TreeNode]) -> int:\n        if not root:\n            return 0\n\n        return 1 + max(self.maxDepth(root.left), self.maxDepth(root.right))",
+        "java": "/**\n * Definition for a binary tree node.\n * public class TreeNode {\n *     int val;\n *     TreeNode left;\n *     TreeNode right;\n *     TreeNode() {}\n *     TreeNode(int val) { this.val = val; }\n *     TreeNode(int val, TreeNode left, TreeNode right) {\n *         this.val = val;\n *         this.left = left;\n *         this.right = right;\n *     }\n * }\n */\n\npublic class Solution {\n    public int maxDepth(TreeNode root) {\n        if (root == null) {\n            return 0;\n        }\n\n        return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));\n    }\n}",
+        "javascript": "/**\n * Definition for a binary tree node.\n * class TreeNode {\n *     constructor(val = 0, left = null, right = null) {\n *         this.val = val;\n *         this.left = left;\n *         this.right = right;\n *     }\n * }\n */\n\nclass Solution {\n    /**\n     * @param {TreeNode} root\n     * @return {number}\n     */\n    maxDepth(root) {\n        if (root === null) {\n            return 0;\n        }\n\n        return (\n            1 + Math.max(this.maxDepth(root.left), this.maxDepth(root.right))\n        );\n    }\n}",
+        "typescript": "class Solution {\n    /**\n     * @param {TreeNode} root\n     * @return {number}\n     */\n    maxDepth(root: TreeNode | null): number {\n        if (root === null) {\n            return 0;\n        }\n\n        return (\n            1 + Math.max(this.maxDepth(root.left), this.maxDepth(root.right))\n        );\n    }\n}"
+      }
+    },
+    {
+      "name": "Iterative DFS (Stack)",
+      "idea": "",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "walkthrough": false,
+      "adaptation": "",
+      "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/depth-of-binary-tree.md#2-iterative-dfs-stack",
+      "code": {
+        "python": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def maxDepth(self, root: Optional[TreeNode]) -> int:\n        stack = [[root, 1]]\n        res = 0\n\n        while stack:\n            node, depth = stack.pop()\n\n            if node:\n                res = max(res, depth)\n                stack.append([node.left, depth + 1])\n                stack.append([node.right, depth + 1])\n        return res",
+        "java": "/**\n * Definition for a binary tree node.\n * public class TreeNode {\n *     int val;\n *     TreeNode left;\n *     TreeNode right;\n *     TreeNode() {}\n *     TreeNode(int val) { this.val = val; }\n *     TreeNode(int val, TreeNode left, TreeNode right) {\n *         this.val = val;\n *         this.left = left;\n *         this.right = right;\n *     }\n * }\n */\n\n public class Solution {\n    public int maxDepth(TreeNode root) {\n        Stack<Pair<TreeNode, Integer>> stack = new Stack<>();\n        stack.push(new Pair<>(root, 1));\n        int res = 0;\n\n        while (!stack.isEmpty()) {\n            Pair<TreeNode, Integer> current = stack.pop();\n            TreeNode node = current.getKey();\n            int depth = current.getValue();\n\n            if (node != null) {\n                res = Math.max(res, depth);\n                stack.push(new Pair<>(node.left, depth + 1));\n                stack.push(new Pair<>(node.right, depth + 1));\n            }\n        }\n        return res;\n    }\n}",
+        "javascript": "/**\n * Definition for a binary tree node.\n * class TreeNode {\n *     constructor(val = 0, left = null, right = null) {\n *         this.val = val;\n *         this.left = left;\n *         this.right = right;\n *     }\n * }\n */\n\nclass Solution {\n    /**\n     * @param {TreeNode} root\n     * @return {number}\n     */\n    maxDepth(root) {\n        const stack = [[root, 1]];\n        let res = 0;\n\n        while (stack.length > 0) {\n            const current = stack.pop();\n            const node = current[0];\n            const depth = current[1];\n\n            if (node !== null) {\n                res = Math.max(res, depth);\n                stack.push([node.left, depth + 1]);\n                stack.push([node.right, depth + 1]);\n            }\n        }\n        return res;\n    }\n}",
+        "typescript": "class Solution {\n    /**\n     * @param {TreeNode} root\n     * @return {number}\n     */\n    maxDepth(root: TreeNode | null): number {\n        const stack: [TreeNode | null, number][] = [[root, 1]];\n        let res = 0;\n\n        while (stack.length > 0) {\n            const current = stack.pop()!;\n            const node = current[0];\n            const depth = current[1];\n\n            if (node !== null) {\n                res = Math.max(res, depth);\n                stack.push([node.left, depth + 1]);\n                stack.push([node.right, depth + 1]);\n            }\n        }\n        return res;\n    }\n}"
+      }
+    }
+  ]
+}

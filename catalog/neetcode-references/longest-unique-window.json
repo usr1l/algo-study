@@ -1,0 +1,30 @@
+{
+  "slug": "longest-unique-window",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/longest-substring-without-duplicates.md",
+  "video": "https://www.youtube.com/watch?v=wiGpQwVHdE0",
+  "methods": [
+    {
+      "name": "Brute Force",
+      "origin": "NeetCode",
+      "idea": "The brute-force idea is to try starting a substring at every index and keep extending it until we see a repeated character.  \nFor each starting point, we use a set to track the characters we’ve seen so far.  \nAs soon as a duplicate appears, that substring can’t grow anymore, so we stop and record its length.  \nBy doing this for every index, we are guaranteed to find the longest valid substring, though the approach is slow.",
+      "complexity": "- Time complexity: O(n * m)\n- Space complexity: O(m)\n\n> Where n is the length of the string and m is the total number of unique characters in the string.",
+      "python": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        res = 0\n        for i in range(len(s)):\n            charSet = set()\n            for j in range(i, len(s)):\n                if s[j] in charSet:\n                    break\n                charSet.add(s[j])\n            res = max(res, len(charSet))\n        return res\n"
+    },
+    {
+      "name": "Sliding Window",
+      "origin": "NeetCode",
+      "idea": "Instead of restarting at every index like brute force, we can keep one **window** that always has _unique_ characters.\nWe expand the window by moving the `right` pointer.\nIf we ever see a repeated character, we shrink the window from the `left` until the duplicate is removed.\nThis way, the window always represents a valid substring, and we track its maximum size.\nIt's efficient because each character is added and removed at most once.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(m)\n\n> Where n is the length of the string and m is the total number of unique characters in the string.",
+      "python": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        charSet = set()\n        l = 0\n        res = 0\n\n        for r in range(len(s)):\n            while s[r] in charSet:\n                charSet.remove(s[l])\n                l += 1\n            charSet.add(s[r])\n            res = max(res, r - l + 1)\n        return res\n"
+    },
+    {
+      "name": "Sliding Window (Optimal)",
+      "origin": "NeetCode",
+      "idea": "Instead of removing characters one by one when we see a repeat, we can **jump the `left` pointer** directly to the correct position.\nWe keep a map that stores the last index where each character appeared.\nWhen a character repeats, the earliest valid starting point moves to **one position after** its previous occurrence.\nThis lets us adjust the window in one step and always keep it valid, making the approach fast and clean.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(m)\n\n> Where n is the length of the string and m is the total number of unique characters in the string.",
+      "python": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        mp = {}\n        l = 0\n        res = 0\n\n        for r in range(len(s)):\n            if s[r] in mp:\n                l = max(mp[s[r]] + 1, l)\n            mp[s[r]] = r\n            res = max(res, r - l + 1)\n        return res\n"
+    }
+  ],
+  "suggested_method": 3,
+  "local_note": "The local function is longestUnique(text). The upstream method is lengthOfLongestSubstring."
+}

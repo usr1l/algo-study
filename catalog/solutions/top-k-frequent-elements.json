@@ -1,0 +1,24 @@
+{
+  "walkthrough": {
+    "video": "https://www.youtube.com/watch?v=YPTqKIgVk-k",
+    "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/python/0347-top-k-frequent-elements.py",
+    "note": "",
+    "python": "class Solution:\n    def topKFrequent(self, nums: List[int], k: int) -> List[int]:\n        count = {}\n        freq = [[] for i in range(len(nums) + 1)]\n\n        for n in nums:\n            count[n] = 1 + count.get(n, 0)\n        for n, c in count.items():\n            freq[c].append(n)\n\n        res = []\n        for i in range(len(freq) - 1, 0, -1):\n            res += freq[i]\n            if len(res) == k:\n                return res\n                \n\n        # O(n)"
+  },
+  "methods": [
+    {
+      "name": "Bucket Sort",
+      "idea": "Each number in the array appears a certain number of times, and the maximum possible frequency is the length of the array.\nWe can use this idea by creating a list where the index represents a frequency, and at each index we store all numbers that appear exactly that many times.\n\nFor example:\n\n- All numbers that appear `1` time go into group `freq[1]`.\n- All numbers that appear `2` times go into group `freq[2]`.\n- And so on.\n\nAfter we build these groups, we look from the highest possible frequency down to the lowest and collect numbers from these groups until we have `k` of them.\nThis way, we directly jump to the most frequent numbers without sorting all the elements by frequency.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "walkthrough": true,
+      "adaptation": "",
+      "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/top-k-elements-in-list.md#3-bucket-sort",
+      "code": {
+        "python": "class Solution:\n    def topKFrequent(self, nums: List[int], k: int) -> List[int]:\n        count = {}\n        freq = [[] for i in range(len(nums) + 1)]\n\n        for num in nums:\n            count[num] = 1 + count.get(num, 0)\n        for num, cnt in count.items():\n            freq[cnt].append(num)\n\n        res = []\n        for i in range(len(freq) - 1, 0, -1):\n            for num in freq[i]:\n                res.append(num)\n                if len(res) == k:\n                    return res",
+        "java": "public class Solution {\n    public int[] topKFrequent(int[] nums, int k) {\n        Map<Integer, Integer> count = new HashMap<>();\n        List<Integer>[] freq = new List[nums.length + 1];\n\n        for (int i = 0; i < freq.length; i++) {\n            freq[i] = new ArrayList<>();\n        }\n\n        for (int n : nums) {\n            count.put(n, count.getOrDefault(n, 0) + 1);\n        }\n        for (Map.Entry<Integer, Integer> entry : count.entrySet()) {\n            freq[entry.getValue()].add(entry.getKey());\n        }\n\n        int[] res = new int[k];\n        int index = 0;\n        for (int i = freq.length - 1; i > 0 && index < k; i--) {\n            for (int n : freq[i]) {\n                res[index++] = n;\n                if (index == k) {\n                    return res;\n                }\n            }\n        }\n        return res;\n    }\n}",
+        "javascript": "class Solution {\n    /**\n     * @param {number[]} nums\n     * @param {number} k\n     * @return {number[]}\n     */\n    topKFrequent(nums, k) {\n        const count = {};\n        const freq = Array.from({ length: nums.length + 1 }, () => []);\n\n        for (const n of nums) {\n            count[n] = (count[n] || 0) + 1;\n        }\n        for (const n in count) {\n            freq[count[n]].push(parseInt(n));\n        }\n\n        const res = [];\n        for (let i = freq.length - 1; i > 0; i--) {\n            for (const n of freq[i]) {\n                res.push(n);\n                if (res.length === k) {\n                    return res;\n                }\n            }\n        }\n    }\n}",
+        "typescript": "class Solution {\n    /**\n     * @param {number[]} nums\n     * @param {number} k\n     * @return {number[]}\n     */\n    topKFrequent(nums: number[], k: number): number[] {\n        const count: { [key: number]: number } = {};\n        const freq: number[][] = Array.from(\n            { length: nums.length + 1 },\n            () => [],\n        );\n\n        for (const n of nums) {\n            count[n] = (count[n] || 0) + 1;\n        }\n        for (const n in count) {\n            freq[count[n]].push(parseInt(n));\n        }\n\n        const res: number[] = [];\n        for (let i = freq.length - 1; i > 0; i--) {\n            for (const n of freq[i]) {\n                res.push(n);\n                if (res.length === k) {\n                    return res;\n                }\n            }\n        }\n        return res;\n    }\n}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "slug": "insert-interval",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/insert-new-interval.md",
+  "video": "https://www.youtube.com/watch?v=A8NUOmlwOlM",
+  "methods": [
+    {
+      "name": "Linear Search",
+      "origin": "NeetCode",
+      "idea": "We are given a list of **non-overlapping intervals sorted by start time**, and we need to insert `newInterval` into the list while keeping the result sorted and non-overlapping.\n\nSince the intervals are already sorted, we can process them in one pass and split the work into three simple parts:\n\n1. **Intervals completely before** `newInterval`\n    - These do not overlap, so we can add them directly to the result.\n\n2. **Intervals that overlap** with `newInterval`\n    - While there is overlap, we merge them by expanding `newInterval`:\n        - new start = minimum of starts\n        - new end = maximum of ends\n\n3. **Intervals completely after** the merged `newInterval`\n    - These also do not overlap, so we add them directly.\n\nThis way, we only scan the list once and merge exactly when needed.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity:\n    - O(1) extra space.\n    - O(n) space for the output list.",
+      "python": "class Solution:\n    def insert(self, intervals: List[List[int]], newInterval: List[int]) -> List[List[int]]:\n        n = len(intervals)\n        i = 0\n        res = []\n\n        while i < n and intervals[i][1] < newInterval[0]:\n            res.append(intervals[i])\n            i += 1\n\n        while i < n and newInterval[1] >= intervals[i][0]:\n            newInterval[0] = min(newInterval[0], intervals[i][0])\n            newInterval[1] = max(newInterval[1], intervals[i][1])\n            i += 1\n        res.append(newInterval)\n\n        while i < n:\n            res.append(intervals[i])\n            i += 1\n\n        return res\n"
+    },
+    {
+      "name": "Binary Search",
+      "origin": "NeetCode",
+      "idea": "We are given a list of **non-overlapping intervals sorted by start time**, and we want to insert `newInterval` while keeping the final list sorted and merged.\n\nA simple idea is:\n\n1. Use **binary search** to find the correct position where `newInterval` should be inserted based on its start time.\n2. After inserting, the list is still sorted by start time.\n3. Then we do a normal **merge intervals** pass:\n    - if the current interval does not overlap the last interval in the result, append it\n    - otherwise merge them by extending the end\n\nBinary search helps us avoid scanning from the beginning just to find the insertion position.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity:\n    - O(1) extra space.\n    - O(n) space for the output list.",
+      "python": "class Solution:\n    def insert(self, intervals: List[List[int]], newInterval: List[int]) -> List[List[int]]:\n        if not intervals:\n            return [newInterval]\n\n        n = len(intervals)\n        target = newInterval[0]\n        left, right = 0, n - 1\n\n        while left <= right:\n            mid = (left + right) // 2\n            if intervals[mid][0] < target:\n                left = mid + 1\n            else:\n                right = mid - 1\n\n        intervals.insert(left, newInterval)\n\n        res = []\n        for interval in intervals:\n            if not res or res[-1][1] < interval[0]:\n                res.append(interval)\n            else:\n                res[-1][1] = max(res[-1][1], interval[1])\n        return res\n"
+    },
+    {
+      "name": "Greedy",
+      "origin": "NeetCode",
+      "idea": "We are inserting `newInterval` into a list of **sorted, non-overlapping intervals** and want the final result to remain sorted and non-overlapping.\n\nA greedy approach works because as we scan from left to right, every interval falls into one of three cases relative to `newInterval`:\n\n1. **Completely after `newInterval`**\n    - If `newInterval` ends before the current interval starts, there will be no overlap with any later interval either.\n    - So we can safely place `newInterval` here and return the answer immediately.\n\n2. **Completely before `newInterval`**\n    - If the current interval ends before `newInterval` starts, it can be added to the result unchanged.\n\n3. **Overlapping with `newInterval`**\n    - If they overlap, we merge them by expanding `newInterval` to cover both ranges.\n\nBy continuously merging when needed and stopping early when `newInterval` is placed, we solve it in one pass.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity:\n    - O(1) extra space.\n    - O(n) space for the output list.",
+      "python": "class Solution:\n    def insert(self, intervals: List[List[int]], newInterval: List[int]) -> List[List[int]]:\n        res = []\n\n        for i in range(len(intervals)):\n            if newInterval[1] < intervals[i][0]:\n                res.append(newInterval)\n                return res + intervals[i:]\n            elif newInterval[0] > intervals[i][1]:\n                res.append(intervals[i])\n            else:\n                newInterval = [\n                    min(newInterval[0], intervals[i][0]),\n                    max(newInterval[1], intervals[i][1]),\n                ]\n        res.append(newInterval)\n        return res\n"
+    }
+  ],
+  "suggested_method": 1,
+  "local_note": "The local function is insertInterval. Both ends of a closed interval are included."
+}

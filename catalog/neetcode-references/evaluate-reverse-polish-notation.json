@@ -1,0 +1,36 @@
+{
+  "slug": "evaluate-reverse-polish-notation",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/evaluate-reverse-polish-notation.md",
+  "video": "https://www.youtube.com/watch?v=iu0082c4HDE",
+  "methods": [
+    {
+      "name": "Brute Force",
+      "origin": "NeetCode",
+      "idea": "Reverse Polish Notation (RPN) evaluates expressions without parentheses by applying each operator to the two most recent numbers.  \nThe brute-force idea is to repeatedly scan the list until we find an operator.  \nWhen we do, we take the two numbers before it, compute the result, and replace all three tokens with the result.  \nWe continue compressing the list this way until only one value remains—the final answer.  \nThis approach works but is slow because we repeatedly rebuild and rescan the list.",
+      "complexity": "- Time complexity: O(n ^ 2)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def evalRPN(self, tokens: List[str]) -> int:\n        while len(tokens) > 1:\n            for i in range(len(tokens)):\n                if tokens[i] in \"+-*/\":\n                    a = int(tokens[i-2])\n                    b = int(tokens[i-1])\n                    if tokens[i] == '+':\n                        result = a + b\n                    elif tokens[i] == '-':\n                        result = a - b\n                    elif tokens[i] == '*':\n                        result = a * b\n                    elif tokens[i] == '/':\n                        result = int(a / b)\n                    tokens = tokens[:i-2] + [str(result)] + tokens[i+1:]\n                    break\n        return int(tokens[0])\n"
+    },
+    {
+      "name": "Doubly Linked List",
+      "origin": "NeetCode",
+      "idea": "In Reverse Polish Notation, every operator works on the two most recent numbers before it.  \nA doubly linked list lets us move **both left and right** easily, so when we find an operator, we can quickly reach the two numbers before it.\n\nThe idea is:\n\n- Build a doubly linked list of all tokens (numbers and operators).\n- Walk through the list:\n    - When we see an operator, we look at the previous two nodes (the two operands),\n      compute the result, and **replace those three nodes** (`left`, `right`, `operator`)\n      with a single node containing the result.\n- We keep doing this until we've processed all operators and are left with just one value.\n\nThis behaves like the usual RPN evaluation but uses linked list navigation instead of a stack.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "class DoublyLinkedList:\n    def __init__(self, val, next=None, prev=None):\n        self.val = val\n        self.next = next\n        self.prev = prev\n\nclass Solution:\n    def evalRPN(self, tokens: List[str]) -> int:\n        head = DoublyLinkedList(tokens[0])\n        curr = head\n\n        for i in range(1, len(tokens)):\n            curr.next = DoublyLinkedList(tokens[i], prev=curr)\n            curr = curr.next\n\n        while head is not None:\n            if head.val in \"+-*/\":\n                l = int(head.prev.prev.val)\n                r = int(head.prev.val)\n                if head.val == '+':\n                    res = l + r\n                elif head.val == '-':\n                    res = l - r\n                elif head.val == '*':\n                    res = l * r\n                else:\n                    res = int(l / r)\n\n                head.val = str(res)\n                head.prev = head.prev.prev.prev\n                if head.prev is not None:\n                    head.prev.next = head\n\n            ans = int(head.val)\n            head = head.next\n\n        return ans\n"
+    },
+    {
+      "name": "Recursion",
+      "origin": "NeetCode",
+      "idea": "Reverse Polish Notation works naturally with recursion because every operator applies to the **two most recent values** that come before it.  \nIf we process the expression from the end, every time we see:\n\n- a **number** → it is simply returned as a value\n- an **operator** → we recursively evaluate the two values that belong to it\n\nThis creates a natural evaluation tree:\n\n- Each operator becomes a recursive call,\n- Each number becomes a base case,\n- And the final return value is the fully evaluated expression.\n\nThis approach is clean, elegant, and mirrors the structure of RPN itself.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def evalRPN(self, tokens: List[str]) -> int:\n        def dfs():\n            token = tokens.pop()\n            if token not in \"+-*/\":\n                return int(token)\n\n            right = dfs()\n            left = dfs()\n\n            if token == '+':\n                return left + right\n            elif token == '-':\n                return left - right\n            elif token == '*':\n                return left * right\n            elif token == '/':\n                return int(left / right)\n\n        return dfs()\n"
+    },
+    {
+      "name": "Stack",
+      "origin": "NeetCode",
+      "idea": "A stack fits Reverse Polish Notation perfectly because the most recent numbers are always the ones used next.  \nAs we scan the tokens:\n\n- When we see a **number**, we push it onto the stack.\n- When we see an **operator**, we pop the top two numbers, apply the operation, and push the result back.\n\nThis way, the stack always holds the intermediate results, and the final remaining value is the answer.  \nIt is clean, efficient, and directly follows how RPN is meant to be evaluated.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def evalRPN(self, tokens: List[str]) -> int:\n        stack = []\n        for c in tokens:\n            if c == \"+\":\n                stack.append(stack.pop() + stack.pop())\n            elif c == \"-\":\n                a, b = stack.pop(), stack.pop()\n                stack.append(b - a)\n            elif c == \"*\":\n                stack.append(stack.pop() * stack.pop())\n            elif c == \"/\":\n                a, b = stack.pop(), stack.pop()\n                stack.append(int(float(b) / a))\n            else:\n                stack.append(int(c))\n        return stack[0]\n"
+    }
+  ],
+  "suggested_method": 4
+}

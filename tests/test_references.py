@@ -57,7 +57,7 @@ class TutorReferencesTest(unittest.TestCase):
         images = list(reply.call_args.kwargs["images"])
         self.assertEqual([p.stem for p in images], [current["id"], old["id"]])
         self.assertEqual(context["references"][1]["image_number"], 1)
-        previous = json.loads(context["history"][0]["earlier_references"])
+        previous = context["history"][0]["earlier_references"]
         self.assertEqual([ref["image_number"] for ref in previous], [2, 1])
 
     def test_qode_receives_ocr_and_code_without_local_model_calls(self):
@@ -71,6 +71,34 @@ class TutorReferencesTest(unittest.TestCase):
         self.assertIn("condition N <= 10", prompt)
         self.assertIn("local_ocr_text", prompt)
         self.assertNotIn(image["id"], prompt)
+
+    def test_switching_to_local_continues_when_an_old_screenshot_cannot_be_read(self):
+        image = self.image()
+        with patch("study.importer._ocr_text", side_effect=ValueError("OCR found no text")), \
+                patch.object(tutor, "_qode_reply", return_value="hint") as reply:
+            self.ask("qode", [], [{"role": "user", "content": "old screenshot", "references": [image]}])
+            self.assertIn('"ocr_unavailable": true', reply.call_args.args[1])
+            with self.assertRaisesRegex(ValueError, "OCR found no text"):
+                self.ask("qode", [image])
+
+    def test_requested_old_message_rehydrates_its_code_snapshot_and_screenshot(self):
+        image = self.image()
+        history = [{"role": "user", "content": "Look here", "references": [self.reference, image]}]
+        history += [{"role": "assistant", "content": "more text " * 600}] * 8
+        for provider, target in (("codex", "codex_reply"), ("qode", "_qode_reply")):
+            with self.subTest(provider=provider), patch("study.judge.get_problem", return_value={}), \
+                    patch("study.judge.solution_path", return_value=self.path), \
+                    patch("study.importer._ocr_text", return_value="original screenshot"), patch.object(tutor, target) as reply:
+                tutor.ask(self.root, "example", "python", provider, None, "Recheck message #1.", history)
+                prompt = reply.call_args.args[1]
+                context = json.loads(prompt.split("exercise data.\n")[1].split("\nLearner question:")[0])
+                code, screenshot = context["recalled_messages"][0]["earlier_references"]
+                self.assertEqual(code["selection"], self.reference["text"])
+                if provider == "qode":
+                    self.assertEqual(screenshot["local_ocr_text"], "original screenshot")
+                else:
+                    self.assertEqual(screenshot["image_number"], 1)
+                    self.assertEqual(list(reply.call_args.kwargs["images"])[0].stem, image["id"])
 
     def test_invalid_selection_and_missing_image_fail_before_dispatch(self):
         with patch.object(tutor, "codex_reply") as reply:

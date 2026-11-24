@@ -4,7 +4,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from . import importer, judge, tutor, workspace
+from . import importer, judge, materials, tutor, workspace
 
 
 def arguments():
@@ -14,6 +14,8 @@ def arguments():
     for name, help_text in (
         ("open", "show the statement and solution path"),
         ("check", "judge the saved solution"),
+        ("methods", "browse reference methods and the walkthrough"),
+        ("hint", "read one offline hint for this problem"),
         ("repl", "call your saved function repeatedly with JSON arguments"),
         ("case", "append a permanent test case"),
         ("chat", "talk to a tutor about this solution"),
@@ -24,6 +26,11 @@ def arguments():
         p.add_argument("-l", "--language", help="python, python3, javascript, typescript, or java")
         if name == "open":
             p.add_argument("--code", action="store_true", help="open the solution and problem.json in VS Code")
+        if name == "methods":
+            p.add_argument("--method", type=int, help="show the explanation and Python reference for this method number")
+        if name == "hint":
+            p.add_argument("--level", type=int, choices=(1, 2, 3), default=1,
+                           help="1 for a guiding question, 2 for the approach, 3 for pseudocode")
         if name == "check":
             p.add_argument("--json", action="store_true", help="print the machine-readable report")
         if name == "case":
@@ -33,6 +40,8 @@ def arguments():
             p.add_argument("--provider", choices=["codex", "qode"], default="codex")
             p.add_argument("--model", help="provider model ID")
             p.add_argument("--skill", help="Qode skill name")
+            p.add_argument("--reasoning-effort", help="Codex reasoning level supported by the selected model")
+            p.add_argument("--speed", help="Codex speed, such as standard or fast")
         if name == "ask":
             p.add_argument("question")
     p = commands.add_parser("import", help="create a problem and starters from a reviewed JSON file")
@@ -50,6 +59,10 @@ def arguments():
 
 
 def print_results(report):
+    if report.get("history_entry"):
+        print("Saved to passing solutions.")
+    elif report.get("history_error"):
+        print("History could not be saved:", report["history_error"], file=sys.stderr)
     if report.get("error"):
         print(report["error"])
     for number, case in enumerate(report.get("results", []), 1):
@@ -121,6 +134,15 @@ def main(root, argv=None):
                 print(draft)
         else:
             slug, language = workspace.identify(root, args.target, args.language)
+            if cmd == "methods":
+                materials.print_methods(root, slug, args.method)
+                return 0
+            if cmd == "hint":
+                hints = materials.offline_hints(root, slug)
+                if not hints:
+                    raise ValueError("This exercise has no offline hints.")
+                print(hints[args.level - 1])
+                return 0
             if cmd == "check":
                 report = judge.run_problem(root, slug, language)
                 if args.json:
@@ -140,9 +162,11 @@ def main(root, argv=None):
                 workspace.add_case(root, slug, args.args, args.expected)
                 print("Test case saved.")
             elif cmd == "chat":
-                tutor.terminal_chat(root, slug, language, args.provider, args.model, args.skill)
+                tutor.terminal_chat(root, slug, language, args.provider, args.model, args.skill,
+                                    reasoning_effort=args.reasoning_effort, speed=args.speed)
             elif cmd == "ask":
-                answer = tutor.ask(root, slug, language, args.provider, args.model, args.question, [], args.skill)
+                answer = tutor.ask_in_thread(root, slug, language, args.provider, args.model, args.question, args.skill,
+                                             reasoning_effort=args.reasoning_effort, speed=args.speed)
                 tutor.print_answer(answer)
     except (ValueError, KeyError, TypeError, RuntimeError, OSError, subprocess.SubprocessError) as exc:
         print(f"practice: {exc}", file=sys.stderr)

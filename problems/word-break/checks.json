@@ -1,0 +1,52 @@
+[
+  {
+    "args": [
+      "abcd",
+      [
+        "ab",
+        "bc",
+        "d"
+      ]
+    ],
+    "expected": false,
+    "name": "Edge case: Overlapping words cannot cover the suffix",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "aaaaa",
+      [
+        "aa",
+        "aaa"
+      ]
+    ],
+    "expected": true,
+    "name": "Edge case: Ambiguous splits",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "banana",
+      [
+        "ba",
+        "na"
+      ]
+    ],
+    "expected": true,
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      "peachpie",
+      [
+        "pea",
+        "ch",
+        "pi",
+        "e",
+        "peach"
+      ]
+    ],
+    "expected": true,
+    "name": "Internal check 4"
+  }
+]

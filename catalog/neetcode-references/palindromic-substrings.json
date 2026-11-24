@@ -1,0 +1,36 @@
+{
+  "slug": "palindromic-substrings",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/palindromic-substrings.md",
+  "video": "https://www.youtube.com/watch?v=4RACzI5-du8",
+  "methods": [
+    {
+      "name": "Brute Force",
+      "origin": "NeetCode",
+      "idea": "A substring is **palindromic** if it reads the same forwards and backwards.\n\nThe brute-force idea is simple:\n\n- Generate **all possible substrings**\n- For each substring, **check if it is a palindrome**\n- Count how many substrings satisfy this condition\n\nTo check a palindrome, use **two pointers**:\n\n- One starting from the left\n- One starting from the right\n- Move inward while characters match\n\nIf the pointers cross (or meet), the substring is a palindrome.",
+      "complexity": "- Time complexity: O(n ^ 3)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def countSubstrings(self, s: str) -> int:\n        res = 0\n\n        for i in range(len(s)):\n            for j in range(i, len(s)):\n                l, r = i, j\n                while l < r and s[l] == s[r]:\n                    l += 1\n                    r -= 1\n                res += (l >= r)\n\n        return res\n"
+    },
+    {
+      "name": "Dynamic Programming",
+      "origin": "NeetCode",
+      "idea": "A substring `s[i..j]` is **palindromic** if:\n\n- The end characters match: `s[i] == s[j]`\n- The inside substring `s[i+1..j-1]` is also a palindrome\n  (or the length is ≤ 2, which is always a palindrome if ends match)\n\nSo instead of re-checking characters every time, we **reuse previous results**:\n\n- Store whether a substring is palindromic in a DP table\n- Build solutions for longer substrings using shorter ones",
+      "complexity": "- Time complexity: O(n ^ 2)\n- Space complexity: O(n ^ 2)",
+      "python": "class Solution:\n    def countSubstrings(self, s: str) -> int:\n        n, res = len(s), 0\n        dp = [[False] * n for _ in range(n)]\n\n        for i in range(n - 1, -1, -1):\n            for j in range(i, n):\n                if s[i] == s[j] and (j - i <= 2 or dp[i + 1][j - 1]):\n                    dp[i][j] = True\n                    res += 1\n\n        return res\n"
+    },
+    {
+      "name": "Two Pointers (Optimal)",
+      "origin": "NeetCode",
+      "idea": "Every palindromic substring can be identified by **expanding from its center**.\n\nThere are only **two possible centers** for any palindrome:\n\n1. A **single character** → odd-length palindromes\n2. The **gap between two characters** → even-length palindromes\n\nInstead of duplicating logic for both cases, we extract the expansion logic into a helper function (`countPali`).  \nThis keeps the solution **clean, reusable, and optimal**.\n\nFor each index `i`, we:\n\n- Count palindromes centered at `(i, i)`\n- Count palindromes centered at `(i, i + 1)`\n\nEach successful expansion corresponds to **one valid palindrome**.",
+      "complexity": "- Time complexity: O(n ^ 2)\n- Space complexity: O(1)",
+      "python": "class Solution:\n\n    def countSubstrings(self, s: str) -> int:\n        res = 0\n\n        for i in range(len(s)):\n            res += self.countPali(s, i, i)\n            res += self.countPali(s, i, i + 1)\n        return res\n\n    def countPali(self, s, l, r):\n        res = 0\n        while l >= 0 and r < len(s) and s[l] == s[r]:\n            res += 1\n            l -= 1\n            r += 1\n        return res\n"
+    },
+    {
+      "name": "Manacher's Algorithm",
+      "origin": "NeetCode",
+      "idea": "The “expand around center” idea is great, but it can redo the same comparisons many times, making it `O(n^2)`.\n\n**Manacher’s Algorithm** speeds this up to **O(n)** by using two tricks:\n\n1. **Normalize odd/even palindromes**\n    - Insert a separator like `#` between characters:  \n      `\"abba\"` → `\"#a#b#b#a#\"`\n    - Now every palindrome in this new string has an **odd-length center**, so we only handle one case.\n\n2. **Reuse information using a “current best palindrome window”**\n    - Maintain a palindrome window `[l, r]` (the farthest-reaching palindrome found so far).\n    - For a new position `i` inside `[l, r]`, we know its **mirror position** `mirror = l + (r - i)`.\n    - The palindrome radius at `i` can be **at least** the smaller of:\n        - how much space remains inside the window (`r - i`)\n        - the palindrome radius at `mirror` (`p[mirror]`)\n    - Then we try to expand further only if possible.\n\nThis avoids repeated expansions and ensures total work is linear.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def countSubstrings(self, s: str) -> int:\n\n        def manacher(s):\n            t = '#' + '#'.join(s) + '#'\n            n = len(t)\n            p = [0] * n\n            l, r = 0, 0\n            for i in range(n):\n                p[i] = min(r - i, p[l + (r - i)]) if i < r else 0\n                while (i + p[i] + 1 < n and i - p[i] - 1 >= 0\n                       and t[i + p[i] + 1] == t[i - p[i] - 1]):\n                    p[i] += 1\n                if i + p[i] > r:\n                    l, r = i - p[i], i + p[i]\n            return p\n\n        p = manacher(s)\n        res = 0\n        for i in p:\n            res += (i + 1) // 2\n        return res\n"
+    }
+  ],
+  "suggested_method": 3
+}

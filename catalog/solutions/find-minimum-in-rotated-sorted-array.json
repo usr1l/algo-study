@@ -1,0 +1,38 @@
+{
+  "walkthrough": {
+    "video": "https://www.youtube.com/watch?v=nIVW4P8b1VA",
+    "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/python/0153-find-minimum-in-rotated-sorted-array.py",
+    "note": "",
+    "python": "class Solution:\n    def findMin(self, nums: List[int]) -> int:\n        start , end = 0, len(nums) - 1 \n        curr_min = float(\"inf\")\n        \n        while start  <  end :\n            mid = start + (end - start ) // 2\n            curr_min = min(curr_min,nums[mid])\n            \n            # right has the min \n            if nums[mid] > nums[end]:\n                start = mid + 1\n                \n            # left has the  min \n            else:\n                end = mid - 1 \n                \n        return min(curr_min,nums[start])"
+  },
+  "methods": [
+    {
+      "name": "Binary Search",
+      "idea": "A rotated sorted array has one special property:  \n**one part is always sorted, and the other part contains the rotation (and the minimum element).**\n\nWe can use binary search to identify which side is sorted:\n\n- If the left half is sorted, then the minimum cannot be there, so we search the right half.\n- If the right half is sorted, then the minimum must be in the left half (or at the midpoint).\n\nThis lets us eliminate half of the array each time and quickly narrow down to the smallest value.",
+      "complexity": "- Time complexity: O(\\log n)\n- Space complexity: O(1)",
+      "walkthrough": false,
+      "adaptation": "",
+      "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/find-minimum-in-rotated-sorted-array.md#2-binary-search",
+      "code": {
+        "python": "class Solution:\n    def findMin(self, nums: List[int]) -> int:\n        res = nums[0]\n        l, r = 0, len(nums) - 1\n\n        while l <= r:\n            if nums[l] < nums[r]:\n                res = min(res, nums[l])\n                break\n\n            m = (l + r) // 2\n            res = min(res, nums[m])\n            if nums[m] >= nums[l]:\n                l = m + 1\n            else:\n                r = m - 1\n        return res",
+        "java": "public class Solution {\n    public int findMin(int[] nums) {\n        int l = 0;\n        int r = nums.length - 1;\n        int res = nums[0];\n\n        while (l <= r) {\n            if (nums[l] < nums[r]) {\n                res = Math.min(res, nums[l]);\n                break;\n            }\n\n            int m = l + (r - l) / 2;\n            res = Math.min(res, nums[m]);\n            if (nums[m] >= nums[l]) {\n                l = m + 1;\n            } else {\n                r = m - 1;\n            }\n        }\n        return res;\n    }\n}",
+        "javascript": "class Solution {\n    /**\n     * @param {number[]} nums\n     * @return {number}\n     */\n    findMin(nums) {\n        let l = 0;\n        let r = nums.length - 1;\n        let res = nums[0];\n\n        while (l <= r) {\n            if (nums[l] <= nums[r]) {\n                res = Math.min(res, nums[l]);\n                break;\n            }\n\n            let m = l + Math.floor((r - l) / 2);\n            res = Math.min(res, nums[m]);\n            if (nums[m] >= nums[l]) {\n                l = m + 1;\n            } else {\n                r = m - 1;\n            }\n        }\n        return res;\n    }\n}",
+        "typescript": "class Solution {\n    /**\n     * @param {number[]} nums\n     * @return {number}\n     */\n    findMin(nums: number[]): number {\n        let l = 0;\n        let r = nums.length - 1;\n        let res = nums[0];\n\n        while (l <= r) {\n            if (nums[l] <= nums[r]) {\n                res = Math.min(res, nums[l]);\n                break;\n            }\n\n            let m = l + Math.floor((r - l) / 2);\n            res = Math.min(res, nums[m]);\n            if (nums[m] >= nums[l]) {\n                l = m + 1;\n            } else {\n                r = m - 1;\n            }\n        }\n        return res;\n    }\n}"
+      }
+    },
+    {
+      "name": "Binary Search (Lower Bound)",
+      "idea": "In a rotated sorted array, the minimum element is the **first element of the rotated portion**.  \nUsing binary search, we compare the middle value with the rightmost value:\n\n- If `nums[mid] < nums[right]`, then the minimum lies **in the left half (including `mid`)**.\n- Otherwise, the minimum lies **in the right half (excluding `mid`)**.\n\nThis behaves exactly like finding a **lower bound**, gradually shrinking the search space until only the minimum remains.",
+      "complexity": "- Time complexity: O(\\log n)\n- Space complexity: O(1)",
+      "walkthrough": false,
+      "adaptation": "",
+      "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/find-minimum-in-rotated-sorted-array.md#3-binary-search-lower-bound",
+      "code": {
+        "python": "class Solution:\n    def findMin(self, nums: List[int]) -> int:\n        l, r = 0, len(nums) - 1\n        while l < r:\n            m = l + (r - l) // 2\n            if nums[m] < nums[r]:\n                r = m\n            else:\n                l = m + 1\n        return nums[l]",
+        "java": "public class Solution {\n    public int findMin(int[] nums) {\n        int l = 0;\n        int r = nums.length - 1;\n\n        while (l < r) {\n            int m = l + (r - l) / 2;\n            if (nums[m] < nums[r]) {\n                r = m;\n            } else {\n                l = m + 1;\n            }\n        }\n        return nums[l];\n    }\n}",
+        "javascript": "class Solution {\n    /**\n     * @param {number[]} nums\n     * @return {number}\n     */\n    findMin(nums) {\n        let l = 0,\n            r = nums.length - 1;\n        while (l < r) {\n            let m = l + Math.floor((r - l) / 2);\n            if (nums[m] < nums[r]) {\n                r = m;\n            } else {\n                l = m + 1;\n            }\n        }\n        return nums[l];\n    }\n}",
+        "typescript": "class Solution {\n    /**\n     * @param {number[]} nums\n     * @return {number}\n     */\n    findMin(nums: number[]): number {\n        let l = 0,\n            r = nums.length - 1;\n        while (l < r) {\n            let m = l + Math.floor((r - l) / 2);\n            if (nums[m] < nums[r]) {\n                r = m;\n            } else {\n                l = m + 1;\n            }\n        }\n        return nums[l];\n    }\n}"
+      }
+    }
+  ]
+}

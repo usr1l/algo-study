@@ -1,0 +1,29 @@
+{
+  "slug": "combination-sum",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/combination-target-sum.md",
+  "video": "https://www.youtube.com/watch?v=GBKI9VSKdGg",
+  "methods": [
+    {
+      "name": "Backtracking",
+      "origin": "NeetCode",
+      "idea": "We want to build all combinations of numbers that add up to the target.  \nEach number can be used multiple times, so at every index we have two choices:\n\n1. **Include the current number** - stay at the same index (because we can reuse it).\n2. **Skip the current number** - move to the next index.\n\nWe explore all possible choices using backtracking.  \nWhenever the running total equals the target, we store that combination.  \nIf the total becomes greater than the target or we run out of numbers, we stop exploring that path.",
+      "complexity": "- Time complexity: O(2 ^ \\frac{t}{m})\n- Space complexity: O(\\frac{t}{m})\n\n> Where t is the given target and m is the minimum value in nums.",
+      "python": "class Solution:\n    def combinationSum(self, nums: List[int], target: int) -> List[List[int]]:\n        res = []\n\n        def dfs(i, cur, total):\n            if total == target:\n                res.append(cur.copy())\n                return\n            if i >= len(nums) or total > target:\n                return\n\n            cur.append(nums[i])\n            dfs(i, cur, total + nums[i])\n            cur.pop()\n            dfs(i + 1, cur, total)\n\n        dfs(0, [], 0)\n        return res\n"
+    },
+    {
+      "name": "Backtracking (Optimal)",
+      "origin": "NeetCode",
+      "idea": "This optimized backtracking solution avoids exploring useless paths by using **sorting + early stopping**.\n\n- We sort the numbers so that once a number makes the sum exceed the target,\n  **all numbers after it will also exceed the target** - we can safely stop exploring further (break / return).\n- At each position, we try every number starting from index `i`, allowing reuse of the same number.\n- We build combinations step-by-step, and whenever the running total equals the target, we record the current list.\n\nSorting + pruning significantly reduces unnecessary recursion.",
+      "complexity": "- Time complexity: O(2 ^ \\frac{t}{m})\n- Space complexity: O(\\frac{t}{m})\n\n> Where t is the given target and m is the minimum value in nums.",
+      "python": "class Solution:\n    def combinationSum(self, nums: List[int], target: int) -> List[List[int]]:\n        res = []\n        nums.sort()\n\n        def dfs(i, cur, total):\n            if total == target:\n                res.append(cur.copy())\n                return\n\n            for j in range(i, len(nums)):\n                if total + nums[j] > target:\n                    return\n                cur.append(nums[j])\n                dfs(j, cur, total + nums[j])\n                cur.pop()\n\n        dfs(0, [], 0)\n        return res\n"
+    },
+    {
+      "name": "Unbounded combination table",
+      "origin": "LeetCode Practice",
+      "idea": "Introduce one candidate at a time. Extend combinations for smaller totals so permutations never generate alternate copies of the same combination.",
+      "complexity": "Output-sensitive time and storage across all totals up to target.",
+      "python": "def combinationSum(candidates, target):\n    table = [[] for _ in range(target + 1)]\n    table[0] = [[]]\n    for value in sorted(candidates):\n        for total in range(value, target + 1):\n            table[total].extend(row + [value] for row in table[total - value])\n    return table[target]\n"
+    }
+  ],
+  "suggested_method": 2
+}

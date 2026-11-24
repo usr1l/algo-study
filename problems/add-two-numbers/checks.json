@@ -1,0 +1,75 @@
+[
+  {
+    "args": [
+      [
+        9,
+        9,
+        9
+      ],
+      [
+        1
+      ]
+    ],
+    "expected": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "name": "Edge case: Carry extends the list",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        0
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "expected": [
+      7,
+      8
+    ],
+    "name": "Edge case: Zero plus a longer number",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        5
+      ],
+      [
+        5
+      ]
+    ],
+    "expected": [
+      0,
+      1
+    ],
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      [
+        2,
+        4,
+        8
+      ],
+      [
+        8,
+        5,
+        1
+      ]
+    ],
+    "expected": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "name": "Internal check 4"
+  }
+]

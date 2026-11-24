@@ -1,0 +1,32 @@
+[
+  {
+    "args": [
+      2147483648
+    ],
+    "expected": 1,
+    "name": "Edge case: Only the high bit is set",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      19088743
+    ],
+    "expected": 3869426816,
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      4026531855
+    ],
+    "expected": 4026531855,
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      5
+    ],
+    "expected": 2684354560,
+    "name": "Edge case: Leading zero bits matter",
+    "kind": "edge"
+  }
+]

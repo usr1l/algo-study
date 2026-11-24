@@ -1,0 +1,79 @@
+[
+  {
+    "args": [
+      [
+        "search"
+      ],
+      [
+        "z"
+      ]
+    ],
+    "expected": [
+      false
+    ],
+    "name": "Edge case: Search in an empty trie",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        "insert",
+        "insert",
+        "startsWith",
+        "search"
+      ],
+      [
+        "ab",
+        "ab",
+        "a",
+        "a"
+      ]
+    ],
+    "expected": [
+      true,
+      false
+    ],
+    "name": "Edge case: Overlapping inserted prefixes",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        "insert",
+        "insert",
+        "search",
+        "startsWith"
+      ],
+      [
+        "go",
+        "gone",
+        "go",
+        "god"
+      ]
+    ],
+    "expected": [
+      true,
+      false
+    ],
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      [
+        "insert",
+        "startsWith",
+        "startsWith"
+      ],
+      [
+        "cat",
+        "cat",
+        "cats"
+      ]
+    ],
+    "expected": [
+      true,
+      false
+    ],
+    "name": "Internal check 4"
+  }
+]

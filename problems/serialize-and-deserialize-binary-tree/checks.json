@@ -1,0 +1,36 @@
+[
+  {
+    "args": [
+      "serialize",
+      "0,-3,7"
+    ],
+    "expected": "0,-3,#,#,7,#,#",
+    "name": "Internal: Encode mixed-sign tree"
+  },
+  {
+    "args": [
+      "deserialize",
+      "0,-3,#,#,7,#,#"
+    ],
+    "expected": "0,-3,7",
+    "name": "Internal: Decode mixed-sign tree"
+  },
+  {
+    "args": [
+      "serialize",
+      "-9,#,0,#,7"
+    ],
+    "expected": "-9,#,0,#,7,#,#",
+    "name": "Edge case: Missing left children on serialization",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "deserialize",
+      "-9,#,0,#,7,#,#"
+    ],
+    "expected": "-9,#,0,#,7",
+    "name": "Edge case: Missing left children on deserialization",
+    "kind": "edge"
+  }
+]

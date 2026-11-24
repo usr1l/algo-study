@@ -1,0 +1,36 @@
+{
+  "slug": "target-sum",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/target-sum.md",
+  "video": "https://www.youtube.com/watch?v=g0npyaQtAQM",
+  "methods": [
+    {
+      "name": "Recursion",
+      "origin": "NeetCode",
+      "idea": "This problem asks us to count how many different ways we can assign a `+` or `-` sign to each number so that the final sum equals the target.\n\nAt every index, we have **two independent choices**:\n- add the current number to the total\n- subtract the current number from the total\n\nUsing recursion, we try all possible sign assignments.  \nThe recursive function represents:\n**\"How many ways can we reach the target starting from index `i` with the current sum `total`?\"**\n\nWhen all numbers are processed, we simply check whether the accumulated sum equals the target.",
+      "complexity": "- Time complexity: O(2 ^ n)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def findTargetSumWays(self, nums: List[int], target: int) -> int:\n\n        def backtrack(i, total):\n            if i ==len(nums):\n                return  total == target\n\n            return (backtrack(i + 1, total + nums[i]) +\n                    backtrack(i + 1, total - nums[i]))\n\n        return backtrack(0, 0)\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down)",
+      "origin": "NeetCode",
+      "idea": "This problem asks us to count the number of ways to assign a `+` or `-` sign to each number so that the final sum equals the target.\n\nThe recursive solution tries all possible sign combinations, but many subproblems repeat. To avoid recomputing the same states, we use **top-down dynamic programming (memoization)**.\n\nEach state is uniquely defined by:\n- the current index `i`\n- the current accumulated sum `total`\n\nThe recursive function answers the question:\n**\"How many ways can we reach the target starting from index `i` with the current sum `total`?\"**\n\nBy caching results for each state, we significantly improve efficiency.",
+      "complexity": "- Time complexity: O(n * m)\n- Space complexity: O(n * m)\n\n> Where n is the length of the array nums and m is the sum of all the elements in the array.",
+      "python": "class Solution:\n    def findTargetSumWays(self, nums: List[int], target: int) -> int:\n        dp = {}  # (index, total) -> # of ways\n\n        def backtrack(i, total):\n            if i == len(nums):\n                return 1 if total == target else 0\n            if (i, total) in dp:\n                return dp[(i, total)]\n\n            dp[(i, total)] = (backtrack(i + 1, total + nums[i]) +\n                              backtrack(i + 1, total - nums[i]))\n            return dp[(i, total)]\n\n        return backtrack(0, 0)\n"
+    },
+    {
+      "name": "Dynamic Programming (Bottom-Up)",
+      "origin": "NeetCode",
+      "idea": "We need to count how many ways we can assign a `+` or `-` sign to each number so that the final sum equals the target.\n\nInstead of using recursion, we can solve this using **bottom-up dynamic programming**, where we build solutions step by step as we process each number.\n\nAt each position, we keep track of:\n- all possible sums we can form\n- how many ways each sum can be formed\n\nAs we move forward, each existing sum can branch into two new sums by adding or subtracting the current number.",
+      "complexity": "- Time complexity: O(n * m)\n- Space complexity: O(n * m)\n\n> Where n is the length of the array nums and m is the sum of all the elements in the array.",
+      "python": "class Solution:\n    def findTargetSumWays(self, nums: List[int], target: int) -> int:\n        n = len(nums)\n        dp = [defaultdict(int) for _ in range(n + 1)]\n        dp[0][0] = 1\n\n        for i in range(n):\n            for total, count in dp[i].items():\n                dp[i + 1][total + nums[i]] += count\n                dp[i + 1][total - nums[i]] += count\n\n        return dp[n][target]\n"
+    },
+    {
+      "name": "Dynamic Programming (Space Optimized)",
+      "origin": "NeetCode",
+      "idea": "We want to count the number of ways to assign `+` and `-` signs to the numbers so that their final sum equals the target.\n\nIn the bottom-up DP approach, we used a separate data structure for each index. However, at each step, the new states depend **only on the previous step**, not on all earlier steps.\n\nThis means we can **reuse a single data structure** to keep track of all possible sums and how many ways each sum can be formed, updating it as we process each number.",
+      "complexity": "- Time complexity: O(n * m)\n- Space complexity: O(m)\n\n> Where n is the length of the array nums and m is the sum of all the elements in the array.",
+      "python": "class Solution:\n    def findTargetSumWays(self, nums: List[int], target: int) -> int:\n        dp = defaultdict(int)\n        dp[0] = 1\n\n        for num in nums:\n            next_dp = defaultdict(int)\n            for total, count in dp.items():\n                next_dp[total + num] += count\n                next_dp[total - num] += count\n            dp = next_dp\n\n        return dp[target]\n"
+    }
+  ],
+  "suggested_method": 4
+}

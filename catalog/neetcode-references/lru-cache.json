@@ -1,0 +1,30 @@
+{
+  "slug": "lru-cache",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/lru-cache.md",
+  "video": "https://www.youtube.com/watch?v=7ABFKPK2hD4",
+  "methods": [
+    {
+      "name": "Brute Force",
+      "origin": "NeetCode",
+      "idea": "We store all `(key, value)` pairs in a list.  \nTo follow **LRU (Least Recently Used)** behavior:\n\n- Whenever we **access** a key, we move it to the **end** of the list (most recently used).\n- When inserting a new key:\n    - If the key already exists → update its value and move it to the end.\n    - If the cache is full → remove the **first** element (least recently used).\n    - Then add the new key at the end.",
+      "complexity": "- Time complexity: O(n) for each put() and get() operation.\n- Space complexity: O(n)",
+      "python": "class LRUCache:\n\n    def __init__(self, capacity: int):\n        self.cache = []\n        self.capacity = capacity\n\n    def get(self, key: int) -> int:\n        for i in range(len(self.cache)):\n            if self.cache[i][0] == key:\n                tmp = self.cache.pop(i)\n                self.cache.append(tmp)\n                return tmp[1]\n        return -1\n\n    def put(self, key: int, value: int) -> None:\n        for i in range(len(self.cache)):\n            if self.cache[i][0] == key:\n                tmp = self.cache.pop(i)\n                tmp[1] = value\n                self.cache.append(tmp)\n                return\n\n        if self.capacity == len(self.cache):\n            self.cache.pop(0)\n\n        self.cache.append([key, value])\n"
+    },
+    {
+      "name": "Doubly Linked List",
+      "origin": "NeetCode",
+      "idea": "We want all operations to be **O(1)** while still following **LRU (Least Recently Used)** rules.\n\nTo do that, we combine:\n\n1. **Hash Map** -> quickly find a node by its key in O(1).\n2. **Doubly Linked List** -> quickly move nodes to the **most recently used** position and remove the **least recently used** node from the other end in O(1).\n\nWe keep:\n\n- The **most recently used** node near the **`right`** side.\n- The **least recently used** node near the **`left`** side.\n\nWhenever we:\n\n- **Get** a key: move that node to the `right` (most recently used).\n- **Put** a key:\n    - If it exists: update value and move it to the `right`.\n    - If it's new:\n        - If at capacity: remove the leftmost real node (LRU).\n        - Insert the new node at the `right`.\n\nDummy `left` and `right` nodes make insert/remove logic cleaner.",
+      "complexity": "- Time complexity: O(1) for each put() and get() operation.\n- Space complexity: O(n)",
+      "python": "class Node:\n    def __init__(self, key, val):\n        self.key, self.val = key, val\n        self.prev = self.next = None\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.cap = capacity\n        self.cache = {}  # map key to node\n\n        self.left, self.right = Node(0, 0), Node(0, 0)\n        self.left.next, self.right.prev = self.right, self.left\n\n    def remove(self, node):\n        prev, nxt = node.prev, node.next\n        prev.next, nxt.prev = nxt, prev\n\n    def insert(self, node):\n        prev, nxt = self.right.prev, self.right\n        prev.next = nxt.prev = node\n        node.next, node.prev = nxt, prev\n\n    def get(self, key: int) -> int:\n        if key in self.cache:\n            self.remove(self.cache[key])\n            self.insert(self.cache[key])\n            return self.cache[key].val\n        return -1\n\n    def put(self, key: int, value: int) -> None:\n        if key in self.cache:\n            self.remove(self.cache[key])\n        self.cache[key] = Node(key, value)\n        self.insert(self.cache[key])\n\n        if len(self.cache) > self.cap:\n            lru = self.left.next\n            self.remove(lru)\n            del self.cache[lru.key]\n"
+    },
+    {
+      "name": "Built-In Data Structure",
+      "origin": "NeetCode",
+      "idea": "Many languages provide a **built-in ordered map / dictionary** that:\n\n- Stores key–value pairs\n- Keeps track of the **order** in which keys were inserted or recently updated\n\nThis is perfect for an LRU cache:\n\n- When we **access** a key (`get` or `put`), we mark it as **most recently used** by moving it to the \"end\" of the order.\n- When the cache exceeds capacity, we remove the key that is at the **front** of the order (the least recently used).\n\nSo the ordered map itself handles:\n\n- Fast lookups (like a normal hash map)\n- Fast updates of usage order (moving keys to the end)\n- Fast removal of the least recently used key (from the front)\n\nThis gives a clean and concise LRU implementation using library support.",
+      "complexity": "- Time complexity: O(1) for each put() and get() operation.\n- Space complexity: O(n)",
+      "python": "class LRUCache:\n\n    def __init__(self, capacity: int):\n        self.cache = OrderedDict()\n        self.cap = capacity\n\n    def get(self, key: int) -> int:\n        if key not in self.cache:\n            return -1\n        self.cache.move_to_end(key)\n        return self.cache[key]\n\n    def put(self, key: int, value: int) -> None:\n        if key in self.cache:\n            self.cache.move_to_end(key)\n        self.cache[key] = value\n\n        if len(self.cache) > self.cap:\n            self.cache.popitem(last=False)\n"
+    }
+  ],
+  "suggested_method": 2,
+  "local_note": "Replay the operation arrays and return only get results. The cache requires constant average time per operation."
+}

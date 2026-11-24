@@ -1,0 +1,30 @@
+{
+  "slug": "clone-graph",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/clone-graph.md",
+  "video": "https://www.youtube.com/watch?v=mQeF6bN8hMk",
+  "methods": [
+    {
+      "name": "Depth First Search",
+      "origin": "NeetCode",
+      "idea": "The graph may contain **cycles**, so we cannot simply copy nodes recursively without remembering what we've already copied.  \nTo handle this, we use a **map (old → new)**:\n\n- When we first see a node, we create its copy.\n- If we see the same node again, we reuse the already-created copy.\n- This avoids infinite loops and ensures each node is cloned exactly once.\n\nDepth First Search (DFS) helps us explore and clone all connected nodes.",
+      "complexity": "- Time complexity: O(V + E)\n- Space complexity: O(V)\n\n> Where V is the number of vertices and E is the number of edges.",
+      "python": "\"\"\"\n# Definition for a Node.\nclass Node:\n    def __init__(self, val = 0, neighbors = None):\n        self.val = val\n        self.neighbors = neighbors if neighbors is not None else []\n\"\"\"\n\nclass Solution:\n    def cloneGraph(self, node: Optional['Node']) -> Optional['Node']:\n        oldToNew = {}\n\n        def dfs(node):\n            if node in oldToNew:\n                return oldToNew[node]\n\n            copy = Node(node.val)\n            oldToNew[node] = copy\n            for nei in node.neighbors:\n                copy.neighbors.append(dfs(nei))\n            return copy\n\n        return dfs(node) if node else None\n"
+    },
+    {
+      "name": "Breadth First Search",
+      "origin": "NeetCode",
+      "idea": "The graph can have **cycles**, so while cloning we must avoid creating duplicate nodes or looping forever.  \nUsing **Breadth First Search (BFS)**, we explore the graph level by level and keep a **map from original nodes to their clones**.\n\n- When a node is first seen, create its clone and store it in the map.\n- For every neighbor, ensure its clone exists, then connect the cloned nodes.\n- The map guarantees each node is cloned only once.",
+      "complexity": "- Time complexity: O(V + E)\n- Space complexity: O(V)\n\n> Where V is the number of vertices and E is the number of edges.",
+      "python": "\"\"\"\n# Definition for a Node.\nclass Node:\n    def __init__(self, val = 0, neighbors = None):\n        self.val = val\n        self.neighbors = neighbors if neighbors is not None else []\n\"\"\"\n\nclass Solution:\n    def cloneGraph(self, node: Optional['Node']) -> Optional['Node']:\n        if not node:\n            return None\n\n        oldToNew = {}\n        oldToNew[node] = Node(node.val)\n        q = deque([node])\n\n        while q:\n            cur = q.popleft()\n            for nei in cur.neighbors:\n                if nei not in oldToNew:\n                    oldToNew[nei] = Node(nei.val)\n                    q.append(nei)\n                oldToNew[cur].neighbors.append(oldToNew[nei])\n\n        return oldToNew[node]\n"
+    },
+    {
+      "name": "Indexed adjacency copy",
+      "origin": "LeetCode Practice",
+      "idea": "The local input already assigns stable node IDs, so copy each adjacency row into a fresh list while preserving neighbor order. For a pointer graph this representation step would first require a traversal.",
+      "complexity": "O(V + E) time and output storage.",
+      "python": "def cloneGraph(neighbors):\n    return [list(row) for row in neighbors]\n"
+    }
+  ],
+  "suggested_method": 2,
+  "local_note": "Local input and output are adjacency tables in their original row and neighbor order. Allocate fresh rows in the result."
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "args": [
+      [
+        [
+          2,
+          1,
+          0,
+          1
+        ]
+      ]
+    ],
+    "expected": -1,
+    "name": "Edge case: Fresh fruit isolated by an empty cell",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        [
+          2
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "expected": 3,
+    "name": "Internal check 2"
+  },
+  {
+    "args": [
+      [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    ],
+    "expected": -1,
+    "name": "Edge case: No rotten starting fruit",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2
+        ]
+      ]
+    ],
+    "expected": 1,
+    "name": "Internal check 4"
+  }
+]

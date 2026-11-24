@@ -1,0 +1,29 @@
+{
+  "slug": "number-of-islands",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/count-number-of-islands.md",
+  "video": "https://www.youtube.com/watch?v=pV2kpPD66nE",
+  "methods": [
+    {
+      "name": "Depth First Search",
+      "origin": "NeetCode",
+      "idea": "Think of the grid as a map where `'1'` is land and `'0'` is water.  \nAn **island** is a group of connected land cells (up, down, left, right).  \nWhenever we find a land cell that hasn’t been visited, we start a DFS to **sink the entire island** by marking all its connected land as water. Each DFS call corresponds to **one island**.",
+      "complexity": "- Time complexity: O(m * n)\n- Space complexity: O(m * n)\n\n> Where m is the number of rows and n is the number of columns in the grid.",
+      "python": "class Solution:\n    def numIslands(self, grid: List[List[str]]) -> int:\n        directions = [[1, 0], [-1, 0], [0, 1], [0, -1]]\n        ROWS, COLS = len(grid), len(grid[0])\n        islands = 0\n\n        def dfs(r, c):\n            if (r < 0 or c < 0 or r >= ROWS or\n                c >= COLS or grid[r][c] == \"0\"\n            ):\n                return\n\n            grid[r][c] = \"0\"\n            for dr, dc in directions:\n                dfs(r + dr, c + dc)\n\n        for r in range(ROWS):\n            for c in range(COLS):\n                if grid[r][c] == \"1\":\n                    dfs(r, c)\n                    islands += 1\n\n        return islands\n"
+    },
+    {
+      "name": "Breadth First Search",
+      "origin": "NeetCode",
+      "idea": "Treat the grid like a map where `'1'` represents land and `'0'` represents water.  \nEach **island** is a group of connected land cells.  \nWhen we encounter a land cell, we use **BFS** to visit all connected land cells and mark them as water, ensuring the same island is not counted again.",
+      "complexity": "- Time complexity: O(m * n)\n- Space complexity: O(m * n)\n\n> Where m is the number of rows and n is the number of columns in the grid.",
+      "python": "class Solution:\n    def numIslands(self, grid: List[List[str]]) -> int:\n        directions = [[1, 0], [-1, 0], [0, 1], [0, -1]]\n        ROWS, COLS = len(grid), len(grid[0])\n        islands = 0\n\n        def bfs(r, c):\n            q = deque()\n            grid[r][c] = \"0\"\n            q.append((r, c))\n\n            while q:\n                row, col = q.popleft()\n                for dr, dc in directions:\n                    nr, nc = dr + row, dc + col\n                    if (nr < 0 or nc < 0 or nr >= ROWS or\n                        nc >= COLS or grid[nr][nc] == \"0\"\n                    ):\n                        continue\n                    q.append((nr, nc))\n                    grid[nr][nc] = \"0\"\n\n        for r in range(ROWS):\n            for c in range(COLS):\n                if grid[r][c] == \"1\":\n                    bfs(r, c)\n                    islands += 1\n\n        return islands\n"
+    },
+    {
+      "name": "Disjoint Set Union",
+      "origin": "NeetCode",
+      "idea": "Think of every land cell (`'1'`) as its own separate island initially.  \nWhen two land cells are adjacent (up, down, left, right), they actually belong to the **same island**, so we should **merge** them.\n\n**Disjoint Set Union (Union-Find)** helps us:\n\n- Quickly connect adjacent land cells\n- Avoid counting the same island multiple times\n\nEach successful merge reduces the total island count by 1.",
+      "complexity": "- Time complexity: O(m * n)\n- Space complexity: O(m * n)\n\n> Where m is the number of rows and n is the number of columns in the grid.",
+      "python": "class DSU:\n    def __init__(self, n):\n        self.Parent = list(range(n + 1))\n        self.Size = [1] * (n + 1)\n\n    def find(self, node):\n        if self.Parent[node] != node:\n            self.Parent[node] = self.find(self.Parent[node])\n        return self.Parent[node]\n\n    def union(self, u, v):\n        pu = self.find(u)\n        pv = self.find(v)\n        if pu == pv:\n            return False\n        if self.Size[pu] >= self.Size[pv]:\n            self.Size[pu] += self.Size[pv]\n            self.Parent[pv] = pu\n        else:\n            self.Size[pv] += self.Size[pu]\n            self.Parent[pu] = pv\n        return True\n\nclass Solution:\n    def numIslands(self, grid: List[List[str]]) -> int:\n        ROWS, COLS = len(grid), len(grid[0])\n        dsu = DSU(ROWS * COLS)\n\n        def index(r, c):\n            return r * COLS + c\n\n        directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]\n        islands = 0\n\n        for r in range(ROWS):\n            for c in range(COLS):\n                if grid[r][c] == '1':\n                    islands += 1\n                    for dr, dc in directions:\n                        nr, nc = r + dr, c + dc\n                        if (nr < 0 or nc < 0 or nr >= ROWS or\n                            nc >= COLS or grid[nr][nc] == \"0\"\n                        ):\n                            continue\n\n                        if dsu.union(index(r, c), index(nr, nc)):\n                            islands -= 1\n\n        return islands\n"
+    }
+  ],
+  "suggested_method": 2
+}

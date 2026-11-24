@@ -1,0 +1,32 @@
+{
+  "slug": "merge-intervals",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/merge-intervals.md",
+  "video": "https://www.youtube.com/watch?v=44H3cEC2fFM",
+  "methods": [
+    {
+      "name": "Sorting",
+      "origin": "NeetCode",
+      "idea": "We are given a list of intervals, and some of them may **overlap**.\nThe goal is to merge all overlapping intervals so that the final list contains only **non-overlapping intervals**, covering the same ranges.\n\nA natural way to approach this is:\n\n- if intervals are processed in **sorted order by start time**, then\n- any overlap can only happen with the **most recently added interval**\n\nSo after sorting:\n\n- we keep track of the last merged interval\n- if the current interval overlaps with it, we merge them\n- otherwise, we start a new interval",
+      "complexity": "- Time complexity: O(n \\log n)\n- Space complexity:\n    - O(1) or O(n) space depending on the sorting algorithm.\n    - O(n) for the output list.",
+      "python": "class Solution:\n    def merge(self, intervals: List[List[int]]) -> List[List[int]]:\n        if not intervals:\n            return []\n        intervals.sort(key=lambda pair: pair[0])\n        output = [intervals[0]]\n\n        for start, end in intervals:\n            lastEnd = output[-1][1]\n\n            if start <= lastEnd:\n                output[-1][1] = max(lastEnd, end)\n            else:\n                output.append([start, end])\n        return output\n",
+      "adaptation": "Adds an empty-input guard for the local judge contract."
+    },
+    {
+      "name": "Sweep Line Algorithm",
+      "origin": "NeetCode",
+      "idea": "This approach treats each interval as a pair of **events** on a number line:\n\n- an interval **starts** at `start`\n- an interval **ends** at `end`\n\nInstead of merging intervals directly, we track **how many intervals are currently active** as we move from left to right along the number line.\n\nThe key idea:\n\n- when the number of active intervals goes from `0 → positive`, a merged interval **starts**\n- when it goes from `positive → 0`, a merged interval **ends**\n\nBy recording how the count changes at each boundary and sweeping through them in order, we can reconstruct all merged intervals.",
+      "complexity": "- Time complexity: O(n \\log n)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def merge(self, intervals: List[List[int]]) -> List[List[int]]:\n        mp = defaultdict(int)\n        for start, end in intervals:\n            mp[start] += 1\n            mp[end] -= 1\n\n        res = []\n        interval = []\n        have = 0\n        for i in sorted(mp):\n            if not interval:\n                interval.append(i)\n            have += mp[i]\n            if have == 0:\n                interval.append(i)\n                res.append(interval)\n                interval = []\n        return res\n"
+    },
+    {
+      "name": "Greedy",
+      "origin": "NeetCode",
+      "idea": "We want to merge all overlapping intervals so the result contains only **non-overlapping ranges**.\n\nThis solution uses a greedy idea with an auxiliary array:\n\n- For every possible start point `start`, we record the **farthest end** of any interval that begins at `start`\n- Then we scan from left to right, maintaining the farthest point we must still cover (`have`)\n\nWhile scanning:\n\n- if we see an interval starting at position `i`, we may need to extend our current merged interval’s end to include it\n- once our scan index reaches the farthest required end, we can safely close the current merged interval\n\nSo the scan behaves like:\n\n- “start a merged interval when we first see coverage”\n- “keep extending its end while overlaps exist”\n- “close it when we finish the coverage”",
+      "complexity": "- Time complexity: O(n + m)\n- Space complexity: O(n)\n\n> Where n is the length of the array and m is the maximum start value among all the intervals.",
+      "python": "class Solution:\n    def merge(self, intervals: List[List[int]]) -> List[List[int]]:\n        if not intervals:\n            return []\n        max_val = max(interval[0] for interval in intervals)\n\n        mp = [0] * (max_val + 1)\n        for start, end in intervals:\n            mp[start] = max(end + 1, mp[start])\n\n        res = []\n        have = -1\n        interval_start = -1\n        for i in range(len(mp)):\n            if mp[i] != 0:\n                if interval_start == -1:\n                    interval_start = i\n                have = max(mp[i] - 1, have)\n            if have == i:\n                res.append([interval_start, have])\n                have = -1\n                interval_start = -1\n\n        if interval_start != -1:\n            res.append([interval_start, have])\n\n        return res\n",
+      "adaptation": "Adds an empty-input guard for the local judge contract."
+    }
+  ],
+  "suggested_method": 1,
+  "local_note": "The local function is mergeIntervals and allows empty input."
+}

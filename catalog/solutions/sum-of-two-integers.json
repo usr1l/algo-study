@@ -1,0 +1,24 @@
+{
+  "walkthrough": {
+    "video": "https://www.youtube.com/watch?v=gVUrDV4tZfY",
+    "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/python/0371-sum-of-two-integers.py",
+    "note": "",
+    "python": "class Solution:\n    def getSum(self, a: int, b: int) -> int:\n        def add(a, b):\n            if not a or not b:\n                return a or b\n            return add(a ^ b, (a & b) << 1)\n\n        if a * b < 0:  # assume a < 0, b > 0\n            if a > 0:\n                return self.getSum(b, a)\n            if add(~a, 1) == b:  # -a == b\n                return 0\n            if add(~a, 1) < b:  # -a < b\n                return add(~add(add(~a, 1), add(~b, 1)), 1)  # -add(-a, -b)\n\n        return add(a, b)  # a*b >= 0 or (-a) > b > 0"
+  },
+  "methods": [
+    {
+      "name": "Bit Manipulation (Optimal)",
+      "idea": "We need to add two integers **without using `+` or `-`**.\nBinary addition can be built from two operations:\n\n1. **Sum without `carry`**\n    - `a XOR b` gives the bit-by-bit sum ignoring `carry`\n      (because `1 XOR 1 = 0`, which matches sum without `carry`)\n\n2. **`Carry` information**\n    - `a AND b` tells us where both bits are `1`, which creates a `carry`\n    - shifting left by 1 (`<< 1`) moves that `carry` to the next higher bit\n\nSo we can repeatedly:\n\n- compute the `carry`\n- update the partial sum using XOR\n- add the `carry` again (by setting `b = carry`)\n\nWe keep doing this until there is **no `carry` left** (`b == 0`).\n\nBecause many languages use **fixed-width integers** (like 32-bit signed integers), we use a `mask` to keep only the lower 32 bits at each step. Finally, if the result represents a negative number in 32-bit two's complement form, we convert it back to a signed integer.",
+      "complexity": "- Time complexity: O(1)\n- Space complexity: O(1)",
+      "walkthrough": false,
+      "adaptation": "",
+      "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/sum-of-two-integers.md#3-bit-manipulation-optimal",
+      "code": {
+        "python": "class Solution:\n    def getSum(self, a: int, b: int) -> int:\n        mask = 0xFFFFFFFF\n        max_int = 0x7FFFFFFF\n\n        while b != 0:\n            carry = (a & b) << 1\n            a = (a ^ b) & mask\n            b = carry & mask\n\n        return a if a <= max_int else ~(a ^ mask)",
+        "java": "public class Solution {\n    public int getSum(int a, int b) {\n        while (b != 0) {\n            int carry = (a & b) << 1;\n            a ^= b;\n            b = carry;\n        }\n        return a;\n    }\n}",
+        "javascript": "class Solution {\n    /**\n     * @param {number} a\n     * @param {number} b\n     * @return {number}\n     */\n    getSum(a, b) {\n        while (b !== 0) {\n            let carry = (a & b) << 1;\n            a ^= b;\n            b = carry;\n        }\n        return a;\n    }\n}",
+        "typescript": "class Solution {\n    /**\n     * @param {number} a\n     * @param {number} b\n     * @return {number}\n     */\n    getSum(a: number, b: number): number {\n        while (b !== 0) {\n            let carry = (a & b) << 1;\n            a ^= b;\n            b = carry;\n        }\n        return a;\n    }\n}"
+      }
+    }
+  ]
+}

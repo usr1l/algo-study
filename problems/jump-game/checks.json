@@ -1,0 +1,49 @@
+[
+  {
+    "args": [
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "expected": false,
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      [
+        2,
+        0,
+        0
+      ]
+    ],
+    "expected": true,
+    "name": "Edge case: Last index reached exactly",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        0,
+        1
+      ]
+    ],
+    "expected": false,
+    "name": "Edge case: First jump blocked",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        3,
+        0,
+        0,
+        1,
+        0
+      ]
+    ],
+    "expected": true,
+    "name": "Internal check 4"
+  }
+]

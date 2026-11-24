@@ -1,0 +1,88 @@
+[
+  {
+    "args": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          -1
+        ]
+      ]
+    ],
+    "expected": 4,
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          -1
+        ]
+      ]
+    ],
+    "expected": 9,
+    "name": "Edge case: Collinear points",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    ],
+    "expected": 7,
+    "name": "Edge case: Only two points",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    ],
+    "expected": 6,
+    "name": "Internal check 4"
+  }
+]

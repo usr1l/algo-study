@@ -1,0 +1,219 @@
+{
+  "playlist": "https://www.youtube.com/playlist?list=PLot-Xpze53le35rQuIbRET3YwEtrcJfdt",
+  "sections": [
+    {
+      "title": "System Design for Beginners",
+      "url": "https://neetcode.io/courses/system-design-for-beginners/0",
+      "lessons": [
+        {
+          "slug": "computer-architecture",
+          "title": "Computer Architecture",
+          "url": "https://neetcode.io/courses/system-design-for-beginners/0",
+          "video_id": "758506440",
+          "seconds": 849
+        },
+        {
+          "slug": "application-architecture",
+          "title": "Application Architecture",
+          "url": "https://neetcode.io/courses/system-design-for-beginners/1",
+          "video_id": "akXP6pC0piE",
+          "seconds": 665,
+          "video_url": "https://www.youtube.com/watch?v=akXP6pC0piE"
+        },
+        {
+          "slug": "design-requirements",
+          "title": "Design Requirements",
+          "url": "https://neetcode.io/courses/system-design-for-beginners/2"
+        },
+        {
+          "slug": "networking-basics",
+          "title": "Networking Basics",
+          "url": "https://neetcode.io/courses/system-design-for-beginners/3"
+        },
+        {
+          "slug": "tcp-and-udp",
+          "title": "TCP and UDP",
+          "url": "https://neetcode.io/courses/system-design-for-beginners/4"
+        },
+        {
+          "slug": "dns",
+          "title": "DNS",
+          "url": "https://neetcode.io/courses/system-design-for-beginners/5"
+        },
+        {
+          "slug": "http",
+          "title": "HTTP",
+          "url": "https://neetcode.io/courses/system-design-for-beginners/6"
+        },
+        {
+          "slug": "websockets",
+          "title": "WebSockets",
+          "url": "https://neetcode.io/courses/system-design-for-beginners/7"
+        },
+        {
+          "slug": "api-paradigms",
+          "title": "API Paradigms",
+          "url": "https://neetcode.io/courses/system-design-for-beginners/8"
+        },
+        {
+          "slug": "api-design",
+          "title": "API Design",
+          "url": "https://neetcode.io/courses/system-design-for-beginners/9"
+        },
+        {
+          "slug": "caching",
+          "title": "Caching",
+          "url": "https://neetcode.io/courses/system-design-for-beginners/10"
+        },
+        {
+          "slug": "cdns",
+          "title": "CDNs",
+          "url": "https://neetcode.io/courses/system-design-for-beginners/11"
+        },
+        {
+          "slug": "proxies-and-load-balancing",
+          "title": "Proxies and Load Balancing",
+          "url": "https://neetcode.io/courses/system-design-for-beginners/12"
+        },
+        {
+          "slug": "consistent-hashing",
+          "title": "Consistent Hashing",
+          "url": "https://neetcode.io/courses/system-design-for-beginners/13"
+        },
+        {
+          "slug": "sql",
+          "title": "SQL",
+          "url": "https://neetcode.io/courses/system-design-for-beginners/14"
+        },
+        {
+          "slug": "nosql",
+          "title": "NoSQL",
+          "url": "https://neetcode.io/courses/system-design-for-beginners/15"
+        },
+        {
+          "slug": "replication-and-sharding",
+          "title": "Replication and Sharding",
+          "url": "https://neetcode.io/courses/system-design-for-beginners/16"
+        },
+        {
+          "slug": "cap-theorem",
+          "title": "CAP Theorem",
+          "url": "https://neetcode.io/courses/system-design-for-beginners/17"
+        },
+        {
+          "slug": "object-storage",
+          "title": "Object Storage",
+          "url": "https://neetcode.io/courses/system-design-for-beginners/18"
+        },
+        {
+          "slug": "message-queues",
+          "title": "Message Queues",
+          "url": "https://neetcode.io/courses/system-design-for-beginners/19"
+        },
+        {
+          "slug": "mapreduce",
+          "title": "MapReduce",
+          "url": "https://neetcode.io/courses/system-design-for-beginners/20"
+        }
+      ]
+    },
+    {
+      "title": "System Design Interview",
+      "url": "https://neetcode.io/courses/system-design-interview/0",
+      "lessons": [
+        {
+          "slug": "how-to-approach",
+          "title": "How to Approach",
+          "url": "https://neetcode.io/courses/system-design-interview/0",
+          "video_id": "770866274",
+          "seconds": 1003
+        },
+        {
+          "slug": "design-a-rate-limiter",
+          "title": "Design a Rate Limiter",
+          "url": "https://neetcode.io/courses/system-design-interview/1"
+        },
+        {
+          "slug": "design-tinyurl",
+          "title": "Design TinyUrl",
+          "url": "https://neetcode.io/courses/system-design-interview/2"
+        },
+        {
+          "slug": "design-twitter",
+          "title": "Design Twitter",
+          "url": "https://neetcode.io/courses/system-design-interview/3",
+          "video_id": "o5n85GRKuzk",
+          "seconds": 1576,
+          "video_url": "https://www.youtube.com/watch?v=o5n85GRKuzk"
+        },
+        {
+          "slug": "design-discord",
+          "title": "Design Discord",
+          "url": "https://neetcode.io/courses/system-design-interview/4"
+        },
+        {
+          "slug": "design-youtube",
+          "title": "Design Youtube",
+          "url": "https://neetcode.io/courses/system-design-interview/5",
+          "video_id": "jPKTo1iGQiE",
+          "seconds": 1564,
+          "video_url": "https://www.youtube.com/watch?v=jPKTo1iGQiE"
+        },
+        {
+          "slug": "design-google-drive",
+          "title": "Design Google Drive",
+          "url": "https://neetcode.io/courses/system-design-interview/6"
+        },
+        {
+          "slug": "design-google-maps",
+          "title": "Design Google Maps",
+          "url": "https://neetcode.io/courses/system-design-interview/7"
+        },
+        {
+          "slug": "design-a-key-value-store",
+          "title": "Design a Key-Value Store",
+          "url": "https://neetcode.io/courses/system-design-interview/8"
+        },
+        {
+          "slug": "design-a-distributed-message-queue",
+          "title": "Design a Distributed Message Queue",
+          "url": "https://neetcode.io/courses/system-design-interview/9"
+        }
+      ]
+    },
+    {
+      "title": "More from the NeetCode playlist",
+      "url": "https://www.youtube.com/playlist?list=PLot-Xpze53le35rQuIbRET3YwEtrcJfdt",
+      "lessons": [
+        {
+          "slug": "system-design-concepts",
+          "title": "20 System Design Concepts Explained in 10 Minutes",
+          "url": "https://www.youtube.com/watch?v=i53Gi_K3o7I",
+          "video_id": "i53Gi_K3o7I",
+          "seconds": 701
+        },
+        {
+          "slug": "how-i-coded-a-saas",
+          "title": "How I Coded a SaaS (payments, database and frontend)",
+          "url": "https://www.youtube.com/watch?v=4G5t1HwHQD4",
+          "video_id": "4G5t1HwHQD4",
+          "seconds": 795
+        },
+        {
+          "slug": "googles-tech-stack",
+          "title": "Google's Tech Stack (6 internal tools revealed)",
+          "url": "https://www.youtube.com/watch?v=l8dpetPPkFQ",
+          "video_id": "l8dpetPPkFQ",
+          "seconds": 547
+        },
+        {
+          "slug": "facebook-distributed-priority-queue",
+          "title": "How Facebook Scaled a Distributed Priority Queue",
+          "url": "https://www.youtube.com/watch?v=uaksTkXHz98",
+          "video_id": "uaksTkXHz98",
+          "seconds": 1494
+        }
+      ]
+    }
+  ]
+}

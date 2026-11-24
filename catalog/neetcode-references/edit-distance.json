@@ -1,0 +1,36 @@
+{
+  "slug": "edit-distance",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/edit-distance.md",
+  "video": "https://www.youtube.com/watch?v=XYi2-LPrwm4",
+  "methods": [
+    {
+      "name": "Recursion",
+      "origin": "NeetCode",
+      "idea": "This problem asks for the **minimum number of operations** required to convert `word1` into `word2`.  \nThe allowed operations are:\n\n- insert a character\n- delete a character\n- replace a character\n\nAt any position in both strings, we compare characters at indices `i` and `j`.\n\nThe recursive function represents:\n**\"What is the minimum number of operations needed to convert `word1[i:]` into `word2[j:]`?\"**\n\nIf the characters already match, we simply move forward in both strings without using any operation.\nIf they do not match, we try all three possible operations and take the minimum cost.",
+      "complexity": "- Time complexity: O(3 ^ {m + n})\n- Space complexity: O(m + n)\n\n> Where m is the length of word1 and n is the length of word2.",
+      "python": "class Solution:\n    def minDistance(self, word1: str, word2: str) -> int:\n        m, n = len(word1), len(word2)\n\n        def dfs(i, j):\n            if i == m:\n                return n - j\n            if j == n:\n                return m - i\n            if word1[i] == word2[j]:\n                return dfs(i + 1, j + 1)\n            res = min(dfs(i + 1, j), dfs(i, j + 1))\n            res = min(res, dfs(i + 1, j + 1))\n            return res + 1\n\n        return dfs(0, 0)\n"
+    },
+    {
+      "name": "Dynamic Programming (Top-Down)",
+      "origin": "NeetCode",
+      "idea": "This problem asks for the **minimum number of edit operations** required to convert `word1` into `word2`.  \nThe allowed operations are:\n\n- insert a character\n- delete a character\n- replace a character\n\nThe recursive solution explores all possibilities, but many subproblems repeat. To optimize this, we use **top-down dynamic programming (memoization)**.\n\nA state is uniquely defined by:\n\n- `i`: current index in `word1`\n- `j`: current index in `word2`\n\nThe recursive function answers:\n**\"What is the minimum number of operations needed to convert `word1[i:]` into `word2[j:]`?\"**\n\nBy caching results for each `(i, j)` pair, we avoid recomputing the same states.",
+      "complexity": "- Time complexity: O(m * n)\n- Space complexity: O(m * n)\n\n> Where m is the length of word1 and n is the length of word2.",
+      "python": "class Solution:\n    def minDistance(self, word1: str, word2: str) -> int:\n        m, n = len(word1), len(word2)\n\n        dp = {}\n        def dfs(i, j):\n            if i == m:\n                return n - j\n            if j == n:\n                return m - i\n            if (i, j) in dp:\n                return dp[(i, j)]\n\n            if word1[i] == word2[j]:\n                dp[(i, j)] = dfs(i + 1, j + 1)\n            else:\n                res = min(dfs(i + 1, j), dfs(i, j + 1))\n                res = min(res, dfs(i + 1, j + 1))\n                dp[(i, j)] = res + 1\n            return dp[(i, j)]\n\n        return dfs(0, 0)\n"
+    },
+    {
+      "name": "Dynamic Programming (Space Optimized)",
+      "origin": "NeetCode",
+      "idea": "We want the minimum number of edits (insert, delete, replace) to convert `word1` into `word2`.\n\nIn the 2D DP solution, we used `dp[i][j]` to represent the answer for `word1[i:]` and `word2[j:]`.\nBut notice that each cell `dp[i][j]` depends only on:\n\n- `dp[i + 1][j]` (delete)\n- `dp[i][j + 1]` (insert)\n- `dp[i + 1][j + 1]` (replace / match)\n\nSo when filling the table from bottom to top, we only need:\n\n- the **next row** (`i + 1`) and\n- the **current row** being built (`i`)\n\nThat means we can optimize space by keeping just two 1D arrays:\n\n- `dp` for the next row\n- `nextDp` for the current row\n\nTo reduce memory even more, we also ensure the 1D arrays are based on the **shorter string** (swap if needed).",
+      "complexity": "- Time complexity: O(m * n)\n- Space complexity: O(min(m, n))\n\n> Where m is the length of word1 and n is the length of word2.",
+      "python": "class Solution:\n    def minDistance(self, word1: str, word2: str) -> int:\n        m, n = len(word1), len(word2)\n        if m < n:\n            m, n = n, m\n            word1, word2 = word2, word1\n\n        dp = [0] * (n + 1)\n        nextDp = [0] * (n + 1)\n\n        for j in range(n + 1):\n            dp[j] = n - j\n\n        for i in range(m - 1, -1, -1):\n            nextDp[n] = m - i\n            for j in range(n - 1, -1, -1):\n                if word1[i] == word2[j]:\n                    nextDp[j] = dp[j + 1]\n                else:\n                    nextDp[j] = 1 + min(dp[j], nextDp[j + 1], dp[j + 1])\n            dp = nextDp[:]\n\n        return dp[0]\n"
+    },
+    {
+      "name": "Dynamic Programming (Optimal)",
+      "origin": "NeetCode",
+      "idea": "We want the minimum number of edits (insert, delete, replace) needed to convert `word1` into `word2`.\n\nThe classic DP idea is:\n\n- `dp[i][j]` = minimum operations to convert `word1[i:]` into `word2[j:]`\n\nBut to compute `dp[i][j]`, we only need three neighboring states:\n\n- `dp[i + 1][j]` (delete from `word1`)\n- `dp[i][j + 1]` (insert into `word1`)\n- `dp[i + 1][j + 1]` (replace, or match if characters are equal)\n\nThat means we don't need the full 2D table. We can compress it into a single 1D array `dp`, and update it row-by-row (from the end of the strings to the start).\n\nThe tricky part of in-place updates is that `dp[i + 1][j + 1]` (the diagonal value) would get overwritten.\nSo we carry that diagonal value using one extra variable (`nextDp`), and another temporary variable to shift it correctly while moving left.\n\nWe also swap the strings if needed so the DP array is based on the shorter word, keeping memory minimal.",
+      "complexity": "- Time complexity: O(m * n)\n- Space complexity: O(min(m, n))\n\n> Where m is the length of word1 and n is the length of word2.",
+      "python": "class Solution:\n    def minDistance(self, word1: str, word2: str) -> int:\n        m, n = len(word1), len(word2)\n        if m < n:\n            m, n = n, m\n            word1, word2 = word2, word1\n\n        dp = [n - i for i in range(n + 1)]\n\n        for i in range(m - 1, -1, -1):\n            nextDp = dp[n]\n            dp[n] = m - i\n            for j in range(n - 1, -1, -1):\n                temp = dp[j]\n                if word1[i] == word2[j]:\n                    dp[j] = nextDp\n                else:\n                    dp[j] = 1 + min(dp[j], dp[j + 1], nextDp)\n                nextDp = temp\n        return dp[0]\n"
+    }
+  ],
+  "suggested_method": 3
+}

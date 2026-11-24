@@ -6,5 +6,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["problems/**/*.ts", "study/runners/nodes.d.ts"]
+  "include": ["problems/**/*.ts", "study/runners/*.d.ts"]
 }

@@ -1,0 +1,36 @@
+{
+  "slug": "kth-largest-element-in-an-array",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/kth-largest-element-in-an-array.md",
+  "video": "https://www.youtube.com/watch?v=XEmy13g1Qxc",
+  "methods": [
+    {
+      "name": "Sorting",
+      "origin": "NeetCode",
+      "idea": "If you sort the entire array, all elements will be arranged from smallest to largest.  \nOnce sorted:\n\n- The **largest element** is at the last position.\n- The **2nd largest** is one position before that.\n- The **k-th largest** is simply at index `n - k`.\n\nSo the problem becomes:  \n→ _Sort the array and pick the element that is k steps from the end._\n\nThis is simple but not the most efficient, because sorting takes `O(n log n)`.",
+      "complexity": "- Time complexity: O(n \\log n)\n- Space complexity: O(1) or O(n) depending on the sorting algorithm.",
+      "python": "class Solution:\n    def findKthLargest(self, nums: List[int], k: int) -> int:\n        nums.sort()\n        return nums[len(nums) - k]\n"
+    },
+    {
+      "name": "Min-Heap",
+      "origin": "NeetCode",
+      "idea": "Instead of sorting the whole array, we only need to keep track of the **k largest elements** seen so far.\n\nA **min-heap** is perfect for this:\n\n- A min-heap always keeps the _smallest_ element at the top.\n- If we maintain a heap of size `k`, then:\n    - the heap will always contain the `k` largest elements seen so far.\n    - the root of the heap (the smallest among these `k`) will be the **k-th largest** element.\n\nProcess:\n\n- Add elements into the heap.\n- If the heap grows larger than `k`, remove the smallest element.\n- At the end, the root of the heap is exactly the k-th largest element.\n\nThis avoids sorting the entire array and keeps memory small.",
+      "complexity": "- Time complexity: O(n \\log k)\n- Space complexity: O(k)\n\n> Where n is the length of the array nums.",
+      "python": "class Solution:\n    def findKthLargest(self, nums, k):\n        return heapq.nlargest(k, nums)[-1]\n"
+    },
+    {
+      "name": "Quick Select",
+      "origin": "NeetCode",
+      "idea": "Quick Select is a selection algorithm that works like QuickSort but only explores the side of the array that contains the answer.\n\nKey idea:\n\n- Pick a pivot.\n- Rearrange elements so that:\n    - all numbers **smaller than or equal to** the pivot go to the left,\n    - all numbers **greater** go to the right.\n- After partitioning, the pivot ends up in its correct sorted position.\n- Instead of sorting the whole array, we check:\n    - If the pivot’s final position is the index we want → answer found.\n    - Otherwise, recurse only into the side where the target index lies.\n\nBecause we eliminate half the array each time, this approach is much faster on average than full sorting.\n\nFor the k-th largest:\n\n- Convert it to the corresponding index in sorted order:\n    - index = n − k\n- Then use Quick Select to find the value that would appear at that index.",
+      "complexity": "- Time complexity: O(n) in average case, O(n ^ 2) in worst case.\n- Space complexity: O(n)",
+      "python": "class Solution:\n\n    def findKthLargest(self, nums: List[int], k: int) -> int:\n        k = len(nums) - k\n\n        def quickSelect(l, r):\n            pivot, p = nums[r], l\n            for i in range(l, r):\n                if nums[i] <= pivot:\n                    nums[p], nums[i] = nums[i], nums[p]\n                    p += 1\n            nums[p], nums[r] = nums[r], nums[p]\n\n            if p > k:\n                return quickSelect(l, p - 1)\n            elif p < k:\n                return quickSelect(p + 1, r)\n            else:\n                return nums[p]\n\n        return quickSelect(0, len(nums) - 1)\n"
+    },
+    {
+      "name": "Quick Select (Optimal)",
+      "origin": "NeetCode",
+      "idea": "Quick Select finds the k-th largest (or smallest) element without sorting the whole array.\n\nThis **optimal version** improves the classic Quick Select by:\n\n- choosing a pivot more intelligently (using a 3-element median-like technique),\n- reducing worst-case behavior,\n- partitioning the array efficiently so that large elements move left and small elements move right.\n\nThe key idea is still the same:\n\n- After partitioning, the pivot ends up exactly where it belongs in sorted order.\n- If the pivot’s final index is the one we need, we’re done.\n- Otherwise, we only search the half of the array where the answer lies.\n\nThis drastically reduces unnecessary work and leads to **O(n)** average time.",
+      "complexity": "- Time complexity: O(n) in average case, O(n ^ 2) in worst case.\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def partition(self, nums: List[int], left: int, right: int) -> int:\n        mid = (left + right) >> 1\n        nums[mid], nums[left + 1] = nums[left + 1], nums[mid]\n\n        if nums[left] < nums[right]:\n            nums[left], nums[right] = nums[right], nums[left]\n        if nums[left + 1] < nums[right]:\n            nums[left + 1], nums[right] = nums[right], nums[left + 1]\n        if nums[left] < nums[left + 1]:\n            nums[left], nums[left + 1] = nums[left + 1], nums[left]\n\n        pivot = nums[left + 1]\n        i = left + 1\n        j = right\n\n        while True:\n            while True:\n                i += 1\n                if not nums[i] > pivot:\n                    break\n            while True:\n                j -= 1\n                if not nums[j] < pivot:\n                    break\n            if i > j:\n                break\n            nums[i], nums[j] = nums[j], nums[i]\n\n        nums[left + 1], nums[j] = nums[j], nums[left + 1]\n        return j\n\n    def quickSelect(self, nums: List[int], k: int) -> int:\n        left = 0\n        right = len(nums) - 1\n\n        while True:\n            if right <= left + 1:\n                if right == left + 1 and nums[right] > nums[left]:\n                    nums[left], nums[right] = nums[right], nums[left]\n                return nums[k]\n\n            j = self.partition(nums, left, right)\n\n            if j >= k:\n                right = j - 1\n            if j <= k:\n                left = j + 1\n\n    def findKthLargest(self, nums: List[int], k: int) -> int:\n        return self.quickSelect(nums, k - 1)\n"
+    }
+  ],
+  "suggested_method": 3
+}

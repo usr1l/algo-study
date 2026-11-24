@@ -1,0 +1,24 @@
+{
+  "walkthrough": {
+    "video": "https://www.youtube.com/watch?v=rWAJCfYYOvM",
+    "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/python/0213-house-robber-ii.py",
+    "note": "",
+    "python": "class Solution:\n    def rob(self, nums: List[int]) -> int:\n        return max(nums[0], self.helper(nums[1:]), self.helper(nums[:-1]))\n\n    def helper(self, nums):\n        rob1, rob2 = 0, 0\n\n        for n in nums:\n            newRob = max(rob1 + n, rob2)\n            rob1 = rob2\n            rob2 = newRob\n        return rob2"
+  },
+  "methods": [
+    {
+      "name": "Dynamic Programming (Space Optimized)",
+      "idea": "This is **House Robber II**, where houses are arranged in a **circle**.  \nBecause of the circular setup, **you cannot rob both the first and last house**.\n\nTo handle this, split the problem into **two linear subproblems**:\n\n1. Rob houses **excluding the first house**.\n2. Rob houses **excluding the last house**.\n\nEach subproblem becomes the classic **House Robber I**, which can be solved using **two variables** instead of a full DP array.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(1)",
+      "walkthrough": false,
+      "adaptation": "",
+      "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/house-robber-ii.md#4-dynamic-programming-space-optimized",
+      "code": {
+        "python": "class Solution:\n\n    def rob(self, nums: List[int]) -> int:\n        return max(nums[0], self.helper(nums[1:]),\n                            self.helper(nums[:-1]))\n\n    def helper(self, nums):\n        rob1, rob2 = 0, 0\n\n        for num in nums:\n            newRob = max(rob1 + num, rob2)\n            rob1 = rob2\n            rob2 = newRob\n        return rob2",
+        "java": "public class Solution {\n\n    public int rob(int[] nums) {\n        return Math.max(nums[0],\n               Math.max(helper(Arrays.copyOfRange(nums, 1, nums.length)),\n               helper(Arrays.copyOfRange(nums, 0, nums.length - 1))));\n    }\n\n    private int helper(int[] nums) {\n        int rob1 = 0, rob2 = 0;\n\n        for (int num : nums) {\n            int newRob = Math.max(rob1 + num, rob2);\n            rob1 = rob2;\n            rob2 = newRob;\n        }\n        return rob2;\n    }\n}",
+        "javascript": "class Solution {\n    /**\n     * @param {number[]} nums\n     * @return {number}\n     */\n    rob(nums) {\n        return Math.max(\n            nums[0],\n            Math.max(\n                this.helper(nums.slice(1)),\n                this.helper(nums.slice(0, -1)),\n            ),\n        );\n    }\n\n    /**\n     * @param {number[]} nums\n     * @return {number}\n     */\n    helper(nums) {\n        let rob1 = 0;\n        let rob2 = 0;\n        for (const num of nums) {\n            const newRob = Math.max(rob1 + num, rob2);\n            rob1 = rob2;\n            rob2 = newRob;\n        }\n        return rob2;\n    }\n}",
+        "typescript": "class Solution {\n    /**\n     * @param {number[]} nums\n     * @return {number}\n     */\n    rob(nums: number[]): number {\n        return Math.max(\n            nums[0],\n            Math.max(\n                this.helper(nums.slice(1)),\n                this.helper(nums.slice(0, -1)),\n            ),\n        );\n    }\n\n    /**\n     * @param {number[]} nums\n     * @return {number}\n     */\n    helper(nums: number[]): number {\n        let rob1 = 0;\n        let rob2 = 0;\n        for (const num of nums) {\n            const newRob = Math.max(rob1 + num, rob2);\n            rob1 = rob2;\n            rob2 = newRob;\n        }\n        return rob2;\n    }\n}"
+      }
+    }
+  ]
+}

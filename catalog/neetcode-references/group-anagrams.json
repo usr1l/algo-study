@@ -1,0 +1,29 @@
+{
+  "slug": "group-anagrams",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/anagram-groups.md",
+  "video": "https://www.youtube.com/watch?v=vzdNOK2oB2E",
+  "methods": [
+    {
+      "name": "Sorting",
+      "origin": "NeetCode",
+      "idea": "Anagrams become identical when their characters are sorted.  \nFor example, `\"eat\"`, `\"tea\"`, and `\"ate\"` all become `\"aet\"` after sorting.  \nBy using the sorted version of each string as a key, we can group all anagrams together.  \nStrings that share the same sorted form must be anagrams, so placing them in the same group is both natural and efficient.",
+      "complexity": "- Time complexity: O(m * n \\log n)\n- Space complexity: O(m * n)\n\n> Where m is the number of strings and n is the length of the longest string.",
+      "python": "class Solution:\n    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:\n        res = defaultdict(list)\n        for s in strs:\n            sortedS = ''.join(sorted(s))\n            res[sortedS].append(s)\n        return list(res.values())\n"
+    },
+    {
+      "name": "Hash Table",
+      "origin": "NeetCode",
+      "idea": "Instead of sorting each string, we can represent every string by the frequency of its characters.\nSince the problem uses lowercase English letters, a fixed-size array of length `26` can capture how many times each character appears.\nTwo strings are anagrams if and only if their frequency arrays are identical.\nBy using this frequency array (converted to a tuple so it can be a dictionary key), we can group all strings that share the same character counts.",
+      "complexity": "- Time complexity: O(m * n)\n- Space complexity:\n    - O(m) auxiliary space, excluding the returned output.\n    - O(m * n) total space if the output groups are counted.\n\n> Where m is the number of strings and n is the length of the longest string.",
+      "python": "class Solution:\n    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:\n        res = defaultdict(list)\n        for s in strs:\n            count = [0] * 26\n            for c in s:\n                count[ord(c) - ord('a')] += 1\n            res[tuple(count)].append(s)\n        return list(res.values())\n"
+    },
+    {
+      "name": "Sparse character signature",
+      "origin": "LeetCode Practice",
+      "idea": "Count just the letters that occur. A frozen set of letter/count pairs is an order-independent key even for a large alphabet.",
+      "complexity": "Expected O(C) time and O(C) storage for C input characters.",
+      "python": "from collections import Counter, defaultdict\n\n\ndef groupAnagrams(words):\n    groups = defaultdict(list)\n    for word in words:\n        groups[frozenset(Counter(word).items())].append(word)\n    return list(groups.values())\n"
+    }
+  ],
+  "suggested_method": 2
+}

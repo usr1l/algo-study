@@ -1,0 +1,84 @@
+[
+  {
+    "args": [
+      1,
+      [],
+      [
+        -4,
+        -8,
+        0
+      ]
+    ],
+    "expected": [
+      -4,
+      -4,
+      0
+    ],
+    "name": "Edge case: Empty starting stream",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      3,
+      [
+        7,
+        7
+      ],
+      [
+        7,
+        6,
+        8
+      ]
+    ],
+    "expected": [
+      7,
+      7,
+      7
+    ],
+    "name": "Edge case: Ties at the cutoff",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      2,
+      [
+        9
+      ],
+      [
+        5,
+        4,
+        11,
+        12
+      ]
+    ],
+    "expected": [
+      5,
+      5,
+      9,
+      11
+    ],
+    "name": "Internal check 3"
+  },
+  {
+    "args": [
+      3,
+      [
+        1,
+        6,
+        2,
+        9
+      ],
+      [
+        2,
+        2,
+        20
+      ]
+    ],
+    "expected": [
+      2,
+      2,
+      6
+    ],
+    "name": "Internal check 4"
+  }
+]

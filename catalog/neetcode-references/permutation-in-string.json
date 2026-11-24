@@ -1,0 +1,29 @@
+{
+  "slug": "permutation-in-string",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/permutation-string.md",
+  "video": "https://www.youtube.com/watch?v=UbyhOgBN834",
+  "methods": [
+    {
+      "name": "Brute Force",
+      "origin": "NeetCode",
+      "idea": "The brute-force approach tries every possible substring of `s2` and checks whether it is a permutation of `s1`.\nTo do this, we sort `s1` once, and then for each substring of `s2`, we sort it and compare.\nIf the sorted substring matches the sorted `s1`, it means the substring contains exactly the same characters.\nThis method is simple to understand but very slow because it examines all substrings and sorts each one.",
+      "complexity": "- Time complexity: O(n ^ 3 \\log n)\n- Space complexity: O(n)",
+      "python": "class Solution:\n    def checkInclusion(self, s1: str, s2: str) -> bool:\n        s1 = sorted(s1)\n\n        for i in range(len(s2)):\n            for j in range(i, len(s2)):\n                subStr = s2[i : j + 1]\n                subStr = sorted(subStr)\n                if subStr == s1:\n                    return True\n        return False\n"
+    },
+    {
+      "name": "Hash Table",
+      "origin": "NeetCode",
+      "idea": "We first count the characters in `s1`, since any valid substring in `s2` must match these exact frequencies.\nThen, for every starting point in `s2`, we build a frequency map as we extend the substring.\nIf we ever exceed the needed count for a character, we stop early because the substring can no longer be a valid permutation.\nIf all character counts match exactly, we have found a valid permutation.\nThis method is much cleaner than brute force but still slow because it restarts counting for each position.",
+      "complexity": "- Time complexity: O(n * m)\n- Space complexity: O(1) since we have at most 26 different characters.\n\n> Where n is the length of the string1 and m is the length of string2.",
+      "python": "class Solution:\n    def checkInclusion(self, s1: str, s2: str) -> bool:\n        count1 = {}\n        for c in s1:\n            count1[c] = 1 + count1.get(c, 0)\n\n        need = len(count1)\n        for i in range(len(s2)):\n            count2, cur = {}, 0\n            for j in range(i, len(s2)):\n                count2[s2[j]] = 1 + count2.get(s2[j], 0)\n                if count1.get(s2[j], 0) < count2[s2[j]]:\n                    break\n                if count1.get(s2[j], 0) == count2[s2[j]]:\n                    cur += 1\n                if cur == need:\n                    return True\n        return False\n"
+    },
+    {
+      "name": "Sliding Window",
+      "origin": "NeetCode",
+      "idea": "Since a permutation of `s1` must have the **same character counts**, we can use a fixed-size sliding window over `s2` whose length is exactly `len(s1)`.\nWe maintain two frequency arrays:\n\n- one for `s1`\n- one for the current window in `s2`\n\nIf these two arrays ever match, the window is a valid permutation.\nAs we slide the window forward, we update counts by removing the left character and adding the new right character — no need to rebuild the counts each time.\nThis makes the solution fast and efficient.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(1)",
+      "python": "class Solution:\n    def checkInclusion(self, s1: str, s2: str) -> bool:\n        if len(s1) > len(s2):\n            return False\n\n        s1Count, s2Count = [0] * 26, [0] * 26\n        for i in range(len(s1)):\n            s1Count[ord(s1[i]) - ord('a')] += 1\n            s2Count[ord(s2[i]) - ord('a')] += 1\n\n        matches = 0\n        for i in range(26):\n            matches += (1 if s1Count[i] == s2Count[i] else 0)\n\n        l = 0\n        for r in range(len(s1), len(s2)):\n            if matches == 26:\n                return True\n\n            index = ord(s2[r]) - ord('a')\n            s2Count[index] += 1\n            if s1Count[index] == s2Count[index]:\n                matches += 1\n            elif s1Count[index] + 1 == s2Count[index]:\n                matches -= 1\n\n            index = ord(s2[l]) - ord('a')\n            s2Count[index] -= 1\n            if s1Count[index] == s2Count[index]:\n                matches += 1\n            elif s1Count[index] - 1 == s2Count[index]:\n                matches -= 1\n            l += 1\n        return matches == 26\n"
+    }
+  ],
+  "suggested_method": 3
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/binary-tree-from-preorder-and-inorder-traversal.md",
+  "video": "https://www.youtube.com/watch?v=ihj4IQGZ2zc",
+  "methods": [
+    {
+      "name": "Depth First Search (May Exceed Time Limit)",
+      "origin": "NeetCode",
+      "idea": "The first element of the `preorder` array is always the root. We can find this root's position in the `inorder` array, which divides `inorder` into left and right subtrees. Elements before the root in `inorder` belong to the left subtree, and elements after belong to the right subtree. The same split applies to `preorder`. We recursively build left and right subtrees using the corresponding portions of both arrays.",
+      "complexity": "- Time complexity: O(n ^ 2)\n- Space complexity:\n    - O(n ^ 2) for Python and other implementations that copy subarrays. On a skewed tree, recursive calls retain slices of sizes n - 1, n - 2, \\ldots, 1.\n    - O(n) for implementations that use slice views without copying, such as Go.",
+      "python": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:\n        if not preorder or not inorder:\n            return None\n\n        root = TreeNode(preorder[0])\n        mid = inorder.index(preorder[0])\n        root.left = self.buildTree(preorder[1 : mid + 1], inorder[:mid])\n        root.right = self.buildTree(preorder[mid + 1 :], inorder[mid + 1 :])\n        return root\n"
+    },
+    {
+      "name": "Hash Map + Depth First Search",
+      "origin": "NeetCode",
+      "idea": "In the basic DFS approach, we search for the root's position in `inorder` using linear search, which takes O(n) time per node. By precomputing a hash map from values to their indices in `inorder`, we can find the root's position in O(1) time. We also avoid creating new arrays by passing indices that define the current subarray boundaries.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n)",
+      "python": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:\n        indices = {val: idx for idx, val in enumerate(inorder)}\n\n        self.pre_idx = 0\n        def dfs(l, r):\n            if l > r:\n                return None\n\n            root_val = preorder[self.pre_idx]\n            self.pre_idx += 1\n            root = TreeNode(root_val)\n            mid = indices[root_val]\n            root.left = dfs(l, mid - 1)\n            root.right = dfs(mid + 1, r)\n            return root\n\n        return dfs(0, len(inorder) - 1)\n"
+    },
+    {
+      "name": "Depth First Search (Optimal)",
+      "origin": "NeetCode",
+      "idea": "We can avoid the hash map entirely by using a limit-based approach. Instead of explicitly finding the root's position, we pass a \"limit\" value that tells us when to stop building the left subtree. When we encounter the limit value in `inorder`, we know the left subtree is complete. The `preorder` index tells us which node to create next, and the `inorder` index tells us when we have finished a subtree.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity: O(n) for recursion stack.",
+      "python": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:\n        preIdx = inIdx = 0\n        def dfs(limit):\n            nonlocal preIdx, inIdx\n            if preIdx >= len(preorder):\n                return None\n            if inorder[inIdx] == limit:\n                inIdx += 1\n                return None\n\n            root = TreeNode(preorder[preIdx])\n            preIdx += 1\n            root.left = dfs(root.val)\n            root.right = dfs(limit)\n            return root\n        return dfs(float('inf'))\n"
+    },
+    {
+      "name": "Morris Traversal",
+      "origin": "NeetCode",
+      "idea": "Morris traversal allows us to build the tree iteratively without using a recursion stack. The idea is to use the right pointers of nodes to temporarily store parent references, simulating the call stack. We build nodes as we iterate through `preorder`, connecting them via left/right pointers. When we finish a left subtree (detected by matching the `inorder` sequence), we restore the original structure by clearing temporary links and moving up the tree.",
+      "complexity": "- Time complexity: O(n)\n- Space complexity:\n    - O(1) extra space.\n    - O(n) for the output tree.",
+      "python": "# Definition for a binary tree node.\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\nclass Solution:\n    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:\n        head = TreeNode(None)\n        curr = head\n        i, j, n = 0, 0, len(preorder)\n        while i < n and j < n:\n            # Go right and then as far left as possible\n            curr.right = TreeNode(preorder[i], right = curr.right)\n            curr = curr.right\n            i += 1\n            while i < n and curr.val != inorder[j]:\n                curr.left = TreeNode(preorder[i], right=curr)\n                curr = curr.left\n                i += 1\n            j += 1\n            while curr.right and j < n and curr.right.val == inorder[j]:\n                prev = curr.right\n                curr.right = None\n                curr = prev\n                j += 1\n\n        return head.right\n"
+    }
+  ],
+  "suggested_method": 2
+}

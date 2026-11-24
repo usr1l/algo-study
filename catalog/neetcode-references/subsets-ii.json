@@ -1,0 +1,36 @@
+{
+  "slug": "subsets-ii",
+  "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/subsets-ii.md",
+  "video": "https://www.youtube.com/watch?v=Vn2v6ajA7U0",
+  "methods": [
+    {
+      "name": "Brute Force",
+      "origin": "NeetCode",
+      "idea": "This brute-force method generates **every possible subset** by making a binary choice at each index:\n\n- **Include** the current number, or\n- **Skip** the current number.\n\nSince duplicates exist, many generated subsets may look identical.  \nTo avoid returning duplicates, we:\n\n1. **Sort the array first**, so duplicates are next to each other.\n2. **Store each subset as a tuple inside a set**, because:\n    - Sets automatically remove duplicates.\n    - Tuples are hashable (lists are not).\n\nIn the end, we convert the set of tuples back to a list of lists.",
+      "complexity": "- Time complexity: O(n * 2 ^n)\n- Space complexity: O(2 ^ n)",
+      "python": "class Solution:\n    def subsetsWithDup(self, nums: List[int]) -> List[List[int]]:\n        res = set()\n\n        def backtrack(i, subset):\n            if i == len(nums):\n                res.add(tuple(subset))\n                return\n\n            subset.append(nums[i])\n            backtrack(i + 1, subset)\n            subset.pop()\n            backtrack(i + 1, subset)\n\n        nums.sort()\n        backtrack(0, [])\n        return [list(s) for s in res]\n"
+    },
+    {
+      "name": "Backtracking - I",
+      "origin": "NeetCode",
+      "idea": "We want all subsets, but the array may contain duplicates.\nIf we blindly generate all subsets, we will produce repeated ones.\nSo we must **avoid picking the same value in the same decision level** more than once.\n\nKey idea:\n\n- At each index `i`, we make two choices:\n    1. **Include** `nums[i]`\n    2. **Exclude** `nums[i]`\n\nBut when excluding, if the next number is the same (`nums[i] == nums[i+1]`), then skipping it now and skipping it later produce the same subset.\nSo after exploring the \"exclude\" branch, we **skip over all duplicate values** to avoid generating duplicate subsets.\n\nWe also **sort the array first**, so duplicates become consecutive and easy to skip.",
+      "complexity": "- Time complexity: O(n * 2 ^ n)\n- Space complexity:\n    - O(n) extra space.\n    - O(2 ^ n) space for the output list.",
+      "python": "class Solution:\n    def subsetsWithDup(self, nums: List[int]) -> List[List[int]]:\n        res = []\n        nums.sort()\n\n        def backtrack(i, subset):\n            if i == len(nums):\n                res.append(subset[::])\n                return\n\n            subset.append(nums[i])\n            backtrack(i + 1, subset)\n            subset.pop()\n\n            while i + 1 < len(nums) and nums[i] == nums[i + 1]:\n                i += 1\n            backtrack(i + 1, subset)\n\n        backtrack(0, [])\n        return res\n"
+    },
+    {
+      "name": "Backtracking - II",
+      "origin": "NeetCode",
+      "idea": "We want to generate all subsets, but duplicates in the input can create repeated subsets.\nTo avoid duplicates cleanly, instead of making \"pick / not pick\" decisions, this approach builds subsets by **choosing each possible next element**—but **only once per unique value** at each recursion level.\n\nKey idea:\n\n- Sort the array so identical numbers are next to each other.\n- At each recursion level, we loop `j` from the current index to the end.\n- If `nums[j]` is the same as `nums[j-1]` and `j > i`, we skip it.\n  This prevents generating the same subset starting with the same prefix.\n- Every time we enter `backtrack`, we push the current subset into `res`.\n\nThis ensures:\n\n- Each subset is generated exactly once.\n- All valid subsets are included.\n- No need for sets or extra data structures.",
+      "complexity": "- Time complexity: O(n * 2 ^ n)\n- Space complexity:\n    - O(n) extra space.\n    - O(2 ^ n) space for the output list.",
+      "python": "class Solution:\n    def subsetsWithDup(self, nums: List[int]) -> List[List[int]]:\n        nums.sort()\n        res = []\n        def backtrack(i, subset):\n            res.append(subset[::])\n\n            for j in range(i, len(nums)):\n                if j > i and nums[j] == nums[j - 1]:\n                    continue\n                subset.append(nums[j])\n                backtrack(j + 1, subset)\n                subset.pop()\n\n        backtrack(0, [])\n        return res\n"
+    },
+    {
+      "name": "Iteration",
+      "origin": "NeetCode",
+      "idea": "This iterative method builds subsets step by step.\nNormally, for each new number, we **add it to every existing subset**.\nBut duplicates cause repeated subsets — so we must avoid recombining duplicates with all previous subsets.\n\nKey idea:\n\n- Sort the array so duplicates are next to each other.\n- Maintain two indices:\n    - `idx`: start point for generating new subsets.\n    - `prev_idx`: end point (previous size of result list before adding this number).\n- If the current number is **not a duplicate**, we start from the beginning (`idx = 0`).\n- If it **is a duplicate**, we only combine it with subsets created in the **last round**.\n  This prevents duplicate subsets from being generated.\n\nExample:\nFor input `[1,2,2]`\n\n- First `2` extends all subsets.\n- Second `2` extends only the subsets added when first `2` was processed → no duplicates.",
+      "complexity": "- Time complexity: O(n * 2 ^ n)\n- Space complexity:\n    - O(1) extra space.\n    - O(2 ^ n) space for the output list.",
+      "python": "class Solution:\n    def subsetsWithDup(self, nums: List[int]) -> List[List[int]]:\n        nums.sort()\n        res = [[]]\n        prev_Idx = idx = 0\n\n        for i in range(len(nums)):\n            idx = prev_idx if i >= 1 and nums[i] == nums[i - 1] else 0\n            prev_idx = len(res)\n            for j in range(idx, prev_idx):\n                tmp = res[j].copy()\n                tmp.append(nums[i])\n                res.append(tmp)\n\n        return res\n"
+    }
+  ],
+  "suggested_method": 3
+}

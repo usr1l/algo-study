@@ -1,0 +1,109 @@
+[
+  {
+    "args": [
+      "abba"
+    ],
+    "expected": [
+      [
+        "a",
+        "b",
+        "b",
+        "a"
+      ],
+      [
+        "a",
+        "bb",
+        "a"
+      ],
+      [
+        "abba"
+      ]
+    ],
+    "name": "Internal check 1"
+  },
+  {
+    "args": [
+      "xyz"
+    ],
+    "expected": [
+      [
+        "x",
+        "y",
+        "z"
+      ]
+    ],
+    "name": "Edge case: Only single-letter palindromes",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "aaaa"
+    ],
+    "expected": [
+      [
+        "a",
+        "a",
+        "a",
+        "a"
+      ],
+      [
+        "a",
+        "a",
+        "aa"
+      ],
+      [
+        "a",
+        "aa",
+        "a"
+      ],
+      [
+        "a",
+        "aaa"
+      ],
+      [
+        "aa",
+        "a",
+        "a"
+      ],
+      [
+        "aa",
+        "aa"
+      ],
+      [
+        "aaa",
+        "a"
+      ],
+      [
+        "aaaa"
+      ]
+    ],
+    "name": "Edge case: Every substring is palindromic",
+    "kind": "edge"
+  },
+  {
+    "args": [
+      "bcbba"
+    ],
+    "expected": [
+      [
+        "b",
+        "c",
+        "b",
+        "b",
+        "a"
+      ],
+      [
+        "b",
+        "c",
+        "bb",
+        "a"
+      ],
+      [
+        "bcb",
+        "b",
+        "a"
+      ]
+    ],
+    "name": "Internal check 4"
+  }
+]

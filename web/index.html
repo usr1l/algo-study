@@ -4,17 +4,32 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#172522" />
-    <title>Algo Study</title>
+    <title>LeetCode Practice</title>
     <link rel="stylesheet" href="/style.css" />
     <link rel="stylesheet" href="/references.css" />
+    <script defer src="/vendor/markdown-it-15.0.3.min.js"></script>
+    <script defer src="/markdown.js"></script>
+    <script defer src="/composer-code.js"></script>
+    <script defer src="/message-actions.js"></script>
+    <script defer id="editor-kit" nonce="{{EDITOR_STYLE_NONCE}}" src="/vendor/editor-kit.min.js"></script>
+    <script defer src="/solution-editor.js"></script>
     <script defer src="/layout.js"></script>
+    <script defer src="/offline-hints.js"></script>
+    <script defer src="/passing-solutions.js"></script>
+    <script defer src="/video.js"></script>
     <script defer src="/references.js"></script>
+    <script defer src="/conversations.js"></script>
+    <script defer src="/qode-picker.js"></script>
+    <script defer src="/codex-picker.js"></script>
+    <script defer src="/tutor-stream.js"></script>
+    <script defer src="/flight-queue.js"></script>
     <script defer src="/app.js"></script>
+    <script defer src="/courses.js"></script>
   </head>
   <body>
     <header class="topbar">
-      <a href="/" class="wordmark" aria-label="Algo Study home"
-        ><span class="mark" aria-hidden="true">{<i>/</i>}</span>Algo Study</a
+      <a href="/" class="wordmark" aria-label="LeetCode Practice home"
+        ><span class="mark" aria-hidden="true">{<i>/</i>}</span>LeetCode Practice</a
       >
       <nav class="question-nav" aria-label="Question navigation">
         <button id="library-open" class="top-button">Problem library</button>
@@ -25,6 +40,7 @@
         </div>
       </nav>
       <div class="actions">
+        <a class="top-button design-link" href="#other-courses">Other courses</a>
         <button id="import-open" class="top-button">
           <span aria-hidden="true">+</span> Import problem
         </button>
@@ -41,6 +57,10 @@
               <a id="problem-source" target="_blank" rel="noopener noreferrer" hidden>NeetCode</a>
             </div>
             <h1 id="title">Loading problem…</h1>
+            <div class="problem-progress-controls">
+              <label class="completion-control"><input id="problem-completed" type="checkbox" disabled /> Completed</label>
+              <button type="button" id="problem-star" class="flight-star" aria-pressed="false" disabled>☆ Star</button>
+            </div>
             <div id="statement" class="prose"></div>
             <section id="examples-block" hidden>
               <h3>Examples</h3>
@@ -50,8 +70,51 @@
               <h3>Function signature</h3>
               <pre id="signature" class="signature"></pre>
             </section>
+            <details id="offline-hints" hidden>
+              <summary>Offline hints</summary>
+              <ol id="hint-steps" aria-live="polite" aria-relevant="additions"></ol>
+              <button type="button" id="reveal-hint" class="light-button" aria-controls="hint-steps">Reveal approach</button>
+              <button type="button" id="reset-hints" class="light-button" hidden>Start hints over</button>
+            </details>
           </div>
         </article>
+        <section class="panel brief" data-panel="solutions" aria-label="Solutions">
+          <div class="section-bar"><h2>Solutions</h2></div>
+          <div class="brief-body solutions-body">
+            <div class="solutions-heading">
+              <h3 id="solutions-title"></h3>
+              <label><span class="sr-only">Reference solution language</span><select id="reference-language">
+                <option value="python">Python 3</option><option value="javascript">JavaScript</option>
+                <option value="typescript">TypeScript</option><option value="java">Java</option>
+              </select></label>
+            </div>
+            <details id="passing-history">
+              <summary>My passing solutions</summary>
+              <div id="passing-versions" aria-live="polite"></div>
+            </details>
+            <p id="solutions-note" class="muted"></p>
+            <div id="reference-list"></div>
+            <button type="button" id="show-walkthrough-code" class="link-button" hidden>Open walkthrough code in Video</button>
+          </div>
+        </section>
+        <section id="panel-video" class="panel video-panel" data-panel="video" aria-label="Video" hidden>
+          <div class="section-bar"><h2>Video</h2></div>
+          <div class="video-stage">
+            <video id="video-player" controls playsinline preload="metadata" hidden></video>
+            <div id="video-empty" hidden>
+              <p id="video-status" role="status"></p>
+              <button id="video-retry" type="button" class="light-button">Retry</button>
+              <a id="video-source" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+            </div>
+          </div>
+          <div class="video-caption" id="video-caption"></div>
+          <details id="walkthrough-code" hidden>
+            <summary>Walkthrough code · Python</summary>
+            <p id="video-code-note" class="muted" hidden></p>
+            <pre><code id="video-code-source"></code></pre>
+            <a id="video-code-link" target="_blank" rel="noopener noreferrer">NeetCode source</a>
+          </details>
+        </section>
         <section class="panel editor-panel" data-panel="solution" aria-label="Solution">
           <div class="section-bar">
             <h2>Solution</h2>
@@ -68,76 +131,88 @@
           <div class="editor-head">
             <span id="filepath"></span><span id="save-state" role="status"></span>
           </div>
-          <div class="editor">
-            <pre id="lines" aria-hidden="true">1</pre>
-            <div class="editor-text">
-              <pre aria-hidden="true" id="highlight"></pre>
-              <textarea
-                aria-label="Solution code"
-                id="code"
-                wrap="off"
-                spellcheck="false"
-                autocapitalize="off"
-                autocomplete="off"
-                disabled
-              ></textarea>
-            </div>
-          </div>
+          <div class="editor" id="code"></div>
           <div class="editor-actions">
             <span id="cursor">Ln 1, Col 1</span>
             <div class="actions">
+              <div class="format-tools">
+                <button type="button" class="light-button" id="format" aria-keyshortcuts="Control+Alt+F Alt+Shift+F" title="Format draft once (Ctrl+Alt+F)">Format</button>
+                <button type="button" class="light-button" id="editor-options-toggle" popovertarget="editor-options"
+                        aria-label="Editor settings and keyboard shortcuts" title="Editor settings and keyboard shortcuts">▾</button>
+              </div>
               <button id="reload" class="light-button" title="Reload the solution file from disk">
                 Reload</button
               ><button id="save" class="light-button">Save</button
-              ><button id="run" class="primary">Run tests</button>
+              ><button id="run" class="primary" aria-keyshortcuts="Control+Enter Meta+Enter">Run tests</button>
             </div>
           </div>
-        </section>
-        <section class="panel console-panel" data-panel="tests" aria-label="Tests and scratchpad">
-          <div class="console-nav" role="tablist" aria-label="Execution tools">
-            <button id="tests-tab" role="tab" aria-selected="true" aria-controls="tests-pane">
-              Tests</button
-            ><button id="scratch-tab" role="tab" aria-selected="false" aria-controls="scratch-pane">
-              Scratchpad
-            </button>
+          <div id="editor-options" class="tutor-popover" popover role="group" aria-label="Editor settings and keyboard shortcuts">
+            <label><input id="format-on-save" type="checkbox" aria-keyshortcuts="Control+Alt+Shift+F" /> Format on Save</label>
+            <dl>
+              <dt>Suggestions</dt><dd>Ctrl+Space</dd>
+              <dt>Indent / outdent</dt><dd>Tab / Shift+Tab</dd>
+              <dt>Toggle comment</dt><dd><span class="editor-mod">Ctrl</span>+/</dd>
+              <dt>Move line</dt><dd>Alt+↑ / ↓</dd>
+              <dt>Duplicate line</dt><dd>Shift+Alt+↑ / ↓</dd>
+              <dt>Format once</dt><dd>Ctrl+Alt+F</dd>
+              <dt>Toggle Format on Save</dt><dd>Ctrl+Alt+Shift+F</dd>
+            </dl>
           </div>
-          <div id="tests-pane" role="tabpanel" aria-labelledby="tests-tab">
+        </section>
+        <section class="panel console-panel" data-panel="tests" aria-label="Tests">
+          <div class="section-bar"><h2>Tests</h2></div>
+          <div id="tests-pane">
             <div class="results-heading">
-              <h3 id="test-summary">Test cases</h3>
+              <h3 id="test-summary" role="status">Test cases</h3>
+              <button id="run-cases" class="link-button" aria-keyshortcuts="Control+' Meta+'">Run cases</button>
               <button id="add-open" class="link-button">+ Add case</button>
             </div>
             <div id="results"></div>
           </div>
-          <div id="scratch-pane" role="tabpanel" aria-labelledby="scratch-tab" hidden>
+        </section>
+        <section class="panel console-panel" data-panel="scratch" aria-label="Scratchpad">
+          <div class="section-bar"><h2>Scratchpad</h2></div>
+          <div id="scratch-pane">
             <p>Call your solution with positional arguments as a JSON array.</p>
             <label for="scratch">Arguments</label
             ><textarea id="scratch" rows="2" spellcheck="false" placeholder="[]"></textarea
-            ><button id="evaluate" class="primary">Evaluate</button>
+            ><button id="evaluate" class="primary" aria-keyshortcuts="Control+Enter Meta+Enter">Evaluate</button>
             <div id="scratch-history" class="scratch-history" aria-live="polite"></div>
           </div>
         </section>
-        <section id="tutor" class="tutor panel" data-panel="tutor" aria-label="Study tutor">
-          <div class="section-bar"><h2>Study tutor</h2></div>
-          <div class="tutor-context" id="tutor-context"></div>
-          <details id="tutor-options">
-            <summary>Tutor settings</summary>
+        <section id="tutor" tabindex="-1" class="tutor panel" data-panel="tutor" aria-label="Study tutor">
+          <div class="section-bar tutor-header">
+            <div class="tutor-heading">
+              <h2>Study tutor</h2>
+              <p class="tutor-context" id="tutor-context"></p>
+            </div>
+          </div>
+          <div id="tutor-options" class="tutor-popover" popover role="dialog"
+               aria-labelledby="tutor-settings-heading">
+            <div class="tutor-popover-heading">
+              <h3 id="tutor-settings-heading">Tutor settings</h3>
+              <button type="button" class="close" popovertarget="tutor-options"
+                      popovertargetaction="hide" aria-label="Close tutor settings">×</button>
+            </div>
             <div class="tutor-settings">
-              <label for="provider"
-                >Provider<select id="provider">
-                  <option value="codex">ChatGPT via Codex</option>
-                  <option value="qode">Local via Qode</option>
-                </select></label
-              >
-              <label for="model"
-                >Model<input
-                  id="model"
-                  list="models"
-                  placeholder="Provider default"
-                  spellcheck="false" /></label
-              ><datalist id="models"></datalist>
+              <div id="codex-settings">
+                <label for="codex-model">Model<select id="codex-model" disabled></select></label>
+                <div class="codex-options-row">
+                  <label for="codex-effort">Reasoning<select id="codex-effort" disabled></select></label>
+                  <label for="codex-speed">Speed<select id="codex-speed" disabled></select></label>
+                </div>
+                <p id="codex-catalog-status" class="muted" role="status"></p>
+                <button type="button" class="link-button" id="codex-catalog-retry" hidden>Retry model list</button>
+              </div>
               <div id="qode-settings" hidden>
-                <button class="link-button" id="model-refresh">List local models</button
-                ><button class="link-button" id="model-load">Load selected model</button>
+                <label for="model">Model<input id="model" list="models" placeholder="Detecting loaded model…"
+                                              spellcheck="false" /></label>
+                <datalist id="models"></datalist>
+                <div class="qode-model-actions">
+                  <button type="button" class="link-button" id="model-refresh">Refresh models</button>
+                  <button type="button" class="link-button" id="model-load">Load model</button>
+                </div>
+                <p id="model-status" role="status"></p>
                 <p class="muted">Loading changes the shared Qode instance.</p>
                 <label for="skill"
                   >Qode skill (optional)<input id="skill" spellcheck="false" placeholder="Skill name"
@@ -147,47 +222,56 @@
             <p id="provider-context" class="muted">
               ChatGPT receives the problem, solution, available test results, and recent messages.
             </p>
-          </details>
-          <div id="conversation" aria-live="polite" role="log"></div>
+          </div>
+          <div id="conversation" aria-live="polite" role="log" tabindex="0" aria-label="Tutor conversation"></div>
+          <span id="message-action-status" class="sr-only" role="status"></span>
           <form id="ask-form">
-            <div class="composer-caption">
-              <label for="question">Your question</label>
-              <span id="ask-status" role="status"></span>
-            </div>
+            <label class="sr-only" for="question">Your question</label>
+            <span class="sr-only" id="send-hint"></span>
+            <div id="ask-status" role="status"></div>
             <div class="composer-box">
-              <textarea
-                id="question"
-                rows="2"
-                required
-                placeholder="Where does my approach break down?"
-              ></textarea>
-              <div id="pending-references" role="group" aria-label="Attached references"></div>
+              <div id="pending-references" role="group" aria-label="Attached references" hidden></div>
+              <div id="draft-code-tools" hidden>
+                <span id="draft-code-label">Code block</span>
+                <button type="button" id="finish-code" class="link-button">Finish block</button>
+              </div>
+              <div class="draft-field">
+                <div id="draft-highlight" aria-hidden="true" hidden></div>
+                <textarea
+                  id="question" rows="2" enterkeyhint="send"
+                  placeholder="Ask a question or paste an image…" aria-describedby="send-hint"
+                ></textarea>
+              </div>
               <div class="composer-controls">
-                <div class="reference-actions">
-                  <button
-                    type="button"
-                    id="attach-lines"
-                    class="light-button"
-                    title="Attach the selected code"
-                  >
-                    Attach lines
-                  </button>
-                  <button
-                    type="button"
-                    id="attach-tutor-image"
-                    class="light-button"
-                    title="Choose a screenshot"
-                  >
-                    Attach image
-                  </button>
-                  <input
-                    type="file"
-                    id="tutor-image-file"
-                    accept="image/png,image/jpeg,image/webp"
-                    hidden
-                  />
+                <button type="button" id="attach-toggle" class="light-button" popovertarget="attach-options"
+                        aria-label="Message tools" aria-keyshortcuts="Alt+/" title="Message tools (Alt+/)">
+                  <span aria-hidden="true">+</span><span class="tools-label"> Tools</span>
+                </button>
+                <div id="attach-options" class="tutor-popover" popover role="group" aria-label="Message tools">
+                  <div role="group" aria-label="Tutor requests">
+                    <button type="button" id="hint-tool" autofocus>Give me a hint</button>
+                    <button type="button" id="review-tool">Review my approach</button>
+                  </div>
+                  <div role="group" aria-label="Attachments">
+                    <button type="button" id="attach-lines">Attach selected code</button>
+                    <button type="button" id="attach-tutor-image">Add images or text files</button>
+                  </div>
+                  <div role="group" aria-label="Chat history">
+                    <button type="button" id="clear-current">Clear this chat…</button>
+                    <button type="button" id="clear-previous">Clear previous chats…</button>
+                  </div>
                 </div>
-                <button class="primary" id="ask">Send</button>
+                <input type="file" id="tutor-image-file" accept="image/png,image/jpeg,image/webp,.txt,.md,.py,.js,.ts,.java,.json,.csv,.log,.yaml,.yml,.sql,.sh" multiple hidden />
+                <button id="tutor-settings-toggle" class="tutor-settings-toggle" type="button"
+                        popovertarget="tutor-options" aria-haspopup="dialog" aria-label="Model settings">
+                  <span id="tutor-model-name">Model settings</span><span class="compact-model-label">Model</span><span class="model-settings-icon" aria-hidden="true">&#9881;&#65038;</span>
+                </button>
+                <label for="provider" class="sr-only">Tutor agent</label>
+                <select id="provider" class="tutor-agent">
+                  <option value="codex">Codex</option>
+                  <option value="qode">Qode</option>
+                </select>
+                <button type="submit" class="primary" id="ask" aria-keyshortcuts="Enter Control+Enter Meta+Enter">Send</button>
               </div>
             </div>
           </form>
@@ -195,17 +279,80 @@
       </div>
       <span id="layout-announcement" role="status" class="sr-only"></span>
     </main>
-    <dialog id="library">
+    <dialog id="clear-chat-dialog" aria-labelledby="clear-chat-title" aria-describedby="clear-chat-description">
+      <div class="dialog-head"><h2 id="clear-chat-title">Clear chat history</h2></div>
+      <div class="dialog-body">
+        <p id="clear-chat-description"></p>
+        <label id="clear-include-label" hidden><input id="clear-include" type="checkbox" /> Include this chat too</label>
+        <p class="error" role="alert"></p>
+        <div class="clear-chat-actions">
+          <button type="button" data-close autofocus>Cancel</button>
+          <button type="button" id="confirm-clear-chat">Clear this chat</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="design-library" aria-labelledby="design-heading">
       <div class="dialog-head">
-        <h2>Problem library</h2>
+        <h2 id="design-heading">Other courses</h2>
+        <button class="close" data-close aria-label="Close other courses">×</button>
+      </div>
+      <div class="course-tabs" role="tablist" aria-label="Course collection">
+        <button id="tab-data-structures-and-algorithms" type="button" role="tab" data-course="data-structures-and-algorithms"
+                aria-selected="true" aria-controls="course-panel">Data Structures &amp; Algorithms</button>
+        <button id="tab-system-design" type="button" role="tab" data-course="system-design"
+                aria-selected="false" aria-controls="course-panel" tabindex="-1">System Design</button>
+      </div>
+      <div class="design-workspace" id="course-panel" role="tabpanel" aria-labelledby="tab-data-structures-and-algorithms">
+        <aside class="design-shelf">
+          <label for="design-view" class="sr-only">System design library view</label>
+          <select id="design-view" hidden><option value="videos">Public videos</option><option value="courses">Course outlines</option></select>
+          <nav id="design-lessons" aria-label="Course lessons"></nav>
+        </aside>
+        <section class="design-viewer" aria-labelledby="design-caption">
+          <div class="video-stage">
+            <video id="design-player" controls playsinline preload="metadata" hidden></video>
+            <div id="design-empty" class="design-empty" hidden>
+              <p id="design-status" role="status"></p>
+              <button id="design-retry" type="button" class="light-button">Retry</button>
+              <a id="design-source" target="_blank" rel="noopener noreferrer">Open original video</a>
+            </div>
+          </div>
+          <div class="design-caption"><h3 id="design-caption"></h3>
+            <a id="design-original" target="_blank" rel="noopener noreferrer" hidden>Original lesson</a>
+          </div>
+        </section>
+      </div>
+      <p id="design-error" class="error" role="alert" hidden></p>
+    </dialog>
+    <dialog id="library" aria-labelledby="library-title">
+      <div class="dialog-head">
+        <h2 id="library-title">Problem library</h2>
         <button class="close" data-close aria-label="Close library">×</button>
       </div>
-      <div class="dialog-body">
+      <div class="library-views" role="group" aria-label="Library view">
+        <button type="button" id="all-problems-view" aria-pressed="true" aria-controls="problem-list">All problems</button>
+        <button type="button" id="flight-queue-view" aria-pressed="false" aria-controls="problem-list">Flight queue (0)</button>
+      </div>
+      <div class="dialog-body" id="library-controls">
         <label for="filter">Find a problem</label
         ><input type="search" id="filter" placeholder="Search title, difficulty, or topic" />
-        <div id="library-errors" class="error" role="status" hidden></div>
-        <div id="problem-list"></div>
+        <div class="library-progress">
+          <div class="library-meter"><span id="completed-count"></span>
+            <progress id="completed-meter" aria-label="Overall problem completion"></progress></div>
+          <button id="toggle-topics" class="link-button" aria-controls="problem-list">Collapse all</button>
+          <label><span class="sr-only">Filter by completion</span>
+            <select id="completion-filter"><option value="all">All problems</option>
+              <option value="completed">Completed</option><option value="remaining">Remaining</option></select>
+          </label>
+        </div>
       </div>
+      <div class="dialog-body" id="queue-controls" hidden>
+        <button type="button" class="primary" id="practice-queue">Practice queue</button>
+        <button type="button" class="light-button" id="check-queue">Check offline readiness</button>
+        <p id="queue-status" role="status"></p>
+      </div>
+      <div id="library-errors" class="error" role="status" hidden></div>
+      <div id="problem-list" tabindex="0" role="region" aria-label="Problems by topic"></div>
     </dialog>
     <dialog id="case-dialog">
       <div class="dialog-head">
@@ -217,8 +364,13 @@
         ><textarea id="case-args" rows="3" required spellcheck="false"></textarea
         ><label for="expected">Expected output (JSON)</label
         ><textarea id="expected" rows="2" required spellcheck="false"></textarea>
+        <p id="case-preview" class="muted" role="status"></p>
         <p class="error" role="alert"></p>
-        <button class="primary">Add case</button>
+        <div class="case-actions">
+          <button type="button" class="light-button" id="generate-case">Generate random</button>
+          <button type="button" class="light-button" id="edge-case">Edge case</button>
+          <button type="submit" class="primary" id="save-case">Add case</button>
+        </div>
       </form>
     </dialog>
     <dialog id="importer">
@@ -263,7 +415,7 @@
       </div>
       <form id="dock-form" class="dialog-body">
         <label for="dock-side">Placement<select id="dock-side"></select></label>
-        <label for="dock-target">Beside panel<select id="dock-target"></select></label>
+        <label for="dock-target">Target tab<select id="dock-target"></select></label>
         <div class="dock-actions">
           <button type="button" id="reset-layout" class="link-button">Reset layout</button>
           <button type="submit" class="primary">Move panel</button>

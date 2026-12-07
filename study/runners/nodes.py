@@ -15,6 +15,85 @@ class TreeNode:
         self.right = right
 
 
+class GraphNode:
+    def __init__(self, val=0, neighbors=None):
+        self.val = val
+        self.neighbors = neighbors if neighbors is not None else []
+
+
+class RandomNode:
+    def __init__(self, x, next=None, random=None):
+        self.val = x
+        self.next = next
+        self.random = random
+
+
+def cycle_from_fixture(next_indices, head):
+    nodes = [ListNode(i) for i in range(len(next_indices))]
+    for node, successor in zip(nodes, next_indices):
+        node.next = nodes[successor] if successor != -1 else None
+    return nodes[head] if head != -1 else None
+
+
+def graph_from_fixture(rows):
+    nodes = [GraphNode(i + 1) for i in range(len(rows))]
+    for node, neighbors in zip(nodes, rows):
+        node.neighbors = [nodes[index - 1] for index in neighbors]
+    return nodes
+
+
+def graph_to_fixture(root, count, source_ids):
+    if root is None:
+        return []
+    seen = set()
+    by_value = {}
+    pending = [root]
+    while pending:
+        node = pending.pop()
+        if id(node) in seen:
+            continue
+        seen.add(id(node))
+        if id(node) in source_ids or id(node.neighbors) in source_ids:
+            raise ValueError('Return a deep copy with new graph nodes and neighbor lists.')
+        if type(node.val) is not int or not 1 <= node.val <= count or node.val in by_value:
+            raise ValueError('Copied graph nodes must retain their distinct original values.')
+        by_value[node.val] = [neighbor.val for neighbor in node.neighbors]
+        pending.extend(node.neighbors)
+    if len(by_value) != count:
+        raise ValueError('The copied graph is missing nodes.')
+    return [by_value[index] for index in range(1, count + 1)]
+
+
+def random_from_fixture(rows, head):
+    nodes = {row[0]: RandomNode(row[1]) for row in rows}
+    for identity, _, next_id, random_id in rows:
+        nodes[identity].next = nodes.get(next_id)
+        nodes[identity].random = nodes.get(random_id)
+    return nodes.get(head), list(nodes.values())
+
+
+def random_to_fixture(head, originals):
+    source_ids = {id(node) for node in originals}
+    nodes = []
+    indices = {}
+    node = head
+    while node is not None:
+        if id(node) in source_ids:
+            raise ValueError('Return a deep copy with new random-list nodes.')
+        if id(node) in indices:
+            raise ValueError('The copied next chain contains a cycle.')
+        indices[id(node)] = len(nodes)
+        nodes.append(node)
+        node = node.next
+    def identity(node):
+        if node is None:
+            return -1
+        if id(node) not in indices:
+            raise ValueError('A copied pointer refers outside the copied list.')
+        return indices[id(node)]
+    return [[i, node.val, identity(node.next), identity(node.random)] for i, node in enumerate(nodes)]
+
+
 def from_fixture(value, kind):
     if kind == "ListNode":
         head = None

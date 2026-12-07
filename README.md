@@ -19,7 +19,7 @@ The CLI and web server use Python 3.10 or newer. Python solutions run with that 
 
 The browser, terminal, and VS Code checks use the same language defaults.
 
-- Python and Python 3 share a runner. Common names such as `Counter`, `defaultdict`, `deque`, `heappush`, `bisect_left`, `cache`, `inf`, `List`, and `Optional` are available immediately. `SortedList`, `SortedDict`, and `SortedSet` also work, with or without an explicit import. The judge includes the upstream sortedcontainers 2.4.0 wheel. [Full Python preloads](study/runners/python_prelude.py)
+- Python and Python 3 share a runner. New Python starters use typed `Solution` methods with `self`. The runner also accepts existing top-level functions. Common names such as `Counter`, `defaultdict`, `deque`, `heappush`, `bisect_left`, `cache`, `inf`, `List`, and `Optional` are available immediately. `SortedList`, `SortedDict`, and `SortedSet` also work, with or without an explicit import. The judge includes the upstream sortedcontainers 2.4.0 wheel. [Full Python preloads](study/runners/python_prelude.py)
 - JavaScript and TypeScript preload Lodash as `_`, heaps, queues, priority queues, deques, stacks, linked lists, and `EnhancedSet`. Import graphs, tries, and binary search trees from their `@datastructures-js` packages. The package versions match LeetCode’s list for datastructures-js. LeetCode Practice uses the patched Lodash 4.18.1 release.
 - Java supplies `java.util`, streams, functional interfaces, regular expressions, `java.math`, `java.io`, and the OpenJFX `javafx.util.Pair` when compiling the exercise. Your source file keeps its original text and line numbers. [OpenJFX 17.0.18 sources](https://repo.maven.apache.org/maven2/org/openjfx/javafx-base/17.0.18/javafx-base-17.0.18-sources.jar)
 

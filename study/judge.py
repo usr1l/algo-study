@@ -14,7 +14,7 @@ import sys
 import tempfile
 import time
 
-from . import comparison, solution_history
+from . import comparison, python_interfaces, solution_history
 
 FILES = {"python": "solution.py", "javascript": "solution.js",
          "typescript": "solution.ts", "java": "Solution.java"}
@@ -133,6 +133,8 @@ def validate_problem(spec):
     if not isinstance(spec, dict):
         raise ValueError("Problem must be a JSON object")
     problem = dict(spec)
+    if 'python_interface' in problem:
+        python_interfaces.validate(problem['python_interface'])
     _slug(problem.get("slug"))
     for key in ("title", "statement"):
         if not isinstance(problem.get(key), str) or not problem[key].strip():
@@ -216,6 +218,8 @@ def _render_type(type_name, language):
 
 
 def _starter(problem, language):
+    if language == 'python':
+        return python_interfaces.starter(problem.get('python_interface') or python_interfaces.from_problem(problem))
     mark = "#" if language == "python" else "//"
     # A statement is imported prose, including possible Java Unicode escape sequences.
     lines = [f"{mark} Practice problem", f"{mark}", f"{mark} {problem['title']}", f"{mark}"]
@@ -227,13 +231,7 @@ def _starter(problem, language):
     params = problem["parameters"]
     names = ", ".join(p["name"] for p in params)
     entry = problem["entrypoint"]
-    if language == "python":
-        body = f'def {entry}({names}):\n    raise NotImplementedError("Write your solution here")'
-        node_types = sorted({problem["returns"], *(p["type"] for p in params)} & {"ListNode", "TreeNode"})
-        if node_types:
-            imports = ", ".join(node_types)
-            body = f"from study.runners.nodes import {imports}\n\n\n" + body
-    elif language == "java":
+    if language == "java":
         args = ", ".join(f"{_render_type(p['type'], language)} {p['name']}" for p in params)
         ret = _render_type(problem["returns"], language)
         body = (f"import java.util.*;\n\nclass Solution {{\n    public {ret} {entry}({args}) {{\n"
@@ -372,7 +370,8 @@ def _prepare(source, language, problem, temp):
                       str(RUNNERS / "Nodes.java"), str(RUNNERS / "StudyRunner.java")], source.parent, b"", COMPILE_TIMEOUT)
         return [_jdk("java"), "-Xmx256m", "-cp", str(temp), "StudyRunner", entry, str(temp / "result"), *signature]
     if language == "python":
-        return [sys.executable, "-B", str(RUNNERS / "python_runner.py"), str(source), entry, str(temp / "result"), *signature]
+        return [sys.executable, "-B", str(RUNNERS / "python_runner.py"), str(source), entry,
+                json.dumps(problem.get('python_interface')), str(temp / "result"), *signature]
     node = shutil.which("node")
     if not node:
         raise RuntimeError("JavaScript and TypeScript require Node.js (tested on Node 22)")

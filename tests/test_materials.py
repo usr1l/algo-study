@@ -76,7 +76,7 @@ class StudyMaterialsTests(unittest.TestCase):
         prompt = reply.call_args.args[1]
         self.assertIn('"reference_methods"', prompt)
         self.assertIn("./practice methods two-sum --method N", prompt)
-        self.assertNotIn("class Solution:", prompt)
+        self.assertNotIn('"python_reference"', prompt)
         guidance = materials.tutor_reference(ROOT, "two-sum", "Compare method 2 with method 4")
         self.assertEqual([m["name"] for m in guidance["guidance"]], ["Sorting", "Hash Map (One Pass)"])
         self.assertEqual(len(materials.tutor_reference(ROOT, "two-sum", "A hint please")["guidance"]), 1)

@@ -24,6 +24,7 @@ async function workbench(t) {
   page.on("console", m => { if (/Content Security Policy/i.test(m.text())) errors.push(m.text()); });
   t.after(() => assert.deepEqual(errors, []));
   await page.route("**/api/codex-models", route => route.fulfill({ json: { models: [] } }));
+  await page.route("**/api/codex-usage", route => route.fulfill({ json: { rateLimits: {}, checked_at: 1900000000 } }));
   await page.route(/^https?:\/\/(?!127\.0\.0\.1:)/, route => route.abort());
   await page.goto(url);
   await page.waitForFunction(() => document.getElementById("title").textContent === "Two Sum");
@@ -296,7 +297,7 @@ test('switching tutors or models prepares the saved problem before typing and on
   assert.deepEqual(asks.map(a => [a.model,a.reasoning_effort,a.speed,a.question]), [['astra','xhigh','standard','My first question']]);
 });
 
-test('Codex usage is fetched on demand, refreshes limits and recovers from errors', async t => {
+test('Codex usage loads when settings open, refreshes limits and preserves readings on errors', async t => {
   const p = await workbench(t);
   let reads = 0, asks = 0, fail = false;
   p.on('request', request => { if (request.url().endsWith('/api/ask')) asks++; });
@@ -312,10 +313,8 @@ test('Codex usage is fetched on demand, refreshes limits and recovers from error
       : {rateLimits: bucket};
     return route.fulfill({json: {...json, checked_at: 1900000000}});
   });
-  await p.locator('#tutor-settings-toggle').click();
   assert.equal(reads, 0);
-  const check = p.getByRole('button', {name: 'Check usage', exact: true});
-  await check.click();
+  await p.locator('#tutor-settings-toggle').click();
   const details = p.locator('#codex-usage-details');
   await details.getByText('5-hour: 75% left', {exact: true}).waitFor();
   assert.equal(await details.getByRole('meter').count(), 3);
@@ -329,12 +328,64 @@ test('Codex usage is fetched on demand, refreshes limits and recovers from error
   assert.equal(reads, 2);
   fail = true;
   await p.getByRole('button', {name: 'Refresh usage', exact: true}).click();
-  await p.locator('#codex-usage-status').getByText('Sign in with codex login to check usage.').waitFor();
-  assert.equal(await details.textContent(), '');
+  await p.waitForFunction(() => document.getElementById('codex-usage-status').textContent.includes('Showing previous reading'));
+  assert.match(await p.locator('#codex-usage-status').textContent(), /Sign in with codex login/);
+  assert.match(await details.textContent(), /5-hour: 0% left/);
   fail = false;
   await p.getByRole('button', {name: 'Refresh usage', exact: true}).click();
   await details.getByText('5-hour: 0% left', {exact: true}).waitFor();
   assert.equal(asks, 0);
+});
+
+test('Codex usage polls while visible, pauses for closed or hidden settings and avoids overlapping requests', async t => {
+  const p = await workbench(t);
+  await p.clock.install();
+  let reads = 0, hold = false;
+  const pending = latch();
+  await p.route('**/api/codex-usage', async route => {
+    reads++;
+    if (hold) await pending.promise;
+    await route.fulfill({json: {checked_at: 1900000000,
+      rateLimits: {primary: {usedPercent: reads, windowDurationMins: 10080}}}});
+  });
+  const reading = count => p.waitForFunction(n =>
+    document.getElementById('codex-usage-details').textContent.includes(`Weekly: ${100 - n}% left`), count);
+  await p.locator('#tutor-settings-toggle').click();
+  await reading(1);
+  await p.clock.fastForward(30_000);
+  await reading(2);
+  await p.locator('#tutor-settings-toggle').click();
+  await p.clock.fastForward(90_000);
+  assert.equal(reads, 2);
+  await p.locator('#tutor-settings-toggle').click();
+  await reading(3);
+  const visibility = hidden => p.evaluate(value => {
+    Object.defineProperty(document, 'hidden', {configurable: true, value});
+    document.dispatchEvent(new Event('visibilitychange'));
+  }, hidden);
+  await visibility(true);
+  await p.clock.fastForward(90_000);
+  assert.equal(reads, 3);
+  await visibility(false);
+  await reading(4);
+  await p.selectOption('#provider', 'qode');
+  await p.clock.fastForward(90_000);
+  assert.equal(reads, 4);
+  await p.route('**/api/codex-prepare', route => route.fulfill({json: {available: true}}));
+  await p.selectOption('#provider', 'codex');
+  await reading(5);
+  hold = true;
+  await p.clock.fastForward(30_000);
+  await p.waitForFunction(() => document.getElementById('codex-usage-check').disabled);
+  assert.equal(reads, 6);
+  await p.clock.fastForward(90_000);
+  await p.evaluate(() => window.dispatchEvent(new Event('focus')));
+  assert.equal(reads, 6);
+  hold = false;
+  pending.resolve();
+  await reading(6);
+  await p.clock.fastForward(30_000);
+  await reading(7);
 });
 
 test('one chat follows the problem across languages, navigation and reload', async t => {

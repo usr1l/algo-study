@@ -4,8 +4,14 @@
   const button = document.getElementById('codex-usage-check');
   const status = document.getElementById('codex-usage-status');
   const details = document.getElementById('codex-usage-details');
+  const popup = document.getElementById('tutor-options');
+  const provider = document.getElementById('provider');
   const percent = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
   const date = (seconds) => new Date(seconds * 1000).toLocaleString();
+  let timer;
+  let loading = false;
+  let lastChecked = '';
+  const active = () => popup.matches(':popover-open') && provider.value === 'codex' && !document.hidden;
 
   function paragraph(parent, text) {
     const p = document.createElement('p');
@@ -24,6 +30,7 @@
   }
 
   function render(result) {
+    details.replaceChildren();
     const groups = Object.entries(result.rateLimitsByLimitId || {}).filter(([, value]) => value);
     if (!groups.length && result.rateLimits) groups.push(['codex', result.rateLimits]);
     for (const [id, bucket] of groups) {
@@ -57,19 +64,36 @@
     if (!groups.length) paragraph(details, 'No usage limits are available for this account.');
   }
 
-  button.addEventListener('click', async () => {
+  async function refresh() {
+    if (loading) return;
+    loading = true;
+    clearTimeout(timer);
     button.disabled = true;
-    details.replaceChildren();
-    status.textContent = 'Checking Codex usage…';
+    status.textContent = lastChecked ? 'Refreshing… Last checked ' + lastChecked : 'Checking Codex usage…';
     try {
       const result = await api('codex-usage');
       render(result);
-      status.textContent = 'Checked ' + date(result.checked_at);
+      lastChecked = date(result.checked_at);
+      status.textContent = 'Checked ' + lastChecked + '. Updates every 30 seconds while open.';
     } catch (error) {
-      status.textContent = error.message || 'Could not check Codex usage. Try again.';
+      const message = error.message || 'Could not check Codex usage. Try again.';
+      status.textContent = lastChecked ? message + ' Showing previous reading from ' + lastChecked + '.' : message;
     } finally {
+      loading = false;
       button.disabled = false;
       button.textContent = 'Refresh usage';
+      if (active()) timer = setTimeout(sync, 30_000);
     }
-  });
+  }
+
+  function sync() {
+    clearTimeout(timer);
+    if (active()) refresh();
+  }
+
+  button.addEventListener('click', refresh);
+  popup.addEventListener('toggle', sync);
+  provider.addEventListener('change', sync);
+  document.addEventListener('visibilitychange', sync);
+  window.addEventListener('focus', sync);
 })();

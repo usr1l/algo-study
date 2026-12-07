@@ -33,6 +33,8 @@ The repo includes the **NeetCode 150**, in its published topic order as of Novem
 
 Python methods receive the native node objects and mutable inputs their signatures specify. The judge supplies `ListNode`, `TreeNode`, problem-specific `Node`, and `Interval`. In-place methods return `None`; the judge inspects the modified input. Codecs choose their own wire format and must round-trip through separate encoder and decoder instances. Scratchpad and saved cases still use JSON: the **Interface** panel explains how those values become nodes or calls on a stateful object. JavaScript, TypeScript, and Java retain their existing local interfaces. Existing Python top-level functions remain runnable.
 
+Examples and test details display named inputs, such as `nums = [4,11,2,6], target = 10`. Python examples use the method's parameter names when the fixture arguments map directly to them. Inputs for stateful classes and other adapted fixtures use the names explained in the **Interface** panel.
+
 Open the **Video** tab beside **Problem** and **Solutions** for the current walkthrough and its published Python code. The player supports seeking and fullscreen and saves your position when you switch tabs. If a download is pending, use **Retry** or open the original YouTube video.
 
 The server reads videos from `.algo-study/videos/`. This can be a symlink to your archive. You can also set `ALGO_STUDY_VIDEO_DIR` to the archive directory when starting the server. The filename format is `003 - two-sum [KLlXCFG5TnA].mp4`. The player matches the exercise slug and the catalog video ID. Media stays outside Git.

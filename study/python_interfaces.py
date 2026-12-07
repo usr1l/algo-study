@@ -56,3 +56,8 @@ def validate(interface):
 
 def method_name(interface):
     return interface['methods'][0].split('(', 1)[0].removeprefix('def ')
+
+
+def argument_names(interface):
+    method = ast.parse(interface['methods'][0] + '\n    pass').body[0]
+    return [arg.arg for arg in method.args.args[1:]]

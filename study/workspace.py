@@ -7,7 +7,7 @@ import tempfile
 from contextlib import contextmanager
 from pathlib import Path
 
-from . import judge, materials
+from . import judge, materials, python_interfaces
 
 
 class EditConflict(ValueError):
@@ -49,6 +49,8 @@ def replace_text(path, text):
 
 def open_solution(root, slug, language):
     problem = judge.get_problem(root, slug)
+    if interface := problem.get('python_interface'):
+        problem = {**problem, 'python_interface': {**interface, 'argument_names': python_interfaces.argument_names(interface)}}
     path = judge.solution_path(root, slug, language)
     code = path.read_text(encoding="utf-8")
     return {"problem": problem, "path": str(path.relative_to(root)),

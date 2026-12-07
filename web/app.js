@@ -118,6 +118,14 @@ const solutionEditor = createSolutionEditor($('code'), () => {
 const dirty = () => Boolean(state.problem) && solutionEditor.value !== state.saved;
 const identity = () => ({ slug: state.problem.slug, language: state.language });
 const prettify = (value) => JSON.stringify(value, null, 2);
+function formatArguments(args) {
+  const problem = state.problem;
+  const native = state.language === 'python' ? problem.python_interface : null;
+  const direct = native && ['call', 'mutate', 'character-grid', 'intervals', 'list-array'].includes(native.adapter);
+  const names = direct && native.argument_names?.length === problem.parameters.length
+    ? native.argument_names : problem.parameters.map(parameter => parameter.name);
+  return args.map((value, index) => names[index] + ' = ' + JSON.stringify(value)).join(', ');
+}
 const currentCode = () => ({ ...identity(), revision: state.revision, code: solutionEditor.value });
 const autosave = createSolutionAutosave();
 
@@ -198,11 +206,11 @@ function renderProblem() {
   for (const c of p.cases.slice(0, 2)) {
     const box = element('div', undefined, 'example');
     for (const [label, value] of [
-      ['Input', c.args],
-      ['Output', c.expected],
+      ['Input', formatArguments(c.args)],
+      ['Output', JSON.stringify(c.expected)],
     ]) {
       const row = element('div');
-      row.append(element('span', label), element('code', JSON.stringify(value)));
+      row.append(element('span', label), element('code', value));
       box.append(row);
     }
     $('examples').append(box);
@@ -287,8 +295,8 @@ function renderResults() {
       )
     );
     const body = element('div', undefined, 'case-details');
+    body.append(element('label', 'Arguments'), element('pre', formatArguments(c.args)));
     const pairs = [
-      ['Arguments', c.args],
       ['Expected', c.expected],
     ];
     if (result && Object.hasOwn(result, 'actual')) pairs.push(['Actual', result.actual]);

@@ -41,6 +41,29 @@ async function replaceCode(page, text) {
 
 const code = page => page.evaluate(() => solutionEditor.value);
 
+test('examples and test details separate named arguments and retain real nested array values', async t => {
+  const p = await workbench(t, ['group-anagrams', 'design-twitter']);
+  const firstExample = p.locator('#examples .example').first().locator('code');
+  assert.equal(await firstExample.nth(0).textContent(), 'nums = [4,11,2,6], target = 10');
+  assert.equal(await firstExample.nth(1).textContent(), '[0,3]');
+  assert.equal(await p.locator('#results .case-details pre').first().textContent(), 'nums = [4,11,2,6], target = 10');
+  const snapshot = await (await p.request.get('/api/problem?slug=two-sum&language=python')).json();
+  assert.deepEqual(snapshot.problem.cases[0].args, [[4, 11, 2, 6], 10]);
+  await p.evaluate(() => openProblem('valid-anagram', 'python'));
+  assert.equal(await firstExample.nth(0).textContent(), 's = "drawer", t = "reward"');
+  assert.equal(await firstExample.nth(1).textContent(), 'true');
+  await p.evaluate(() => openProblem('group-anagrams', 'python'));
+  const words = await p.evaluate(() => JSON.stringify(state.problem.cases[0].args[0]));
+  assert.equal(await firstExample.nth(0).textContent(), 'strs = ' + words);
+  await p.selectOption('#language', 'javascript');
+  await p.waitForFunction(() => state.language === 'javascript' && !state.busy);
+  assert.equal(await firstExample.nth(0).textContent(), 'words = ' + words);
+  await p.evaluate(() => openProblem('design-twitter', 'python'));
+  const operations = await p.evaluate(() => JSON.stringify(state.problem.cases[0].args[0]));
+  assert.equal(await firstExample.nth(0).textContent(), 'operations = ' + operations);
+  assert.match(operations, /^\[\[/);
+});
+
 test('native Python interfaces appear in starters and problem panels, with fixture notes for special classes', async t => {
   const p = await workbench(t, ['design-twitter', 'clone-graph', 'surrounded-regions']);
   assert.match(await code(p), /^class Solution:\n    def twoSum\(self, nums: List\[int\], target: int\)/);

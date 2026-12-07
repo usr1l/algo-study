@@ -1,10 +1,10 @@
 # LeetCode Practice
 
-A local workspace for coding interview practice. Edit a solution in your IDE or in the browser. Both use the same source file, test cases, and judge. Ask a tutor about your current attempt through ChatGPT with Codex or a local model with Qode.
+Practice the NeetCode 150 in Python, JavaScript, TypeScript, or Java. The browser workbench and command-line judge read the same files, so you can edit in your IDE and run the attempt from either place. Each exercise includes named examples, test cases, and offline hints. An optional tutor can discuss your current attempt through Codex or a local model with Qode.
 
 ## Start here
 
-From Linux, macOS, or a WSL terminal:
+From a Linux, macOS, or WSL terminal with Python 3.10+ and Node.js with npm installed, run:
 
 ```bash
 git clone https://github.com/usr1l/algo-study.git
@@ -12,6 +12,15 @@ cd algo-study
 npm ci
 ./practice web
 ```
+
+For a terminal-only Python session, open an exercise, edit the solution file it names, and run the judge:
+
+```bash
+./practice open two-sum --language python3
+./practice check two-sum --language python3
+```
+
+Solution files live under `problems/<slug>/` and can be committed to Git. Completion marks, saved passing attempts, and tutor conversations live under the Git-ignored `.algo-study/` directory. You can practice and run tests without signing in to a tutor.
 
 Open [the workbench](http://127.0.0.1:8787). Pick a problem and language, replace the starter body, and click **Run tests**. Each failed case shows its input and expected output, along with the actual return value or error. **Scratchpad** calls the same function with arguments of your choice. **Add case** saves an input and expected answer for future runs. **Solutions → My passing solutions** shows your prior full-suite passes with their language, timestamp, and case count. Browser, CLI, and VS Code checks share the same local history. Identical source is stored once. To use another port, run `./practice web --port 8788`.
 

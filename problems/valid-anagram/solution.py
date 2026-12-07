@@ -8,12 +8,15 @@
 from collections import defaultdict 
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
-        map1, map2 = defaultdict(int), defaultdict(int)
         if len(s) != len(t):
             return False
 
-        count = len(s)
-        frequency = 26 *
+        frequency = 26 * [0]
 
-        for i in range
+        for i in range(len(s)):
+            s_index = ord(s[i]) - ord("a")
+            t_index = ord(t[i]) - ord("a") 
+            frequency[s_index] += 1
+            frequency[t_index] -= 1
 
+        return not any(frequency)

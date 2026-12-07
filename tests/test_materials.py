@@ -1,4 +1,6 @@
 import json
+from contextlib import redirect_stdout
+import io
 from pathlib import Path
 import shutil
 import tempfile
@@ -12,6 +14,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class StudyMaterialsTests(unittest.TestCase):
+    def test_cli_reference_notes_describe_native_python_fixture_conversion(self):
+        output = io.StringIO()
+        with redirect_stdout(output):
+            materials.print_methods(ROOT, 'clone-graph', 1)
+        self.assertIn('judge passes node 1', output.getvalue())
+        self.assertNotIn('Local input and output are adjacency tables', output.getvalue())
+
     def test_offline_hint_sequence_for_each_catalog_problem(self):
         catalog = json.loads((ROOT / "catalog/neetcode150.json").read_text())
         for entry in catalog["problems"]:

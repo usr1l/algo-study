@@ -46,7 +46,7 @@ class PythonInterfaceTests(unittest.TestCase):
                 path.write_text(header + indent + 'return [0, 1]\n')
                 self.assertEqual(judge.run_probe(root, 'two-sum', 'python', [[3, 3], 6])['actual'], [0, 1])
 
-    def test_special_interfaces_run_unmodified_upstream_code(self):
+    def test_special_interfaces_run_bundled_reference_code(self):
         slugs = set(migration['SPECIAL']) | set(migration['ADAPTERS']) | set(migration['RENAMES'])
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

@@ -1,10 +1,9 @@
-# Practice problem
-#
-# Design Add And Search Words Data Structure
-#
-# Maintain a dictionary of lowercase words. Replay addWord and search operations with their aligned strings. A dot in a search string matches exactly one letter. Return the results of all searches.
-#
-# Example: {"args": [["addWord", "addWord", "search", "search", "search", "search"], ["hat", "cap", ".at", "h..", "..", "..z"]], "expected": [true, true, false, false]}
+class WordDictionary:
+    def __init__(self):
+        pass
 
-def wordDictionary(operations, words):
-    raise NotImplementedError("Write your solution here")
+    def addWord(self, word: str) -> None:
+        pass
+
+    def search(self, word: str) -> bool:
+        pass

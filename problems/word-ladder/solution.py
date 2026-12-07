@@ -1,10 +1,3 @@
-# Practice problem
-#
-# Word Ladder
-#
-# Transform beginWord into endWord, changing exactly one letter at a time. Every word after the starting word must occur in words. Return the fewest words in a valid sequence, counting both endpoints, or zero if unreachable. The endpoints differ and all words have equal length.
-#
-# Example: {"args": ["map", "cap", ["cap"]], "expected": 2}
-
-def ladderLength(beginWord, endWord, words):
-    raise NotImplementedError("Write your solution here")
+class Solution:
+    def ladderLength(self, beginWord: str, endWord: str, wordList: List[str]) -> int:
+        pass

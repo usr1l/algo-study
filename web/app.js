@@ -186,9 +186,13 @@ function renderProblem() {
   source.hidden = !catalog?.url;
   if (catalog?.url) source.href = catalog.url;
   else source.removeAttribute('href');
-  $('statement').replaceChildren(markdown(p.statement));
-  $('signature').textContent =
-    p.entrypoint + '(' + p.parameters.map((v) => v.name + ': ' + v.type).join(', ') + ') → ' + p.returns;
+  const python = state.language === 'python' ? p.python_interface : null;
+  $('statement').replaceChildren(markdown(python?.statement || p.statement));
+  $('signature').textContent = python
+    ? ['class ' + python.class + ':', ...python.methods.map(method => '    ' + method)].join('\n')
+    : p.entrypoint + '(' + p.parameters.map((v) => v.name + ': ' + v.type).join(', ') + ') → ' + p.returns;
+  $('fixture-note').textContent = python?.fixture_note || '';
+  $('fixture-note').hidden = !python?.fixture_note;
   $('signature-block').hidden = false;
   $('examples').replaceChildren();
   for (const c of p.cases.slice(0, 2)) {
@@ -213,7 +217,9 @@ function renderProblem() {
 function renderSolutions(pack, title) {
   const selection = pack?.selections;
   $('solutions-title').textContent = title;
-  $('solutions-note').textContent = selection ? pack.local_note || '' : 'This exercise has no bundled solutions.';
+  const native = state.problem?.python_interface;
+  const interfaceNote = $('reference-language').value === 'python' && native ? native.fixture_note : pack?.local_note;
+  $('solutions-note').textContent = selection ? interfaceNote || '' : 'This exercise has no bundled solutions.';
   $('solutions-note').hidden = !$('solutions-note').textContent;
   $('reference-language').hidden = !selection;
   const list = $('reference-list');
@@ -573,7 +579,8 @@ handle('evaluate', () =>
     entry.append(
       element(
         'small',
-        state.problem.entrypoint + '(' + args.map((a) => JSON.stringify(a)).join(', ') + ')'
+        (state.language === 'python' && state.problem.python_interface ? 'JSON fixture' : state.problem.entrypoint) +
+          '(' + args.map((a) => JSON.stringify(a)).join(', ') + ')'
       )
     );
     entry.append(element('pre', result.error || prettify(result.actual), result.error ? 'fail' : ''));

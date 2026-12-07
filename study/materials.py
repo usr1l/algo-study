@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 import re
 
+from . import judge
+
 
 DIRECTORY = Path("catalog/neetcode-references")
 
@@ -72,6 +74,7 @@ def print_methods(root, slug, number):
     pack = read(root, slug)
     if not pack:
         raise ValueError("This exercise has no bundled reference methods.")
+    interface = judge.get_problem(root, slug).get('python_interface')
     if number is None:
         for index, method in enumerate(pack["methods"], 1):
             label = ", suggested" if index == pack["suggested_method"] else ""
@@ -82,7 +85,8 @@ def print_methods(root, slug, number):
             raise ValueError("Choose a method number from the list.")
         method = pack["methods"][number - 1]
         print(f"{method['name']} ({method['origin']})")
-        for note in (pack.get("local_note"), method.get("adaptation"), method["idea"], method["complexity"]):
+        local_note = interface.get('fixture_note') if interface else pack.get('local_note')
+        for note in (local_note, method.get("adaptation"), method["idea"], method["complexity"]):
             if note:
                 print(note, end="\n\n")
         print("```python\n" + method["python"].rstrip() + "\n```")

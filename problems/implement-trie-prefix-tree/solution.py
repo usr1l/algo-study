@@ -1,10 +1,12 @@
-# Practice problem
-#
-# Implement Trie Prefix Tree
-#
-# Implement a prefix tree for lowercase English words. Replay insert, search and startsWith with their aligned words. Return the boolean results of search (whole word) and startsWith (prefix) in order. Insert produces no output.
-#
-# Example: {"args": [["insert", "search", "startsWith", "insert", "search", "startsWith"], ["mint", "min", "min", "min", "min", "mis"]], "expected": [false, true, true, false]}
+class PrefixTree:
+    def __init__(self):
+        pass
 
-def trie(operations, words):
-    raise NotImplementedError("Write your solution here")
+    def insert(self, word: str) -> None:
+        pass
+
+    def search(self, word: str) -> bool:
+        pass
+
+    def startsWith(self, prefix: str) -> bool:
+        pass

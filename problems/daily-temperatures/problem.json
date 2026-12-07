@@ -45,5 +45,13 @@
         0
       ]
     }
-  ]
+  ],
+  "python_interface": {
+    "class": "Solution",
+    "methods": [
+      "def dailyTemperatures(self, temperatures: List[int]) -> List[int]:"
+    ],
+    "adapter": "call",
+    "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/daily-temperatures.md"
+  }
 }

@@ -1,10 +1,3 @@
-# Practice problem
-#
-# Minimum Interval to Include Each Query
-#
-# For each query, find the shortest closed integer interval containing that value. Its size is end-start+1. Return sizes in the original query order, with -1 for uncovered values.
-#
-# Example: {"args": [[[1, 8], [2, 3], [5, 5]], [5, 2, 9, 2]], "expected": [1, 2, -1, 2]}
-
-def minInterval(intervals, queries):
-    raise NotImplementedError("Write your solution here")
+class Solution:
+    def minInterval(self, intervals: List[List[int]], queries: List[int]) -> List[int]:
+        pass

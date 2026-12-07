@@ -2,7 +2,7 @@
 from copy import deepcopy
 
 from study.python_interfaces import method_name
-from study.runners.nodes import (GraphNode, RandomNode, TreeNode, cycle_from_fixture, from_fixture,
+from study.runners.nodes import (GraphNode, Interval, RandomNode, TreeNode, cycle_from_fixture, from_fixture,
                                  graph_from_fixture, graph_to_fixture, random_from_fixture,
                                  random_to_fixture, to_fixture)
 
@@ -118,6 +118,10 @@ def invoke(module, interface, args):
     if adapter in ('string-codec', 'tree-codec'):
         return _codec(cls, adapter, args)
     method = getattr(cls(), method_name(interface))
+    if adapter == 'character-grid':
+        return method([list(row) for row in args[0]], *args[1:])
+    if adapter == 'intervals':
+        return method([Interval(start, end) for start, end in args[0]])
     if adapter == 'mutate':
         method(*args)
         return args[0]

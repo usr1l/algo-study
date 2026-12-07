@@ -11,8 +11,8 @@ before(async () => {
 });
 after(async () => { await browser?.close(); });
 
-async function workbench(t) {
-  const server = spawn("python3", ["-u", "tests/browser/workbench.py"], { stdio: ["ignore", "pipe", "inherit"] });
+async function workbench(t, slugs = []) {
+  const server = spawn("python3", ["-u", "tests/browser/workbench.py", ...slugs], { stdio: ["ignore", "pipe", "inherit"] });
   t.after(() => server.kill());
   const [output] = await once(server.stdout, "data");
   const url = "http://127.0.0.1:" + output.toString().trim();
@@ -40,6 +40,28 @@ async function replaceCode(page, text) {
 }
 
 const code = page => page.evaluate(() => solutionEditor.value);
+
+test('native Python interfaces appear in starters and problem panels, with fixture notes for special classes', async t => {
+  const p = await workbench(t, ['design-twitter', 'clone-graph', 'surrounded-regions']);
+  assert.match(await code(p), /^class Solution:\n    def twoSum\(self, nums: List\[int\], target: int\)/);
+  assert.match(await p.locator('#signature').textContent(), /class Solution:/);
+  await p.evaluate(() => openProblem('design-twitter', 'python'));
+  assert.match(await code(p), /^class Twitter:/);
+  assert.match(await p.locator('#signature').textContent(), /def postTweet\(self, userId: int, tweetId: int\)/);
+  assert.match(await p.locator('#fixture-note').textContent(), /JSON fixtures/);
+  assert.doesNotMatch(await p.locator('#statement').textContent(), /operation list/);
+  await p.selectOption('#language', 'javascript');
+  await p.waitForFunction(() => state.language === 'javascript' && !state.busy);
+  assert.match(await code(p), /export function twitterFeeds/);
+  assert.match(await p.locator('#signature').textContent(), /^twitterFeeds\(/);
+  assert.equal(await p.locator('#fixture-note').isVisible(), false);
+  await p.evaluate(() => openProblem('clone-graph', 'python'));
+  assert.match(await code(p), /def cloneGraph\(self, node: Optional\['Node'\]\)/);
+  assert.match(await p.locator('#fixture-note').textContent(), /adjacency rows/);
+  await p.evaluate(() => openProblem('surrounded-regions', 'python'));
+  assert.match(await code(p), /def solve\(self, board: List\[List\[str\]\]\) -> None:/);
+  assert.match(await p.locator('#statement').textContent(), /in place/);
+});
 
 async function mockVoiceInput(page) {
   await page.addInitScript(() => {

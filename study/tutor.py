@@ -290,9 +290,14 @@ def ask(root, slug, language, provider, model, question, history, skill=None, re
         record_observation(observation)
     if provider == "qode":
         spec, solution = local_exercise(spec, filename, solution)
+    interface = spec.get('python_interface') if language in ('python', 'python3') else None
+    if interface:
+        spec = {**spec, 'statement': interface.get('statement', spec['statement'])}
     context = {"problem": spec, "language": language, "file": filename, **chat, "solution": solution}
     reference = materials.tutor_reference(root, slug, question)
     if reference:
+        if interface:
+            reference['local_interface'] = interface.get('fixture_note', 'Implement the supplied Python class interface.')
         context["reference_methods"] = reference
     if observation is not None:
         context["execution_observation"] = observation

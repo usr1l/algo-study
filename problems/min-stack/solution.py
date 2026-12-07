@@ -1,10 +1,15 @@
-# Practice problem
-#
-# Min Stack
-#
-# Maintain a stack with push, pop, top and getMin in constant time per command. Replay the aligned arrays, using values only for push. Return all top and getMin answers in command order. Commands that inspect or remove a value always have a nonempty stack.
-#
-# Example: {"args": [["push", "push", "push", "getMin", "pop", "top", "getMin", "pop", "getMin"], [4, -2, -2, 0, 0, 0, 0, 0, 0]], "expected": [-2, -2, -2, 4]}
+class MinStack:
+    def __init__(self):
+        pass
 
-def minStack(operations, values):
-    raise NotImplementedError("Write your solution here")
+    def push(self, val: int) -> None:
+        pass
+
+    def pop(self) -> None:
+        pass
+
+    def top(self) -> int:
+        pass
+
+    def getMin(self) -> int:
+        pass

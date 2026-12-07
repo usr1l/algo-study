@@ -48,5 +48,15 @@
       ],
       "expected": []
     }
-  ]
+  ],
+  "python_interface": {
+    "class": "Solution",
+    "methods": [
+      "def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:"
+    ],
+    "adapter": "list-array",
+    "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/merge-k-sorted-linked-lists.md",
+    "statement": "Merge an array of nondecreasing linked lists. Return the ListNode head of a single sorted chain containing all input values, including duplicates.",
+    "fixture_note": "Each JSON row becomes a ListNode chain before mergeKLists is called. The result is displayed as an array of values."
+  }
 }

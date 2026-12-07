@@ -1,10 +1,3 @@
-# Practice problem
-#
-# Longest Increasing Subsequence
-#
-# Return the maximum length of a strictly increasing subsequence. You may skip elements but must keep their original order.
-#
-# Example: {"args": [[4, 1, 3, 2, 5]], "expected": 3}
-
-def lengthOfLIS(nums):
-    raise NotImplementedError("Write your solution here")
+class Solution:
+    def lengthOfLIS(self, nums: List[int]) -> int:
+        pass

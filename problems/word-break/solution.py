@@ -1,10 +1,3 @@
-# Practice problem
-#
-# Word Break
-#
-# Can s be split into one or more dictionary words with no unused characters? Words are nonempty and can be reused.
-#
-# Example: {"args": ["hahat", ["ha", "t"]], "expected": true}
-
-def wordBreak(s, words):
-    raise NotImplementedError("Write your solution here")
+class Solution:
+    def wordBreak(self, s: str, wordDict: List[str]) -> bool:
+        pass

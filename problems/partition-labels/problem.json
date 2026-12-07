@@ -43,5 +43,13 @@
         1
       ]
     }
-  ]
+  ],
+  "python_interface": {
+    "class": "Solution",
+    "methods": [
+      "def partitionLabels(self, s: str) -> List[int]:"
+    ],
+    "adapter": "call",
+    "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/partition-labels.md"
+  }
 }

@@ -82,5 +82,13 @@
         ]
       ]
     }
-  ]
+  ],
+  "python_interface": {
+    "class": "Solution",
+    "methods": [
+      "def insert(self, intervals: List[List[int]], newInterval: List[int]) -> List[List[int]]:"
+    ],
+    "adapter": "call",
+    "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/insert-new-interval.md"
+  }
 }

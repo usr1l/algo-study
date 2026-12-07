@@ -4,7 +4,7 @@ import ast
 
 ADAPTERS = {'call', 'mutate', 'list-array', 'ancestor', 'cycle', 'graph', 'random-list',
             'string-codec', 'tree-codec', 'trie', 'dictionary', 'twitter', 'squares',
-            'median', 'kth-largest', 'lru', 'min-stack', 'time-map'}
+            'median', 'kth-largest', 'lru', 'min-stack', 'time-map', 'character-grid', 'intervals'}
 
 
 def from_problem(problem):
@@ -29,6 +29,9 @@ def validate(interface):
         raise ValueError('Invalid Python interface adapter.')
     if not isinstance(interface.get('class'), str) or not interface['class'].isidentifier():
         raise ValueError('Invalid Python interface class.')
+    for field in ('source', 'statement', 'fixture_note'):
+        if field in interface and not isinstance(interface[field], str):
+            raise ValueError(f'Python interface {field} must be text.')
     methods = interface.get('methods')
     if not isinstance(methods, list) or not methods or not all(isinstance(s, str) and '\n' not in s for s in methods):
         raise ValueError('Python interface needs single-line method signatures.')

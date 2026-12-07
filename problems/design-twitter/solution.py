@@ -1,10 +1,15 @@
-# Practice problem
-#
-# Design Twitter
-#
-# Implement a miniature Twitter feed and drive it from the operation list. [0,user,tweet] posts a unique tweet, [1,user] reads a feed, [2,reader,author] follows and [3,reader,author] unfollows. A feed contains at most 10 tweets, newest first, by the user or anyone they currently follow. Return one list per read. Following or unfollowing repeatedly has no extra effect.
-#
-# Example: {"args": [[[0, 1, 11], [0, 2, 22], [1, 1], [2, 1, 2], [1, 1], [3, 1, 2], [1, 1]]], "expected": [[11], [22, 11], [11]]}
+class Twitter:
+    def __init__(self):
+        pass
 
-def twitterFeeds(operations):
-    raise NotImplementedError("Write your solution here")
+    def postTweet(self, userId: int, tweetId: int) -> None:
+        pass
+
+    def getNewsFeed(self, userId: int) -> List[int]:
+        pass
+
+    def follow(self, followerId: int, followeeId: int) -> None:
+        pass
+
+    def unfollow(self, followerId: int, followeeId: int) -> None:
+        pass

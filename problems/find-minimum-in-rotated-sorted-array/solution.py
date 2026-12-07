@@ -1,10 +1,3 @@
-# Practice problem
-#
-# Find Minimum In Rotated Sorted Array
-#
-# A strictly increasing, nonempty array has been rotated by an unknown number of positions, possibly zero. Return its smallest value in logarithmic time.
-#
-# Example: {"args": [[5, 8, 12, -2, 1]], "expected": -2}
-
-def findMin(nums):
-    raise NotImplementedError("Write your solution here")
+class Solution:
+    def findMin(self, nums: List[int]) -> int:
+        pass

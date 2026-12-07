@@ -1,10 +1,3 @@
-# Practice problem
-#
-# Coin Change
-#
-# With unlimited copies of each positive coin denomination, return the minimum number of coins needed to total amount exactly. Return -1 if impossible.
-#
-# Example: {"args": [[1, 3, 4], 6], "expected": 2}
-
-def coinChange(coins, amount):
-    raise NotImplementedError("Write your solution here")
+class Solution:
+    def coinChange(self, coins: List[int], amount: int) -> int:
+        pass

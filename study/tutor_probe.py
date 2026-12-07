@@ -1,4 +1,5 @@
 """Ground explicit trace requests in the same single-input judge as the scratchpad."""
+import ast
 import json
 import re
 
@@ -29,7 +30,15 @@ def _arguments(problem, question):
         return None
     match = _REQUEST.match(question.strip())
     rest = question.strip()[match.end():].lstrip("`")
-    call = re.match(re.escape(problem["entrypoint"]) + r"\s*\(", rest)
+    names = [problem['entrypoint']]
+    native_params = []
+    interface = problem.get('python_interface')
+    if interface and interface['adapter'] in ('call', 'mutate', 'character-grid', 'intervals'):
+        method = ast.parse(interface['methods'][0] + '\n    pass').body[0]
+        names.extend([method.name, interface['class'] + '.' + method.name,
+                      interface['class'] + '().' + method.name])
+        native_params = [arg.arg for arg in method.args.args[1:]]
+    call = re.match('(?:' + '|'.join(re.escape(name) for name in names) + r')\s*\(', rest)
     prefix = call or _SAVED_INPUT.match(rest)
     if not prefix:
         return None
@@ -38,8 +47,11 @@ def _arguments(problem, question):
     decoder = json.JSONDecoder()
     for index, parameter in enumerate(problem["parameters"]):
         if index:
+            names = [parameter['name']]
+            if index < len(native_params):
+                names.append(native_params[index])
             separator = (r"\s*,\s*" if call else
-                         r"(?:\s+with\s+|\s*,\s*)" + re.escape(parameter["name"]) + r"(?:\s*[=:]\s*|\s+)")
+                         r"(?:\s+with\s+|\s*,\s*)(?:" + '|'.join(re.escape(n) for n in names) + r")(?:\s*[=:]\s*|\s+)")
             match = re.match(separator, rest)
             if not match:
                 return None

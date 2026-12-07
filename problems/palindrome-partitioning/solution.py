@@ -1,10 +1,3 @@
-# Practice problem
-#
-# Palindrome Partitioning
-#
-# Split a nonempty string into consecutive nonempty pieces so that every piece is a palindrome. Return every possible partition. Within each partition keep the pieces in their original order.
-#
-# Example: {"args": ["aba"], "expected": [["a", "b", "a"], ["aba"]]}
-
-def partition(s):
-    raise NotImplementedError("Write your solution here")
+class Solution:
+    def partition(self, s: str) -> List[List[str]]:
+        pass

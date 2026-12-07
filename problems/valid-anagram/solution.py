@@ -6,13 +6,14 @@
 #
 # Example: {"args": ["drawer", "reward"], "expected": true}
 from collections import defaultdict 
-def isAnagram(s, t):    
-    map1, map2 = defaultdict(int), defaultdict(int)
-    if len(s) != len(t):
-        return False
-    
-    count = len(s)
-    frequency = 26 * 
+class Solution:
+    def isAnagram(self, s: str, t: str) -> bool:
+        map1, map2 = defaultdict(int), defaultdict(int)
+        if len(s) != len(t):
+            return False
 
-    for i in range
+        count = len(s)
+        frequency = 26 *
+
+        for i in range
 

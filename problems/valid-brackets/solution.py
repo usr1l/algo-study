@@ -1,10 +1,3 @@
-# Practice problem
-#
-# Valid Brackets
-#
-# A log contains only the six characters ()[]{}. Decide whether every closing bracket matches the most recent unmatched opening bracket and every opening bracket is eventually closed. The empty log is valid.
-#
-# Example: {"name": "Nested groups", "args": ["{[()]}"], "expected": true}
-
-def validBrackets(text):
-    raise NotImplementedError("Write your solution here")
+class Solution:
+    def isValid(self, s: str) -> bool:
+        pass

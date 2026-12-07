@@ -1,10 +1,3 @@
-# Practice problem
-#
-# Two Sum
-#
-# Find two different indices whose values add up to target. Exactly one pair exists. Return the two indices in either order. The same value can appear more than once.
-#
-# Example: {"name": "Pair at opposite ends", "args": [[4, 11, 2, 6], 10], "expected": [0, 3]}
-
-def twoSum(nums, target):
-    raise NotImplementedError("Write your solution here")
+class Solution:
+    def twoSum(self, nums: List[int], target: int) -> List[int]:
+        pass

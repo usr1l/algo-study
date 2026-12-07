@@ -6,11 +6,12 @@
 #
 # Example: {"args": [[4, -2, 7, 4]], "expected": true}
 
-def containsDuplicate(nums):
-    map = {}   
-    for num in nums:
-        if num in map:
-            return True
-        else:
-            map[num] = True
-    return False
+class Solution:
+    def hasDuplicate(self, nums: List[int]) -> bool:
+        map = {}
+        for num in nums:
+            if num in map:
+                return True
+            else:
+                map[num] = True
+        return False

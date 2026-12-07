@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "vendor" / "sortedcontainers-2.4.0-py2.py3-none-any.whl"))
 from study.runners.python_prelude import names
-from study.runners.nodes import ListNode, TreeNode, from_fixture, to_fixture
+from study.runners.nodes import Interval, ListNode, TreeNode, from_fixture, to_fixture
 from study.runners.python_adapters import invoke, node_type
 
 source, entrypoint, interface_json, result, returns, compare, *parameters = sys.argv[1:]
@@ -18,6 +18,7 @@ module = importlib.util.module_from_spec(spec)
 module.__dict__.update(names())
 module.ListNode = ListNode
 module.TreeNode = TreeNode
+module.Interval = Interval
 if interface:
     module.Node = node_type(interface)
 sys.modules[spec.name] = module

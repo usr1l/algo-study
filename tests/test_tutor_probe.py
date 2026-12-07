@@ -66,6 +66,15 @@ class TutorProbeTests(unittest.TestCase):
                     self.assertIsNone(self.observe(request))
             run.assert_not_called()
 
+    def test_native_method_names_and_parameter_names_resolve_to_json_fixture_args(self):
+        root = Path(__file__).resolve().parents[1]
+        spec = judge.get_problem(root, 'longest-unique-window')
+        for call in ('lengthOfLongestSubstring', 'Solution.lengthOfLongestSubstring',
+                     'Solution().lengthOfLongestSubstring', 'longestUnique'):
+            self.assertEqual(tutor_probe._arguments(spec, f'Run {call}("abc").'), ['abc'])
+        spec = judge.get_problem(root, 'task-scheduler')
+        self.assertEqual(tutor_probe._arguments(spec, 'Trace my draft on ["A", "A"] with n 2.'), [['A', 'A'], 2])
+
     def test_historical_excerpt_scope_and_changed_line(self):
         question = "Trace my original draft on [7,2,7] with target 14. See the line in message #1."
         ref = {"type": "code", "file": "problems/two-sum/solution.py", "start": 4, "end": 4,

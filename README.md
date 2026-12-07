@@ -23,13 +23,15 @@ The browser, terminal, and VS Code checks use the same language defaults.
 - JavaScript and TypeScript preload Lodash as `_`, heaps, queues, priority queues, deques, stacks, linked lists, and `EnhancedSet`. Import graphs, tries, and binary search trees from their `@datastructures-js` packages. The package versions match LeetCode’s list for datastructures-js. LeetCode Practice uses the patched Lodash 4.18.1 release.
 - Java supplies `java.util`, streams, functional interfaces, regular expressions, `java.math`, `java.io`, and the OpenJFX `javafx.util.Pair` when compiling the exercise. Your source file keeps its original text and line numbers. [OpenJFX 17.0.18 sources](https://repo.maven.apache.org/maven2/org/openjfx/javafx-base/17.0.18/javafx-base-17.0.18-sources.jar)
 
-These defaults cover common interview problems. LeetCode publishes examples of implicit Python and Java imports and the JavaScript package versions. LeetCode Practice uses its installed language runtimes and its existing function signatures. [LeetCode language environments](https://support.leetcode.com/hc/en-us/articles/360011833974-What-are-the-environments-for-the-programming-languages)
+These defaults cover common interview problems. LeetCode publishes examples of implicit Python and Java imports and the JavaScript package versions. LeetCode Practice uses its installed language runtimes. [LeetCode language environments](https://support.leetcode.com/hc/en-us/articles/360011833974-What-are-the-environments-for-the-programming-languages)
 
 For live work on the app, run `npm ci` and start it with `npm run dev`. CSS changes appear in your open tab. HTML, JavaScript, and server edits refresh the page when the editor is clear. If you have unsaved work, the workbench waits. To use another port, run `npm run dev -- --port 8788`.
 
 ## Library and layout
 
-The repo includes the **NeetCode 150**, in its published topic order as of November 20, 2026. Search **Problem library** by name or topic, or use **Previous** and **Next**. Each exercise has a local statement, examples, tests, language starters, and a link to the upstream question. Stateful problems use a documented sequence of operations, and some in-place problems return the result for inspection. Your own imported problems follow the curriculum. [NeetCode 150](https://neetcode.io/practice/practice/neetcode150)
+The repo includes the **NeetCode 150**, in its published topic order as of November 20, 2026. Search **Problem library** by name or topic, or use **Previous** and **Next**. Each exercise has a local statement, examples, tests, language starters, and a link to the upstream question. All 150 Python starters match the class names, method names, parameters, and annotations in the bundled NeetCode editorial snapshot. Ordinary problems use `class Solution` and `self`; stateful problems use their specified classes, such as `Twitter`, `PrefixTree`, or `LRUCache`. Your own imported problems follow the curriculum. [NeetCode 150](https://neetcode.io/practice/practice/neetcode150)
+
+Python methods receive the native node objects and mutable inputs their signatures specify. The judge supplies `ListNode`, `TreeNode`, problem-specific `Node`, and `Interval`. In-place methods return `None`; the judge inspects the modified input. Codecs choose their own wire format and must round-trip through separate encoder and decoder instances. Scratchpad and saved cases still use JSON: the **Interface** panel explains how those values become nodes or calls on a stateful object. JavaScript, TypeScript, and Java retain their existing local interfaces. Existing Python top-level functions remain runnable.
 
 Open the **Video** tab beside **Problem** and **Solutions** for the current walkthrough and its published Python code. The player supports seeking and fullscreen and saves your position when you switch tabs. If a download is pending, use **Retry** or open the original YouTube video.
 
@@ -67,7 +69,7 @@ code .
 ./practice open two-sum --language typescript --code
 ```
 
-Every solution file includes the statement, an example, and the function to implement. Save the file and press **Ctrl+Shift+B** in VS Code to check the active solution. The task infers the problem and language from the file path. Under **Tasks: Run Task**, you can also open a scratch session or a tutor for that file.
+Python starter files begin with the class and methods to implement. The **Problem** panel and `problem.json` contain the statement and examples. Save the file and press **Ctrl+Shift+B** in VS Code to check the active solution. The task infers the problem and language from the file path. Under **Tasks: Run Task**, you can also open a scratch session or a tutor for that file.
 
 Any other editor can use these commands from a terminal:
 
@@ -166,7 +168,9 @@ For a hand-authored problem, save this as `sum-pair.json` and run `./practice im
 
 Use `int`, `long`, `double`, `boolean`, or `string`, plus arrays such as `int[]` or `int[][]`. To keep integer inputs exact across languages, `long` values must fit JavaScript's safe-integer range. For order-insensitive array answers, add `"compare": "unordered"`. That ignores ordering at the top level while preserving duplicates. The default is exact comparison. For a linked-list parameter or return value, declare `ListNode` and write values like `[4,8,2]` in the cases. For a binary tree, declare `TreeNode` and use level order with missing-child markers, such as `[1,null,2,3]`. The judge supplies the node classes to your solution. Use `[]` or `null` for an empty root.
 
-Each case checks the function's return value. Exercises requiring a custom validator, a sequence of object-method calls, or an in-place mutation need to be adapted to a function that returns a testable value. The supplied cases run locally and success applies to those cases only.
+Each case checks the result through its problem's adapter. Bundled Python descriptors include `python_interface`, which records the upstream signatures, source, and adapter. It supports native object-method calls, nodes, mutations, and codec round trips. Other language interfaces use the existing return-value fixtures. The supplied cases run locally and success applies to those cases only.
+
+Run `python3 scripts/match-python-interfaces.py` to compare the bundled Python interface metadata with its pinned sources. Adding `--write` updates descriptors and unimplemented starters and migrates implemented top-level functions while retaining their bodies. Existing class implementations are preserved. Run `python3 scripts/check-python-interfaces.py` to audit all 150 interfaces against every visible and internal fixture using bundled reference code in a disposable workspace. Optional problem slugs restrict the audit. The merge-intervals reference includes the documented empty-input guard required by our existing cases.
 
 ## Verify this checkout
 

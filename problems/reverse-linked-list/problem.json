@@ -35,5 +35,13 @@
       ],
       "expected": []
     }
-  ]
+  ],
+  "python_interface": {
+    "class": "Solution",
+    "methods": [
+      "def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:"
+    ],
+    "adapter": "call",
+    "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/reverse-a-linked-list.md"
+  }
 }

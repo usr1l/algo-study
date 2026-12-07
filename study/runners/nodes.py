@@ -28,6 +28,12 @@ class RandomNode:
         self.random = random
 
 
+class Interval:
+    def __init__(self, start=0, end=0):
+        self.start = start
+        self.end = end
+
+
 def cycle_from_fixture(next_indices, head):
     nodes = [ListNode(i) for i in range(len(next_indices))]
     for node, successor in zip(nodes, next_indices):

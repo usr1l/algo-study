@@ -5,7 +5,7 @@
   "tags": [
     "Trees"
   ],
-  "statement": "For every node, compare the heights of its left and right subtrees. Return true only when each difference is at most one.",
+  "statement": "For every node, compare the heights of its left and right subtrees. Return true only when each difference is at most one.\n\nConstraints:\n- The number of nodes in the tree is in the range `[0, 1000]`.\n- `-1000 <= Node.val <= 1000`",
   "entrypoint": "isBalanced",
   "parameters": [
     {

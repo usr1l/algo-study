@@ -5,7 +5,7 @@
   "tags": [
     "Arrays & Hashing"
   ],
-  "statement": "Implement both directions of a string codec. For this local exercise, represent each ASCII string as its decimal length, a #, and the original characters, with no separator between records. In encode mode return a one-element array containing the combined wire string. In decode mode its only input element contains a valid wire string and the result contains the original strings.",
+  "statement": "Implement both directions of a string codec. For this local exercise, represent each ASCII string as its decimal length, a #, and the original characters, with no separator between records. In encode mode return a one-element array containing the combined wire string. In decode mode its only input element contains a valid wire string and the result contains the original strings.\n\nConstraints:\n- `0 <= strs.length < 100`\n- `0 <= strs[i].length < 200`\n- `strs[i]` contains any possible characters out of `256` valid ASCII characters.\nFollow-up: support an arbitrary character set.",
   "entrypoint": "stringCodec",
   "parameters": [
     {
@@ -72,7 +72,7 @@
     ],
     "adapter": "string-codec",
     "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/string-encode-and-decode.md",
-    "statement": "Implement encode and decode for a list of strings. encode returns a string, and decode must recover every original string, including empty strings and delimiter characters. Choose your own encoding format.",
+    "statement": "Implement encode and decode for a list of strings. encode returns a string, and decode must recover every original string, including empty strings and delimiter characters. Choose your own encoding format.\n\nConstraints:\n- `0 <= strs.length < 100`\n- `0 <= strs[i].length < 200`\n- `strs[i]` contains any possible characters out of `256` valid ASCII characters.\nFollow-up: support an arbitrary character set.",
     "fixture_note": "JSON fixtures retain the legacy mode and length-prefixed strings for test storage. Python tests exercise encode and decode on separate instances and check a round trip; your wire format is unrestricted."
   }
 }

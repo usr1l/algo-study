@@ -5,7 +5,7 @@
   "tags": [
     "Binary Search"
   ],
-  "statement": "A strictly increasing, nonempty array has been rotated by an unknown number of positions, possibly zero. Return its smallest value in logarithmic time.",
+  "statement": "A strictly increasing, nonempty array has been rotated by an unknown number of positions, possibly zero. Return its smallest value in logarithmic time.\n\nConstraints:\n- `1 <= nums.length <= 1000`\n- `-1000 <= nums[i] <= 1000`",
   "entrypoint": "findMin",
   "parameters": [
     {

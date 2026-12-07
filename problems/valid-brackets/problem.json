@@ -6,7 +6,7 @@
     "Stacks",
     "Strings"
   ],
-  "statement": "A log contains only the six characters ()[]{}. Decide whether every closing bracket matches the most recent unmatched opening bracket and every opening bracket is eventually closed. The empty log is valid.",
+  "statement": "The string contains only ()[]{}. Return whether every closing bracket matches an earlier opening bracket of the same type, with correctly nested order and no unmatched opening or closing brackets.\n\nConstraints:\n- `1 <= s.length <= 1000`",
   "entrypoint": "validBrackets",
   "parameters": [
     {
@@ -38,9 +38,9 @@
       "expected": false
     },
     {
-      "name": "Empty log",
+      "name": "Single pair",
       "args": [
-        ""
+        "()"
       ],
       "expected": true
     },

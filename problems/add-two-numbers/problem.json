@@ -5,7 +5,7 @@
   "tags": [
     "Linked List"
   ],
-  "statement": "Each nonempty list encodes a nonnegative integer with its least significant digit first. Return their sum in the same form, carrying between nodes. Zero uses one node.",
+  "statement": "Each nonempty linked list represents a nonnegative integer using one decimal digit per node, least significant digit first. Neither number has a leading zero unless it is zero itself. Add the numbers and return their sum as a linked list in the same digit order.\n\nConstraints:\n- `1 <= l1.length, l2.length <= 100`.\n- `0 <= Node.val <= 9`",
   "entrypoint": "addTwoNumbers",
   "parameters": [
     {

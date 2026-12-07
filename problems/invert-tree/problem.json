@@ -14,7 +14,7 @@
     }
   ],
   "returns": "TreeNode",
-  "statement": "Mirror a binary tree by exchanging the left and right child of every node. Return the new root. You may change the input tree or build a new one. An empty root stays empty. Fixtures list nodes in breadth-first order with null marking a missing child.",
+  "statement": "Mirror a binary tree by exchanging the left and right child of every node. Return the new root. You may change the input tree or build a new one. An empty root stays empty. Fixtures list nodes in breadth-first order with null marking a missing child.\n\nConstraints:\n- `0 <= The number of nodes in the tree <= 100`.\n- `-100 <= Node.val <= 100`",
   "cases": [
     {
       "name": "Uneven branches",

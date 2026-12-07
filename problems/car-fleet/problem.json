@@ -5,7 +5,7 @@
   "tags": [
     "Stack"
   ],
-  "statement": "Cars travel toward a common target from distinct starting positions below it. A faster car that catches a slower car must match its speed. Cars that meet exactly at the target count as one fleet. Return the number of fleets that arrive.",
+  "statement": "Cars travel toward a common target from distinct starting positions below it. A faster car that catches a slower car must match its speed. Cars that meet exactly at the target count as one fleet. Return the number of fleets that arrive.\n\nConstraints:\n- `n == position.length == speed.length`.\n- `1 <= n <= 100,000`\n- `0 < target <= 1,000,000`\n- `1 <= speed[i] <= 1,000,000`\n- `0 <= position[i] < target`\n- Starting positions are distinct.",
   "entrypoint": "carFleet",
   "parameters": [
     {

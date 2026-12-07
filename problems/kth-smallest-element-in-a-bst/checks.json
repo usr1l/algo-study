@@ -64,13 +64,13 @@
   {
     "args": [
       [
-        -1,
-        -2,
-        0
+        1,
+        0,
+        2
       ],
       2
     ],
-    "expected": -1,
+    "expected": 1,
     "name": "Internal check 4"
   }
 ]

@@ -5,7 +5,7 @@
   "tags": [
     "1-D Dynamic Programming"
   ],
-  "statement": "A staircase has n steps (1 to 45). You can advance one or two steps per move. How many different sequences of moves reach the top exactly?",
+  "statement": "A staircase has n steps (1 to 45). You can advance one or two steps per move. How many different sequences of moves reach the top exactly?\n\nConstraints:\n- `1 <= n <= 45`",
   "entrypoint": "climbStairs",
   "parameters": [
     {

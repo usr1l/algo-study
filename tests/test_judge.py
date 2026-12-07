@@ -13,24 +13,24 @@ ROOT = Path(__file__).resolve().parents[1]
 LANGUAGES = {
     "python3": """def twoSum(nums, target):
     print("checked")
-    return next([j, i] for j in range(len(nums)) for i in range(j) if nums[i] + nums[j] == target)
+    return next([i, j] for j in range(len(nums)) for i in range(j) if nums[i] + nums[j] == target)
 """,
     "javascript": """export function twoSum(nums, target) {
     console.log("checked");
     for (let j = 0; j < nums.length; j++)
-        for (let i = 0; i < j; i++) if (nums[i] + nums[j] === target) return [j, i];
+        for (let i = 0; i < j; i++) if (nums[i] + nums[j] === target) return [i, j];
 }""",
     "typescript": """export function twoSum(nums: number[], target: number): number[] {
     console.log("checked");
     for (let j = 0; j < nums.length; j++)
-        for (let i = 0; i < j; i++) if (nums[i] + nums[j] === target) return [j, i];
+        for (let i = 0; i < j; i++) if (nums[i] + nums[j] === target) return [i, j];
     throw new Error("missing pair");
 }""",
     "java": """class Solution {
     public int[] twoSum(int[] nums, int target) {
         System.out.println("checked");
         for (int j = 0; j < nums.length; j++)
-            for (int i = 0; i < j; i++) if (nums[i] + nums[j] == target) return new int[]{j, i};
+            for (int i = 0; i < j; i++) if (nums[i] + nums[j] == target) return new int[]{i, j};
         throw new IllegalArgumentException("missing pair");
     }
 }""",
@@ -135,7 +135,7 @@ export function twoSum(nums: number[], target: number): number[] {
                 self.assertTrue(report["passed"])
                 self.assertEqual(report["results"][1]["output"], "checked")
                 probe = judge.run_probe(self.root, "two-sum", language, [[17, -1], 16])
-                self.assertEqual(probe.get("actual"), [1, 0], probe)
+                self.assertEqual(probe.get("actual"), [0, 1], probe)
 
     def test_typescript_compiles_enum_and_rejects_type_errors(self):
         path = judge.solution_path(self.root, "two-sum", "typescript")
@@ -213,7 +213,7 @@ class Solution {
         path = judge.solution_path(self.root, "two-sum", "python")
         path.write_text("def twoSum(a,b): return [1,1,2]")
         result = judge.run_problem(self.root, "two-sum", "python", [
-            {"args": [[1, 2], 3], "expected": [2, 1, 1]},
+            {"args": [[1, 2], 3], "expected": [1, 1, 2]},
             {"args": [[1, 2], 3], "expected": [1, 2, 2]}])
         self.assertEqual([row["passed"] for row in result["results"]], [True, False])
         actual_cases = json.loads((path.parent / "problem.json").read_text())["cases"]

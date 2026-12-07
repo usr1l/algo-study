@@ -5,7 +5,7 @@
   "tags": [
     "Heap / Priority Queue"
   ],
-  "statement": "Return the value at position k if the integers were sorted from largest to smallest. Count repeated values separately. k starts at 1.",
+  "statement": "Return the value at position k if the integers were sorted from largest to smallest. Count repeated values separately. k starts at 1.\n\nFollow-up: find the answer without sorting.\n\nConstraints:\n- `1 <= k <= nums.length <= 10000`\n- `-1000 <= nums[i] <= 1000`",
   "entrypoint": "findKthLargest",
   "parameters": [
     {

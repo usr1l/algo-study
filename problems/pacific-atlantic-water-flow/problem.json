@@ -5,7 +5,7 @@
   "tags": [
     "Graphs"
   ],
-  "statement": "A drop can flow to a four-neighbor of equal or lower height. The top and left edges drain to the Pacific, the bottom and right edges to the Atlantic. Return every [row,column] whose water can reach both oceans, in any order.",
+  "statement": "A drop can flow to a four-neighbor of equal or lower height. The top and left edges drain to the Pacific, the bottom and right edges to the Atlantic. Return every [row,column] whose water can reach both oceans, in any order.\n\nConstraints:\n- `1 <= heights.length, heights[r].length <= 100`\n- `0 <= heights[r][c] <= 1000`",
   "entrypoint": "pacificAtlantic",
   "parameters": [
     {

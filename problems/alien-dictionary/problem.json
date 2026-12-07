@@ -5,7 +5,7 @@
   "tags": [
     "Advanced Graphs"
   ],
-  "statement": "The strings in words are sorted according to an unknown alphabet. Return a string containing every distinct letter exactly once, in any order consistent with the list. Standard prefix ordering still applies. Return an empty string if the ordering is impossible.",
+  "statement": "The strings in words are sorted according to an unknown alphabet. Return a string containing every distinct letter exactly once, in any order consistent with the list. Standard prefix ordering still applies. Return an empty string if the ordering is impossible.\n\nConstraints:\n- `1 <= words.length <= 100`\n- `1 <= words[i].length <= 100`\n- `words[i]` consists of only lowercase English letters.",
   "entrypoint": "alienOrder",
   "parameters": [
     {

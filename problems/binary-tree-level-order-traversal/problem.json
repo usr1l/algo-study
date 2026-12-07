@@ -5,7 +5,7 @@
   "tags": [
     "Trees"
   ],
-  "statement": "Visit each level of the binary tree from left to right. Return a list of levels in top-to-bottom order.",
+  "statement": "Visit each level of the binary tree from left to right. Return a list of levels in top-to-bottom order.\n\nConstraints:\n- `0 <= The number of nodes in the tree <= 2000`.\n- `-1000 <= Node.val <= 1000`",
   "entrypoint": "levelOrder",
   "parameters": [
     {

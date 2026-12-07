@@ -6,7 +6,7 @@
     "Sorting",
     "Intervals"
   ],
-  "statement": "Each pair [start, end] marks a closed maintenance interval, with start <= end. Merge intervals that overlap, including intervals that share an endpoint. Return the merged pairs in ascending order by start. The input can be empty or unsorted.",
+  "statement": "Merge all overlapping closed intervals, including intervals that share an endpoint. Return the resulting non-overlapping intervals covering exactly the original intervals. The input is nonempty and may be unsorted. Output intervals may appear in any order.\n\nConstraints:\n- `1 <= intervals.length <= 1000`\n- `intervals[i].length == 2`\n- `0 <= start <= end <= 1000`",
   "entrypoint": "mergeIntervals",
   "parameters": [
     {
@@ -67,14 +67,24 @@
       ]
     },
     {
-      "name": "Empty",
+      "name": "Single point interval",
       "args": [
-        []
+        [
+          [
+            0,
+            0
+          ]
+        ]
       ],
-      "expected": []
+      "expected": [
+        [
+          0,
+          0
+        ]
+      ]
     }
   ],
-  "compare": "exact",
+  "compare": "unordered",
   "python_interface": {
     "class": "Solution",
     "methods": [

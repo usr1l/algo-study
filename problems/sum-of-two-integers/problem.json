@@ -5,7 +5,7 @@
   "tags": [
     "Bit Manipulation"
   ],
-  "statement": "Return the sum of the two integers using bit operations. Implement the addition without the arithmetic plus and minus operators. The inputs and their sum fit in signed 32-bit integers.",
+  "statement": "Return the sum of a and b without using the + or - operators.\n\nConstraints:\n- `-1000 <= a, b <= 1000`",
   "entrypoint": "getSum",
   "parameters": [
     {

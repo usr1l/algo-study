@@ -5,7 +5,7 @@
   "tags": [
     "Graphs"
   ],
-  "statement": "Courses are numbered from 0 to numCourses-1. Each pair [a,b] requires course b before a. Determine whether you can finish every course.",
+  "statement": "Courses are numbered from 0 to numCourses-1. Each pair [a,b] requires course b before a. Determine whether you can finish every course.\n\nConstraints:\n- `1 <= numCourses <= 1000`\n- `0 <= prerequisites.length <= 1000`\n- `prerequisites[i].length == 2`\n- `0 <= a[i], b[i] < numCourses`\n- Prerequisite pairs are distinct.",
   "entrypoint": "canFinish",
   "parameters": [
     {

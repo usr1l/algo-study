@@ -5,7 +5,7 @@
   "tags": [
     "Binary Search"
   ],
-  "statement": "Search an increasing array of distinct integers for target in logarithmic time. Return its zero-based index, or -1 if absent.",
+  "statement": "Search an increasing array of distinct integers for target in logarithmic time. Return its zero-based index, or -1 if absent.\n\nConstraints:\n- `1 <= nums.length <= 10000`.\n- `-10000 < nums[i], target < 10000`\n- Array values are distinct.",
   "entrypoint": "search",
   "parameters": [
     {

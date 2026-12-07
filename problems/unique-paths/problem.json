@@ -5,7 +5,7 @@
   "tags": [
     "2-D Dynamic Programming"
   ],
-  "statement": "On a grid of m rows and n columns, travel from the top-left cell to the bottom-right cell using only one-cell moves right or down. Count the distinct paths. The answer fits in a signed 32-bit integer.",
+  "statement": "On a grid of m rows and n columns, travel from the top-left cell to the bottom-right cell using only one-cell moves right or down. Count the distinct paths. The answer fits in a signed 32-bit integer.\n\nConstraints:\n- `1 <= m, n <= 100`",
   "entrypoint": "uniquePaths",
   "parameters": [
     {

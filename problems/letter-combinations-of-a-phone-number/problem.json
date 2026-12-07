@@ -5,7 +5,7 @@
   "tags": [
     "Backtracking"
   ],
-  "statement": "Return the letter strings represented by choosing one letter per digit in the input. The keypad groups for digits 2 through 9 respectively are abc, def, ghi, jkl, mno, pqrs, tuv, and wxyz. An empty input yields an empty result.",
+  "statement": "Return the letter strings represented by choosing one letter per digit in the input. The keypad groups for digits 2 through 9 respectively are abc, def, ghi, jkl, mno, pqrs, tuv, and wxyz. An empty input yields an empty result.\n\nConstraints:\n- `0 <= digits.length <= 4`\n- `2 <= digits[i] <= 9`",
   "entrypoint": "letterCombinations",
   "parameters": [
     {

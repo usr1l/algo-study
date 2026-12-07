@@ -5,7 +5,7 @@
   "tags": [
     "Graphs"
   ],
-  "statement": "Return the size of the largest four-connected region of ones in a binary grid. When every cell is water, return zero.",
+  "statement": "Return the size of the largest four-connected region of ones in a binary grid. When every cell is water, return zero.\n\nConstraints:\n- `1 <= grid.length, grid[i].length <= 50`\n- Each cell is 0 or 1.",
   "entrypoint": "maxAreaOfIsland",
   "parameters": [
     {

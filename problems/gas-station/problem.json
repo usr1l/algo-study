@@ -5,7 +5,7 @@
   "tags": [
     "Greedy"
   ],
-  "statement": "Station i adds gas[i] units of fuel, and moving to the next station clockwise costs cost[i]. From an empty tank, find the starting index that permits a complete lap, or -1 if impossible. A feasible start is unique in the test inputs.",
+  "statement": "At station i, collect gas[i] units of fuel; travelling clockwise to the next station consumes cost[i]. The tank has unlimited capacity and starts empty. Return the unique index that allows a full circuit, or -1 if none exists.\n\nConstraints:\n- `1 <= gas.length == cost.length <= 100000`\n- `0 <= gas[i], cost[i] <= 1000`",
   "entrypoint": "canCompleteCircuit",
   "parameters": [
     {

@@ -5,7 +5,7 @@
   "tags": [
     "Stack"
   ],
-  "statement": "For each day, count how many days pass until the first strictly warmer day. Return zero if no such day follows.",
+  "statement": "For each day, count how many days pass until the first strictly warmer day. Return zero if no such day follows.\n\nConstraints:\n- `1 <= temperatures.length <= 100,000`.\n- `1 <= temperatures[i] <= 100`",
   "entrypoint": "dailyTemperatures",
   "parameters": [
     {

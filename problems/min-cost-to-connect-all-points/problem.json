@@ -5,7 +5,7 @@
   "tags": [
     "Advanced Graphs"
   ],
-  "statement": "Connect all points using undirected edges of minimum total cost. An edge costs the Manhattan distance between its endpoints. Return the minimum total.",
+  "statement": "Connect the distinct points with minimum total Manhattan-distance cost. The selected undirected connections must give exactly one path between every pair of points. Return the minimum total cost.\n\nConstraints:\n- `1 <= points.length <= 1000`\n- `-1,000,000 <= xi, yi <= 1,000,000`\n- No two points have identical coordinates.",
   "entrypoint": "minCostConnectPoints",
   "parameters": [
     {

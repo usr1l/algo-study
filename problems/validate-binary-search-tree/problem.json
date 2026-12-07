@@ -5,7 +5,7 @@
   "tags": [
     "Trees"
   ],
-  "statement": "A binary search tree requires every key in a left subtree to be strictly below its ancestor and every key in a right subtree to be strictly above it. Check the entire tree.",
+  "statement": "A binary search tree requires every key in a left subtree to be strictly below its ancestor and every key in a right subtree to be strictly above it. Check the entire tree.\n\nConstraints:\n- `1 <= The number of nodes in the tree <= 10000`.\n- `-1000000000 <= Node.val <= 1000000000`",
   "entrypoint": "isValidBST",
   "parameters": [
     {

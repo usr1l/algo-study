@@ -5,7 +5,7 @@
   "tags": [
     "Sliding Window"
   ],
-  "statement": "Does any contiguous substring of s2 contain exactly the same multiset of lowercase English letters as s1?",
+  "statement": "Does any contiguous substring of s2 contain exactly the same multiset of lowercase English letters as s1?\n\nConstraints:\n- `1 <= s1.length, s2.length <= 10000`",
   "entrypoint": "checkInclusion",
   "parameters": [
     {

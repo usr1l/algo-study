@@ -5,7 +5,7 @@
   "tags": [
     "Bit Manipulation"
   ],
-  "statement": "Every integer appears twice except one. Find the unpaired integer in linear time with constant extra space.",
+  "statement": "Every integer appears twice except one. Find the unpaired integer in linear time with constant extra space.\n\nConstraints:\n- `1 <= nums.length <= 10000`\n- `-10000 <= nums[i] <= 10000`",
   "entrypoint": "singleNumber",
   "parameters": [
     {

@@ -5,7 +5,7 @@
   "tags": [
     "Arrays & Hashing"
   ],
-  "statement": "Find the maximum length of a run of consecutive integer values in an unsorted array. Duplicate values do not extend a run. Aim for linear time.",
+  "statement": "Find the maximum length of a run of consecutive integer values that can be formed from the unsorted array. Input positions need not be adjacent, and repeated values do not extend a run. Your algorithm must run in O(n) time.\n\nConstraints:\n- `0 <= nums.length <= 100,000`\n- `-10^9 <= nums[i] <= 10^9`",
   "entrypoint": "longestConsecutive",
   "parameters": [
     {

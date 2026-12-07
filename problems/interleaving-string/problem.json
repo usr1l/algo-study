@@ -5,7 +5,7 @@
   "tags": [
     "2-D Dynamic Programming"
   ],
-  "statement": "Determine whether s can be formed by merging all characters of a and b while preserving the order within each source string.",
+  "statement": "Return whether the third string can be formed by merging all characters of the first two strings while preserving the character order within each source. Equivalently, split both source strings into pieces and alternate their pieces, with the piece counts differing by at most one. All three strings contain lowercase English letters.\n\nConstraints:\n- `0 <= s1.length, s2.length <= 100`\n- `0 <= s3.length <= 200`",
   "entrypoint": "isInterleave",
   "parameters": [
     {

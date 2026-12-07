@@ -5,7 +5,7 @@
   "tags": [
     "1-D Dynamic Programming"
   ],
-  "statement": "Return the greatest product of any nonempty contiguous segment of nums. Results fit in a signed 32-bit integer.",
+  "statement": "Return the greatest product of any nonempty contiguous segment of nums. Results fit in a signed 32-bit integer.\n\nConstraints:\n- `1 <= nums.length <= 20,000`\n- `-10 <= nums[i] <= 10`\n- Every contiguous-subarray product fits in a signed 32-bit integer.",
   "entrypoint": "maxProduct",
   "parameters": [
     {

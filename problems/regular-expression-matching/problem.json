@@ -5,7 +5,7 @@
   "tags": [
     "2-D Dynamic Programming"
   ],
-  "statement": "Match the entire string against a pattern of lowercase letters, dot (one arbitrary character), and star (zero or more copies of the preceding element). Stars only occur after a letter or dot, and never consecutively.",
+  "statement": "Match the entire string against a pattern of lowercase letters, dot (one arbitrary character), and star (zero or more copies of the preceding element). Stars only occur after a letter or dot, and never consecutively.\n\nConstraints:\n- `1 <= s.length <= 20`\n- `1 <= p.length <= 20`\n- Each appearance of `'*'`, will be preceded by a valid character or `'.'`.",
   "entrypoint": "isMatch",
   "parameters": [
     {

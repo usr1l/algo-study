@@ -1,0 +1,2466 @@
+{
+  "checked_at": "2026-12-07T06:36:19.745886+00:00",
+  "coverage": 150,
+  "source_gaps": [],
+  "problems": [
+    {
+      "slug": "contains-duplicate",
+      "source_url": "https://neetcode.io/problems/duplicate-integer/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "8fb5850268e8ae32c993911dff1cdea52c92373ecbe57ef86024d65288a71dce"
+    },
+    {
+      "slug": "valid-anagram",
+      "source_url": "https://neetcode.io/problems/is-anagram/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "d1ebb008b70b18cde432ba82f5c6d47619f6ef7fc08ca5ebd130baf693b18f36"
+    },
+    {
+      "slug": "two-sum",
+      "source_url": "https://neetcode.io/problems/two-integer-sum/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Output order must put the smaller index first, not permit either order."
+      ],
+      "constraints_added": true,
+      "constraints_count": 4,
+      "native_text_override": false,
+      "question_sha256": "3c8f8f6567e991508fac8695a9e4f2a8413d4545da501c4a0322cdea5083793e"
+    },
+    {
+      "slug": "group-anagrams",
+      "source_url": "https://neetcode.io/problems/anagram-groups/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 4,
+      "native_text_override": false,
+      "question_sha256": "4a2556248db8e92caab719a7747e938503246d4306886ab9a7f699ddf64f5d9b"
+    },
+    {
+      "slug": "top-k-frequent-elements",
+      "source_url": "https://neetcode.io/problems/top-k-elements-in-list/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": false,
+      "question_sha256": "129503e2cbeceac94a4b4faf4e29d6f55e0ba58c2f5729753183cabdd639c577"
+    },
+    {
+      "slug": "encode-and-decode-strings",
+      "source_url": "https://neetcode.io/problems/string-encode-and-decode/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": true,
+      "question_sha256": "28dafede8283e790b2504bd318332e67346a9c30ac8e3004c5a0250d3b5b1106"
+    },
+    {
+      "slug": "product-of-array-except-self",
+      "source_url": "https://neetcode.io/problems/products-of-array-discluding-self/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "The source presents linear time without division as a follow-up; local prose made it unconditional."
+      ],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": false,
+      "question_sha256": "7142a427b78394b7095c7d8ad6f6d325c4014d506fd4fb56427a41eca46bb80b"
+    },
+    {
+      "slug": "valid-sudoku",
+      "source_url": "https://neetcode.io/problems/valid-sudoku/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": true,
+      "question_sha256": "d888def2006d663f2caa17abcb0b15a387e071d9c17c85599cd96b904eac14b7"
+    },
+    {
+      "slug": "longest-consecutive-sequence",
+      "source_url": "https://neetcode.io/problems/longest-consecutive-sequence/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "O(n) runtime is mandatory, not merely an aim."
+      ],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "f35050b557d0ee81162b244bbeb554dac546a20ade54fdca3b278dd5bd8a1999"
+    },
+    {
+      "slug": "valid-palindrome",
+      "source_url": "https://neetcode.io/problems/is-palindrome/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "dd89b7649e49c805f4c8b17f80382fdd15016bce8b95afe85da9779245e7022c"
+    },
+    {
+      "slug": "two-sum-ii-input-array-is-sorted",
+      "source_url": "https://neetcode.io/problems/two-integer-sum-ii/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": false,
+      "question_sha256": "534b6f9eaf7b1d5a86792e3acdbde8cbdf308ba4a2577b2df3c1ce3de63fc274"
+    },
+    {
+      "slug": "3sum",
+      "source_url": "https://neetcode.io/problems/three-integer-sum/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "60f14392d0a5b3fa3a07b70fd084109461ac3ccb7334a90d32e658160e676db2"
+    },
+    {
+      "slug": "container-with-most-water",
+      "source_url": "https://neetcode.io/problems/max-water-container/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "34a50bda7a98efd28176f59697e71d2d9e840ffe3cac1eeaddad58a31f86cecd"
+    },
+    {
+      "slug": "trapping-rain-water",
+      "source_url": "https://neetcode.io/problems/trapping-rain-water/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "0d071d25a1ffc094512becc0f0cd88ab7eae9e6c45ea081ca815b44fcae99c06"
+    },
+    {
+      "slug": "best-time-to-buy-and-sell-stock",
+      "source_url": "https://neetcode.io/problems/buy-and-sell-crypto/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "f7c869e50bf85cf90f03f3cd8e2315fc1f427ef0daf6584930d67f99e7d1ab80"
+    },
+    {
+      "slug": "longest-unique-window",
+      "source_url": "https://neetcode.io/problems/longest-substring-without-duplicates/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "480d22ca13ded5c0fa00c368ba7f3281521e2337736d2ffcd7dbeb38ead005fd"
+    },
+    {
+      "slug": "longest-repeating-character-replacement",
+      "source_url": "https://neetcode.io/problems/longest-repeating-substring-with-replacement/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": false,
+      "question_sha256": "739657c67b0c892e059112c1b743fa1ec6d0221a1a86e4f4803a92b9cf5966c3"
+    },
+    {
+      "slug": "permutation-in-string",
+      "source_url": "https://neetcode.io/problems/permutation-string/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 1,
+      "native_text_override": false,
+      "question_sha256": "c9c88380b26397ad49f49077354737acbd360090b7afb39426ce8dbd4a3f6d4d"
+    },
+    {
+      "slug": "minimum-window-substring",
+      "source_url": "https://neetcode.io/problems/minimum-window-with-characters/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 4,
+      "native_text_override": false,
+      "question_sha256": "cb2b98a1ef46ee90e80e74ff0a6a67ef0dc394a741b17e30f162462a2ed75b7a"
+    },
+    {
+      "slug": "sliding-window-maximum",
+      "source_url": "https://neetcode.io/problems/sliding-window-maximum/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": false,
+      "question_sha256": "f5bf122bb2f640698e3869ae5980fed54c654c7a3259db0749e75414f37ab0fd"
+    },
+    {
+      "slug": "binary-search",
+      "source_url": "https://neetcode.io/problems/binary-search/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": false,
+      "question_sha256": "244d72bd585d78f2ab8b1ca1ce6e5951bce1615e1cfc07be845b59809e7a1ef3"
+    },
+    {
+      "slug": "search-a-2d-matrix",
+      "source_url": "https://neetcode.io/problems/search-2d-matrix/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Rows may contain equal values; source asks for logarithmic search as an optimization question."
+      ],
+      "constraints_added": true,
+      "constraints_count": 4,
+      "native_text_override": false,
+      "question_sha256": "81a6519ed7fc745841589c37c7f255cf7aaf305462341223f4cbcd69697d8358"
+    },
+    {
+      "slug": "koko-eating-bananas",
+      "source_url": "https://neetcode.io/problems/eating-bananas/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": false,
+      "question_sha256": "f7acff05a38a3f3769b5f588119af13f9f3ff4c745b9e68d0872e65e197b7735"
+    },
+    {
+      "slug": "find-minimum-in-rotated-sorted-array",
+      "source_url": "https://neetcode.io/problems/find-minimum-in-rotated-sorted-array/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "f561128766b6589d73475a503815d6798454266a9580374dc50b73924ed9eea1"
+    },
+    {
+      "slug": "search-in-rotated-sorted-array",
+      "source_url": "https://neetcode.io/problems/find-target-in-rotated-sorted-array/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 5,
+      "native_text_override": false,
+      "question_sha256": "cb709ac137672fb404702935363073cb838c4a93865e4fa16f63b8275e2a0897"
+    },
+    {
+      "slug": "time-based-key-value-store",
+      "source_url": "https://neetcode.io/problems/time-based-key-value-store/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 5,
+      "native_text_override": true,
+      "question_sha256": "f377e41889cdda2a66f6bcfcd3336b3c8a9d68778672764802385677515d4f05"
+    },
+    {
+      "slug": "median-of-two-sorted-arrays",
+      "source_url": "https://neetcode.io/problems/median-of-two-sorted-arrays/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 6,
+      "native_text_override": false,
+      "question_sha256": "468a467b603d397798c485cf4592d31c43631ed37fefde92fa8e17fe0fda86c3"
+    },
+    {
+      "slug": "reverse-linked-list",
+      "source_url": "https://neetcode.io/problems/reverse-a-linked-list/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "b8505c61e8e216bb7d291a4266846cb256af37952596be0c6f64f877de0e12d2"
+    },
+    {
+      "slug": "merge-two-sorted-lists",
+      "source_url": "https://neetcode.io/problems/merge-two-sorted-linked-lists/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "c05b01329923066bc65f8ab8f57cfe05ef2f90209958e5953e5f4d3b758a0464"
+    },
+    {
+      "slug": "linked-list-cycle",
+      "source_url": "https://neetcode.io/problems/linked-list-cycle-detection/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "The method receives only head; current question does not make constant auxiliary space a hard requirement."
+      ],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": true,
+      "question_sha256": "72512cfa4ea07c49237309d61e25fb6af4a7915cf8e3aaf89b7491a3d8d1bbdc"
+    },
+    {
+      "slug": "reorder-list",
+      "source_url": "https://neetcode.io/problems/reorder-linked-list/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Explicitly preserve node values and reorder the original nodes."
+      ],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": true,
+      "question_sha256": "a30168b4aaf60fc7e235408e9b771eb1aff72542e3daeb60341ce241b2a192a8"
+    },
+    {
+      "slug": "remove-nth-node-from-end-of-list",
+      "source_url": "https://neetcode.io/problems/remove-node-from-end-of-linked-list/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 4,
+      "native_text_override": false,
+      "question_sha256": "fe41da50c81c9c341ff7ae44c651b831c76e61bcf6941ca4e9336ef400816ae7"
+    },
+    {
+      "slug": "copy-list-with-random-pointer",
+      "source_url": "https://neetcode.io/problems/copy-linked-list-with-random-pointer/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "State the exact new-node count and pointer-isolation requirement."
+      ],
+      "constraints_added": true,
+      "constraints_count": 4,
+      "native_text_override": true,
+      "question_sha256": "4db340a5a79fede456115a9f1a229336eca2ee12517f1c903a10e4505a5580be"
+    },
+    {
+      "slug": "add-two-numbers",
+      "source_url": "https://neetcode.io/problems/add-two-numbers/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Restore the no-leading-zero input requirement."
+      ],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "b6bb4362491271c6ced4b939b7fe2caad07e64dfc36661815dba2c51cdc9edfb"
+    },
+    {
+      "slug": "find-the-duplicate-number",
+      "source_url": "https://neetcode.io/problems/find-duplicate-integer/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Current question does not impose the additional no-mutation and constant-space restrictions from another version."
+      ],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": false,
+      "question_sha256": "94408c196391071c3f27b6ce2c1d6244c098fd21d95f4eb284267f84818a092e"
+    },
+    {
+      "slug": "lru-cache",
+      "source_url": "https://neetcode.io/problems/lru-cache/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 4,
+      "native_text_override": true,
+      "question_sha256": "406676be6522cc6bd2cfcb1da397b8249dc35e8828047e24a5d542026b21a1af"
+    },
+    {
+      "slug": "merge-k-sorted-lists",
+      "source_url": "https://neetcode.io/problems/merge-k-sorted-linked-lists/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 5,
+      "native_text_override": true,
+      "question_sha256": "2f923438a95efca88003a908a60b9a28594627a50fd2ab8f71deaff3bd5bac2f"
+    },
+    {
+      "slug": "reverse-nodes-in-k-group",
+      "source_url": "https://neetcode.io/problems/reverse-nodes-in-k-group/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Explicitly prohibit changing node values."
+      ],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": false,
+      "question_sha256": "f7810da3b6060bb63e461c5cccc1b18d6f250be78b7efde50b43b3a8a05f105a"
+    },
+    {
+      "slug": "valid-brackets",
+      "source_url": "https://neetcode.io/problems/validate-parentheses/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Remove the advertised empty-string extension: current source requires a nonempty input."
+      ],
+      "constraints_added": true,
+      "constraints_count": 1,
+      "native_text_override": false,
+      "question_sha256": "256ffba5e866a1f740f2b9dd3dd2225c92bda63eb749901bbb8827f2598de826"
+    },
+    {
+      "slug": "min-stack",
+      "source_url": "https://neetcode.io/problems/minimum-stack/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": true,
+      "question_sha256": "064ede127fa1124d81d3cde25b6a80ae968d3feeb9685d24dabb4019b4466a49"
+    },
+    {
+      "slug": "evaluate-reverse-polish-notation",
+      "source_url": "https://neetcode.io/problems/evaluate-reverse-polish-notation/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "301ea2db864993d115502e4e12d2b8a71a929b76c51be1eb1f8b77886a47e1ef"
+    },
+    {
+      "slug": "daily-temperatures",
+      "source_url": "https://neetcode.io/problems/daily-temperatures/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "ac40b23a5995ec781e79d6f4981aa80195bc10ba5be45dfcd133d02a907ab35e"
+    },
+    {
+      "slug": "car-fleet",
+      "source_url": "https://neetcode.io/problems/car-fleet/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 6,
+      "native_text_override": false,
+      "question_sha256": "c50a3c9c04bb672f65cf17cb8c01a8a96e67f97ae2aed6a43fcefaac6c8caa2b"
+    },
+    {
+      "slug": "largest-rectangle-in-histogram",
+      "source_url": "https://neetcode.io/problems/largest-rectangle-in-histogram/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "52ac3f04b540dce8e25e3e4b9feedc4cdfc88099b68298e97486b81ac0a04e6c"
+    },
+    {
+      "slug": "invert-tree",
+      "source_url": "https://neetcode.io/problems/invert-a-binary-tree/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "8beb7782867476b8563d8d082fe6a8d5fe74ee06f2cad4051eb8fd6958c04721"
+    },
+    {
+      "slug": "maximum-depth-of-binary-tree",
+      "source_url": "https://neetcode.io/problems/depth-of-binary-tree/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "9a2d80bf7448c9b1163a15c2c1190e0f0b54f0c6835ed18fce3979f22cd8356c"
+    },
+    {
+      "slug": "diameter-of-binary-tree",
+      "source_url": "https://neetcode.io/problems/binary-tree-diameter/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "4fd50da943379a0696fe42942cba1c25561388d836ba4cf3176419cdec0fdaf6"
+    },
+    {
+      "slug": "balanced-binary-tree",
+      "source_url": "https://neetcode.io/problems/balanced-binary-tree/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "e041b6433760d9e248603db293f8dfe9e6ca18b14dded83e03660fbc9c38cebc"
+    },
+    {
+      "slug": "same-tree",
+      "source_url": "https://neetcode.io/problems/same-binary-tree/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "bbdd4c9a568f3869c9656953b3bf6604b802e71fd893dd8c56b734d9b76d08c5"
+    },
+    {
+      "slug": "subtree-of-another-tree",
+      "source_url": "https://neetcode.io/problems/subtree-of-a-binary-tree/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 4,
+      "native_text_override": false,
+      "question_sha256": "fb3c4e8f839eb7e87a08e14addf81e56aeaead236d96130c3883197f1320e106"
+    },
+    {
+      "slug": "lowest-common-ancestor-of-a-binary-search-tree",
+      "source_url": "https://neetcode.io/problems/lowest-common-ancestor-in-binary-search-tree/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 4,
+      "native_text_override": true,
+      "question_sha256": "d7e50370f7c86d07e25a8fd76d455e30b52a9cc9978e86a2af6471e6966a9454"
+    },
+    {
+      "slug": "binary-tree-level-order-traversal",
+      "source_url": "https://neetcode.io/problems/level-order-traversal-of-binary-tree/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "5ef6752fd7c04b308181786106d1fdb66fde4394e5349e94cc36025288145dad"
+    },
+    {
+      "slug": "binary-tree-right-side-view",
+      "source_url": "https://neetcode.io/problems/binary-tree-right-side-view/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "918cb44fd5bd99bac1f064d2f47ab5e6f0886b935c69fe9da68bf0eb49a9e02b"
+    },
+    {
+      "slug": "count-good-nodes-in-binary-tree",
+      "source_url": "https://neetcode.io/problems/count-good-nodes-in-binary-tree/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "1919b6087935fe495d471757d166a04c90463ed0fd203c324237c176db685155"
+    },
+    {
+      "slug": "validate-binary-search-tree",
+      "source_url": "https://neetcode.io/problems/valid-binary-search-tree/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "34cd4b23dfd734f1c17b777e9c40a529d6b1ab9287350c58d8d00b711f706ebe"
+    },
+    {
+      "slug": "kth-smallest-element-in-a-bst",
+      "source_url": "https://neetcode.io/problems/kth-smallest-integer-in-bst/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "571ffcbc0f8bf27354e4d0f09808d62ab018fcfc2b83945449126a925a516e0f"
+    },
+    {
+      "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+      "source_url": "https://neetcode.io/problems/binary-tree-from-preorder-and-inorder-traversal/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": false,
+      "question_sha256": "8ae1b4210f0667edb67cae53561a1456f87ca4380fe3a51794acc82bb229cfa1"
+    },
+    {
+      "slug": "binary-tree-maximum-path-sum",
+      "source_url": "https://neetcode.io/problems/binary-tree-maximum-path-sum/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "7b5f95aefdeccaa35d2fc9c632885bde07e95c2f173934afda0c296aa701f1fd"
+    },
+    {
+      "slug": "serialize-and-deserialize-binary-tree",
+      "source_url": "https://neetcode.io/problems/serialize-and-deserialize-binary-tree/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": true,
+      "question_sha256": "15643d0f9b14ea0e0d45883826f609c080cc84b8033e7cf139c27b37bd1aff8e"
+    },
+    {
+      "slug": "implement-trie-prefix-tree",
+      "source_url": "https://neetcode.io/problems/implement-prefix-tree/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": true,
+      "question_sha256": "b35bbaa8e68b32dd458f780414000b22140dfb8d9520ab42f4c1ebafdcc9ea82"
+    },
+    {
+      "slug": "design-add-and-search-words-data-structure",
+      "source_url": "https://neetcode.io/problems/design-word-search-data-structure/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 5,
+      "native_text_override": true,
+      "question_sha256": "d07654458fe9081377566274a3eba265acf694e6b61f8e03e5835a901e01905e"
+    },
+    {
+      "slug": "word-search-ii",
+      "source_url": "https://neetcode.io/problems/search-for-word-ii/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 7,
+      "native_text_override": true,
+      "question_sha256": "65937e279a918f79b0c5777155cf09089d6a7a1b5091af1cd76bee6fd157ab35"
+    },
+    {
+      "slug": "subsets",
+      "source_url": "https://neetcode.io/problems/subsets/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": false,
+      "question_sha256": "85a6850010671bce4403745be20552aa9164a712b5e154addcec56f623611d7f"
+    },
+    {
+      "slug": "combination-sum",
+      "source_url": "https://neetcode.io/problems/combination-target-sum/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 4,
+      "native_text_override": false,
+      "question_sha256": "1e5823fef9cd26f3221773b8df8f513dec9d48b4fe7bcdf14ea483890dafd33f"
+    },
+    {
+      "slug": "combination-sum-ii",
+      "source_url": "https://neetcode.io/problems/combination-target-sum-ii/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": false,
+      "question_sha256": "6ffdaebbc8bf50512e0d5e7e5c3de3f5716df1e9d6df20b8c517e4a4d46743a7"
+    },
+    {
+      "slug": "permutations",
+      "source_url": "https://neetcode.io/problems/permutations/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": false,
+      "question_sha256": "d580992c7b6d1804378b02ffd37f2e172281d6854a7e93cbfedaa8145277a78b"
+    },
+    {
+      "slug": "subsets-ii",
+      "source_url": "https://neetcode.io/problems/subsets-ii/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "fe1d33a976accbdebe92353d66ac7cc823956a593111ec0dc4cc5832eec2d53a"
+    },
+    {
+      "slug": "generate-parentheses",
+      "source_url": "https://neetcode.io/problems/generate-parentheses/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 1,
+      "native_text_override": false,
+      "question_sha256": "2e56764e112c9323ede642ff3a986b1d4a73ce55ab26cef98bbefb347025ce2b"
+    },
+    {
+      "slug": "word-search",
+      "source_url": "https://neetcode.io/problems/search-for-word/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": true,
+      "question_sha256": "c02874597afdcb6b8a9dc2b524edb7dba0b4cbdade9e41cc4bc6dc125ddd7c90"
+    },
+    {
+      "slug": "palindrome-partitioning",
+      "source_url": "https://neetcode.io/problems/palindrome-partitioning/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "cfc75929f38c4c85b566a23b9573f7de13e7f4fa65ec291c4cebd017dddc8219"
+    },
+    {
+      "slug": "letter-combinations-of-a-phone-number",
+      "source_url": "https://neetcode.io/problems/combinations-of-a-phone-number/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "c39037efddf3a1f6aea9ae4f10eeee9f9fd4968974312766911cf206aefbd026"
+    },
+    {
+      "slug": "n-queens",
+      "source_url": "https://neetcode.io/problems/n-queens/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 1,
+      "native_text_override": false,
+      "question_sha256": "1a7159fbfac28761bcd5d67790fa1490c10bec61b9ebc54821c85171f7aa1cee"
+    },
+    {
+      "slug": "kth-largest-element-in-a-stream",
+      "source_url": "https://neetcode.io/problems/kth-largest-integer-in-a-stream/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 5,
+      "native_text_override": true,
+      "question_sha256": "2a5a4d43c719ba093f53a7f12ae0916a42a3c6269cde2bf86a74b93b565beadf"
+    },
+    {
+      "slug": "last-stone-weight",
+      "source_url": "https://neetcode.io/problems/last-stone-weight/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "f1db6b9515b380db7b96e5e4edc0b30f89bad80ef14ad9a102e440668e578995"
+    },
+    {
+      "slug": "k-closest-points-to-origin",
+      "source_url": "https://neetcode.io/problems/k-closest-points-to-origin/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "54fcde77bcedce1641edbeb321bf1acbf11c5746b4c3c9cfdc4bbd4cf2fa06c3"
+    },
+    {
+      "slug": "kth-largest-element-in-an-array",
+      "source_url": "https://neetcode.io/problems/kth-largest-element-in-an-array/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "1373cb8106cc6843f7002814e36d8bba55c95c098387f2001bba112b5e4e27eb"
+    },
+    {
+      "slug": "task-scheduler",
+      "source_url": "https://neetcode.io/problems/task-scheduling/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "3cf9383eb4fef47ae5d440364823c260481c7747de7e075e760f5be57ea67d63"
+    },
+    {
+      "slug": "design-twitter",
+      "source_url": "https://neetcode.io/problems/design-twitter-feed/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Restore tweet ID uniqueness and the prohibition on self-follow."
+      ],
+      "constraints_added": true,
+      "constraints_count": 5,
+      "native_text_override": true,
+      "question_sha256": "a0ce01e857c13ec69047d991fc8e45a5d90923ea83642c946241e9b2bf6bf188"
+    },
+    {
+      "slug": "find-median-from-data-stream",
+      "source_url": "https://neetcode.io/problems/find-median-in-a-data-stream/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": true,
+      "question_sha256": "6787edf96f17b1f6158577c7c1329c0dfdc81083909f594cb7d647550869116e"
+    },
+    {
+      "slug": "number-of-islands",
+      "source_url": "https://neetcode.io/problems/count-number-of-islands/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "222e455841c5cd4fb49160ef2f8b92583818c6987055fdbc025536ff97104e39"
+    },
+    {
+      "slug": "max-area-of-island",
+      "source_url": "https://neetcode.io/problems/max-area-of-island/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "afb68e7862ae3adccab351f4a5a4921eacad1138d11b227859e72104fed86ad9"
+    },
+    {
+      "slug": "clone-graph",
+      "source_url": "https://neetcode.io/problems/clone-graph/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": true,
+      "question_sha256": "249142225e9b3b7135c4b13f5d74742e640205a411ddadb2fb46f956a965624f"
+    },
+    {
+      "slug": "walls-and-gates",
+      "source_url": "https://neetcode.io/problems/islands-and-treasure/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Match the actual Islands and Treasure scenario and in-place result requirement."
+      ],
+      "constraints_added": true,
+      "constraints_count": 4,
+      "native_text_override": true,
+      "question_sha256": "4fdb2b6d6a321bc95cf3eb4f1339b9cc2ab9f9f0eac0cb8365850a37c40c36b9"
+    },
+    {
+      "slug": "rotting-oranges",
+      "source_url": "https://neetcode.io/problems/rotting-fruit/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Match the current Rotting Fruit terminology while preserving the same infection rules."
+      ],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "abe4bef3a95d0197003a03f6f9a3ca68afa04e7e939f66461068bea61ff7b294"
+    },
+    {
+      "slug": "pacific-atlantic-water-flow",
+      "source_url": "https://neetcode.io/problems/pacific-atlantic-water-flow/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "ff340fc0cf32f8fd82540f799d576f20f6b4ec83b7153020ac28bbf7490b0859"
+    },
+    {
+      "slug": "surrounded-regions",
+      "source_url": "https://neetcode.io/problems/surrounded-regions/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": true,
+      "question_sha256": "7f933989731ace91030490beef6a53a07609f3ac5e8ff8e12333a151f5277c78"
+    },
+    {
+      "slug": "course-schedule",
+      "source_url": "https://neetcode.io/problems/course-schedule/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 5,
+      "native_text_override": false,
+      "question_sha256": "6a9cd257f71ce36c8ef0b0c9d541559f22b4b5d47633341d1328bd55b35b5016"
+    },
+    {
+      "slug": "course-schedule-ii",
+      "source_url": "https://neetcode.io/problems/course-schedule-ii/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 4,
+      "native_text_override": false,
+      "question_sha256": "a15eb4ce21c89d3b508f4776bbd6e3597d4a6f9c7df039d91be39661b3a238d9"
+    },
+    {
+      "slug": "graph-valid-tree",
+      "source_url": "https://neetcode.io/problems/valid-tree/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 6,
+      "native_text_override": false,
+      "question_sha256": "4d15b9ff96ab561d7260d3c673e53158b7cde038736dd6eba60484016fb2b471"
+    },
+    {
+      "slug": "number-of-connected-components-in-an-undirected-graph",
+      "source_url": "https://neetcode.io/problems/count-connected-components/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 7,
+      "native_text_override": false,
+      "question_sha256": "b25be0dbcb9db76361437c57d9303d47ebf2faf8a6bdf4cb7d76119a0241d2c6"
+    },
+    {
+      "slug": "redundant-connection",
+      "source_url": "https://neetcode.io/problems/redundant-connection/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 4,
+      "native_text_override": false,
+      "question_sha256": "2bbea7e7d54cfd3efb7c1d606f5aa1d5a1107ffc9d4f62513449915ce282c40b"
+    },
+    {
+      "slug": "word-ladder",
+      "source_url": "https://neetcode.io/problems/word-ladder/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Restore dictionary uniqueness and lowercase alphabet requirements."
+      ],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "f99c646d96c6f903a92ce3c096b58276903b2731f10267137bf11e0603b58689"
+    },
+    {
+      "slug": "network-delay-time",
+      "source_url": "https://neetcode.io/problems/network-delay-time/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "b9b75f993cb0168ad4d6ae157941fad708061f8a1a906a1339334d23a008b840"
+    },
+    {
+      "slug": "reconstruct-itinerary",
+      "source_url": "https://neetcode.io/problems/reconstruct-flight-path/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Restore the airport-code alphabet and length requirement."
+      ],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "d8d91a38567ec8f16f70e090904538c6bd993173c18af8c0842169e7b7114cfc"
+    },
+    {
+      "slug": "min-cost-to-connect-all-points",
+      "source_url": "https://neetcode.io/problems/min-cost-to-connect-points/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Explicitly retain the source tree-connectivity condition."
+      ],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": false,
+      "question_sha256": "da8e8fcba83af1722f8d371d40e1a53204736109a72f876374a9156503032d5e"
+    },
+    {
+      "slug": "swim-in-rising-water",
+      "source_url": "https://neetcode.io/problems/swim-in-rising-water/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Restore the distinct-elevation input requirement."
+      ],
+      "constraints_added": true,
+      "constraints_count": 4,
+      "native_text_override": false,
+      "question_sha256": "76a270bc0dd1b4306ebf4bac2dfd3dc29b4da5f418867f189ce99c9e45d40428"
+    },
+    {
+      "slug": "alien-dictionary",
+      "source_url": "https://neetcode.io/problems/foreign-dictionary/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": false,
+      "question_sha256": "70125d1df9553b670cea4e0f0f17d28c81fecb940f471411b4a0cd95fd05ec71"
+    },
+    {
+      "slug": "cheapest-flights-within-k-stops",
+      "source_url": "https://neetcode.io/problems/cheapest-flight-path/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Restore src != dst and the no-duplicate/no-self-flight promises."
+      ],
+      "constraints_added": true,
+      "constraints_count": 4,
+      "native_text_override": false,
+      "question_sha256": "c518c99d8d652930945ef11e2eb6fb07223bfbac6361a7771d15c4d77173a4ea"
+    },
+    {
+      "slug": "climbing-stairs",
+      "source_url": "https://neetcode.io/problems/climbing-stairs/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 1,
+      "native_text_override": false,
+      "question_sha256": "7f94ad0a404e1f801f1910b0e40b5c7678300b34de825bd17b82e6973ee8117e"
+    },
+    {
+      "slug": "min-cost-climbing-stairs",
+      "source_url": "https://neetcode.io/problems/min-cost-climbing-stairs/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "0492a193bfb731d5d7a9c29175699d2849e7d2fb985932f2eebd71b2e9422289"
+    },
+    {
+      "slug": "house-robber",
+      "source_url": "https://neetcode.io/problems/house-robber/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "305248da7df11010a57a0b0e7f3153aa7f4d91d579f94ce890da068458eb0a19"
+    },
+    {
+      "slug": "house-robber-ii",
+      "source_url": "https://neetcode.io/problems/house-robber-ii/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "a9e1828726cf4ab3b7d4933f6e32d378c63bedd57da78b4a831759818453a503"
+    },
+    {
+      "slug": "longest-palindromic-substring",
+      "source_url": "https://neetcode.io/problems/longest-palindromic-substring/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "35d992dc5d7203b257079317e8d250391101496866d22f405a8f12d624e72bac"
+    },
+    {
+      "slug": "palindromic-substrings",
+      "source_url": "https://neetcode.io/problems/palindromic-substrings/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "f0dd7e763d76361eb678b9f9f671497d61b1871eea572c834e7cbb7220cf7ec3"
+    },
+    {
+      "slug": "decode-ways",
+      "source_url": "https://neetcode.io/problems/decode-ways/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Restore the source answer-size guarantee."
+      ],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "d6d012654558398634f9a3d33fc53a1cd04f3958bba6172bb27a4f8a0c84878a"
+    },
+    {
+      "slug": "coin-change",
+      "source_url": "https://neetcode.io/problems/coin-change/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": false,
+      "question_sha256": "8e8ce2b092b785702adf5a7a781b5a7842c8cab04308efe438a73cc4c5b06c67"
+    },
+    {
+      "slug": "maximum-product-subarray",
+      "source_url": "https://neetcode.io/problems/maximum-product-subarray/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": false,
+      "question_sha256": "48796c72f9d8b831089e0d500fd5a4f0be8623f91b2987f1e54bd198aeb911ab"
+    },
+    {
+      "slug": "word-break",
+      "source_url": "https://neetcode.io/problems/word-break/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Restore the dictionary uniqueness and alphabet requirements."
+      ],
+      "constraints_added": true,
+      "constraints_count": 4,
+      "native_text_override": false,
+      "question_sha256": "8e4a26123599e6b878c85e84a8c4c051311f97e0a44ea504697f14c2f584cb67"
+    },
+    {
+      "slug": "longest-increasing-subsequence",
+      "source_url": "https://neetcode.io/problems/longest-increasing-subsequence/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "741edd2ef0dac0cd5f6488f092fe0b97ff4fb4898384100c8c47387fb8177049"
+    },
+    {
+      "slug": "partition-equal-subset-sum",
+      "source_url": "https://neetcode.io/problems/partition-equal-subset-sum/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "69a0d64263a7e3cbdf9e1e6a4287bb4f0059757b4328d5d4edbc8a13affd89bd"
+    },
+    {
+      "slug": "unique-paths",
+      "source_url": "https://neetcode.io/problems/count-paths/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 1,
+      "native_text_override": false,
+      "question_sha256": "67d1da94c632e9953688a516bcc44247d40a61d24baaf1d6789ee88ac79a8065"
+    },
+    {
+      "slug": "longest-common-subsequence",
+      "source_url": "https://neetcode.io/problems/longest-common-subsequence/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "e606d856aa50484e0178e5b00c14ce3560e691c116a582916ddbb01981d37020"
+    },
+    {
+      "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
+      "source_url": "https://neetcode.io/problems/buy-and-sell-crypto-with-cooldown/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "1ba17ecaf79eca2d11349126c45068422da03a1d949d84508f3c9a2319f8bbc5"
+    },
+    {
+      "slug": "coin-change-ii",
+      "source_url": "https://neetcode.io/problems/coin-change-ii/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": false,
+      "question_sha256": "a6c7d0154d85f659988b1d0c6d640542c3d154f6b26482337389cb0e207dc45e"
+    },
+    {
+      "slug": "target-sum",
+      "source_url": "https://neetcode.io/problems/target-sum/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": false,
+      "question_sha256": "b5b086d860613f87f55e085f96b61f4464052724341149662a58a7a05cce42a3"
+    },
+    {
+      "slug": "interleaving-string",
+      "source_url": "https://neetcode.io/problems/interleaving-string/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Explain the current interleaving definition and restore the alphabet requirement without using obsolete parameter names."
+      ],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "146ef5f27fdd3691d46f52a4f7d1f453efedc914acd53d8eeb7ca75f3b854d7d"
+    },
+    {
+      "slug": "longest-increasing-path-in-a-matrix",
+      "source_url": "https://neetcode.io/problems/longest-increasing-path-in-matrix/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 1,
+      "native_text_override": false,
+      "question_sha256": "fe2b35450e97e758f35503522038114368eb09316f66549f85d4b31b8c896f45"
+    },
+    {
+      "slug": "distinct-subsequences",
+      "source_url": "https://neetcode.io/problems/count-subsequences/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Remove the 32-bit answer guarantee, which the current question does not state."
+      ],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "c3190eed78a17203b18aba2346d05723be0f3d088cdf888670a1d40513de0810"
+    },
+    {
+      "slug": "edit-distance",
+      "source_url": "https://neetcode.io/problems/edit-distance/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Use unambiguous input roles rather than obsolete a/b parameter names."
+      ],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "b49320fb9400560011fe218091aa55e23fe081bfa4eef15a78234e303a34df41"
+    },
+    {
+      "slug": "burst-balloons",
+      "source_url": "https://neetcode.io/problems/burst-balloons/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": false,
+      "question_sha256": "754538be141f158f99a4204de95481155eeb2708a986b7784f5f13a043b850fe"
+    },
+    {
+      "slug": "regular-expression-matching",
+      "source_url": "https://neetcode.io/problems/regular-expression-matching/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": false,
+      "question_sha256": "af5351f78636220f4a0f2e269870fc9a6045d06ec70276f5c7fef10497f88d8d"
+    },
+    {
+      "slug": "maximum-subarray",
+      "source_url": "https://neetcode.io/problems/maximum-subarray/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "56f49c7b601fd8978555cd9f2e322f4c82170811fafd79326bfa3865e677a255"
+    },
+    {
+      "slug": "jump-game",
+      "source_url": "https://neetcode.io/problems/jump-game/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "cb579f26c506c97afb538cd3d3bb0cd6ade3abf92b29cc0b6cf696f6dd60cadd"
+    },
+    {
+      "slug": "jump-game-ii",
+      "source_url": "https://neetcode.io/problems/jump-game-ii/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "a26a2aded77135f2e5f9466d8bae12ce7d091f8bc3be84ad49d32a39e6376a79"
+    },
+    {
+      "slug": "gas-station",
+      "source_url": "https://neetcode.io/problems/gas-station/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Restore the unlimited-tank premise."
+      ],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "97abd3bd67201ce0356cf145ad296cbc06388245fa06c1c16a8c7379e76fa7df"
+    },
+    {
+      "slug": "hand-of-straights",
+      "source_url": "https://neetcode.io/problems/hand-of-straights/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": false,
+      "question_sha256": "b14bd44a715c601ff25daf034a8c267a7331ff4b533f11d3e5f9c0e22ef9b463"
+    },
+    {
+      "slug": "merge-triplets-to-form-target-triplet",
+      "source_url": "https://neetcode.io/problems/merge-triplets-to-form-target/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "17add484a79ed49dddd89eecb38f1ba223bc4f4de991e00907585bcfe5c89fa0"
+    },
+    {
+      "slug": "partition-labels",
+      "source_url": "https://neetcode.io/problems/partition-labels/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "dff31705806edd547f5f88153d322b06a54d1e88a7cfdc63322b9c972f3f90e5"
+    },
+    {
+      "slug": "valid-parenthesis-string",
+      "source_url": "https://neetcode.io/problems/valid-parenthesis-string/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "823631f04f18f10ae3d279a0ab83ef208f0f6e4c06a05b18393adceee562af30"
+    },
+    {
+      "slug": "insert-interval",
+      "source_url": "https://neetcode.io/problems/insert-new-interval/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": false,
+      "question_sha256": "fc2df0249029d515831fc4c27012b7c786d9cc878ea6976e1c0d8495846dd252"
+    },
+    {
+      "slug": "merge-intervals",
+      "source_url": "https://neetcode.io/problems/merge-intervals/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Current source requires nonempty input and accepts output intervals in any order."
+      ],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": false,
+      "question_sha256": "9a99959287cd51d9f20e1d66f5742540ae35b34d2197124e85a2876710a93c31"
+    },
+    {
+      "slug": "non-overlapping-intervals",
+      "source_url": "https://neetcode.io/problems/non-overlapping-intervals/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": false,
+      "question_sha256": "728623353996a0399927973f550f0666cab4d950cad5a72282351ee16568f704"
+    },
+    {
+      "slug": "meeting-rooms",
+      "source_url": "https://neetcode.io/problems/meeting-schedule/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "01744df89b2ebfe01bddf58fb6f175d5392aca85a8e147ff22340dffd770a8de"
+    },
+    {
+      "slug": "meeting-rooms-ii",
+      "source_url": "https://neetcode.io/problems/meeting-schedule-ii/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "06ad6f6618b7840fad8d35f5d47f409ff6526e3ced7435c732ed84ddb0a6a1c7"
+    },
+    {
+      "slug": "minimum-interval-to-include-each-query",
+      "source_url": "https://neetcode.io/problems/minimum-interval-including-query/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 4,
+      "native_text_override": false,
+      "question_sha256": "59c52af5cee1688272677a55948442fa98fb6918b80206a3dadb2945bc71074f"
+    },
+    {
+      "slug": "single-number",
+      "source_url": "https://neetcode.io/problems/single-number/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "5419673785243bd323e6b2b2984c5e3b9b0268c01d1312fb9424f586e9eb3ac3"
+    },
+    {
+      "slug": "number-of-1-bits",
+      "source_url": "https://neetcode.io/problems/number-of-one-bits/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 1,
+      "native_text_override": false,
+      "question_sha256": "9e3aa7a122bd2f6261aee2706983f53ae0599fdac7d39b5fc143266c2d8a3a1c"
+    },
+    {
+      "slug": "counting-bits",
+      "source_url": "https://neetcode.io/problems/counting-bits/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 1,
+      "native_text_override": false,
+      "question_sha256": "63e79514dc51290e74f6d3fe6092e65f67cdb081157e245bc560c485c5907cfe"
+    },
+    {
+      "slug": "reverse-bits",
+      "source_url": "https://neetcode.io/problems/reverse-bits/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 1,
+      "native_text_override": false,
+      "question_sha256": "ba70ff7644712c14cf82f8d6b856f2798784554db4f5468007064a9eb5e5b219"
+    },
+    {
+      "slug": "missing-number",
+      "source_url": "https://neetcode.io/problems/missing-number/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Performance restrictions belong to a follow-up, not the base question."
+      ],
+      "constraints_added": true,
+      "constraints_count": 1,
+      "native_text_override": false,
+      "question_sha256": "096ddaea78a7963a6438c66624da2c25051afc2f70935c0c05c810ec9f7ca9c2"
+    },
+    {
+      "slug": "sum-of-two-integers",
+      "source_url": "https://neetcode.io/problems/sum-of-two-integers/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Match the actual operator prohibition without adding a bit-operations-only requirement."
+      ],
+      "constraints_added": true,
+      "constraints_count": 1,
+      "native_text_override": false,
+      "question_sha256": "e3d7a9ab29b3f0a9232c4dd6925bdb68a71d815e66d6f6fe7093dd9eb793aac5"
+    },
+    {
+      "slug": "reverse-integer",
+      "source_url": "https://neetcode.io/problems/reverse-integer/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "The signed-32-bit arithmetic restriction is mandatory, not aspirational."
+      ],
+      "constraints_added": true,
+      "constraints_count": 1,
+      "native_text_override": false,
+      "question_sha256": "074605a7b2c2c5935cc878cd5cfddb92d3b675f84179745f82dae25692cba8da"
+    },
+    {
+      "slug": "rotate-image",
+      "source_url": "https://neetcode.io/problems/rotate-matrix/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Restore the explicit prohibition on allocating a second 2D matrix."
+      ],
+      "constraints_added": true,
+      "constraints_count": 3,
+      "native_text_override": true,
+      "question_sha256": "4a0e9395eec74f6f0a7034c004319ef86162dcf84b6f170901d7feffb613e111"
+    },
+    {
+      "slug": "spiral-matrix",
+      "source_url": "https://neetcode.io/problems/spiral-matrix/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "2ebfc3b4633114054210328c4983ebcf6379e4773c5f19db65b27aca1de3e039"
+    },
+    {
+      "slug": "set-matrix-zeroes",
+      "source_url": "https://neetcode.io/problems/set-zeroes-in-matrix/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Restore the constant-space follow-up."
+      ],
+      "constraints_added": true,
+      "constraints_count": 4,
+      "native_text_override": true,
+      "question_sha256": "8a735b0cd790cafac4d5791a96e38387f84f34a32bb7b69edc40a6832863fa17"
+    },
+    {
+      "slug": "happy-number",
+      "source_url": "https://neetcode.io/problems/non-cyclical-number/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 1,
+      "native_text_override": false,
+      "question_sha256": "c4fd63d2a80859e72112129138409133bf6fcd682cef1aab58f61839db2d02b6"
+    },
+    {
+      "slug": "plus-one",
+      "source_url": "https://neetcode.io/problems/plus-one/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Restore the no-leading-zero input requirement."
+      ],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "0fc32a8a8209bc4f81ed430b305c19d74ea528969f7dc7c4459944c5c411d639"
+    },
+    {
+      "slug": "powx-n",
+      "source_url": "https://neetcode.io/problems/pow-x-n/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Restore the prohibition on built-in library functions and remove local-only tolerance wording from the question."
+      ],
+      "constraints_added": true,
+      "constraints_count": 5,
+      "native_text_override": false,
+      "question_sha256": "b27b78eca1e99c3425628bbf7e64203d346a0a6956f71e1d1b950b858735ecb4"
+    },
+    {
+      "slug": "multiply-strings",
+      "source_url": "https://neetcode.io/problems/multiply-strings/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [
+        "Restore no-leading-zero inputs and match the current direct-conversion restriction."
+      ],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": false,
+      "question_sha256": "fcdb4ed858a2466675d18e428bae30d5bb149f9d15c25269305185d3f46c1da5"
+    },
+    {
+      "slug": "detect-squares",
+      "source_url": "https://neetcode.io/problems/count-squares/question?list=neetcode150",
+      "status": "verified_and_corrected",
+      "question_review": "manually compared full question requirements",
+      "semantic_fixes": [],
+      "constraints_added": true,
+      "constraints_count": 2,
+      "native_text_override": true,
+      "question_sha256": "28c7712c47feed561fd603120afc56686f0531ce8bf58a75f336b5f9df895897"
+    }
+  ],
+  "scope": "Question requirements and domain constraints; independently worded descriptions, current NeetCode question pages.",
+  "case_corrections": {
+    "fixture_corrections": [
+      {
+        "slug": "reorder-list",
+        "file": "problems/reorder-list/checks.json",
+        "group": "checks",
+        "case_index": 0,
+        "old_case": {
+          "args": [
+            [
+              -1,
+              0
+            ]
+          ],
+          "expected": [
+            -1,
+            0
+          ],
+          "name": "Edge case: Two-node list",
+          "kind": "edge"
+        },
+        "new_case": {
+          "args": [
+            [
+              1,
+              2
+            ]
+          ],
+          "expected": [
+            1,
+            2
+          ],
+          "name": "Edge case: Two-node list",
+          "kind": "edge"
+        },
+        "reason": "Current domain is 1 <= Node.val <= 1000; former [-1,0] is outside domain.",
+        "source_url": "https://neetcode.io/problems/reorder-linked-list/question?list=neetcode150"
+      },
+      {
+        "slug": "reorder-list",
+        "file": "problems/reorder-list/checks.json",
+        "group": "checks",
+        "case_index": 2,
+        "old_case": {
+          "args": [
+            [
+              0,
+              -3,
+              -3,
+              12
+            ]
+          ],
+          "expected": [
+            0,
+            12,
+            -3,
+            -3
+          ],
+          "name": "Internal check 3"
+        },
+        "new_case": {
+          "args": [
+            [
+              4,
+              1,
+              1,
+              16
+            ]
+          ],
+          "expected": [
+            4,
+            16,
+            1,
+            1
+          ],
+          "name": "Internal check 3"
+        },
+        "reason": "Shift the previous repeated-value fixture upward by four so every value is >=1, preserving its repeated-value and relinking checks.",
+        "source_url": "https://neetcode.io/problems/reorder-linked-list/question?list=neetcode150"
+      },
+      {
+        "slug": "reorder-list",
+        "file": "problems/reorder-list/checks.json",
+        "group": "checks",
+        "case_index": 3,
+        "old_case": {
+          "args": [
+            [
+              9,
+              7,
+              5,
+              3,
+              1,
+              0,
+              -1
+            ]
+          ],
+          "expected": [
+            9,
+            -1,
+            7,
+            0,
+            5,
+            1,
+            3
+          ],
+          "name": "Internal check 4"
+        },
+        "new_case": {
+          "args": [
+            [
+              11,
+              9,
+              7,
+              5,
+              3,
+              2,
+              1
+            ]
+          ],
+          "expected": [
+            11,
+            1,
+            9,
+            2,
+            7,
+            3,
+            5
+          ],
+          "name": "Internal check 4"
+        },
+        "reason": "Shift every value up two so the seven-node fixture respects Node.val >=1.",
+        "source_url": "https://neetcode.io/problems/reorder-linked-list/question?list=neetcode150"
+      },
+      {
+        "slug": "remove-nth-node-from-end-of-list",
+        "file": "problems/remove-nth-node-from-end-of-list/checks.json",
+        "group": "checks",
+        "case_index": 3,
+        "old_case": {
+          "args": [
+            [
+              -9,
+              -8,
+              -7,
+              -6,
+              -5
+            ],
+            3
+          ],
+          "expected": [
+            -9,
+            -8,
+            -6,
+            -5
+          ],
+          "name": "Internal check 4"
+        },
+        "new_case": {
+          "args": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            3
+          ],
+          "expected": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "name": "Internal check 4"
+        },
+        "reason": "Current domain is 0 <= Node.val <=100; shift former all-negative values up9.",
+        "source_url": "https://neetcode.io/problems/remove-node-from-end-of-linked-list/question?list=neetcode150"
+      },
+      {
+        "slug": "reverse-nodes-in-k-group",
+        "file": "problems/reverse-nodes-in-k-group/checks.json",
+        "group": "checks",
+        "case_index": 2,
+        "old_case": {
+          "args": [
+            [
+              -3,
+              5,
+              4
+            ],
+            1
+          ],
+          "expected": [
+            -3,
+            5,
+            4
+          ],
+          "name": "Edge case: Group size one",
+          "kind": "edge"
+        },
+        "new_case": {
+          "args": [
+            [
+              0,
+              8,
+              7
+            ],
+            1
+          ],
+          "expected": [
+            0,
+            8,
+            7
+          ],
+          "name": "Edge case: Group size one",
+          "kind": "edge"
+        },
+        "reason": "Current domain is 0 <= Node.val <=100; shift former negative-node fixture up3.",
+        "source_url": "https://neetcode.io/problems/reverse-nodes-in-k-group/question?list=neetcode150"
+      },
+      {
+        "slug": "kth-smallest-element-in-a-bst",
+        "file": "problems/kth-smallest-element-in-a-bst/checks.json",
+        "group": "checks",
+        "case_index": 3,
+        "old_case": {
+          "args": [
+            [
+              -1,
+              -2,
+              0
+            ],
+            2
+          ],
+          "expected": -1,
+          "name": "Internal check 4"
+        },
+        "new_case": {
+          "args": [
+            [
+              1,
+              0,
+              2
+            ],
+            2
+          ],
+          "expected": 1,
+          "name": "Internal check 4"
+        },
+        "reason": "Current domain is 0 <= Node.val <=10000; shift former [-1,-2,0] tree up2.",
+        "source_url": "https://neetcode.io/problems/kth-smallest-integer-in-bst/question?list=neetcode150"
+      },
+      {
+        "slug": "merge-intervals",
+        "file": "problems/merge-intervals/problem.json",
+        "group": "visible",
+        "case_index": 2,
+        "old_case": {
+          "name": "Empty",
+          "args": [
+            []
+          ],
+          "expected": []
+        },
+        "new_case": {
+          "name": "Single point interval",
+          "args": [
+            [
+              [
+                0,
+                0
+              ]
+            ]
+          ],
+          "expected": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "reason": "Current minimum intervals.length is1, so empty input is not a valid boundary case; exercise minimum length and start==end instead.",
+        "source_url": "https://neetcode.io/problems/merge-intervals/question?list=neetcode150"
+      },
+      {
+        "slug": "number-of-connected-components-in-an-undirected-graph",
+        "file": "problems/number-of-connected-components-in-an-undirected-graph/checks.json",
+        "group": "checks",
+        "case_index": 1,
+        "old_case": {
+          "args": [
+            3,
+            []
+          ],
+          "expected": 3,
+          "name": "Edge case: Every vertex isolated",
+          "kind": "edge"
+        },
+        "new_case": {
+          "args": [
+            4,
+            [
+              [
+                1,
+                2
+              ]
+            ]
+          ],
+          "expected": 3,
+          "name": "Edge case: One edge and isolated vertices",
+          "kind": "edge"
+        },
+        "reason": "Current minimum edges.length is1; preserve isolated-vertex coverage using a single edge, avoiding duplication of another visible fixture.",
+        "source_url": "https://neetcode.io/problems/count-connected-components/question?list=neetcode150"
+      },
+      {
+        "slug": "valid-brackets",
+        "file": "problems/valid-brackets/problem.json",
+        "group": "visible",
+        "case_index": 3,
+        "old_case": {
+          "name": "Empty log",
+          "args": [
+            ""
+          ],
+          "expected": true
+        },
+        "new_case": {
+          "name": "Single pair",
+          "args": [
+            "()"
+          ],
+          "expected": true
+        },
+        "reason": "Current minimum s.length is1; replace out-of-domain empty string with the shortest valid bracket string.",
+        "source_url": "https://neetcode.io/problems/validate-parentheses/question?list=neetcode150"
+      },
+      {
+        "slug": "design-add-and-search-words-data-structure",
+        "file": "problems/design-add-and-search-words-data-structure/checks.json",
+        "group": "checks",
+        "case_index": 0,
+        "old_case": {
+          "args": [
+            [
+              "addWord",
+              "search",
+              "search"
+            ],
+            [
+              "ab",
+              "..",
+              "..."
+            ]
+          ],
+          "expected": [
+            true,
+            false
+          ],
+          "name": "Edge case: Wildcard search with one word",
+          "kind": "edge"
+        },
+        "new_case": {
+          "args": [
+            [
+              "addWord",
+              "search",
+              "search"
+            ],
+            [
+              "ab",
+              "..",
+              "..x"
+            ]
+          ],
+          "expected": [
+            true,
+            false
+          ],
+          "name": "Edge case: Wildcard search with one word",
+          "kind": "edge"
+        },
+        "reason": "Current search queries allow at most2 dots; replace ... with ..x, retaining a three-character nonmatching query.",
+        "source_url": "https://neetcode.io/problems/design-word-search-data-structure/question?list=neetcode150"
+      }
+    ],
+    "generator_corrections": [
+      {
+        "slug": "generate-parentheses",
+        "function": "_enumerated_boards",
+        "issue": "draws n=8, source max7",
+        "fix": "upper bound7 for generate-parentheses",
+        "source_url": "https://neetcode.io/problems/generate-parentheses/question?list=neetcode150",
+        "counterexample": {
+          "random_seed": 6,
+          "seed_case": {
+            "args": [
+              2
+            ],
+            "expected": [
+              "(())",
+              "()()"
+            ],
+            "name": "Edge case: Small balanced combinations",
+            "kind": "edge"
+          },
+          "generated_args": [
+            8
+          ]
+        }
+      },
+      {
+        "slug": "n-queens",
+        "function": "_enumerated_boards",
+        "issue": "draws n=9, source max8",
+        "fix": "upper bound8 for n-queens",
+        "source_url": "https://neetcode.io/problems/n-queens/question?list=neetcode150",
+        "counterexample": {
+          "random_seed": 3,
+          "seed_case": {
+            "args": [
+              5
+            ],
+            "expected": [
+              [
+                "Q....",
+                "..Q..",
+                "....Q",
+                ".Q...",
+                "...Q."
+              ],
+              [
+                "Q....",
+                "...Q.",
+                ".Q...",
+                "....Q",
+                "..Q.."
+              ],
+              [
+                ".Q...",
+                "...Q.",
+                "Q....",
+                "..Q..",
+                "....Q"
+              ],
+              [
+                ".Q...",
+                "....Q",
+                "..Q..",
+                "Q....",
+                "...Q."
+              ],
+              [
+                "..Q..",
+                "Q....",
+                "...Q.",
+                ".Q...",
+                "....Q"
+              ],
+              [
+                "..Q..",
+                "....Q",
+                ".Q...",
+                "...Q.",
+                "Q...."
+              ],
+              [
+                "...Q.",
+                "Q....",
+                "..Q..",
+                "....Q",
+                ".Q..."
+              ],
+              [
+                "...Q.",
+                ".Q...",
+                "....Q",
+                "..Q..",
+                "Q...."
+              ],
+              [
+                "....Q",
+                ".Q...",
+                "...Q.",
+                "Q....",
+                "..Q.."
+              ],
+              [
+                "....Q",
+                "..Q..",
+                "Q....",
+                "...Q.",
+                ".Q..."
+              ]
+            ],
+            "name": "Internal check 2"
+          },
+          "generated_args": [
+            9
+          ]
+        }
+      },
+      {
+        "slug": "rotting-oranges",
+        "function": "_board",
+        "issue": "draws width11..14, source max10",
+        "fix": "choose row length at most10",
+        "source_url": "https://neetcode.io/problems/rotting-fruit/question?list=neetcode150",
+        "counterexample": {
+          "random_seed": 4,
+          "seed_case": {
+            "args": [
+              [
+                [
+                  2
+                ],
+                [
+                  1
+                ],
+                [
+                  1
+                ],
+                [
+                  1
+                ]
+              ]
+            ],
+            "expected": 3,
+            "name": "Internal check 2"
+          },
+          "generated_args": [
+            [
+              [
+                1,
+                0,
+                0,
+                1,
+                2,
+                2,
+                2,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "slug": "copy-list-with-random-pointer",
+        "function": "_copy_list_with_random_pointer",
+        "issue": "value+offset may exceed100",
+        "fix": "bound offset by100-max(value) or use a safe bijective relabeling within[-100,100]",
+        "source_url": "https://neetcode.io/problems/copy-linked-list-with-random-pointer/question?list=neetcode150",
+        "counterexample": {
+          "random_seed": 0,
+          "seed_case": {
+            "args": [
+              [
+                [
+                  100,
+                  7,
+                  -1,
+                  -1
+                ]
+              ],
+              100
+            ],
+            "expected": [
+              [
+                0,
+                7,
+                -1,
+                -1
+              ]
+            ],
+            "name": "Edge case: Single node with null links",
+            "kind": "edge"
+          },
+          "generated_args": [
+            [
+              [
+                100,
+                105,
+                -1,
+                -1
+              ]
+            ],
+            100
+          ]
+        }
+      },
+      {
+        "slug": "combination-sum",
+        "function": "_transform",
+        "issue": "scales target up to42, source max30",
+        "fix": "bound common scale factor by min(30//target,30//max(candidates)) or choose other valid transform",
+        "source_url": "https://neetcode.io/problems/combination-target-sum/question?list=neetcode150",
+        "counterexample": {
+          "random_seed": 0,
+          "seed_case": {
+            "args": [
+              [
+                4,
+                6,
+                8
+              ],
+              13
+            ],
+            "expected": [],
+            "name": "Internal check 4"
+          },
+          "generated_args": [
+            [
+              12,
+              18,
+              24
+            ],
+            39
+          ]
+        }
+      },
+      {
+        "slug": "min-cost-climbing-stairs",
+        "function": "_transform",
+        "issue": "scales cost100 to200/300, source max100",
+        "fix": "bound common factor so max(cost)*factor<=100, falling back to valid unscaled/different case",
+        "source_url": "https://neetcode.io/problems/min-cost-climbing-stairs/question?list=neetcode150",
+        "counterexample": {
+          "random_seed": 0,
+          "seed_case": {
+            "args": [
+              [
+                1,
+                100,
+                1,
+                1,
+                100
+              ]
+            ],
+            "expected": 3,
+            "name": "Edge case: Skip expensive steps with a two-step jump",
+            "kind": "edge"
+          },
+          "generated_args": [
+            [
+              3,
+              300,
+              3,
+              3,
+              300
+            ]
+          ]
+        }
+      },
+      {
+        "slug": "number-of-connected-components-in-an-undirected-graph",
+        "function": "_graph",
+        "issue": "may select zero edges, source min1",
+        "fix": "select at least1 edge for this slug; graph-valid-tree still permits zero",
+        "source_url": "https://neetcode.io/problems/count-connected-components/question?list=neetcode150",
+        "counterexample": {
+          "random_seed": 4,
+          "seed_case": {
+            "args": [
+              3,
+              []
+            ],
+            "expected": 3,
+            "name": "Edge case: Every vertex isolated",
+            "kind": "edge"
+          },
+          "generated_args": [
+            7,
+            []
+          ]
+        }
+      },
+      {
+        "slug": "happy-number",
+        "function": "_happy_number",
+        "issue": "draws n1001..10000, source max1000",
+        "fix": "draw1..1000",
+        "source_url": "https://neetcode.io/problems/non-cyclical-number/question?list=neetcode150",
+        "counterexample": {
+          "random_seed": 0,
+          "seed_case": {
+            "args": [
+              85
+            ],
+            "expected": false,
+            "name": "Internal check 4"
+          },
+          "generated_args": [
+            6891
+          ]
+        }
+      },
+      {
+        "slug": "powx-n",
+        "function": "_powx_n",
+        "issue": "may choose x=3,n>=9 with result>10000",
+        "fix": "reject choices outside-10000<=x**n<=10000",
+        "source_url": "https://neetcode.io/problems/pow-x-n/question?list=neetcode150",
+        "counterexample": {
+          "random_seed": 18,
+          "seed_case": {
+            "args": [
+              -2.0,
+              -3
+            ],
+            "expected": -0.125,
+            "name": "Edge case: Negative base and exponent",
+            "kind": "edge"
+          },
+          "generated_args": [
+            -3.0,
+            9
+          ]
+        }
+      }
+    ]
+  },
+  "known_limits": [
+    "Algorithmic time/space requirements and forbidden built-ins are stated but not statically enforced.",
+    "JavaScript, TypeScript, and Java retain documented local interfaces for stateful/node/codec tasks.",
+    "Some current question pages omit numeric output guarantees; the judge retains its documented signed-32-bit int and JavaScript-safe long schema."
+  ],
+  "independent_test_audit": "catalog/neetcode-test-audit.json",
+  "verification": {
+    "python_tests_passed": 95,
+    "browser_tests_passed": 26,
+    "reference_interfaces_passed": 150,
+    "reference_cases_passed": 1025
+  }
+}

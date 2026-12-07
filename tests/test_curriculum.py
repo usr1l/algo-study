@@ -36,6 +36,9 @@ class CurriculumTests(unittest.TestCase):
 
     def test_equivalent_outputs(self):
         examples = [
+            ('deep-copy', [[3, 2], [1], [1]], [[2, 3], [1], [1]], [], True),
+            ('deep-copy', [[2, 2], [1], [1]], [[2, 3], [1], [1]], [], False),
+            ('deep-copy', [[1], [2, 3], [1]], [[2, 3], [1], [1]], [], False),
             ("unordered-nested", [[2, 1], [3]], [[3], [1, 2]], [], True),
             ("unordered-nested", [[2, 1], [3], [3]], [[3], [1, 2]], [], False),
             ("approximate", 0.500001, 0.5, [], True),

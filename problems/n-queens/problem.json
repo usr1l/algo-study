@@ -5,7 +5,7 @@
   "tags": [
     "Backtracking"
   ],
-  "statement": "Place n queens on an n-by-n chessboard so no pair shares a row, column or diagonal. Return every distinct board. Each string describes one row from left to right using Q for a queen and a dot for an empty cell. Boards may appear in any order.",
+  "statement": "Place n queens on an n-by-n chessboard so no pair shares a row, column or diagonal. Return every distinct board. Each string describes one row from left to right using Q for a queen and a dot for an empty cell. Boards may appear in any order.\n\nConstraints:\n- `1 <= n <= 8`",
   "entrypoint": "solveNQueens",
   "parameters": [
     {

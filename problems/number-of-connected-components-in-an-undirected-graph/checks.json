@@ -26,11 +26,16 @@
   },
   {
     "args": [
-      3,
-      []
+      4,
+      [
+        [
+          1,
+          2
+        ]
+      ]
     ],
     "expected": 3,
-    "name": "Edge case: Every vertex isolated",
+    "name": "Edge case: One edge and isolated vertices",
     "kind": "edge"
   },
   {

@@ -5,7 +5,7 @@
   "tags": [
     "Greedy"
   ],
-  "statement": "Start at index 0. Each nonnegative number is the maximum number of positions you may advance from that index. Determine whether the last index is reachable.",
+  "statement": "Start at index 0. Each nonnegative number is the maximum number of positions you may advance from that index. Determine whether the last index is reachable.\n\nConstraints:\n- `1 <= nums.length <= 1000`\n- `0 <= nums[i] <= 1000`",
   "entrypoint": "canJump",
   "parameters": [
     {

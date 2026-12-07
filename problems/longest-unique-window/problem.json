@@ -6,7 +6,7 @@
     "Sliding window",
     "Strings"
   ],
-  "statement": "For a string of up to 50,000 printable ASCII characters, return the length of its longest contiguous substring with no repeated character. An empty string has length zero.",
+  "statement": "For a string of up to 50,000 printable ASCII characters, return the length of its longest contiguous substring with no repeated character. An empty string has length zero.\n\nConstraints:\n- `0 <= s.length <= 50,000`\n- `s` may consist of printable ASCII characters.",
   "entrypoint": "longestUnique",
   "parameters": [
     {

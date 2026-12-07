@@ -5,7 +5,7 @@
   "tags": [
     "Intervals"
   ],
-  "statement": "Return the fewest rooms required to hold all meetings. A room can be reused at the exact time the previous meeting ends.",
+  "statement": "Return the fewest rooms required to hold all meetings. A room can be reused at the exact time the previous meeting ends.\n\nConstraints:\n- `0 <= intervals.length <= 100,000`\n- `0 <= intervals[i].start < intervals[i].end <= 1,000,000`",
   "entrypoint": "minMeetingRooms",
   "parameters": [
     {

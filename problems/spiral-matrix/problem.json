@@ -5,7 +5,7 @@
   "tags": [
     "Math & Geometry"
   ],
-  "statement": "Visit the rectangular matrix in a clockwise spiral: start at the top-left, head right, and turn inward after each boundary. Return the visited values.",
+  "statement": "Visit the rectangular matrix in a clockwise spiral: start at the top-left, head right, and turn inward after each boundary. Return the visited values.\n\nConstraints:\n- `1 <= matrix.length, matrix[i].length <= 10`\n- `-100 <= matrix[i][j] <= 100`",
   "entrypoint": "spiralOrder",
   "parameters": [
     {

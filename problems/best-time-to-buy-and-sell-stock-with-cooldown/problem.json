@@ -5,7 +5,7 @@
   "tags": [
     "2-D Dynamic Programming"
   ],
-  "statement": "Trade a single share at a time over daily prices. After selling, wait one full day before buying again. You start without a share, may make any number of trades, and want the largest total profit.",
+  "statement": "Trade a single share at a time over daily prices. After selling, wait one full day before buying again. You start without a share, may make any number of trades, and want the largest total profit.\n\nConstraints:\n- `1 <= prices.length <= 5000`\n- `0 <= prices[i] <= 1000`",
   "entrypoint": "maxProfit",
   "parameters": [
     {

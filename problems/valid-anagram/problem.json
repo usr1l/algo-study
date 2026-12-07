@@ -5,7 +5,7 @@
   "tags": [
     "Arrays & Hashing"
   ],
-  "statement": "Two lowercase English strings are anagrams if rearranging all the letters of one produces the other. Return whether that holds, including repeated letters.",
+  "statement": "Two lowercase English strings are anagrams if rearranging all the letters of one produces the other. Return whether that holds, including repeated letters.\n\nConstraints:\n- `1 <= s.length, t.length <= 5 * 10^4`\n- `s` and `t` consist of lowercase English letters.",
   "entrypoint": "isAnagram",
   "parameters": [
     {

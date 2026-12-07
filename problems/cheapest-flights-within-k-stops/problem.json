@@ -5,7 +5,7 @@
   "tags": [
     "Advanced Graphs"
   ],
-  "statement": "A flight [u,v,price] goes one way. Find the cheapest route from src to dst with at most k intermediate stops, using city IDs from 0 through n-1. Return -1 if no such route exists.",
+  "statement": "A flight [u, v, price] travels one way between distinct airports. There are no duplicate flights or self-flights. Find the cheapest route from src to a different airport dst with at most k intermediate stops. Airport IDs run from 0 through n-1. Return -1 if no route exists.\n\nConstraints:\n- `1 <= n <= 100`\n- `fromi != toi`\n- `1 <= pricei <= 1000`\n- `0 <= src, dst, k < n`",
   "entrypoint": "findCheapestPrice",
   "parameters": [
     {

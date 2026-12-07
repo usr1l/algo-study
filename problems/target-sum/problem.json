@@ -5,7 +5,7 @@
   "tags": [
     "2-D Dynamic Programming"
   ],
-  "statement": "Assign a plus or minus sign to every integer and count the assignments whose signed sum equals target. Positions are distinct, even when two numbers are equal.",
+  "statement": "Assign a plus or minus sign to every integer and count the assignments whose signed sum equals target. Positions are distinct, even when two numbers are equal.\n\nConstraints:\n- `1 <= nums.length <= 20`\n- `0 <= nums[i] <= 1000`\n- `-1000 <= target <= 1000`",
   "entrypoint": "findTargetSumWays",
   "parameters": [
     {

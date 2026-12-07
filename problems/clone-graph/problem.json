@@ -5,7 +5,7 @@
   "tags": [
     "Graphs"
   ],
-  "statement": "Deep-copy an undirected graph. This local adapter represents node i+1 by row i of a neighbor table. Return a new table with independently allocated rows; retain the original adjacency ordering. Empty input represents an empty graph. The judge checks the copy for shared mutable rows.",
+  "statement": "Deep-copy an undirected graph. This local adapter represents node i+1 by row i of a neighbor table. Return a new table with independently allocated rows; neighbor order is immaterial. Empty input represents an empty graph. The judge checks the copy for shared mutable rows.\n\nConstraints:\n- `0 <= The number of nodes in the graph <= 100`.\n- `1 <= Node.val <= 100`\n- Graph edges are unique and do not connect a node to itself.",
   "entrypoint": "cloneGraph",
   "parameters": [
     {
@@ -68,7 +68,7 @@
     ],
     "adapter": "graph",
     "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/clone-graph.md",
-    "statement": "Given a node in a connected undirected graph, return a deep copy of the graph with independent nodes and neighbor lists. Preserve values and adjacency. An empty graph has a None root.",
+    "statement": "Given a node in a connected undirected graph, return a deep copy of the graph with independent nodes and neighbor lists. Preserve values and adjacency. An empty graph has a None root.\n\nConstraints:\n- `0 <= The number of nodes in the graph <= 100`.\n- `1 <= Node.val <= 100`\n- Graph edges are unique and do not connect a node to itself.",
     "fixture_note": "JSON adjacency rows describe nodes 1 through n. The judge passes node 1 to cloneGraph and verifies an independent copy of its nodes and neighbor lists."
   }
 }

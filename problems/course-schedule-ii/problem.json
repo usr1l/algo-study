@@ -5,7 +5,7 @@
   "tags": [
     "Graphs"
   ],
-  "statement": "Return any ordering of all course IDs 0 through numCourses-1 that places b before a for every prerequisite [a,b]. If no ordering exists, return an empty array.",
+  "statement": "Return any ordering of all course IDs 0 through numCourses-1 that places b before a for every prerequisite [a,b]. If no ordering exists, return an empty array.\n\nConstraints:\n- `1 <= numCourses <= 1000`\n- `0 <= prerequisites.length <= 1000`\n- Prerequisite pairs are distinct.\n- Each prerequisite pair has two course IDs in [0, numCourses-1].",
   "entrypoint": "findOrder",
   "parameters": [
     {

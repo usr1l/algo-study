@@ -5,7 +5,7 @@
   "tags": [
     "Bit Manipulation"
   ],
-  "statement": "Count the ones in the binary representation of a nonnegative integer n. The input fits in a signed 32-bit integer.",
+  "statement": "Count the ones in the binary representation of a nonnegative integer n. The input fits in a signed 32-bit integer.\n\nConstraints:\n- `0 <= n <= 2^31 - 1`.",
   "entrypoint": "hammingWeight",
   "parameters": [
     {

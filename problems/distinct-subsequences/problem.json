@@ -5,7 +5,7 @@
   "tags": [
     "2-D Dynamic Programming"
   ],
-  "statement": "Count the choices of indices from s, in increasing order, whose characters spell t. Equal characters at different indices represent different choices. Results fit in a signed 32-bit integer.",
+  "statement": "Count increasing selections of positions from s whose characters spell t. Equal characters at different positions represent separate choices. Both strings contain English letters.\n\nConstraints:\n- `1 <= s.length, t.length <= 1000`\n- `s` and `t` consist of English letters.",
   "entrypoint": "numDistinct",
   "parameters": [
     {

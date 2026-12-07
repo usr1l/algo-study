@@ -5,7 +5,7 @@
   "tags": [
     "1-D Dynamic Programming"
   ],
-  "statement": "Return the maximum length of a strictly increasing subsequence. You may skip elements but must keep their original order.",
+  "statement": "Return the maximum length of a strictly increasing subsequence. You may skip elements but must keep their original order.\n\nConstraints:\n- `1 <= nums.length <= 1000`\n- `-1000 <= nums[i] <= 1000`",
   "entrypoint": "lengthOfLIS",
   "parameters": [
     {

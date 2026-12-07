@@ -5,7 +5,7 @@
   "tags": [
     "Math & Geometry"
   ],
-  "statement": "Compute x raised to signed integer power n, including negative exponents. Implement exponentiation in logarithmically many steps. Inputs give a finite result; use a tolerance of 1e-5 for floating-point comparisons.",
+  "statement": "Implement myPow(x, n) to compute x raised to the signed integer exponent n, including negative exponents. Do not use built-in library functions to calculate the power.\n\nConstraints:\n- `-100.0 < x < 100.0`\n- `-2^31 <= n <= 2^31 - 1`\n- `n` is an integer.\n- Either `x` is not zero or `n > 0`.\n- `-10^4 <= x^n <= 10^4`",
   "entrypoint": "myPow",
   "parameters": [
     {

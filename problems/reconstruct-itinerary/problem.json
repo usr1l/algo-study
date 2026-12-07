@@ -5,7 +5,7 @@
   "tags": [
     "Advanced Graphs"
   ],
-  "statement": "Start at JFK and use each directed airline ticket [from,to] exactly once, including duplicates. Among complete itineraries return the lexicographically smallest sequence of airport codes. A complete route exists.",
+  "statement": "Starting at JFK, use every directed airline ticket [from, to] exactly once, including duplicate tickets. Airport codes contain three uppercase English letters. Return the lexicographically smallest complete itinerary. At least one complete itinerary exists.\n\nConstraints:\n- `1 <= tickets.length <= 300`\n- `from_i != to_i`",
   "entrypoint": "findItinerary",
   "parameters": [
     {

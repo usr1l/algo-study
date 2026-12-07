@@ -5,7 +5,7 @@
   "tags": [
     "Graphs"
   ],
-  "statement": "Count connected components in an undirected graph on vertices 0 through n-1. Isolated vertices each count as one component.",
+  "statement": "Count connected components in an undirected graph on vertices 0 through n-1. Isolated vertices each count as one component.\n\nConstraints:\n- `1 <= n <= 2000`\n- `1 <= edges.length <= 5000`\n- `edges[i].length == 2`\n- `0 <= aᵢ < n`\n- `0 <= bᵢ < n`\n- `aᵢ != bᵢ`\n- Edges are unique.",
   "entrypoint": "countComponents",
   "parameters": [
     {

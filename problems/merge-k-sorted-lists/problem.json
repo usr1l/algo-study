@@ -5,7 +5,7 @@
   "tags": [
     "Linked List"
   ],
-  "statement": "Merge k nondecreasing linked lists into a single linked list. Each row supplies the values of one input list for the local signature. Return the head of the combined sorted chain, including repeated values.",
+  "statement": "Merge k nondecreasing linked lists into a single linked list. Each row supplies the values of one input list for the local signature. Return the head of the combined sorted chain, including repeated values.\n\nConstraints:\n- `0 <= lists.length <= 10000`\n- `0 <= lists[i].length <= 500`\n- `-10000 <= lists[i][j] <= 10000`\n- `lists[i]` is sorted in ascending order.\n- The sum of `lists[i].length` will not exceed `10000`.",
   "entrypoint": "mergeKLists",
   "parameters": [
     {
@@ -56,7 +56,7 @@
     ],
     "adapter": "list-array",
     "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/merge-k-sorted-linked-lists.md",
-    "statement": "Merge an array of nondecreasing linked lists. Return the ListNode head of a single sorted chain containing all input values, including duplicates.",
+    "statement": "Merge an array of nondecreasing linked lists. Return the ListNode head of a single sorted chain containing all input values, including duplicates.\n\nConstraints:\n- `0 <= lists.length <= 10000`\n- `0 <= lists[i].length <= 500`\n- `-10000 <= lists[i][j] <= 10000`\n- `lists[i]` is sorted in ascending order.\n- The sum of `lists[i].length` will not exceed `10000`.",
     "fixture_note": "Each JSON row becomes a ListNode chain before mergeKLists is called. The result is displayed as an array of values."
   }
 }

@@ -5,7 +5,7 @@
   "tags": [
     "Linked List"
   ],
-  "statement": "An array of n+1 integers uses only values from 1 through n. One value occurs more than once. Identify it without modifying the array and with constant extra space.",
+  "statement": "The array contains n+1 integers drawn from 1 through n. Exactly one value is repeated; all other values occur at most once. Return the repeated value.\n\nConstraints:\n- `1 <= n <= 10,000`\n- `nums.length == n + 1`\n- `1 <= nums[i] <= n`",
   "entrypoint": "findDuplicate",
   "parameters": [
     {

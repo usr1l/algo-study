@@ -5,7 +5,7 @@
   "tags": [
     "1-D Dynamic Programming"
   ],
-  "statement": "Determine whether the positive integers can be divided into two groups with equal sums, using every item exactly once.",
+  "statement": "Determine whether the positive integers can be divided into two groups with equal sums, using every item exactly once.\n\nConstraints:\n- `1 <= nums.length <= 100`\n- `1 <= nums[i] <= 50`",
   "entrypoint": "canPartition",
   "parameters": [
     {

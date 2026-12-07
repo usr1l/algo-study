@@ -73,7 +73,15 @@ public class StudyRunner {
             identities.add(graph);
             Collections.addAll(identities, graph);
         }
+        boolean linkedRule = Set.of("reorder-list", "reverse-k-group", "merge-linked").contains(args[3]);
+        Nodes.ListSnapshot linked = linkedRule ? Nodes.snapshotList(values[0]) : null;
+        if (args[3].equals("merge-linked")) {
+            Nodes.ListSnapshot second = Nodes.snapshotList(values[1]);
+            linked.nodes().addAll(second.nodes());
+            linked.values().addAll(second.values());
+        }
         Object result = method.invoke(new Solution(), values);
+        if (linked != null) Nodes.validateList(result, linked, args[3], args[3].equals("reverse-k-group") ? (Integer) values[1] : 0);
         if (checkCopy) {
             if (!(result instanceof int[][] graph) || !identities.add(graph))
                 throw new IllegalArgumentException("Return a new adjacency list.");

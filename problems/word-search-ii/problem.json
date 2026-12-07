@@ -5,7 +5,7 @@
   "tags": [
     "Tries"
   ],
-  "statement": "Each string of the board is a row of lowercase letters. Return all distinct dictionary words you can trace along a path of horizontally or vertically adjacent cells. A path cannot revisit a cell. Return the answers in any order.",
+  "statement": "Each string of the board is a row of lowercase letters. Return all distinct dictionary words you can trace along a path of horizontally or vertically adjacent cells. A path cannot revisit a cell. Return the answers in any order.\n\nConstraints:\n- `1 <= board.length, board[i].length <= 12`\n- `board[i]` consists only of lowercase English letter.\n- `1 <= words.length <= 30,000`\n- `1 <= words[i].length <= 10`\n- `words[i]` consists only of lowercase English letters.\n- Dictionary entries are distinct.\n- Dictionary words are distinct.",
   "entrypoint": "findWords",
   "parameters": [
     {
@@ -60,7 +60,7 @@
     ],
     "adapter": "character-grid",
     "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/search-for-word-ii.md",
-    "statement": "Given a matrix of lowercase letters and a dictionary, return all distinct dictionary words traceable along paths of horizontally or vertically adjacent cells. A path cannot revisit a cell. Return the answers in any order.",
+    "statement": "Given a matrix of lowercase letters and a dictionary, return all distinct dictionary words traceable along paths of horizontally or vertically adjacent cells. A path cannot revisit a cell. Return the answers in any order.\n\nConstraints:\n- `1 <= board.length, board[i].length <= 12`\n- `board[i]` consists only of lowercase English letter.\n- `1 <= words.length <= 30,000`\n- `1 <= words[i].length <= 10`\n- `words[i]` consists only of lowercase English letters.\n- Dictionary entries are distinct.\n- Dictionary words are distinct.",
     "fixture_note": "JSON fixtures store the board as an array of row strings. The judge converts each row to a mutable list of characters before calling the Python method."
   }
 }

@@ -5,7 +5,7 @@
   "tags": [
     "Greedy"
   ],
-  "statement": "The string contains only left parentheses, right parentheses, and stars. Each star can mean a left parenthesis, a right parenthesis, or the empty string. Decide whether some interpretation produces balanced parentheses.",
+  "statement": "The string contains only left parentheses, right parentheses, and stars. Each star can mean a left parenthesis, a right parenthesis, or the empty string. Decide whether some interpretation produces balanced parentheses.\n\nConstraints:\n- `1 <= s.length <= 100`\n- The only input characters are (, ), and *.",
   "entrypoint": "checkValidString",
   "parameters": [
     {

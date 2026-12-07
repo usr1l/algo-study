@@ -5,7 +5,7 @@
   "tags": [
     "Greedy"
   ],
-  "statement": "Return the fewest forward jumps needed to reach the last index from index 0. At index i you can jump up to nums[i] positions. The last index is reachable.",
+  "statement": "Return the fewest forward jumps needed to reach the last index from index 0. At index i you can jump up to nums[i] positions. The last index is reachable.\n\nConstraints:\n- `1 <= nums.length <= 1000`\n- `0 <= nums[i] <= 100`",
   "entrypoint": "jump",
   "parameters": [
     {

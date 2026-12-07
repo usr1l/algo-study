@@ -5,7 +5,7 @@
   "tags": [
     "Graphs"
   ],
-  "statement": "Each minute all rotten oranges (2) infect neighboring fresh oranges (1) in the four cardinal directions. Empty cells (0) cannot transmit rot. Return the time until no fresh orange remains, or -1 if some stay fresh.",
+  "statement": "The grid contains empty cells (0), fresh fruit (1), and rotten fruit (2). Each minute, all currently rotten fruit infect horizontally or vertically adjacent fresh fruit. Return the first minute with no fresh fruit remaining, or -1 if that state cannot be reached.\n\nConstraints:\n- `1 <= grid.length, grid[i].length <= 10`\n- Cell values are 0, 1, or 2.",
   "entrypoint": "orangesRotting",
   "parameters": [
     {

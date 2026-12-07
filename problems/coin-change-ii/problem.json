@@ -5,7 +5,7 @@
   "tags": [
     "2-D Dynamic Programming"
   ],
-  "statement": "Count combinations of the distinct positive denominations that sum to amount. Each coin can be used any number of times. Different orderings of the same coins count once.",
+  "statement": "Count combinations of the distinct positive denominations that sum to amount. Each coin can be used any number of times. Different orderings of the same coins count once.\n\nConstraints:\n- `1 <= coins.length <= 100`\n- `1 <= coins[i] <= 5000`\n- `0 <= amount <= 5000`",
   "entrypoint": "change",
   "parameters": [
     {

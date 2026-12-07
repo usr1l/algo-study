@@ -5,7 +5,7 @@
   "tags": [
     "Backtracking"
   ],
-  "statement": "List all multisets of the distinct positive candidate values that sum to target. You may reuse each candidate any number of times. Output every combination once, in any order.",
+  "statement": "List all multisets of the distinct positive candidate values that sum to target. You may reuse each candidate any number of times. Output every combination once, in any order.\n\nConstraints:\n- Array values are distinct.\n- `1 <= nums.length <= 20`\n- `2 <= nums[i] <= 30`\n- `2 <= target <= 30`",
   "entrypoint": "combinationSum",
   "parameters": [
     {

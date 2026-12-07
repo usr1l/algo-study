@@ -5,7 +5,7 @@
   "tags": [
     "Backtracking"
   ],
-  "statement": "Enumerate every subset of the distinct input values, including the empty set. Element order and subset order do not matter.",
+  "statement": "Enumerate every subset of the distinct input values, including the empty set. Element order and subset order do not matter.\n\nConstraints:\n- `1 <= nums.length <= 10`\n- `-10 <= nums[i] <= 10`\n- All input values are distinct.",
   "entrypoint": "subsets",
   "parameters": [
     {

@@ -5,7 +5,7 @@
   "tags": [
     "Math & Geometry"
   ],
-  "statement": "Return the decimal product of two nonnegative integer strings. Implement multiplication using digits without parsing the entire inputs into integers or using a big-integer library. Remove leading zeroes except for the result \"0\".",
+  "statement": "The strings num1 and num2 represent nonnegative decimal integers without leading zeros, except for zero itself. Return their product as a decimal string. Do not use built-in conversion libraries to convert the complete input strings directly to integers.\n\nConstraints:\n- `1 <= num1.length, num2.length <= 200`\n- `num1` and `num2` consist of digits only.",
   "entrypoint": "multiply",
   "parameters": [
     {

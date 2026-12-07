@@ -5,7 +5,7 @@
   "tags": [
     "Trees"
   ],
-  "statement": "Imagine looking at a binary tree from its right side. Report the rightmost existing node at each depth, starting with the root.",
+  "statement": "Imagine looking at a binary tree from its right side. Report the rightmost existing node at each depth, starting with the root.\n\nConstraints:\n- `0 <= number of nodes in the tree <= 100`\n- `-100 <= Node.val <= 100`",
   "entrypoint": "rightSideView",
   "parameters": [
     {

@@ -5,7 +5,7 @@
   "tags": [
     "Arrays & Hashing"
   ],
-  "statement": "Determine whether two different positions in the array contain equal integers.",
+  "statement": "Determine whether two different positions in the array contain equal integers.\n\nConstraints:\n- `0 <= nums.length <= 10^5`\n- `-10^9 <= nums[i] <= 10^9`",
   "entrypoint": "containsDuplicate",
   "parameters": [
     {

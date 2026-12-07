@@ -5,7 +5,7 @@
   "tags": [
     "Intervals"
   ],
-  "statement": "For each query, find the shortest closed integer interval containing that value. Its size is end-start+1. Return sizes in the original query order, with -1 for uncovered values.",
+  "statement": "For each query, find the shortest closed integer interval containing that value. Its size is end-start+1. Return sizes in the original query order, with -1 for uncovered values.\n\nConstraints:\n- `1 <= intervals.length <= 100000`\n- `1 <= queries.length <= 100000`\n- `1 <= left_i <= right_i <= 10000000`\n- `1 <= queries[j] <= 10000000`",
   "entrypoint": "minInterval",
   "parameters": [
     {

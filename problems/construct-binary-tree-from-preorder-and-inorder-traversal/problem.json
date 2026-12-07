@@ -5,7 +5,7 @@
   "tags": [
     "Trees"
   ],
-  "statement": "Reconstruct a binary tree from its root-left-right traversal and its left-root-right traversal. The two sequences describe the same tree and contain distinct values. Return the reconstructed root.",
+  "statement": "Reconstruct a binary tree from its root-left-right traversal and its left-root-right traversal. The two sequences describe the same tree and contain distinct values. Return the reconstructed root.\n\nConstraints:\n- `1 <= inorder.length <= 2001`.\n- `inorder.length == preorder.length`\n- `-1000 <= preorder[i], inorder[i] <= 1000`",
   "entrypoint": "buildTree",
   "parameters": [
     {

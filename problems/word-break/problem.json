@@ -5,7 +5,7 @@
   "tags": [
     "1-D Dynamic Programming"
   ],
-  "statement": "Can s be split into one or more dictionary words with no unused characters? Words are nonempty and can be reused.",
+  "statement": "Return whether s can be split completely into one or more dictionary words. Dictionary entries are distinct, nonempty lowercase English words; s also uses lowercase English letters. Each word may be reused any number of times.\n\nConstraints:\n- `1 <= s.length <= 200`\n- `1 <= wordDict.length <= 100`\n- `1 <= wordDict[i].length <= 20`\n- `s` and `wordDict[i]` consist of only lowercase English letters.",
   "entrypoint": "wordBreak",
   "parameters": [
     {

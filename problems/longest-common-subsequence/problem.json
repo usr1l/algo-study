@@ -5,7 +5,7 @@
   "tags": [
     "2-D Dynamic Programming"
   ],
-  "statement": "Find the length of the longest sequence of characters that occurs in order in both strings. Characters may be skipped independently in each string.",
+  "statement": "Find the length of the longest sequence of characters that occurs in order in both strings. Characters may be skipped independently in each string.\n\nConstraints:\n- `1 <= text1.length, text2.length <= 1000`\n- `text1` and `text2` consist of only lowercase English characters.",
   "entrypoint": "longestCommonSubsequence",
   "parameters": [
     {

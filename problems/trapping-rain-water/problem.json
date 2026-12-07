@@ -5,7 +5,7 @@
   "tags": [
     "Two Pointers"
   ],
-  "statement": "Unit-width bars form an elevation profile. After rain, a unit of water remains wherever higher ground bounds it on both sides. Return the total volume across the profile.",
+  "statement": "Unit-width bars form an elevation profile. After rain, a unit of water remains wherever higher ground bounds it on both sides. Return the total volume across the profile.\n\nConstraints:\n- `1 <= height.length <= 20,000`\n- `0 <= height[i] <= 100,000`",
   "entrypoint": "trap",
   "parameters": [
     {

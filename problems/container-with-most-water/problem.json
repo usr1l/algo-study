@@ -5,7 +5,7 @@
   "tags": [
     "Two Pointers"
   ],
-  "statement": "Two vertical walls stand at integer positions i and j. Their capacity equals the horizontal distance times the shorter height. Among all distinct pairs, return the largest capacity.",
+  "statement": "Two vertical walls stand at integer positions i and j. Their capacity equals the horizontal distance times the shorter height. Among all distinct pairs, return the largest capacity.\n\nConstraints:\n- `2 <= heights.length <= 100,000`\n- `0 <= heights[i] <= 10,000`",
   "entrypoint": "maxArea",
   "parameters": [
     {

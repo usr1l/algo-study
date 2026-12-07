@@ -5,7 +5,7 @@
   "tags": [
     "Sliding Window"
   ],
-  "statement": "Find the shortest contiguous substring of s containing every character of t with at least the requested multiplicity. Character case matters. Return an empty string if impossible. Inputs have a unique shortest answer when one exists.",
+  "statement": "Find the shortest contiguous substring of s containing every character of t with at least the requested multiplicity. Character case matters. Return an empty string if impossible. Inputs have a unique shortest answer when one exists.\n\nConstraints:\n- `1 <= s.length <= 100,000`\n- `1 <= t.length <= 100,000`\n- `s` and `t` consist of uppercase and lowercase English letters.\n- The shortest answer, when present, is unique.",
   "entrypoint": "minWindow",
   "parameters": [
     {

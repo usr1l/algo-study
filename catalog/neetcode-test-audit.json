@@ -1,0 +1,3114 @@
+{
+  "reviewed_at_utc": "2026-12-07T06:45:46.327556+00:00",
+  "baseline_revision": "bb6059e78da621700c191febdd6832d616e02861",
+  "coverage": {
+    "questions": 150,
+    "primary_sources_fetched": 150,
+    "primary_sources_unavailable": 0,
+    "baseline_fixture_cases_checked": 1025,
+    "alternate_upstream_implementations": 149,
+    "separate_exhaustive_oracle": 1,
+    "numeric_golden_value_errors_found": 0,
+    "out_of_domain_fixture_replacements": 10,
+    "generator_domain_issues": 9
+  },
+  "validator_findings": [
+    {
+      "id": "validator-two-sum-order",
+      "slugs": [
+        "two-sum"
+      ],
+      "severity": "confirmed",
+      "requirement": "Smaller index first",
+      "previous_behavior": "unordered accepted [1,0] for expected [0,1]",
+      "correction": "exact comparison",
+      "source_url": "https://neetcode.io/problems/two-integer-sum/question?list=neetcode150"
+    },
+    {
+      "id": "validator-merge-intervals-order",
+      "slugs": [
+        "merge-intervals"
+      ],
+      "severity": "confirmed",
+      "requirement": "Outer interval order arbitrary; endpoints retain meaning",
+      "previous_behavior": "exact rejected a valid outer permutation",
+      "correction": "unordered outer comparison, not unordered-nested",
+      "source_url": "https://neetcode.io/problems/merge-intervals/question?list=neetcode150"
+    },
+    {
+      "id": "validator-reorder-identity",
+      "slugs": [
+        "reorder-list"
+      ],
+      "severity": "confirmed",
+      "requirement": "Move original node positions; do not rewrite values",
+      "previous_behavior": "value-rewriting/no-op with equal values/new-node substitution could pass serialized-value checks",
+      "correction": "identity, original values, required position order",
+      "source_url": "https://neetcode.io/problems/reorder-linked-list/question?list=neetcode150"
+    },
+    {
+      "id": "validator-reverse-k-identity",
+      "slugs": [
+        "reverse-nodes-in-k-group"
+      ],
+      "severity": "confirmed",
+      "requirement": "Modify only next pointers; no value changes",
+      "previous_behavior": "value rewrites and replacement chains could pass",
+      "correction": "identity, original values, group position order",
+      "source_url": "https://neetcode.io/problems/reverse-nodes-in-k-group/question?list=neetcode150"
+    },
+    {
+      "id": "validator-merge-linked-identity",
+      "slugs": [
+        "merge-two-sorted-lists"
+      ],
+      "severity": "confirmed",
+      "requirement": "Result made up of original list1/list2 nodes",
+      "previous_behavior": "fresh replacement chains could pass",
+      "correction": "reuse exactly original nodes with unchanged values; merge tie order remains unrestricted",
+      "source_url": "https://neetcode.io/problems/merge-two-sorted-linked-lists/question?list=neetcode150"
+    },
+    {
+      "id": "validator-clone-neighbor-order",
+      "slugs": [
+        "clone-graph"
+      ],
+      "severity": "confirmed-topological-semantics",
+      "requirement": "Preserve labeled graph adjacency sets and deep-copy identity",
+      "previous_behavior": "exact adjacency-row element order was stricter than graph topology",
+      "correction": "fix node row labels, compare neighbor multisets, keep fresh node/neighbor-list checks",
+      "counterexample": {
+        "args": [
+          [
+            [
+              2,
+              3
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ]
+        ],
+        "valid_alternative": [
+          [
+            3,
+            2
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ]
+        ]
+      },
+      "source_url": "https://neetcode.io/problems/clone-graph/question?list=neetcode150",
+      "qualification": "NeetCode describes adjacency rows as sets. LeetCode explicitly calls them unordered lists. No observed live NeetCode judge submission was performed."
+    }
+  ],
+  "fixture_corrections": [
+    {
+      "slug": "reorder-list",
+      "file": "problems/reorder-list/checks.json",
+      "group": "checks",
+      "case_index": 0,
+      "old_case": {
+        "args": [
+          [
+            -1,
+            0
+          ]
+        ],
+        "expected": [
+          -1,
+          0
+        ],
+        "name": "Edge case: Two-node list",
+        "kind": "edge"
+      },
+      "new_case": {
+        "args": [
+          [
+            1,
+            2
+          ]
+        ],
+        "expected": [
+          1,
+          2
+        ],
+        "name": "Edge case: Two-node list",
+        "kind": "edge"
+      },
+      "reason": "Current domain is 1 <= Node.val <= 1000; former [-1,0] is outside domain.",
+      "source_url": "https://neetcode.io/problems/reorder-linked-list/question?list=neetcode150",
+      "replacement_present_in_current_worktree": true
+    },
+    {
+      "slug": "reorder-list",
+      "file": "problems/reorder-list/checks.json",
+      "group": "checks",
+      "case_index": 2,
+      "old_case": {
+        "args": [
+          [
+            0,
+            -3,
+            -3,
+            12
+          ]
+        ],
+        "expected": [
+          0,
+          12,
+          -3,
+          -3
+        ],
+        "name": "Internal check 3"
+      },
+      "new_case": {
+        "args": [
+          [
+            4,
+            1,
+            1,
+            16
+          ]
+        ],
+        "expected": [
+          4,
+          16,
+          1,
+          1
+        ],
+        "name": "Internal check 3"
+      },
+      "reason": "Shift the previous repeated-value fixture upward by four so every value is >=1, preserving its repeated-value and relinking checks.",
+      "source_url": "https://neetcode.io/problems/reorder-linked-list/question?list=neetcode150",
+      "replacement_present_in_current_worktree": true
+    },
+    {
+      "slug": "reorder-list",
+      "file": "problems/reorder-list/checks.json",
+      "group": "checks",
+      "case_index": 3,
+      "old_case": {
+        "args": [
+          [
+            9,
+            7,
+            5,
+            3,
+            1,
+            0,
+            -1
+          ]
+        ],
+        "expected": [
+          9,
+          -1,
+          7,
+          0,
+          5,
+          1,
+          3
+        ],
+        "name": "Internal check 4"
+      },
+      "new_case": {
+        "args": [
+          [
+            11,
+            9,
+            7,
+            5,
+            3,
+            2,
+            1
+          ]
+        ],
+        "expected": [
+          11,
+          1,
+          9,
+          2,
+          7,
+          3,
+          5
+        ],
+        "name": "Internal check 4"
+      },
+      "reason": "Shift every value up two so the seven-node fixture respects Node.val >=1.",
+      "source_url": "https://neetcode.io/problems/reorder-linked-list/question?list=neetcode150",
+      "replacement_present_in_current_worktree": true
+    },
+    {
+      "slug": "remove-nth-node-from-end-of-list",
+      "file": "problems/remove-nth-node-from-end-of-list/checks.json",
+      "group": "checks",
+      "case_index": 3,
+      "old_case": {
+        "args": [
+          [
+            -9,
+            -8,
+            -7,
+            -6,
+            -5
+          ],
+          3
+        ],
+        "expected": [
+          -9,
+          -8,
+          -6,
+          -5
+        ],
+        "name": "Internal check 4"
+      },
+      "new_case": {
+        "args": [
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          3
+        ],
+        "expected": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "name": "Internal check 4"
+      },
+      "reason": "Current domain is 0 <= Node.val <=100; shift former all-negative values up9.",
+      "source_url": "https://neetcode.io/problems/remove-node-from-end-of-linked-list/question?list=neetcode150",
+      "replacement_present_in_current_worktree": true
+    },
+    {
+      "slug": "reverse-nodes-in-k-group",
+      "file": "problems/reverse-nodes-in-k-group/checks.json",
+      "group": "checks",
+      "case_index": 2,
+      "old_case": {
+        "args": [
+          [
+            -3,
+            5,
+            4
+          ],
+          1
+        ],
+        "expected": [
+          -3,
+          5,
+          4
+        ],
+        "name": "Edge case: Group size one",
+        "kind": "edge"
+      },
+      "new_case": {
+        "args": [
+          [
+            0,
+            8,
+            7
+          ],
+          1
+        ],
+        "expected": [
+          0,
+          8,
+          7
+        ],
+        "name": "Edge case: Group size one",
+        "kind": "edge"
+      },
+      "reason": "Current domain is 0 <= Node.val <=100; shift former negative-node fixture up3.",
+      "source_url": "https://neetcode.io/problems/reverse-nodes-in-k-group/question?list=neetcode150",
+      "replacement_present_in_current_worktree": true
+    },
+    {
+      "slug": "kth-smallest-element-in-a-bst",
+      "file": "problems/kth-smallest-element-in-a-bst/checks.json",
+      "group": "checks",
+      "case_index": 3,
+      "old_case": {
+        "args": [
+          [
+            -1,
+            -2,
+            0
+          ],
+          2
+        ],
+        "expected": -1,
+        "name": "Internal check 4"
+      },
+      "new_case": {
+        "args": [
+          [
+            1,
+            0,
+            2
+          ],
+          2
+        ],
+        "expected": 1,
+        "name": "Internal check 4"
+      },
+      "reason": "Current domain is 0 <= Node.val <=10000; shift former [-1,-2,0] tree up2.",
+      "source_url": "https://neetcode.io/problems/kth-smallest-integer-in-bst/question?list=neetcode150",
+      "replacement_present_in_current_worktree": true
+    },
+    {
+      "slug": "merge-intervals",
+      "file": "problems/merge-intervals/problem.json",
+      "group": "visible",
+      "case_index": 2,
+      "old_case": {
+        "name": "Empty",
+        "args": [
+          []
+        ],
+        "expected": []
+      },
+      "new_case": {
+        "name": "Single point interval",
+        "args": [
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "expected": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      "reason": "Current minimum intervals.length is1, so empty input is not a valid boundary case; exercise minimum length and start==end instead.",
+      "source_url": "https://neetcode.io/problems/merge-intervals/question?list=neetcode150",
+      "replacement_present_in_current_worktree": true
+    },
+    {
+      "slug": "number-of-connected-components-in-an-undirected-graph",
+      "file": "problems/number-of-connected-components-in-an-undirected-graph/checks.json",
+      "group": "checks",
+      "case_index": 1,
+      "old_case": {
+        "args": [
+          3,
+          []
+        ],
+        "expected": 3,
+        "name": "Edge case: Every vertex isolated",
+        "kind": "edge"
+      },
+      "new_case": {
+        "args": [
+          4,
+          [
+            [
+              1,
+              2
+            ]
+          ]
+        ],
+        "expected": 3,
+        "name": "Edge case: One edge and isolated vertices",
+        "kind": "edge"
+      },
+      "reason": "Current minimum edges.length is1; preserve isolated-vertex coverage using a single edge, avoiding duplication of another visible fixture.",
+      "source_url": "https://neetcode.io/problems/count-connected-components/question?list=neetcode150",
+      "replacement_present_in_current_worktree": true
+    },
+    {
+      "slug": "valid-brackets",
+      "file": "problems/valid-brackets/problem.json",
+      "group": "visible",
+      "case_index": 3,
+      "old_case": {
+        "name": "Empty log",
+        "args": [
+          ""
+        ],
+        "expected": true
+      },
+      "new_case": {
+        "name": "Single pair",
+        "args": [
+          "()"
+        ],
+        "expected": true
+      },
+      "reason": "Current minimum s.length is1; replace out-of-domain empty string with the shortest valid bracket string.",
+      "source_url": "https://neetcode.io/problems/validate-parentheses/question?list=neetcode150",
+      "replacement_present_in_current_worktree": true
+    },
+    {
+      "slug": "design-add-and-search-words-data-structure",
+      "file": "problems/design-add-and-search-words-data-structure/checks.json",
+      "group": "checks",
+      "case_index": 0,
+      "old_case": {
+        "args": [
+          [
+            "addWord",
+            "search",
+            "search"
+          ],
+          [
+            "ab",
+            "..",
+            "..."
+          ]
+        ],
+        "expected": [
+          true,
+          false
+        ],
+        "name": "Edge case: Wildcard search with one word",
+        "kind": "edge"
+      },
+      "new_case": {
+        "args": [
+          [
+            "addWord",
+            "search",
+            "search"
+          ],
+          [
+            "ab",
+            "..",
+            "..x"
+          ]
+        ],
+        "expected": [
+          true,
+          false
+        ],
+        "name": "Edge case: Wildcard search with one word",
+        "kind": "edge"
+      },
+      "reason": "Current search queries allow at most2 dots; replace ... with ..x, retaining a three-character nonmatching query.",
+      "source_url": "https://neetcode.io/problems/design-word-search-data-structure/question?list=neetcode150",
+      "replacement_present_in_current_worktree": true
+    }
+  ],
+  "generator_corrections": [
+    {
+      "slug": "generate-parentheses",
+      "function": "_enumerated_boards",
+      "issue": "draws n=8, source max7",
+      "fix": "upper bound7 for generate-parentheses",
+      "source_url": "https://neetcode.io/problems/generate-parentheses/question?list=neetcode150",
+      "counterexample": {
+        "random_seed": 6,
+        "seed_case": {
+          "args": [
+            2
+          ],
+          "expected": [
+            "(())",
+            "()()"
+          ],
+          "name": "Edge case: Small balanced combinations",
+          "kind": "edge"
+        },
+        "generated_args": [
+          8
+        ]
+      }
+    },
+    {
+      "slug": "n-queens",
+      "function": "_enumerated_boards",
+      "issue": "draws n=9, source max8",
+      "fix": "upper bound8 for n-queens",
+      "source_url": "https://neetcode.io/problems/n-queens/question?list=neetcode150",
+      "counterexample": {
+        "random_seed": 3,
+        "seed_case": {
+          "args": [
+            5
+          ],
+          "expected": [
+            [
+              "Q....",
+              "..Q..",
+              "....Q",
+              ".Q...",
+              "...Q."
+            ],
+            [
+              "Q....",
+              "...Q.",
+              ".Q...",
+              "....Q",
+              "..Q.."
+            ],
+            [
+              ".Q...",
+              "...Q.",
+              "Q....",
+              "..Q..",
+              "....Q"
+            ],
+            [
+              ".Q...",
+              "....Q",
+              "..Q..",
+              "Q....",
+              "...Q."
+            ],
+            [
+              "..Q..",
+              "Q....",
+              "...Q.",
+              ".Q...",
+              "....Q"
+            ],
+            [
+              "..Q..",
+              "....Q",
+              ".Q...",
+              "...Q.",
+              "Q...."
+            ],
+            [
+              "...Q.",
+              "Q....",
+              "..Q..",
+              "....Q",
+              ".Q..."
+            ],
+            [
+              "...Q.",
+              ".Q...",
+              "....Q",
+              "..Q..",
+              "Q...."
+            ],
+            [
+              "....Q",
+              ".Q...",
+              "...Q.",
+              "Q....",
+              "..Q.."
+            ],
+            [
+              "....Q",
+              "..Q..",
+              "Q....",
+              "...Q.",
+              ".Q..."
+            ]
+          ],
+          "name": "Internal check 2"
+        },
+        "generated_args": [
+          9
+        ]
+      }
+    },
+    {
+      "slug": "rotting-oranges",
+      "function": "_board",
+      "issue": "draws width11..14, source max10",
+      "fix": "choose row length at most10",
+      "source_url": "https://neetcode.io/problems/rotting-fruit/question?list=neetcode150",
+      "counterexample": {
+        "random_seed": 4,
+        "seed_case": {
+          "args": [
+            [
+              [
+                2
+              ],
+              [
+                1
+              ],
+              [
+                1
+              ],
+              [
+                1
+              ]
+            ]
+          ],
+          "expected": 3,
+          "name": "Internal check 2"
+        },
+        "generated_args": [
+          [
+            [
+              1,
+              0,
+              0,
+              1,
+              2,
+              2,
+              2,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "copy-list-with-random-pointer",
+      "function": "_copy_list_with_random_pointer",
+      "issue": "value+offset may exceed100",
+      "fix": "bound offset by100-max(value) or use a safe bijective relabeling within[-100,100]",
+      "source_url": "https://neetcode.io/problems/copy-linked-list-with-random-pointer/question?list=neetcode150",
+      "counterexample": {
+        "random_seed": 0,
+        "seed_case": {
+          "args": [
+            [
+              [
+                100,
+                7,
+                -1,
+                -1
+              ]
+            ],
+            100
+          ],
+          "expected": [
+            [
+              0,
+              7,
+              -1,
+              -1
+            ]
+          ],
+          "name": "Edge case: Single node with null links",
+          "kind": "edge"
+        },
+        "generated_args": [
+          [
+            [
+              100,
+              105,
+              -1,
+              -1
+            ]
+          ],
+          100
+        ]
+      }
+    },
+    {
+      "slug": "combination-sum",
+      "function": "_transform",
+      "issue": "scales target up to42, source max30",
+      "fix": "bound common scale factor by min(30//target,30//max(candidates)) or choose other valid transform",
+      "source_url": "https://neetcode.io/problems/combination-target-sum/question?list=neetcode150",
+      "counterexample": {
+        "random_seed": 0,
+        "seed_case": {
+          "args": [
+            [
+              4,
+              6,
+              8
+            ],
+            13
+          ],
+          "expected": [],
+          "name": "Internal check 4"
+        },
+        "generated_args": [
+          [
+            12,
+            18,
+            24
+          ],
+          39
+        ]
+      }
+    },
+    {
+      "slug": "min-cost-climbing-stairs",
+      "function": "_transform",
+      "issue": "scales cost100 to200/300, source max100",
+      "fix": "bound common factor so max(cost)*factor<=100, falling back to valid unscaled/different case",
+      "source_url": "https://neetcode.io/problems/min-cost-climbing-stairs/question?list=neetcode150",
+      "counterexample": {
+        "random_seed": 0,
+        "seed_case": {
+          "args": [
+            [
+              1,
+              100,
+              1,
+              1,
+              100
+            ]
+          ],
+          "expected": 3,
+          "name": "Edge case: Skip expensive steps with a two-step jump",
+          "kind": "edge"
+        },
+        "generated_args": [
+          [
+            3,
+            300,
+            3,
+            3,
+            300
+          ]
+        ]
+      }
+    },
+    {
+      "slug": "number-of-connected-components-in-an-undirected-graph",
+      "function": "_graph",
+      "issue": "may select zero edges, source min1",
+      "fix": "select at least1 edge for this slug; graph-valid-tree still permits zero",
+      "source_url": "https://neetcode.io/problems/count-connected-components/question?list=neetcode150",
+      "counterexample": {
+        "random_seed": 4,
+        "seed_case": {
+          "args": [
+            3,
+            []
+          ],
+          "expected": 3,
+          "name": "Edge case: Every vertex isolated",
+          "kind": "edge"
+        },
+        "generated_args": [
+          7,
+          []
+        ]
+      }
+    },
+    {
+      "slug": "happy-number",
+      "function": "_happy_number",
+      "issue": "draws n1001..10000, source max1000",
+      "fix": "draw1..1000",
+      "source_url": "https://neetcode.io/problems/non-cyclical-number/question?list=neetcode150",
+      "counterexample": {
+        "random_seed": 0,
+        "seed_case": {
+          "args": [
+            85
+          ],
+          "expected": false,
+          "name": "Internal check 4"
+        },
+        "generated_args": [
+          6891
+        ]
+      }
+    },
+    {
+      "slug": "powx-n",
+      "function": "_powx_n",
+      "issue": "may choose x=3,n>=9 with result>10000",
+      "fix": "reject choices outside-10000<=x**n<=10000",
+      "source_url": "https://neetcode.io/problems/pow-x-n/question?list=neetcode150",
+      "counterexample": {
+        "random_seed": 18,
+        "seed_case": {
+          "args": [
+            -2.0,
+            -3
+          ],
+          "expected": -0.125,
+          "name": "Edge case: Negative base and exponent",
+          "kind": "edge"
+        },
+        "generated_args": [
+          -3.0,
+          9
+        ]
+      }
+    }
+  ],
+  "known_limits": [
+    {
+      "id": "numeric-range-distinct-subsequences",
+      "slugs": [
+        "distinct-subsequences"
+      ],
+      "status": "unresolved-source-runtime-contract",
+      "evidence": "Current page bounds both strings by1000 and states no 32-bit output guarantee. Local int schema restricts to32-bit and native Java method still returns int.",
+      "counterexample": {
+        "s": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "t": "aaaaaaaaaaaaaaaaa",
+        "mathematical_answer": 4537567650
+      },
+      "decision": "Do not infer cross-language unbounded output from an omitted guarantee; report the restriction explicitly."
+    },
+    {
+      "id": "numeric-range-coin-change-ii",
+      "slugs": [
+        "coin-change-ii"
+      ],
+      "status": "unresolved-source-runtime-contract",
+      "evidence": "Current page does not give an output-size guarantee; local/native Java interfaces return int.",
+      "counterexample": {
+        "amount": 250,
+        "coins": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "mathematical_answer": 7299759723
+      },
+      "decision": "Same numeric contract ambiguity; existing small golden expected values remain correct."
+    },
+    {
+      "id": "numeric-range-rpn",
+      "slugs": [
+        "evaluate-reverse-polish-notation"
+      ],
+      "status": "unresolved-source-runtime-contract",
+      "evidence": "Current page bounds input operands but does not state intermediate/output32-bit restriction; local/native Java interfaces return int.",
+      "counterexample": {
+        "tokens": [
+          "200",
+          "200",
+          "*",
+          "200",
+          "*",
+          "200",
+          "*",
+          "200",
+          "*"
+        ],
+        "mathematical_answer": 320000000000
+      },
+      "decision": "Same numeric contract ambiguity; do not silently add a guarantee to question text."
+    },
+    {
+      "id": "legacy-codec-interface",
+      "slugs": [
+        "encode-and-decode-strings",
+        "serialize-and-deserialize-binary-tree"
+      ],
+      "status": "known-language-parity-limit",
+      "evidence": "Python exercises native class methods via independent-instance round trips, permitting arbitrary wire formats. JS/TS/Java retain documented mode-based function fixtures and fixed wire formats.",
+      "decision": "Explicitly document; current task does not redesign previously documented non-Python interfaces."
+    },
+    {
+      "id": "complexity-and-operator-restrictions",
+      "slugs": [],
+      "status": "not-established-by-finite-functional-tests",
+      "evidence": "Finite functional fixtures do not prove asymptotic time/space, absence of division or addition operators, absence of matrix allocation, or use of only32-bit intermediate arithmetic.",
+      "decision": "Keep required and follow-up restrictions distinct in statements; report these limits without claiming tests prove them."
+    }
+  ],
+  "problems": [
+    {
+      "slug": "contains-duplicate",
+      "source_url": "https://neetcode.io/problems/duplicate-integer/question?list=neetcode150",
+      "source_sha256": "d5b3df5e1abe091f7b80d38414e88f149f702a6e100de19d8acef51a40630546",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "valid-anagram",
+      "source_url": "https://neetcode.io/problems/is-anagram/question?list=neetcode150",
+      "source_sha256": "b13dd46bec6e9c18d9c6d00ceada1eae40128208967fe26feb43a374596ff77b",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 6,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Sorting",
+      "verified_case_count": 9,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "two-sum",
+      "source_url": "https://neetcode.io/problems/two-integer-sum/question?list=neetcode150",
+      "source_sha256": "36fef94575a62bc7659ace5dcbb100393de1d8aaebc14053b8bc9eeaa5668c72",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 5,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 8,
+      "fixture_corrections": [],
+      "validator_findings": [
+        "validator-two-sum-order"
+      ],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "group-anagrams",
+      "source_url": "https://neetcode.io/problems/anagram-groups/question?list=neetcode150",
+      "source_sha256": "4932f03e30863a8b94f5743732e87d60c87da54d16ec9d792e17913d73860d93",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Sorting",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "top-k-frequent-elements",
+      "source_url": "https://neetcode.io/problems/top-k-elements-in-list/question?list=neetcode150",
+      "source_sha256": "2158c4036c3daa0085c85a546bb1d0892678cf22aa9f4dc72282ef3c65730d01",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Sorting",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "encode-and-decode-strings",
+      "source_url": "https://neetcode.io/problems/string-encode-and-decode/question?list=neetcode150",
+      "source_sha256": "ec4ccdb36c935ee3377dae5be0c209c7c3283ebf5e16b48b0f854256d1bd40d1",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 4,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Encoding & Decoding",
+      "verified_case_count": 8,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": [
+        "legacy-codec-interface"
+      ]
+    },
+    {
+      "slug": "product-of-array-except-self",
+      "source_url": "https://neetcode.io/problems/products-of-array-discluding-self/question?list=neetcode150",
+      "source_sha256": "0f2fbdd94ba5f8f0ed00a495647dfa12eead38acaafe756f34c66b9ae5e8110b",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "valid-sudoku",
+      "source_url": "https://neetcode.io/problems/valid-sudoku/question?list=neetcode150",
+      "source_sha256": "380deecac1a85ec44776a57049c0522d8e42ec3c3fa9870994b0ffcaca883e28",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "longest-consecutive-sequence",
+      "source_url": "https://neetcode.io/problems/longest-consecutive-sequence/question?list=neetcode150",
+      "source_sha256": "f628c1177aea5f1d095c499cba10c59a8b583fa24ab2fe4d60163b4090a426fc",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force (May Exceed Time Limit)",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "valid-palindrome",
+      "source_url": "https://neetcode.io/problems/is-palindrome/question?list=neetcode150",
+      "source_sha256": "c6101206d2caecd95e42d2c7564d9acf7067bb9be6f1bd8d1b14cbc767bebb3d",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Reverse String",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "two-sum-ii-input-array-is-sorted",
+      "source_url": "https://neetcode.io/problems/two-integer-sum-ii/question?list=neetcode150",
+      "source_sha256": "872e7cf10c3aa105aff61870342ba69d8fd87d9ba993ee46af8dc5ca4f3de5bf",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "3sum",
+      "source_url": "https://neetcode.io/problems/three-integer-sum/question?list=neetcode150",
+      "source_sha256": "fa5b17383ff9666642bdb69a02ab8c282610acaf1415febd2b3a955e188c6d03",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "container-with-most-water",
+      "source_url": "https://neetcode.io/problems/max-water-container/question?list=neetcode150",
+      "source_sha256": "a4cdcb0113de7e4991fb2db0b690798c7385392e49d093c70f71950dd3025570",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "trapping-rain-water",
+      "source_url": "https://neetcode.io/problems/trapping-rain-water/question?list=neetcode150",
+      "source_sha256": "0d2f42ab2b02e2d8cbcedbdbcb049ad636a023c5ea21071965fa778aa91ff1bb",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "best-time-to-buy-and-sell-stock",
+      "source_url": "https://neetcode.io/problems/buy-and-sell-crypto/question?list=neetcode150",
+      "source_sha256": "a95b4f5305d6c2b290c7e3e785a7676a198fb0130eb79c21dac10a8abb380cc6",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "longest-unique-window",
+      "source_url": "https://neetcode.io/problems/longest-substring-without-duplicates/question?list=neetcode150",
+      "source_sha256": "44c4491a14e06ac45552f920451efbb46ecc6aa35586b348289fb4f63c2f65be",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 5,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 9,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "longest-repeating-character-replacement",
+      "source_url": "https://neetcode.io/problems/longest-repeating-substring-with-replacement/question?list=neetcode150",
+      "source_sha256": "64d81049651d32111cdda58f3864e6b9ccb4e328202fe5af40c2f350055ee6f1",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "permutation-in-string",
+      "source_url": "https://neetcode.io/problems/permutation-string/question?list=neetcode150",
+      "source_sha256": "e4011811e3900f63317f2f284a5d1fb911deda402bbfc5fbb2c32999ffebfd80",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "minimum-window-substring",
+      "source_url": "https://neetcode.io/problems/minimum-window-with-characters/question?list=neetcode150",
+      "source_sha256": "4f6f976d90206b60ac06d30aa486ed36ddf294fe2c2b51d308faf02d85cac78d",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "sliding-window-maximum",
+      "source_url": "https://neetcode.io/problems/sliding-window-maximum/question?list=neetcode150",
+      "source_sha256": "8332ceabb895057b7c0539f896ce2e4efc77ba2dce8eac517f3d24a90bd5f7e7",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "binary-search",
+      "source_url": "https://neetcode.io/problems/binary-search/question?list=neetcode150",
+      "source_sha256": "87bf89dc7b45047ac8301344e433b27e2a6ddb8e928e43d5a5db9089be94ce7c",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursive Binary Search",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "search-a-2d-matrix",
+      "source_url": "https://neetcode.io/problems/search-2d-matrix/question?list=neetcode150",
+      "source_sha256": "f903e0f01a38b908391cf347bdb4f0d339d0dc85240f3e171b8ea3a44a8f3265",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "koko-eating-bananas",
+      "source_url": "https://neetcode.io/problems/eating-bananas/question?list=neetcode150",
+      "source_sha256": "086aa662588dea3903834d444ea54d4e99c14ed901b454634026f845cd045ded",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "find-minimum-in-rotated-sorted-array",
+      "source_url": "https://neetcode.io/problems/find-minimum-in-rotated-sorted-array/question?list=neetcode150",
+      "source_sha256": "665164d7dab6762dccd84ef23e286e39015b6adf9eb9e3e0fab91bcac84c0bd2",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "search-in-rotated-sorted-array",
+      "source_url": "https://neetcode.io/problems/find-target-in-rotated-sorted-array/question?list=neetcode150",
+      "source_sha256": "ff7ded3f03dcc272234e4d34fd75572d0f4827e568c502d11d939648b308e627",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "time-based-key-value-store",
+      "source_url": "https://neetcode.io/problems/time-based-key-value-store/question?list=neetcode150",
+      "source_sha256": "d977215183e003542a34c18628b793d9f00937e40378dab4a563d5e71332d5fe",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "median-of-two-sorted-arrays",
+      "source_url": "https://neetcode.io/problems/median-of-two-sorted-arrays/question?list=neetcode150",
+      "source_sha256": "822b25e70300139ccab13d454bafe2f05b173c02c78dc9ffd4adbb13e330c5e7",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "reverse-linked-list",
+      "source_url": "https://neetcode.io/problems/reverse-a-linked-list/question?list=neetcode150",
+      "source_sha256": "5f21fcb1ab208109bb534717f299d680d2fb305b0704be1b4a858bd29e8d1f4f",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "merge-two-sorted-lists",
+      "source_url": "https://neetcode.io/problems/merge-two-sorted-linked-lists/question?list=neetcode150",
+      "source_sha256": "2257e2703934f1ab10bb81f040561e66cafb62535a0e8cc440b92ed31d25c6e7",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [
+        "validator-merge-linked-identity"
+      ],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "linked-list-cycle",
+      "source_url": "https://neetcode.io/problems/linked-list-cycle-detection/question?list=neetcode150",
+      "source_sha256": "316dc9f915aa03c848417a6897666bf5f7720c13badc6762f90c902080081900",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Hash Set",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "reorder-list",
+      "source_url": "https://neetcode.io/problems/reorder-linked-list/question?list=neetcode150",
+      "source_sha256": "6ea0d25d72600567f88f1d7d93faddb98b7b6b4a688fc4042f23fd2fa2b67a1e",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [
+        0,
+        1,
+        2
+      ],
+      "validator_findings": [
+        "validator-reorder-identity"
+      ],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "remove-nth-node-from-end-of-list",
+      "source_url": "https://neetcode.io/problems/remove-node-from-end-of-linked-list/question?list=neetcode150",
+      "source_sha256": "80380827463fedce6cfdc82432f28bc8631d5bbcebf95f4bad0bc1608ea0e3a6",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 6,
+      "fixture_corrections": [
+        3
+      ],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "copy-list-with-random-pointer",
+      "source_url": "https://neetcode.io/problems/copy-linked-list-with-random-pointer/question?list=neetcode150",
+      "source_sha256": "7cac1b00587ef46d7a577b244501676cf48e68c162f5bdc59a40a5e13b2f9b53",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion + Hash Map",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [
+        3
+      ],
+      "known_limits": []
+    },
+    {
+      "slug": "add-two-numbers",
+      "source_url": "https://neetcode.io/problems/add-two-numbers/question?list=neetcode150",
+      "source_sha256": "06efa4068463b01e995993b21ebbfef8b2e6b971d38e7ea4b35aa105512f31ca",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "find-the-duplicate-number",
+      "source_url": "https://neetcode.io/problems/find-duplicate-integer/question?list=neetcode150",
+      "source_sha256": "b365a0fbcd907e0e6af41de7212dac303af9f758d5cc32e1ee29f80e88039745",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Sorting",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "lru-cache",
+      "source_url": "https://neetcode.io/problems/lru-cache/question?list=neetcode150",
+      "source_sha256": "6a9b14fd5ff1201795cb5c231fe12ee3124cffd2711a1cc2acf5e7b1542d71cf",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "merge-k-sorted-lists",
+      "source_url": "https://neetcode.io/problems/merge-k-sorted-linked-lists/question?list=neetcode150",
+      "source_sha256": "f6dbb9be46c3a28c784fc7b5610709c508d9fd9697ac99e3e5488d151d4e7d31",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "reverse-nodes-in-k-group",
+      "source_url": "https://neetcode.io/problems/reverse-nodes-in-k-group/question?list=neetcode150",
+      "source_sha256": "4c5df34148f28e845404c271f9b46bcdb152ce385ae3923ea07afd36e947c4a7",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 6,
+      "fixture_corrections": [
+        4
+      ],
+      "validator_findings": [
+        "validator-reverse-k-identity"
+      ],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "valid-brackets",
+      "source_url": "https://neetcode.io/problems/validate-parentheses/question?list=neetcode150",
+      "source_sha256": "79713203d7a00e4f9f9e5ae65cd0ad4821f4f9160a26c68a0fb8a7fcadf62306",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 5,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 9,
+      "fixture_corrections": [
+        8
+      ],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "min-stack",
+      "source_url": "https://neetcode.io/problems/minimum-stack/question?list=neetcode150",
+      "source_sha256": "e3b649c111fd5059ee203a8a675eaf41606cefb7e97ec34c599177fff5da8e26",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "evaluate-reverse-polish-notation",
+      "source_url": "https://neetcode.io/problems/evaluate-reverse-polish-notation/question?list=neetcode150",
+      "source_sha256": "f87adef55546ffcea746f90fc9bdc5482ebbbeb1fec01c3e3c7acfba88e8d40b",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": [
+        "numeric-range-rpn"
+      ]
+    },
+    {
+      "slug": "daily-temperatures",
+      "source_url": "https://neetcode.io/problems/daily-temperatures/question?list=neetcode150",
+      "source_sha256": "4c6aca8c1150a14d65165badf0a2c5c473fd7cbe5c77e1ec60e525a1b5f65c1a",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "car-fleet",
+      "source_url": "https://neetcode.io/problems/car-fleet/question?list=neetcode150",
+      "source_sha256": "f50324f376a8dcd6c5a0094b8e81ae91b7af5bcdc3c68f1f038c1ed02c306d08",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Stack",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "largest-rectangle-in-histogram",
+      "source_url": "https://neetcode.io/problems/largest-rectangle-in-histogram/question?list=neetcode150",
+      "source_sha256": "3d5d982b07972c16eadfcb8558aacc34d739aa8c4ce4bcb8bb5bddf15ac4d314",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "invert-tree",
+      "source_url": "https://neetcode.io/problems/invert-a-binary-tree/question?list=neetcode150",
+      "source_sha256": "5d2e7597785132de74d09ba0c94bd505d24c014f919a1941e8978439cef0c11d",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 4,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Breadth First Search",
+      "verified_case_count": 8,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "maximum-depth-of-binary-tree",
+      "source_url": "https://neetcode.io/problems/depth-of-binary-tree/question?list=neetcode150",
+      "source_sha256": "878134d0ff8ec7607562970c07cdf6bf3f0de6f495aed96abee2fca920661798",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Iterative DFS (Stack)",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "diameter-of-binary-tree",
+      "source_url": "https://neetcode.io/problems/binary-tree-diameter/question?list=neetcode150",
+      "source_sha256": "443d6cd3f32ac1d98fe0c9f330a7ecff5720835d513e0472538cdc87f06da8c9",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "balanced-binary-tree",
+      "source_url": "https://neetcode.io/problems/balanced-binary-tree/question?list=neetcode150",
+      "source_sha256": "cb52f02089920207f1c952db7d2cd908b72b947d576336c9b2faee00f4716cec",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "same-tree",
+      "source_url": "https://neetcode.io/problems/same-binary-tree/question?list=neetcode150",
+      "source_sha256": "0b3d3d7fe425a45ff6630f769f0f7fbdd5f4040f328c501608a51b7311404c1e",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Iterative DFS",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "subtree-of-another-tree",
+      "source_url": "https://neetcode.io/problems/subtree-of-a-binary-tree/question?list=neetcode150",
+      "source_sha256": "ddb90b994031692aebf0d8c0c8bae640671a4b44e31cceef71b0d4d1a3a19429",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Depth First Search (DFS)",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "lowest-common-ancestor-of-a-binary-search-tree",
+      "source_url": "https://neetcode.io/problems/lowest-common-ancestor-in-binary-search-tree/question?list=neetcode150",
+      "source_sha256": "4d170c0a42df43529cd016019432cc3d0c98d8d0e028027bbdbce9567be389fd",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "binary-tree-level-order-traversal",
+      "source_url": "https://neetcode.io/problems/level-order-traversal-of-binary-tree/question?list=neetcode150",
+      "source_sha256": "acd033c43f9851fa63c6423cd5bfb21e9b231b556b63826ddb473ad3d2bf36ca",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Depth First Search",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "binary-tree-right-side-view",
+      "source_url": "https://neetcode.io/problems/binary-tree-right-side-view/question?list=neetcode150",
+      "source_sha256": "d54c99f7166ebaa03dfc2e282547bafcb5ea5954a2261a24512aa9d4a1100410",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Breadth First Search",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "count-good-nodes-in-binary-tree",
+      "source_url": "https://neetcode.io/problems/count-good-nodes-in-binary-tree/question?list=neetcode150",
+      "source_sha256": "593c3d3042194b9fd48bd58ea4db853789fb40be30f314052ae17776c2c848de",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Breadth First Search",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "validate-binary-search-tree",
+      "source_url": "https://neetcode.io/problems/valid-binary-search-tree/question?list=neetcode150",
+      "source_sha256": "00d079d0e000c620af5020d76d3bc99e8b7ce543fd96276c199a10c9f6888e35",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "kth-smallest-element-in-a-bst",
+      "source_url": "https://neetcode.io/problems/kth-smallest-integer-in-bst/question?list=neetcode150",
+      "source_sha256": "79ff597334aa53940bd8c5004c388d78a577382bbfe984ae8da5ad2ebfce332d",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 6,
+      "fixture_corrections": [
+        5
+      ],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+      "source_url": "https://neetcode.io/problems/binary-tree-from-preorder-and-inorder-traversal/question?list=neetcode150",
+      "source_sha256": "778918633e6b7e0ee42e16347efe3fc88544d511b20c3933e0957ac19dfcff67",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Depth First Search (May Exceed Time Limit)",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "binary-tree-maximum-path-sum",
+      "source_url": "https://neetcode.io/problems/binary-tree-maximum-path-sum/question?list=neetcode150",
+      "source_sha256": "fa2c653dda6cc7b10f894a1a185d6c7cf20dbfe884d8a756d1b3ee5268ac4783",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Depth First Search",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "serialize-and-deserialize-binary-tree",
+      "source_url": "https://neetcode.io/problems/serialize-and-deserialize-binary-tree/question?list=neetcode150",
+      "source_sha256": "982aedd2591d9ed4b363d0bbfcdd74076654cddb52fde16b95449fe2dd171a43",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 4,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Breadth First Search",
+      "verified_case_count": 8,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": [
+        "legacy-codec-interface"
+      ]
+    },
+    {
+      "slug": "implement-trie-prefix-tree",
+      "source_url": "https://neetcode.io/problems/implement-prefix-tree/question?list=neetcode150",
+      "source_sha256": "6fb17a9b61e47e5f2431c04984a578c591ef58359905580eb673f443e73a0365",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Prefix Tree (Array)",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "design-add-and-search-words-data-structure",
+      "source_url": "https://neetcode.io/problems/design-word-search-data-structure/question?list=neetcode150",
+      "source_sha256": "e2195a1cf8ca4f85dcd0c7184157ec3a58771a968cf0383c3dd62d5277396974",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 6,
+      "fixture_corrections": [
+        9
+      ],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "word-search-ii",
+      "source_url": "https://neetcode.io/problems/search-for-word-ii/question?list=neetcode150",
+      "source_sha256": "fc806a7280b2f4896b9899ea040ca70216c86836e3f436e704e6b974213f7317",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Backtracking",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "subsets",
+      "source_url": "https://neetcode.io/problems/subsets/question?list=neetcode150",
+      "source_sha256": "91ab0010ac363c5dd60ae1a982d08f4add345760f0a7288c395316cb30918f89",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Iteration",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "combination-sum",
+      "source_url": "https://neetcode.io/problems/combination-target-sum/question?list=neetcode150",
+      "source_sha256": "0c39c1b0512142417d721fb5f89433cf05c33f0fea5217a1149af2d319f97e73",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Backtracking",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [
+        4
+      ],
+      "known_limits": []
+    },
+    {
+      "slug": "combination-sum-ii",
+      "source_url": "https://neetcode.io/problems/combination-target-sum-ii/question?list=neetcode150",
+      "source_sha256": "48e625be43703d39032389ec08d449280f487d744942e63631de47b4261ca299",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "permutations",
+      "source_url": "https://neetcode.io/problems/permutations/question?list=neetcode150",
+      "source_sha256": "bf4adbd0410fce3ea7211dcdfe1ffda94441e9781e69709bd577f48c66cd7701",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "subsets-ii",
+      "source_url": "https://neetcode.io/problems/subsets-ii/question?list=neetcode150",
+      "source_sha256": "4f30cf7cc6db1f23895a8c068848070d0de9aa44dd198e3de0bdad05d75d910c",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "generate-parentheses",
+      "source_url": "https://neetcode.io/problems/generate-parentheses/question?list=neetcode150",
+      "source_sha256": "d73b2e152c273c7ac83e56eb096dae0134bfc8f5b43434fa8b596dd54cfe8211",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [
+        0
+      ],
+      "known_limits": []
+    },
+    {
+      "slug": "word-search",
+      "source_url": "https://neetcode.io/problems/search-for-word/question?list=neetcode150",
+      "source_sha256": "9775ab19ba4c7f93467c48e8aa76a74a8cf8b60d3810a3808336e034bfd6d0c0",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Backtracking (Hash Set)",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "palindrome-partitioning",
+      "source_url": "https://neetcode.io/problems/palindrome-partitioning/question?list=neetcode150",
+      "source_sha256": "5c66334308604f49fbeb088edbb47e34e214016f54d705a05aac07c6a6101e8a",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 2,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Backtracking - II",
+      "verified_case_count": 6,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "letter-combinations-of-a-phone-number",
+      "source_url": "https://neetcode.io/problems/combinations-of-a-phone-number/question?list=neetcode150",
+      "source_sha256": "6cf6b15ee6aeb1049eaee4a7469c3a73a5d46f1642b53f5538cd4e230538dc8a",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Iteration",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "n-queens",
+      "source_url": "https://neetcode.io/problems/n-queens/question?list=neetcode150",
+      "source_sha256": "cd84cfeed0f98ab9886b8eb9b8994db456a01aceb938edb7d619f2764a3d484b",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Backtracking",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [
+        1
+      ],
+      "known_limits": []
+    },
+    {
+      "slug": "kth-largest-element-in-a-stream",
+      "source_url": "https://neetcode.io/problems/kth-largest-integer-in-a-stream/question?list=neetcode150",
+      "source_sha256": "4a04a74a1b4b6d186ba0bf188523a5ace3574c21d2226f42c793ad0f630f61bb",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Sorting",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "last-stone-weight",
+      "source_url": "https://neetcode.io/problems/last-stone-weight/question?list=neetcode150",
+      "source_sha256": "2d87939891a596907a0e03059ae2886ae074ffc8f021e9fc4ebe33c2f75b1e95",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Sorting",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "k-closest-points-to-origin",
+      "source_url": "https://neetcode.io/problems/k-closest-points-to-origin/question?list=neetcode150",
+      "source_sha256": "caef6f9a7cd188e2d14844325523b97ac920b872e8a639544e06827e954a37d0",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Sorting",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "kth-largest-element-in-an-array",
+      "source_url": "https://neetcode.io/problems/kth-largest-element-in-an-array/question?list=neetcode150",
+      "source_sha256": "6dea304cec4081cd6dabe44cb0a14e684abc88abf96966fb6669b21f2adc7d3d",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Sorting",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "task-scheduler",
+      "source_url": "https://neetcode.io/problems/task-scheduling/question?list=neetcode150",
+      "source_sha256": "83b3abfedfbd8bb795cd92f2cec0c0cf842397a367e283d78aec0f7fd0c78dec",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "design-twitter",
+      "source_url": "https://neetcode.io/problems/design-twitter-feed/question?list=neetcode150",
+      "source_sha256": "86aa41693ae3aecb5b39e497d23ec66b26ca63b3003788fc9d7cf7436930d5e2",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Sorting",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "find-median-from-data-stream",
+      "source_url": "https://neetcode.io/problems/find-median-in-a-data-stream/question?list=neetcode150",
+      "source_sha256": "2500e298157f9ac4586500814d26a5ab64906cf299021a1c3fe419621b4e6d7f",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Sorting",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "number-of-islands",
+      "source_url": "https://neetcode.io/problems/count-number-of-islands/question?list=neetcode150",
+      "source_sha256": "4b70a8c8bd7b19fbfa4a980f02f477d7b853b1b96da5e02e0803d41668ab737f",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Breadth First Search",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "max-area-of-island",
+      "source_url": "https://neetcode.io/problems/max-area-of-island/question?list=neetcode150",
+      "source_sha256": "a580c88fade925bca40eaf20d5cd6033596bde884b4aa7663d29213ac55540f2",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Breadth First Search",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "clone-graph",
+      "source_url": "https://neetcode.io/problems/clone-graph/question?list=neetcode150",
+      "source_sha256": "b75405fb8b79e7cd44e3c694ee1fd2be69298e8a5d075b9fb5ae7f2cfd78c9f3",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Breadth First Search",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [
+        "validator-clone-neighbor-order"
+      ],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "walls-and-gates",
+      "source_url": "https://neetcode.io/problems/islands-and-treasure/question?list=neetcode150",
+      "source_sha256": "68cfb240ed56c190b3480ea3230162ca7d52913b12328d8ebed9559661e85765",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force (Backtracking) (May Exceed Time Limit)",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "rotting-oranges",
+      "source_url": "https://neetcode.io/problems/rotting-fruit/question?list=neetcode150",
+      "source_sha256": "d4e78227e8d14bdcd7db0bf42a1972584d55ea254d1b8b0a16a0c5627fa86c87",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Breadth First Search (No Queue)",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [
+        2
+      ],
+      "known_limits": []
+    },
+    {
+      "slug": "pacific-atlantic-water-flow",
+      "source_url": "https://neetcode.io/problems/pacific-atlantic-water-flow/question?list=neetcode150",
+      "source_sha256": "a88280a4443159e98d99d847995cd5d9ce7e8083cca6427f5f1fd3d14648f75b",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force (Backtracking) (Time Limit Exceeded)",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "surrounded-regions",
+      "source_url": "https://neetcode.io/problems/surrounded-regions/question?list=neetcode150",
+      "source_sha256": "90570c18d874ad1fcd3409ab877c9904617835d087b1453f8efd39e8a5050d0d",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Breadth First Search",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "course-schedule",
+      "source_url": "https://neetcode.io/problems/course-schedule/question?list=neetcode150",
+      "source_sha256": "88f411991a945dabaaaf816026993c0b85231ee247034ce638a5918445cdf6b3",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Topological Sort (Kahn's Algorithm)",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "course-schedule-ii",
+      "source_url": "https://neetcode.io/problems/course-schedule-ii/question?list=neetcode150",
+      "source_sha256": "3e5ba27c0181754979be5419126e3d9428f766e6107319a22b6aa61e2d171f5e",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Topological Sort (Kahn's Algorithm)",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "graph-valid-tree",
+      "source_url": "https://neetcode.io/problems/valid-tree/question?list=neetcode150",
+      "source_sha256": "138223de9fb314c1033c14463f5ff02b9228a9159589de26ae991e8619aa974a",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Breadth First Search",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "number-of-connected-components-in-an-undirected-graph",
+      "source_url": "https://neetcode.io/problems/count-connected-components/question?list=neetcode150",
+      "source_sha256": "39c394b70dd405401ec4c4c7f7ed9d86639109aa72b800428d2b4b6342119299",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Breadth First Search",
+      "verified_case_count": 7,
+      "fixture_corrections": [
+        7
+      ],
+      "validator_findings": [],
+      "generator_findings": [
+        6
+      ],
+      "known_limits": []
+    },
+    {
+      "slug": "redundant-connection",
+      "source_url": "https://neetcode.io/problems/redundant-connection/question?list=neetcode150",
+      "source_sha256": "2e2fc05ddc44e8f34052b4c77dca9f1e67de35cdcd9559be65b08aada60f9ba5",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Cycle Detection (DFS)",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "word-ladder",
+      "source_url": "https://neetcode.io/problems/word-ladder/question?list=neetcode150",
+      "source_sha256": "4adb5618b84fce89ce455a5802f67ab4f1d22fc8b92916875077a42f0bc438c1",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Breadth First Search - I",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "network-delay-time",
+      "source_url": "https://neetcode.io/problems/network-delay-time/question?list=neetcode150",
+      "source_sha256": "f6cfdc1426f3fdb470c1f7531a4457057cd28f1df0381bb0a8c3e61d6c964203",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Depth First Search",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "reconstruct-itinerary",
+      "source_url": "https://neetcode.io/problems/reconstruct-flight-path/question?list=neetcode150",
+      "source_sha256": "b16ff6701c9dce448f62c9680ecab3a11ed44deb7f6662d2d68548136816d6ac",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Depth First Search",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "min-cost-to-connect-all-points",
+      "source_url": "https://neetcode.io/problems/min-cost-to-connect-points/question?list=neetcode150",
+      "source_sha256": "424646977a54d49260cd93cde24139c73773065e51f48ea5e8649b6966f2dad4",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Kruskal's Algorithm",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "swim-in-rising-water",
+      "source_url": "https://neetcode.io/problems/swim-in-rising-water/question?list=neetcode150",
+      "source_sha256": "129f79100856fae506df27c4704b37049f7486a6e930564aa769be6896075fe7",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "alien-dictionary",
+      "source_url": "https://neetcode.io/problems/foreign-dictionary/question?list=neetcode150",
+      "source_sha256": "49bf2091b06ecd65084fb4dceb03246b294e1cea4bbefa129f05d9814f7e2469",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 4,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Depth First Search",
+      "verified_case_count": 8,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "cheapest-flights-within-k-stops",
+      "source_url": "https://neetcode.io/problems/cheapest-flight-path/question?list=neetcode150",
+      "source_sha256": "1f0e4a0ce94ff590003253524264ee25c4ab5b605ebdc7f8f963db181f5b62fe",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Dijkstra's Algorithm",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "climbing-stairs",
+      "source_url": "https://neetcode.io/problems/climbing-stairs/question?list=neetcode150",
+      "source_sha256": "77da29ced68c2309dd43c3738c366fc076cf294dcca163455047b297b135bf33",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 5,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Dynamic Programming (Bottom-Up)",
+      "verified_case_count": 8,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "min-cost-climbing-stairs",
+      "source_url": "https://neetcode.io/problems/min-cost-climbing-stairs/question?list=neetcode150",
+      "source_sha256": "1a479d1e1c0d289694d7f83c9a7549c5789a536219f3c3bc5b5a54a983069f0c",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [
+        5
+      ],
+      "known_limits": []
+    },
+    {
+      "slug": "house-robber",
+      "source_url": "https://neetcode.io/problems/house-robber/question?list=neetcode150",
+      "source_sha256": "e9a465634afa108f8604a6cd97f1f11d086021df7a531c5cf82c2897acece2df",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "house-robber-ii",
+      "source_url": "https://neetcode.io/problems/house-robber-ii/question?list=neetcode150",
+      "source_sha256": "464c0656176750fd0a05684a53af8a836164ba09857b1eebfdbdecdaae5a2e33",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "longest-palindromic-substring",
+      "source_url": "https://neetcode.io/problems/longest-palindromic-substring/question?list=neetcode150",
+      "source_sha256": "71558bfb84acac519c08e043123c2c7de4ec1dfd605a3d5db7b337b1952bf410",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "palindromic-substrings",
+      "source_url": "https://neetcode.io/problems/palindromic-substrings/question?list=neetcode150",
+      "source_sha256": "9ff39e33b706f4ac91188d91153fb2c741513ceaa331660dfac2f8417e39e223",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "decode-ways",
+      "source_url": "https://neetcode.io/problems/decode-ways/question?list=neetcode150",
+      "source_sha256": "09456a17372a07f95b1a2f663bb6dd90d534090741110402e06b7cd0e3b61420",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "coin-change",
+      "source_url": "https://neetcode.io/problems/coin-change/question?list=neetcode150",
+      "source_sha256": "a6e2e8c3410974ba4cc045b7a369661fc05eb214e6f268d1c91822ebd3e2646f",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "maximum-product-subarray",
+      "source_url": "https://neetcode.io/problems/maximum-product-subarray/question?list=neetcode150",
+      "source_sha256": "a496ddf1ba129db77ac10edfa8a3334d08e51dbbdada8acde9d2bb7d7c086b12",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "word-break",
+      "source_url": "https://neetcode.io/problems/word-break/question?list=neetcode150",
+      "source_sha256": "5ad8c814f61e482548f1cde9361030ee71fe48b0d2cc89a61111e8d0e910c526",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "longest-increasing-subsequence",
+      "source_url": "https://neetcode.io/problems/longest-increasing-subsequence/question?list=neetcode150",
+      "source_sha256": "fd09c4d567809e0af93bea99caa3b6e3c2b6742553632f524174bac8aa66be89",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "partition-equal-subset-sum",
+      "source_url": "https://neetcode.io/problems/partition-equal-subset-sum/question?list=neetcode150",
+      "source_sha256": "16147e37896b90b90e9100ab6e2358dbd327a33ef77a547255d7da40b768536b",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "unique-paths",
+      "source_url": "https://neetcode.io/problems/count-paths/question?list=neetcode150",
+      "source_sha256": "f17ec01a1a606a269ce8a5400ef8086885bea4f2022c02773cce3c30b62d0cb7",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "longest-common-subsequence",
+      "source_url": "https://neetcode.io/problems/longest-common-subsequence/question?list=neetcode150",
+      "source_sha256": "cba925f4b6071de64e17e0b2eedc6aeaf813de09d4656298dc1ad49c40c262c5",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
+      "source_url": "https://neetcode.io/problems/buy-and-sell-crypto-with-cooldown/question?list=neetcode150",
+      "source_sha256": "eea0cae11f1e03f241c4b6ce0a8cf6b0f2942fa5a17d76c60b3c3d4a1b40e827",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "coin-change-ii",
+      "source_url": "https://neetcode.io/problems/coin-change-ii/question?list=neetcode150",
+      "source_sha256": "4c710341f145f4d67fc6effa5a6c1138c8cffebe51dbcd774c258aee19b2ba89",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": [
+        "numeric-range-coin-change-ii"
+      ]
+    },
+    {
+      "slug": "target-sum",
+      "source_url": "https://neetcode.io/problems/target-sum/question?list=neetcode150",
+      "source_sha256": "d99643c8ceff0d6086c29ba2e2fd978965c67b217525e94a1c0275db014a6444",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "interleaving-string",
+      "source_url": "https://neetcode.io/problems/interleaving-string/question?list=neetcode150",
+      "source_sha256": "e5569bb7a38fc9b09a05a519189a50e562bdfff4373d580cf04fdf104ba72cc1",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "longest-increasing-path-in-a-matrix",
+      "source_url": "https://neetcode.io/problems/longest-increasing-path-in-matrix/question?list=neetcode150",
+      "source_sha256": "eef3b63f1226437331a5dae823ab2d6ca99c442a1d76c4690a6ab4af04294086",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "distinct-subsequences",
+      "source_url": "https://neetcode.io/problems/count-subsequences/question?list=neetcode150",
+      "source_sha256": "cffcb8911bf4bc260d70669d769d01ac79121471f2cd3f217207a84b42314354",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": [
+        "numeric-range-distinct-subsequences"
+      ]
+    },
+    {
+      "slug": "edit-distance",
+      "source_url": "https://neetcode.io/problems/edit-distance/question?list=neetcode150",
+      "source_sha256": "7863da974d5530c542f3cae59b4bf45b9703136b79194007f08cff8c31460286",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "burst-balloons",
+      "source_url": "https://neetcode.io/problems/burst-balloons/question?list=neetcode150",
+      "source_sha256": "e21a313a20c3ed0bc4b6eea3ee88c43e5a5fac9197454d3e9e29cc7c1d4a0999",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force (Recursion)",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "regular-expression-matching",
+      "source_url": "https://neetcode.io/problems/regular-expression-matching/question?list=neetcode150",
+      "source_sha256": "7eb52cf8fd1bf81fefd1f548075e72ffe4e2b71e3df14078be1e8f68756a987b",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 4,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 8,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "maximum-subarray",
+      "source_url": "https://neetcode.io/problems/maximum-subarray/question?list=neetcode150",
+      "source_sha256": "d437ec5271f47249f960c02c5eea86789c60066b0a0848ea8aa485215040f1d8",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "jump-game",
+      "source_url": "https://neetcode.io/problems/jump-game/question?list=neetcode150",
+      "source_sha256": "332584ed8cec742b751e67fb1ecaef3cb114e965a916151982c58d55fd53e8b2",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "jump-game-ii",
+      "source_url": "https://neetcode.io/problems/jump-game-ii/question?list=neetcode150",
+      "source_sha256": "7148d955ef8ec838fb64d4980107a68e2a9370e31019dbbacd916b46880a99dc",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "gas-station",
+      "source_url": "https://neetcode.io/problems/gas-station/question?list=neetcode150",
+      "source_sha256": "1e8cfb17ce9a745de64eb9dc87414b1a7c7f0fe266110755586bf0e5459bbef9",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "hand-of-straights",
+      "source_url": "https://neetcode.io/problems/hand-of-straights/question?list=neetcode150",
+      "source_sha256": "4ad0cd6b7a730c9ee474413b85fe6abdbf4595060987996e7e162cd1eece0ec1",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Sorting",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "merge-triplets-to-form-target-triplet",
+      "source_url": "https://neetcode.io/problems/merge-triplets-to-form-target/question?list=neetcode150",
+      "source_sha256": "a5b60c64105a9ef2d060201eddd9448f604238623c15b0f9246140e62ebc1240",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Greedy",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "partition-labels",
+      "source_url": "https://neetcode.io/problems/partition-labels/question?list=neetcode150",
+      "source_sha256": "836934de93ada5b507314d7c136e53105d5f9ef222a38e35786611908686c933",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "independent exhaustive enumeration of every possible cut for Partition Labels",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "valid-parenthesis-string",
+      "source_url": "https://neetcode.io/problems/valid-parenthesis-string/question?list=neetcode150",
+      "source_sha256": "aade682210dfaf72533b518b8937e4688ee5bd6544053b7c362d5e8e357e9cfc",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "insert-interval",
+      "source_url": "https://neetcode.io/problems/insert-new-interval/question?list=neetcode150",
+      "source_sha256": "9042cc411911cd3754dcc8b1eeb008990ac8f39a248a086e80bd9656f07b495c",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Binary Search",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "merge-intervals",
+      "source_url": "https://neetcode.io/problems/merge-intervals/question?list=neetcode150",
+      "source_sha256": "6c0e9433178e65bde8cbe387de575541723b9040fc53e9596bc75516840f5329",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Sweep Line Algorithm",
+      "verified_case_count": 7,
+      "fixture_corrections": [
+        6
+      ],
+      "validator_findings": [
+        "validator-merge-intervals-order"
+      ],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "non-overlapping-intervals",
+      "source_url": "https://neetcode.io/problems/non-overlapping-intervals/question?list=neetcode150",
+      "source_sha256": "1e1a73866c7982ae31c0fc96bdc54358f7cfa56702bdf3bd33b96c839842936d",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "meeting-rooms",
+      "source_url": "https://neetcode.io/problems/meeting-schedule/question?list=neetcode150",
+      "source_sha256": "83c838dc8bfdf4d8f66164563b89eccc8e5bed6fe1ea03d3f03a9ce1e9c795f5",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "meeting-rooms-ii",
+      "source_url": "https://neetcode.io/problems/meeting-schedule-ii/question?list=neetcode150",
+      "source_sha256": "4fc7016d06686339a995447d8fd2cb6ddd0fef96b6aec09f47350239fab03cf4",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Min Heap",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "minimum-interval-to-include-each-query",
+      "source_url": "https://neetcode.io/problems/minimum-interval-including-query/question?list=neetcode150",
+      "source_sha256": "aa96c7acd27b66aa03740409d08ce2e311a32cd41a0090b23761ff3e139cdd44",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "single-number",
+      "source_url": "https://neetcode.io/problems/single-number/question?list=neetcode150",
+      "source_sha256": "4f1ad71d5936b65b144f8164b99d998f77b01e08d53b5dbd5dc640b70cd91028",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "number-of-1-bits",
+      "source_url": "https://neetcode.io/problems/number-of-one-bits/question?list=neetcode150",
+      "source_sha256": "17b0fa6ea63b344d7224ee768aa461dcefdf50c1a733a23beadeca4134044fad",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Bit Mask - I",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "counting-bits",
+      "source_url": "https://neetcode.io/problems/counting-bits/question?list=neetcode150",
+      "source_sha256": "c08b19a6e81ac293afb3f6dc889b71503ff08890dae952d7cb5a816f5b0c19d0",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Bit Manipulation - I",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "reverse-bits",
+      "source_url": "https://neetcode.io/problems/reverse-bits/question?list=neetcode150",
+      "source_sha256": "47c6e67125faf6ecc106aa9887322e8c165951548dd628e727918807b80ec02d",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "missing-number",
+      "source_url": "https://neetcode.io/problems/missing-number/question?list=neetcode150",
+      "source_sha256": "f1e37408d154242a650c1867f3502d2b33c0dd3587f1532442030d1fe3b9840f",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Sorting",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "sum-of-two-integers",
+      "source_url": "https://neetcode.io/problems/sum-of-two-integers/question?list=neetcode150",
+      "source_sha256": "31f34fc9357575d31ca86cf923952726ff99abbab6f26a83d83a6be9c4c1b7d7",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "reverse-integer",
+      "source_url": "https://neetcode.io/problems/reverse-integer/question?list=neetcode150",
+      "source_sha256": "7870c08e34a37aa00487de634d1ab90456948b1c2adb1e2b672b88722a1f5f53",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "rotate-image",
+      "source_url": "https://neetcode.io/problems/rotate-matrix/question?list=neetcode150",
+      "source_sha256": "1ebd45184eb1b7552b7f72482616b9fcd1c986cc0543eb789b7431b3dd7bb197",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "spiral-matrix",
+      "source_url": "https://neetcode.io/problems/spiral-matrix/question?list=neetcode150",
+      "source_sha256": "00b910e3cddaf43be8935aac97139a6301a681824e6de08d0cfe76164c5fe3c5",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "set-matrix-zeroes",
+      "source_url": "https://neetcode.io/problems/set-zeroes-in-matrix/question?list=neetcode150",
+      "source_sha256": "b1b99c5c0734e2b13e95edc9558d3d3b141323a385a0097103eedfaf167108d9",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "happy-number",
+      "source_url": "https://neetcode.io/problems/non-cyclical-number/question?list=neetcode150",
+      "source_sha256": "687eac13095cff124a89e37c3768cb95c3cd3961fb8aa85809dd471623614137",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Hash Set",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [
+        7
+      ],
+      "known_limits": []
+    },
+    {
+      "slug": "plus-one",
+      "source_url": "https://neetcode.io/problems/plus-one/question?list=neetcode150",
+      "source_sha256": "b34d87d88d872f20e887bbf4a999df6b07028476acf0d2e67835bc8291180abd",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Recursion",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "powx-n",
+      "source_url": "https://neetcode.io/problems/pow-x-n/question?list=neetcode150",
+      "source_sha256": "ea8ee0aac5aa2df485e4f496ca23544b1f4c6fb94bcf857357a2d904a4aea279",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 4,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Brute Force",
+      "verified_case_count": 8,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [
+        8
+      ],
+      "known_limits": []
+    },
+    {
+      "slug": "multiply-strings",
+      "source_url": "https://neetcode.io/problems/multiply-strings/question?list=neetcode150",
+      "source_sha256": "0cabbaf73829d532d03195af371ebf314abe9b03957a986edc3c6d20deb83311",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Multiplication & Addition",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    },
+    {
+      "slug": "detect-squares",
+      "source_url": "https://neetcode.io/problems/count-squares/question?list=neetcode150",
+      "source_sha256": "9905667d11847bffbbc9b74f495a344d8f61ee7e244cf957bdacdaedce0b51ee",
+      "source_review": "question semantics and stated constraints reviewed",
+      "visible_cases": 3,
+      "internal_cases": 4,
+      "expected_values_verification": "alternate bundled NeetCode implementation from the selected Solutions reference: Hash Map - I",
+      "verified_case_count": 7,
+      "fixture_corrections": [],
+      "validator_findings": [],
+      "generator_findings": [],
+      "known_limits": []
+    }
+  ],
+  "evidence_files": {
+    "regression_tests": "tests/test_neetcode_case_audit.py",
+    "reference_audit_script": "scripts/check-python-interfaces.py",
+    "generator_regressions": "tests/test_case_generation.py"
+  },
+  "integration": {
+    "status": "corrections_applied",
+    "fixture_replacements": 10,
+    "generator_bounds_corrected": 9,
+    "validators_corrected": [
+      "validator-two-sum-order",
+      "validator-merge-intervals-order",
+      "validator-reorder-identity",
+      "validator-reverse-k-identity",
+      "validator-merge-linked-identity",
+      "validator-clone-neighbor-order"
+    ],
+    "remaining_limits": "See known_limits; numeric range and documented legacy language interfaces are not represented as full parity."
+  },
+  "verification": {
+    "python_tests_passed": 95,
+    "browser_tests_passed": 26,
+    "reference_interfaces_passed": 150,
+    "reference_cases_passed": 1025
+  }
+}

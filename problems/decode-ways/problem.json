@@ -5,7 +5,7 @@
   "tags": [
     "1-D Dynamic Programming"
   ],
-  "statement": "Decode a digit string by mapping 1 through 26 to A through Z. Count sequences that consume the entire string. A code cannot start with zero, and zero alone has no mapping.",
+  "statement": "Decode a digit string by mapping 1 through 26 to A through Z. Count groupings that consume the entire string. A group cannot have a leading zero, and zero alone is invalid. The answer fits in a signed 32-bit integer.\n\nConstraints:\n- `1 <= s.length <= 100`\n- `s` consists of digits",
   "entrypoint": "numDecodings",
   "parameters": [
     {

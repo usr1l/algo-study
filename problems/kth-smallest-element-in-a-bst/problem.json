@@ -5,7 +5,7 @@
   "tags": [
     "Trees"
   ],
-  "statement": "In a binary search tree with distinct keys, return the kth smallest value. The rank starts at one and is within the tree size.",
+  "statement": "In a binary search tree with distinct keys, return the kth smallest value. The rank starts at one and is within the tree size.\n\nConstraints:\n- `1 <= k <= The number of nodes in the tree <= 10,000`.\n- `0 <= Node.val <= 10,000`",
   "entrypoint": "kthSmallest",
   "parameters": [
     {

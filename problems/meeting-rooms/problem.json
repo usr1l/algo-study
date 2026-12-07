@@ -5,7 +5,7 @@
   "tags": [
     "Intervals"
   ],
-  "statement": "Decide whether one person can attend every meeting. Each meeting occupies its start time through, but excluding, its end time. Meetings can arrive in any order.",
+  "statement": "Decide whether one person can attend every meeting. Each meeting occupies its start time through, but excluding, its end time. Meetings can arrive in any order.\n\nConstraints:\n- `0 <= intervals.length <= 500`\n- `0 <= intervals[i].start < intervals[i].end <= 1,000,000`",
   "entrypoint": "canAttendMeetings",
   "parameters": [
     {

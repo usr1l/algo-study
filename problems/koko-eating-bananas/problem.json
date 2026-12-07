@@ -5,7 +5,7 @@
   "tags": [
     "Binary Search"
   ],
-  "statement": "Each hour you choose one banana pile and eat up to k bananas from it. Leftover time that hour cannot be transferred. Return the smallest positive k that finishes all piles in at most h hours. The deadline is feasible.",
+  "statement": "Each hour you choose one banana pile and eat up to k bananas from it. Leftover time that hour cannot be transferred. Return the smallest positive k that finishes all piles in at most h hours. The deadline is feasible.\n\nConstraints:\n- `1 <= piles.length <= 10,000`\n- `piles.length <= h <= 1,000,000,000`\n- `1 <= piles[i] <= 1,000,000,000`",
   "entrypoint": "minEatingSpeed",
   "parameters": [
     {

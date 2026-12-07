@@ -5,7 +5,7 @@
   "tags": [
     "Heap / Priority Queue"
   ],
-  "statement": "Repeatedly smash the two heaviest stones. If their weights differ, return the difference to the pile as a new stone. Equal stones both disappear. Report the weight left, or zero if the pile is empty.",
+  "statement": "Repeatedly smash the two heaviest stones. If their weights differ, return the difference to the pile as a new stone. Equal stones both disappear. Report the weight left, or zero if the pile is empty.\n\nConstraints:\n- `1 <= stones.length <= 20`\n- `1 <= stones[i] <= 100`",
   "entrypoint": "lastStoneWeight",
   "parameters": [
     {

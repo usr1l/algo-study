@@ -5,7 +5,7 @@
   "tags": [
     "Arrays & Hashing"
   ],
-  "statement": "Return the k distinct values that occur most often. The cutoff is unambiguous. You may return the selected values in any order.",
+  "statement": "Return the k distinct values that occur most often. The cutoff is unambiguous. You may return the selected values in any order.\n\nConstraints:\n- `1 <= nums.length <= 10^4`.\n- `-1000 <= nums[i] <= 1000`\n- `1 <= k <= number of distinct elements in nums`.",
   "entrypoint": "topKFrequent",
   "parameters": [
     {

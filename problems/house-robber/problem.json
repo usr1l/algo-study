@@ -5,7 +5,7 @@
   "tags": [
     "1-D Dynamic Programming"
   ],
-  "statement": "Choose houses along a street to maximize the sum of the nonnegative amounts you take. You may not choose neighboring houses. Return the maximum sum.",
+  "statement": "Choose houses along a street to maximize the sum of the nonnegative amounts you take. You may not choose neighboring houses. Return the maximum sum.\n\nConstraints:\n- `1 <= nums.length <= 100`\n- `0 <= nums[i] <= 100`",
   "entrypoint": "rob",
   "parameters": [
     {

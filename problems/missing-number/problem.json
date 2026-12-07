@@ -5,7 +5,7 @@
   "tags": [
     "Bit Manipulation"
   ],
-  "statement": "The n distinct entries are drawn from 0 through n inclusive. Find the single absent number in linear time with constant extra space.",
+  "statement": "The n distinct entries of nums are drawn from 0 through n inclusive. Return the single missing value.\n\nFollow-up: achieve O(n) runtime with O(1) additional space.\n\nConstraints:\n- `1 <= nums.length <= 1000`",
   "entrypoint": "missingNumber",
   "parameters": [
     {

@@ -23,6 +23,43 @@ class TreeNode {
 }
 
 class Nodes {
+    record ListSnapshot(List<ListNode> nodes, List<Integer> values) {}
+
+    static ListSnapshot snapshotList(Object head) {
+        List<ListNode> nodes = new ArrayList<>();
+        List<Integer> values = new ArrayList<>();
+        for (ListNode node = (ListNode) head; node != null; node = node.next) {
+            nodes.add(node);
+            values.add(node.val);
+        }
+        return new ListSnapshot(nodes, values);
+    }
+
+    static void validateList(Object head, ListSnapshot original, String mode, int groupSize) {
+        ListNode current = (ListNode) head;
+        int count = original.nodes().size();
+        List<Integer> order = new ArrayList<>();
+        Map<ListNode, Integer> values = new IdentityHashMap<>();
+        Set<ListNode> seen = Collections.newSetFromMap(new IdentityHashMap<>());
+        for (int i = 0; i < count; i++) {
+            order.add(mode.equals("reorder-list") ? (i % 2 == 0 ? i / 2 : count - 1 - i / 2) : i);
+            values.put(original.nodes().get(i), original.values().get(i));
+        }
+        if (mode.equals("reverse-k-group")) {
+            if (groupSize <= 0) throw new IllegalArgumentException("k must be positive.");
+            for (int start = 0; start + groupSize <= count; start += groupSize)
+                Collections.reverse(order.subList(start, start + groupSize));
+        }
+        for (int index : order) {
+            if (!values.containsKey(current) || !seen.add(current) || current.val != values.get(current))
+                throw new IllegalArgumentException("Relink the original nodes without changing node values.");
+            if (!mode.equals("merge-linked") && current != original.nodes().get(index))
+                throw new IllegalArgumentException("Relink the original nodes in the required position order.");
+            current = current.next;
+        }
+        if (current != null) throw new IllegalArgumentException("The result contains extra nodes or a cycle.");
+    }
+
     static ListNode readList(DataInputStream in) throws IOException {
         int count = in.readInt();
         ListNode sentinel = new ListNode(), tail = sentinel;

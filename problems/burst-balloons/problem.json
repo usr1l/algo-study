@@ -5,7 +5,7 @@
   "tags": [
     "2-D Dynamic Programming"
   ],
-  "statement": "Burst all balloons in an order of your choice. Bursting a balloon earns its value times the values of its nearest remaining neighbors on each side, using 1 for a missing neighbor. Return the largest attainable total.",
+  "statement": "Burst all balloons in an order of your choice. Bursting a balloon earns its value times the values of its nearest remaining neighbors on each side, using 1 for a missing neighbor. Return the largest attainable total.\n\nConstraints:\n- `n == nums.length`\n- `1 <= n <= 300`\n- `0 <= nums[i] <= 100`",
   "entrypoint": "maxCoins",
   "parameters": [
     {

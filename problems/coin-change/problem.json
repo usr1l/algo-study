@@ -5,7 +5,7 @@
   "tags": [
     "1-D Dynamic Programming"
   ],
-  "statement": "With unlimited copies of each positive coin denomination, return the minimum number of coins needed to total amount exactly. Return -1 if impossible.",
+  "statement": "With unlimited copies of each positive coin denomination, return the minimum number of coins needed to total amount exactly. Return -1 if impossible.\n\nConstraints:\n- `1 <= coins.length <= 10`\n- `1 <= coins[i] <= 2^31 - 1`\n- `0 <= amount <= 10000`",
   "entrypoint": "coinChange",
   "parameters": [
     {

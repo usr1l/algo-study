@@ -5,7 +5,7 @@
   "tags": [
     "Heap / Priority Queue"
   ],
-  "statement": "Each uppercase task takes one time slot. At least cooldown other slots (tasks or idle) must separate identical labels. Reorder the tasks to minimize the total number of slots and return that minimum.",
+  "statement": "Each uppercase task takes one time slot. At least n other slots (tasks or idle) must separate identical labels. Reorder the tasks to minimize the total number of slots and return that minimum.\n\nConstraints:\n- `1 <= tasks.length <= 10000`\n- `0 <= n <= 100`",
   "entrypoint": "leastInterval",
   "parameters": [
     {

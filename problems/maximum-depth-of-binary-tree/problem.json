@@ -5,7 +5,7 @@
   "tags": [
     "Trees"
   ],
-  "statement": "Count the nodes on the longest path from the root to a leaf. The depth of an empty tree is zero.",
+  "statement": "Count the nodes on the longest path from the root to a leaf. The depth of an empty tree is zero.\n\nConstraints:\n- `0 <= The number of nodes in the tree <= 100`.\n- `-100 <= Node.val <= 100`",
   "entrypoint": "maxDepth",
   "parameters": [
     {

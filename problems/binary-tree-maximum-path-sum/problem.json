@@ -5,7 +5,7 @@
   "tags": [
     "Trees"
   ],
-  "statement": "Find the maximum sum of node values along any nonempty simple path in the tree. A path may start and end anywhere but must follow parent-child edges without repeating nodes.",
+  "statement": "Find the maximum sum of node values along any nonempty simple path in the tree. A path may start and end anywhere but must follow parent-child edges without repeating nodes.\n\nConstraints:\n- `1 <= The number of nodes in the tree <= 30000`.\n- `-1000 <= Node.val <= 1000`",
   "entrypoint": "maxPathSum",
   "parameters": [
     {

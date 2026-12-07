@@ -7,7 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "vendor" / "sortedcontainers-2.4.0-py2.py3-none-any.whl"))
 from study.runners.python_prelude import names
-from study.runners.nodes import Interval, ListNode, TreeNode, from_fixture, to_fixture
+from study.runners.nodes import Interval, ListNode, TreeNode, from_fixture, snapshot_list, to_fixture, validate_list
 from study.runners.python_adapters import invoke, node_type
 
 source, entrypoint, interface_json, result, returns, compare, *parameters = sys.argv[1:]
@@ -26,6 +26,9 @@ spec.loader.exec_module(module)
 args = [from_fixture(value, kind) for value, kind in zip(json.load(sys.stdin), parameters)]
 # Retain original containers even if the function mutates its input.
 originals = [args[0], *args[0]] if compare == "deep-copy" else []
+linked = snapshot_list(args[0]) if compare in ('reorder-list', 'reverse-k-group', 'merge-linked') else None
+if compare == 'merge-linked':
+    linked += snapshot_list(args[1])
 legacy = callable(getattr(module, entrypoint, None))
 if legacy:
     answer = getattr(module, entrypoint)(*args)
@@ -33,6 +36,8 @@ elif interface:
     answer = invoke(module, interface, args)
 else:
     answer = getattr(module.Solution(), entrypoint)(*args)
+if linked is not None:
+    validate_list(answer, linked, compare, args[1] if compare == 'reverse-k-group' else 0)
 if compare == "deep-copy" and (legacy or not interface or interface['adapter'] != 'graph'):
     if not isinstance(answer, list) or not all(isinstance(row, list) for row in answer):
         raise TypeError("Return an adjacency list containing lists.")

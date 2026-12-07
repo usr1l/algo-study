@@ -44,16 +44,16 @@
   {
     "args": [
       [
-        -3,
-        5,
-        4
+        0,
+        8,
+        7
       ],
       1
     ],
     "expected": [
-      -3,
-      5,
-      4
+      0,
+      8,
+      7
     ],
     "name": "Edge case: Group size one",
     "kind": "edge"

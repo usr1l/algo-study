@@ -8,6 +8,9 @@ SIGNATURES = {
     "alien-order": (["string[]"], "string"),
     "longest-palindrome": (["string"], "string"),
     "deep-copy": (["int[][]"], "int[][]"),
+    "reorder-list": (["ListNode"], "ListNode"),
+    "reverse-k-group": (["ListNode", "int"], "ListNode"),
+    "merge-linked": (["ListNode", "ListNode"], "ListNode"),
 }
 
 
@@ -72,6 +75,9 @@ def matches(mode, actual, expected, args):
         return sorted(map(_as_tuple, actual)) == sorted(map(_as_tuple, expected))
     if mode == "unordered-nested":
         return _unordered_rows(actual) == _unordered_rows(expected)
+    if mode == 'deep-copy':
+        # Rows identify labeled graph nodes; a node's neighbor order is immaterial.
+        return [sorted(row) for row in actual] == [sorted(row) for row in expected]
     if mode == "approximate":
         if isinstance(expected, list):
             return len(actual) == len(expected) and all(_close(a, b) for a, b in zip(actual, expected))

@@ -5,7 +5,7 @@
   "tags": [
     "Two Pointers"
   ],
-  "statement": "Find all distinct groups of three values that sum to zero using different array positions. Repeated values are allowed when enough positions exist. The order of the groups and of values within them is arbitrary.",
+  "statement": "Find all distinct groups of three values that sum to zero using different array positions. Repeated values are allowed when enough positions exist. The order of the groups and of values within them is arbitrary.\n\nConstraints:\n- `3 <= nums.length <= 3000`\n- `-10^5 <= nums[i] <= 10^5`",
   "entrypoint": "threeSum",
   "parameters": [
     {

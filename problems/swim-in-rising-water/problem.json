@@ -5,7 +5,7 @@
   "tags": [
     "Advanced Graphs"
   ],
-  "statement": "At time t you can visit cells of elevation at most t. In a square grid, find the earliest time you can move from top left to bottom right using four-direction moves. Moving takes no time.",
+  "statement": "Each cell of a square grid has a distinct elevation. At time t, cells with elevation at most t can be visited. Movement between four-direction neighbors takes no time. Return the earliest time at which the top-left cell can reach the bottom-right cell.\n\nConstraints:\n- `grid.length == grid[i].length`\n- `1 <= grid.length <= 50`\n- `0 <= grid[i][j] < n^2`\n- All grid elevations are distinct.",
   "entrypoint": "swimInWater",
   "parameters": [
     {

@@ -5,7 +5,7 @@
   "tags": [
     "Linked List"
   ],
-  "statement": "Reverse the links inside each consecutive block of k nodes. Leave the final block in its original order if it contains fewer than k nodes. Return the new head.",
+  "statement": "Reverse the links in each consecutive group of k nodes and return the resulting head. Leave a final group shorter than k unchanged. Modify only next pointers; preserve every node value.\n\nConstraints:\n- Let n be the list length.\n- `1 <= k <= n <= 5000`\n- `0 <= Node.val <= 100`",
   "entrypoint": "reverseKGroup",
   "parameters": [
     {
@@ -59,5 +59,6 @@
     ],
     "adapter": "call",
     "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/reverse-nodes-in-k-group.md"
-  }
+  },
+  "compare": "reverse-k-group"
 }

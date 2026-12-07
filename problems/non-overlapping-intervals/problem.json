@@ -5,7 +5,7 @@
   "tags": [
     "Intervals"
   ],
-  "statement": "Remove as few intervals as possible so that the remaining intervals do not overlap. An interval can start exactly when another ends. Return the number of removals.",
+  "statement": "Remove as few intervals as possible so that the remaining intervals do not overlap. An interval can start exactly when another ends. Return the number of removals.\n\nConstraints:\n- `1 <= intervals.length <= 100,000`\n- `intervals[i].length == 2`\n- `-50000 <= starti < endi <= 50000`",
   "entrypoint": "eraseOverlapIntervals",
   "parameters": [
     {

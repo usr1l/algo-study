@@ -131,7 +131,12 @@ def _transform(slug, case, rng):
         offset = rng.randint(1, 24)
         change = lambda value: value + offset
     else:
-        factor = rng.randint(2, 3)
+        maximum = 3
+        if slug == 'combination-sum':
+            maximum = min(maximum, 30 // max([args[1], *args[0]]))
+        elif slug == 'min-cost-climbing-stairs':
+            maximum = min(maximum, 100 // max([1, *args[0]]))
+        factor = rng.randint(2, maximum) if maximum >= 2 else 1
         change = lambda value: value * factor
     for i in indices:
         args[i] = _map(args[i], change)
@@ -222,7 +227,7 @@ def _board(rng, slug):
             result[i] = min(gates, default=infinity)
         return [[row]], [result]
     if slug == "rotting-oranges":
-        row = rng.choices([0, 1, 2], k=rng.randint(2, 14))
+        row = rng.choices([0, 1, 2], k=rng.randint(2, 10))
         cells, minutes = row.copy(), 0
         while 1 in cells:
             next_cells = [
@@ -260,7 +265,8 @@ def _graph(rng, slug):
         "graph-valid-tree",
         "number-of-connected-components-in-an-undirected-graph",
     }:
-        edges = rng.sample(path, rng.randint(0, n - 1))
+        minimum = int(slug == 'number-of-connected-components-in-an-undirected-graph')
+        edges = rng.sample(path, rng.randint(minimum, n - 1))
         return [n, edges], (
             len(edges) == n - 1
         ) if slug == "graph-valid-tree" else n - len(edges)
@@ -387,7 +393,8 @@ def _linked_list_cycle(_slug, rng, _seed):
 def _copy_list_with_random_pointer(_slug, rng, seed):
     args = seed["args"]
     answer = seed["expected"]
-    offset = rng.randint(1, 100)
+    values = [row[1] for row in args[0]]
+    offset = rng.randint(-100 - min(values, default=0), 100 - max(values, default=0))
     translated = [[i, value + offset, link, rand] for i, value, link, rand in args[0]]
     return [translated, args[1]], [
         [i, value + offset, link, rand] for i, value, link, rand in answer
@@ -474,7 +481,7 @@ def _serialize_and_deserialize_binary_tree(_slug, rng, seed):
 
 
 def _enumerated_boards(slug, rng, _seed):
-    n = rng.randint(1, 8 if slug == "generate-parentheses" else 9)
+    n = rng.randint(1, 7 if slug == "generate-parentheses" else 8)
     return [n], _balanced_strings(n) if slug == "generate-parentheses" else _queens(n)
 
 
@@ -593,7 +600,7 @@ def _reverse_integer(_slug, rng, _seed):
 
 
 def _happy_number(_slug, rng, _seed):
-    n = rng.randint(1, 10000)
+    n = rng.randint(1, 1000)
     cur, seen = n, set()
     while cur not in seen and cur != 1:
         seen.add(cur)
@@ -607,7 +614,8 @@ def _plus_one(_slug, rng, _seed):
 
 
 def _powx_n(_slug, rng, _seed):
-    x, n = rng.choice([-3.0, -2.0, -0.5, 0.5, 2.0, 3.0]), rng.randint(-12, 12)
+    x = rng.choice([-3.0, -2.0, -0.5, 0.5, 2.0, 3.0])
+    n = rng.choice([value for value in range(-12, 13) if abs(x**value) <= 10000])
     return [x, n], x**n
 
 

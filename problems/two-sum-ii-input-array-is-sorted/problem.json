@@ -5,7 +5,7 @@
   "tags": [
     "Two Pointers"
   ],
-  "statement": "The numbers are sorted in nondecreasing order and exactly one pair of distinct indices adds to target. Return their one-based positions in increasing order using constant extra space.",
+  "statement": "The numbers are sorted in nondecreasing order and exactly one pair of distinct indices adds to target. Return their one-based positions in increasing order using constant extra space.\n\nConstraints:\n- `2 <= numbers.length <= 30000`\n- `-1000 <= numbers[i] <= 1000`\n- `-1000 <= target <= 1000`",
   "entrypoint": "twoSum",
   "parameters": [
     {

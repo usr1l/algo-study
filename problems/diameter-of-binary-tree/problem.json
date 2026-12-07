@@ -5,7 +5,7 @@
   "tags": [
     "Trees"
   ],
-  "statement": "Return the maximum number of edges on a path between two tree nodes. The path may lie entirely below the root.",
+  "statement": "Return the maximum number of edges on a path between two tree nodes. The path may lie entirely below the root.\n\nConstraints:\n- `1 <= number of nodes in the tree <= 100`\n- `-100 <= Node.val <= 100`",
   "entrypoint": "diameterOfBinaryTree",
   "parameters": [
     {

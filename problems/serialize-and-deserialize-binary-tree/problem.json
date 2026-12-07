@@ -5,7 +5,7 @@
   "tags": [
     "Trees"
   ],
-  "statement": "Build a binary-tree serializer and deserializer. This local interface checks each direction separately. The level format is a comma-separated breadth-first sequence of integer values and # missing-child markers with trailing # omitted. An empty tree is the empty string. The wire format uses preorder (root, left, right), includes every missing child as #, and joins tokens with commas. In serialize mode, read level format and produce wire format. In deserialize mode, reverse the conversion.",
+  "statement": "Build a binary-tree serializer and deserializer. This local interface checks each direction separately. The level format is a comma-separated breadth-first sequence of integer values and # missing-child markers with trailing # omitted. An empty tree is the empty string. The wire format uses preorder (root, left, right), includes every missing child as #, and joins tokens with commas. In serialize mode, read level format and produce wire format. In deserialize mode, reverse the conversion.\n\nConstraints:\n- `0 <= The number of nodes in the tree <= 10,000`.\n- `-1000 <= Node.val <= 1000`",
   "entrypoint": "treeCodec",
   "parameters": [
     {
@@ -56,7 +56,7 @@
     ],
     "adapter": "tree-codec",
     "source": "https://github.com/neetcode-gh/leetcode/blob/2736633bf3d8a81115b10f299306be91cf822f39/articles/serialize-and-deserialize-binary-tree.md",
-    "statement": "Implement Codec.serialize and Codec.deserialize for a binary tree. Serialization returns a string; deserialization reconstructs the original tree structure and values. Choose your own encoding format.",
+    "statement": "Implement Codec.serialize and Codec.deserialize for a binary tree. Serialization returns a string; deserialization reconstructs the original tree structure and values. Choose your own encoding format.\n\nConstraints:\n- `0 <= The number of nodes in the tree <= 10,000`.\n- `-1000 <= Node.val <= 1000`",
     "fixture_note": "JSON fixtures retain the legacy mode, level-order input and preorder wire strings for test storage. Python tests exercise serialize and deserialize on separate instances and check tree structure and values; your wire format is unrestricted."
   }
 }

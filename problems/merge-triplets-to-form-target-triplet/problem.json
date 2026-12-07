@@ -5,7 +5,7 @@
   "tags": [
     "Greedy"
   ],
-  "statement": "Choose one or more triples. Their merge takes the maximum separately in each coordinate. Determine whether some choice merges to exactly target.",
+  "statement": "Choose one or more triples. Their merge takes the maximum separately in each coordinate. Determine whether some choice merges to exactly target.\n\nConstraints:\n- `1 <= triplets.length <= 1000`\n- `1 <= ai, bi, ci, x, y, z <= 100`",
   "entrypoint": "mergeTriplets",
   "parameters": [
     {

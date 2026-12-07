@@ -5,7 +5,7 @@
   "tags": [
     "Graphs"
   ],
-  "statement": "Transform beginWord into endWord, changing exactly one letter at a time. Every word after the starting word must occur in words. Return the fewest words in a valid sequence, counting both endpoints, or zero if unreachable. The endpoints differ and all words have equal length.",
+  "statement": "Transform beginWord into endWord by changing exactly one character at each step. Every word after beginWord must belong to wordList. The words have equal length and use lowercase English letters, and dictionary entries are distinct. Return the fewest words in a valid sequence, counting both endpoints, or zero if impossible. The endpoints differ.\n\nConstraints:\n- `1 <= beginWord.length <= 10`\n- `1 <= wordList.length <= 100`",
   "entrypoint": "ladderLength",
   "parameters": [
     {

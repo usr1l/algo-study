@@ -5,7 +5,7 @@
   "tags": [
     "Greedy"
   ],
-  "statement": "Partition all cards into groups of exactly groupSize consecutive integers, one copy of each rank per group. Report whether such a partition exists.",
+  "statement": "Partition all cards into groups of exactly groupSize consecutive integers, one copy of each rank per group. Report whether such a partition exists.\n\nConstraints:\n- `1 <= hand.length <= 10000`\n- `0 <= hand[i] <= 1000`\n- `1 <= groupSize <= hand.length`",
   "entrypoint": "isNStraightHand",
   "parameters": [
     {

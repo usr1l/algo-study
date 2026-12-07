@@ -5,7 +5,7 @@
   "tags": [
     "Linked List"
   ],
-  "statement": "Remove the nth node counted from the tail, where the tail is number one. Return the possibly changed head. The list contains at least n nodes.",
+  "statement": "Remove the nth node counted from the tail, where the tail is number one. Return the possibly changed head. The list contains at least n nodes.\n\nConstraints:\n- Let sz be the list length.\n- `1 <= sz <= 30`\n- `0 <= Node.val <= 100`\n- `1 <= n <= sz`",
   "entrypoint": "removeNthFromEnd",
   "parameters": [
     {

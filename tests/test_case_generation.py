@@ -11,6 +11,27 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class GeneratedCaseTests(unittest.TestCase):
+    def test_random_cases_respect_source_verified_numeric_and_size_bounds(self):
+        domains = {
+            'generate-parentheses': lambda args, answer: 1 <= args[0] <= 7,
+            'n-queens': lambda args, answer: 1 <= args[0] <= 8,
+            'rotting-oranges': lambda args, answer: len(args[0]) <= 10 and all(len(row) <= 10 for row in args[0]),
+            'copy-list-with-random-pointer': lambda args, answer: all(-100 <= row[1] <= 100 for row in args[0]),
+            'combination-sum': lambda args, answer: 1 <= args[1] <= 30 and all(1 <= n <= 30 for n in args[0]),
+            'min-cost-climbing-stairs': lambda args, answer: all(0 <= n <= 100 for n in args[0]),
+            'number-of-connected-components-in-an-undirected-graph': lambda args, answer: len(args[1]) >= 1,
+            'happy-number': lambda args, answer: 1 <= args[0] <= 1000,
+            'powx-n': lambda args, answer: -10000 <= answer <= 10000,
+        }
+        for slug, valid in domains.items():
+            problem = judge.get_problem(ROOT, slug)
+            bank = judge.case_bank(ROOT, problem)
+            for seed in range(32):
+                with self.subTest(slug=slug, seed=seed):
+                    rng = Random(seed)
+                    args, answer = case_generation._fresh(slug, rng, rng.choice(bank))
+                    self.assertTrue(valid(args, answer), args)
+
     def test_entire_curriculum_has_generators_edges_and_sourced_python(self):
         for slug in judge.curriculum(ROOT):
             with self.subTest(slug=slug):

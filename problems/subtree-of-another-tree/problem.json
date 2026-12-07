@@ -5,7 +5,7 @@
   "tags": [
     "Trees"
   ],
-  "statement": "Determine whether a node of root starts a complete subtree identical in shape and values to subRoot. Both input roots are nonempty.",
+  "statement": "Determine whether a node of root starts a complete subtree identical in shape and values to subRoot. Both input roots are nonempty.\n\nConstraints:\n- The number of nodes in the `root` tree is in the range `[1, 2000]`.\n- The number of nodes in the `subRoot` tree is in the range `[1, 1000]`.\n- `-10^4 <= root.val <= 10^4`\n- `-10^4 <= subRoot.val <= 10^4`",
   "entrypoint": "isSubtree",
   "parameters": [
     {

@@ -5,7 +5,7 @@
   "tags": [
     "2-D Dynamic Programming"
   ],
-  "statement": "Find the maximum number of cells on a path through a rectangular matrix of nonnegative integers. Every move goes to a strictly larger four-direction neighbor. You may start anywhere.",
+  "statement": "Find the maximum number of cells on a path through a rectangular matrix of nonnegative integers. Every move goes to a strictly larger four-direction neighbor. You may start anywhere.\n\nConstraints:\n- `1 <= matrix.length, matrix[i].length <= 100`",
   "entrypoint": "longestIncreasingPath",
   "parameters": [
     {

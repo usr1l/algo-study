@@ -5,7 +5,7 @@
   "tags": [
     "1-D Dynamic Programming"
   ],
-  "statement": "Return a longest contiguous palindromic substring of the nonempty string s. Any palindrome attaining the maximum length is acceptable.",
+  "statement": "Return a longest contiguous palindromic substring of the nonempty string s. Any palindrome attaining the maximum length is acceptable.\n\nConstraints:\n- `1 <= s.length <= 1000`\n- `s` contains only digits and English letters.",
   "entrypoint": "longestPalindrome",
   "parameters": [
     {

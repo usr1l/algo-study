@@ -5,7 +5,7 @@
   "tags": [
     "Stack"
   ],
-  "statement": "Evaluate an integer expression written in postfix notation. Each binary operator (+, -, *, /) consumes the previous two results in left-to-right operand order. Integer division truncates toward zero. The expression is valid.",
+  "statement": "Evaluate an integer expression written in postfix notation. Each binary operator (+, -, *, /) consumes the previous two results in left-to-right operand order. Integer division truncates toward zero. The expression is valid.\n\nConstraints:\n- `1 <= tokens.length <= 10000`.\n- tokens[i] is `\"+\"`, `\"-\"`, `\"*\"`, or `\"/\"`, or a string representing an integer in the range `[-200, 200]`.",
   "entrypoint": "evalRPN",
   "parameters": [
     {

@@ -5,7 +5,7 @@
   "tags": [
     "Stack"
   ],
-  "statement": "Each nonnegative height describes a unit-width histogram bar. Find the greatest area of an axis-aligned rectangle that fits below the bars and rests on their baseline.",
+  "statement": "Each nonnegative height describes a unit-width histogram bar. Find the greatest area of an axis-aligned rectangle that fits below the bars and rests on their baseline.\n\nConstraints:\n- `1 <= heights.length <= 100,000`.\n- `0 <= heights[i] <= 10,000`",
   "entrypoint": "largestRectangleArea",
   "parameters": [
     {

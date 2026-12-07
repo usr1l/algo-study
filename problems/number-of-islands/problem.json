@@ -5,7 +5,7 @@
   "tags": [
     "Graphs"
   ],
-  "statement": "Count connected groups of \"1\" cells in a rectangular grid of \"1\" (land) and \"0\" (water). Land connects up, down, left, and right.",
+  "statement": "Count connected groups of \"1\" cells in a rectangular grid of \"1\" (land) and \"0\" (water). Land connects up, down, left, and right.\n\nConstraints:\n- `1 <= grid.length, grid[i].length <= 100`\n- `grid[i][j]` is `'0'` or `'1'`.",
   "entrypoint": "numIslands",
   "parameters": [
     {

@@ -5,7 +5,7 @@
   "tags": [
     "Intervals"
   ],
-  "statement": "The closed intervals are sorted by start and pairwise disjoint. Insert newInterval and merge all overlapping intervals, including shared endpoints. Return the sorted result.",
+  "statement": "The closed intervals are sorted by start and pairwise disjoint. Insert newInterval and merge all overlapping intervals, including shared endpoints. Return the sorted result.\n\nConstraints:\n- `0 <= intervals.length <= 10000`\n- `newInterval.length == intervals[i].length == 2`\n- `0 <= start <= end <= 100000`",
   "entrypoint": "insertInterval",
   "parameters": [
     {

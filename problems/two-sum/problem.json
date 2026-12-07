@@ -6,7 +6,7 @@
     "Arrays",
     "Hash maps"
   ],
-  "statement": "Find two different indices whose values add up to target. Exactly one pair exists. Return the two indices in either order. The same value can appear more than once.",
+  "statement": "Given an integer array nums and a target, return the two distinct indices whose values sum to target. Exactly one valid pair exists. Put the smaller index first; duplicate values may occur at different positions.\n\nConstraints:\n- `2 <= nums.length <= 1000`\n- `-10,000,000 <= nums[i] <= 10,000,000`\n- `-10,000,000 <= target <= 10,000,000`\n- Exactly one answer exists.",
   "entrypoint": "twoSum",
   "parameters": [
     {
@@ -67,7 +67,7 @@
       ]
     }
   ],
-  "compare": "unordered",
+  "compare": "exact",
   "python_interface": {
     "class": "Solution",
     "methods": [

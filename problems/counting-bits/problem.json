@@ -5,7 +5,7 @@
   "tags": [
     "Bit Manipulation"
   ],
-  "statement": "For each integer from 0 through n inclusive, return the number of set bits in its binary representation, in order.",
+  "statement": "For each integer from 0 through n inclusive, return the number of set bits in its binary representation, in order.\n\nConstraints:\n- `0 <= n <= 1000`",
   "entrypoint": "countBits",
   "parameters": [
     {

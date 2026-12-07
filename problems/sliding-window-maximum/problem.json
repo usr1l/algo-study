@@ -5,7 +5,7 @@
   "tags": [
     "Sliding Window"
   ],
-  "statement": "Slide a window of k consecutive entries one position at a time. Return the maximum seen in each full window, from left to right. The window size is between one and the array length.",
+  "statement": "Slide a window of k consecutive entries one position at a time. Return the maximum seen in each full window, from left to right. The window size is between one and the array length.\n\nConstraints:\n- `1 <= nums.length <= 100,000`\n- `-10,000 <= nums[i] <= 10,000`\n- `1 <= k <= nums.length`",
   "entrypoint": "maxSlidingWindow",
   "parameters": [
     {

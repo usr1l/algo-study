@@ -5,7 +5,7 @@
   "tags": [
     "Graphs"
   ],
-  "statement": "Vertices are numbered 0 through n-1, n is positive, and edges are undirected pairs of distinct vertices. Determine whether the graph is connected and has no cycle.",
+  "statement": "Vertices are numbered 0 through n-1, n is positive, and edges are undirected pairs of distinct vertices. Determine whether the graph is connected and has no cycle.\n\nConstraints:\n- `1 <= n <= 2000`\n- `0 <= edges.length <= 5000`\n- `edges[i].length == 2`\n- `0 <= a_i, b_i < n`\n- `a_i != b_i`\n- Edges are unique and have distinct endpoints.",
   "entrypoint": "validTree",
   "parameters": [
     {

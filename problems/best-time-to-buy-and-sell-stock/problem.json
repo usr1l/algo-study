@@ -5,7 +5,7 @@
   "tags": [
     "Sliding Window"
   ],
-  "statement": "You may buy one unit on one day and sell on a later day. Find the greatest profit for a single transaction, allowing zero if skipping the trade is best.",
+  "statement": "You may buy one unit on one day and sell on a later day. Find the greatest profit for a single transaction, allowing zero if skipping the trade is best.\n\nConstraints:\n- `1 <= prices.length <= 100`\n- `0 <= prices[i] <= 100`",
   "entrypoint": "maxProfit",
   "parameters": [
     {

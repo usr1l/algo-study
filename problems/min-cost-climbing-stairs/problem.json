@@ -5,7 +5,7 @@
   "tags": [
     "1-D Dynamic Programming"
   ],
-  "statement": "You may start at index 0 or 1 free of charge. Pay cost[i] when leaving step i, then advance one or two positions. Return the minimum cost to reach the position just past the last step.",
+  "statement": "You may start at index 0 or 1 free of charge. Pay cost[i] when leaving step i, then advance one or two positions. Return the minimum cost to reach the position just past the last step.\n\nConstraints:\n- `2 <= cost.length <= 100`\n- `0 <= cost[i] <= 100`",
   "entrypoint": "minCostClimbingStairs",
   "parameters": [
     {

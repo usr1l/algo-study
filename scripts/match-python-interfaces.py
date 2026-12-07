@@ -39,32 +39,6 @@ ADAPTERS = {'reorder-list': 'mutate', 'surrounded-regions': 'mutate', 'walls-and
             'valid-sudoku': 'character-grid', 'word-search': 'character-grid', 'word-search-ii': 'character-grid',
             'meeting-rooms': 'intervals', 'meeting-rooms-ii': 'intervals'}
 
-STATEMENTS = {
-    'rotate-image': 'Rotate a square integer matrix 90 degrees clockwise in place. Modify the original matrix; rotate returns None.',
-    'set-matrix-zeroes': 'Given an integer matrix, set every row and column containing an original zero entirely to zero. Modify the matrix in place; setZeroes returns None.',
-    'valid-sudoku': 'Given a 9-by-9 character matrix containing digits 1 through 9 and dots for empty squares, check the filled digits for repetition in each row, column, and 3-by-3 box. A valid partial board may still have no completion.',
-    'word-search': 'Given a character matrix and a word, determine whether the word can be traced one letter per cell using horizontal or vertical moves. A cell may be used at most once within a path. Letter case matters.',
-    'word-search-ii': 'Given a matrix of lowercase letters and a dictionary, return all distinct dictionary words traceable along paths of horizontally or vertically adjacent cells. A path cannot revisit a cell. Return the answers in any order.',
-    'design-add-and-search-words-data-structure': 'Implement WordDictionary. addWord stores a lowercase word. search returns whether a stored word matches the query, where a dot matches exactly one letter.',
-    'design-twitter': 'Implement Twitter with postTweet, getNewsFeed, follow, and unfollow. A feed contains at most 10 tweets, newest first, posted by the user or anyone they follow. Repeated follow and unfollow calls have no extra effect.',
-    'detect-squares': 'Implement CountSquares. add stores one occurrence of a point. count returns how many ways three stored points and the query point form an axis-aligned square of positive area. Duplicate points count separately; the query point need not be stored.',
-    'encode-and-decode-strings': 'Implement encode and decode for a list of strings. encode returns a string, and decode must recover every original string, including empty strings and delimiter characters. Choose your own encoding format.',
-    'find-median-from-data-stream': 'Implement MedianFinder. addNum inserts an integer. findMedian returns the median of the numbers inserted so far, averaging the two middle values for an even count. Queries occur only on nonempty streams.',
-    'implement-trie-prefix-tree': 'Implement PrefixTree. insert stores a lowercase word. search tests for a complete stored word. startsWith tests whether any stored word begins with the supplied prefix.',
-    'kth-largest-element-in-a-stream': 'Implement KthLargest. Initialize it with k and nums. Each add inserts a value and returns the kth largest value seen so far, counting duplicates. At least k values exist by the first query.',
-    'lru-cache': 'Implement LRUCache with the supplied capacity. get returns a value or -1 for a miss. put inserts or updates a value. Both successful get and put mark a key as recently used. Evict the least recently used key when needed. Each operation requires constant average time.',
-    'min-stack': 'Implement MinStack with push, pop, top, and getMin, each in constant time. Operations that inspect or remove a value occur only on a nonempty stack.',
-    'serialize-and-deserialize-binary-tree': 'Implement Codec.serialize and Codec.deserialize for a binary tree. Serialization returns a string; deserialization reconstructs the original tree structure and values. Choose your own encoding format.',
-    'time-based-key-value-store': 'Implement TimeMap. set stores a key and value at an increasing timestamp. get returns the latest value for that key at or before its timestamp, or an empty string if none exists.',
-    'reorder-list': 'Relink a linked list in place by alternating its first and last remaining nodes, starting at the front. Modify the existing nodes; reorderList returns None.',
-    'surrounded-regions': 'Capture each four-connected region of O cells with no path to the board edge. Change captured cells to X in place. solve returns None.',
-    'walls-and-gates': 'A grid contains walls (-1), gates (0), and empty rooms (2147483647). Update empty rooms in place with their shortest four-direction distance to a gate. Keep unreachable rooms, walls, and gates unchanged. islandsAndTreasure returns None.',
-    'merge-k-sorted-lists': 'Merge an array of nondecreasing linked lists. Return the ListNode head of a single sorted chain containing all input values, including duplicates.',
-    'lowest-common-ancestor-of-a-binary-search-tree': 'Given a binary search tree with unique keys and two nodes p and q from that tree, return their lowest common ancestor node. A node may be its own ancestor. Both nodes exist.',
-    'linked-list-cycle': 'Given the head of a linked list, return whether following next pointers eventually revisits a node. Use constant auxiliary space.',
-    'clone-graph': 'Given a node in a connected undirected graph, return a deep copy of the graph with independent nodes and neighbor lists. Preserve values and adjacency. An empty graph has a None root.',
-    'copy-list-with-random-pointer': 'Given the head of a linked list whose nodes have next and random pointers, return a deep copy. Every copied pointer must refer to the corresponding copied node or None, and no copied node may be shared with the original list.',
-}
 FIXTURES = {
     'character-grid': 'JSON fixtures store the board as an array of row strings. The judge converts each row to a mutable list of characters before calling the Python method.',
     'intervals': 'JSON fixtures store meetings as [start, end] pairs. The judge converts each pair to an Interval object with start and end attributes.',
@@ -109,8 +83,10 @@ def interface_for(problem, pack):
             if all(name in methods for name in required):
                 result = {'class': cls, 'methods': [signature(methods[name]) for name in required],
                           'adapter': adapter, 'source': pack['source']}
-                if slug in STATEMENTS:
-                    result['statement'] = STATEMENTS[slug]
+                # Question prose is audited separately from pinned code signatures.
+                # Regenerating interfaces must preserve those current requirements.
+                if statement := (problem.get('python_interface') or {}).get('statement'):
+                    result['statement'] = statement
                 if adapter in FIXTURES:
                     result['fixture_note'] = FIXTURES[adapter]
                 python_interfaces.validate(result)

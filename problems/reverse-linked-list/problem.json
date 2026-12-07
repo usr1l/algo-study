@@ -5,7 +5,7 @@
   "tags": [
     "Linked List"
   ],
-  "statement": "Reverse the next links in a singly linked list and return the new head. The empty list remains empty.",
+  "statement": "Reverse the next links in a singly linked list and return the new head. The empty list remains empty.\n\nConstraints:\n- `0 <= The length of the list <= 1000`.\n- `-1000 <= Node.val <= 1000`",
   "entrypoint": "reverseList",
   "parameters": [
     {

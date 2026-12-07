@@ -5,7 +5,7 @@
   "tags": [
     "Graphs"
   ],
-  "statement": "A tree on vertices 1 through n gained one extra undirected edge. Return the last edge in input order whose removal would restore a tree. Preserve its endpoint order.",
+  "statement": "A tree on vertices 1 through n gained one extra undirected edge. Return the last edge in input order whose removal would restore a tree. Preserve its endpoint order.\n\nConstraints:\n- `n == edges.length`\n- `3 <= n <= 1000`\n- `1 <= edges[i][0] < edges[i][1] <= edges.length`\n- Edges are unique and have distinct endpoints.",
   "entrypoint": "findRedundantConnection",
   "parameters": [
     {

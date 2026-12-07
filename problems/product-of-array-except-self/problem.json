@@ -5,7 +5,7 @@
   "tags": [
     "Arrays & Hashing"
   ],
-  "statement": "For each index, multiply the integers at every other index. Return those products in input order. Use linear time without division. Every prefix and suffix product fits in a signed 32-bit integer.",
+  "statement": "For each index in nums, return the product of all entries except that index, keeping input order. Each answer and every prefix or suffix product fits in a signed 32-bit integer.\n\nFollow-up: achieve O(n) time without division.\n\nConstraints:\n- `2 <= nums.length <= 100,000`\n- `-30 <= nums[i] <= 30`\n- Every prefix and suffix product fits in a signed 32-bit integer.",
   "entrypoint": "productExceptSelf",
   "parameters": [
     {

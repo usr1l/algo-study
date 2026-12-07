@@ -5,7 +5,7 @@
   "tags": [
     "Trees"
   ],
-  "statement": "Two binary trees match when every corresponding node has the same value and both trees have the same shape. Decide whether these trees match.",
+  "statement": "Two binary trees match when every corresponding node has the same value and both trees have the same shape. Decide whether these trees match.\n\nConstraints:\n- `0 <= The number of nodes in both trees <= 100`.\n- `-100 <= Node.val <= 100`",
   "entrypoint": "isSameTree",
   "parameters": [
     {

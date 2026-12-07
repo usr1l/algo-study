@@ -5,7 +5,7 @@
   "tags": [
     "Binary Search"
   ],
-  "statement": "Given two sorted arrays with at least one number between them, return the median of all their entries. An even total uses the mean of the middle pair. Target logarithmic time in the total length.",
+  "statement": "Given two sorted arrays with at least one number between them, return the median of all their entries. An even total uses the mean of the middle pair. Target logarithmic time in the total length.\n\nConstraints:\n- `nums1.length == m`\n- `nums2.length == n`\n- `0 <= m <= 1000`\n- `0 <= n <= 1000`\n- `1 <= m + n <= 2000`\n- `-10^6 <= nums1[i], nums2[i] <= 10^6`",
   "entrypoint": "findMedianSortedArrays",
   "parameters": [
     {

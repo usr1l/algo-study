@@ -5,7 +5,7 @@
   "tags": [
     "Two Pointers"
   ],
-  "statement": "Ignore punctuation and whitespace in the ASCII input and compare letters case-insensitively. Return whether the remaining letters and digits read identically backward.",
+  "statement": "Ignore punctuation and whitespace in the ASCII input and compare letters case-insensitively. Return whether the remaining letters and digits read identically backward.\n\nConstraints:\n- `1 <= s.length <= 1000`\n- `s` is made up of only printable ASCII characters.",
   "entrypoint": "isPalindrome",
   "parameters": [
     {

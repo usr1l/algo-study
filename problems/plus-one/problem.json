@@ -5,7 +5,7 @@
   "tags": [
     "Math & Geometry"
   ],
-  "statement": "The array is a nonnegative decimal integer, most significant digit first. Add one and return the digits, allowing a new leading digit when required. Input may exceed the native integer range.",
+  "statement": "The digit array represents a nonnegative decimal integer, most significant digit first, without a leading zero except for zero itself. Add one and return the resulting digits, adding a leading digit if necessary. The number may exceed the native integer range.\n\nConstraints:\n- `1 <= digits.length <= 100`\n- `0 <= digits[i] <= 9`",
   "entrypoint": "plusOne",
   "parameters": [
     {

@@ -5,7 +5,7 @@
   "tags": [
     "Backtracking"
   ],
-  "statement": "Generate every ordering of the distinct input integers. Return each permutation once. The list of permutations may be in any order.",
+  "statement": "Generate every ordering of the distinct input integers. Return each permutation once. The list of permutations may be in any order.\n\nConstraints:\n- `1 <= nums.length <= 6`\n- `-10 <= nums[i] <= 10`\n- All input values are distinct.",
   "entrypoint": "permute",
   "parameters": [
     {

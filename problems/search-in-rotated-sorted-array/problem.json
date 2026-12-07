@@ -5,7 +5,7 @@
   "tags": [
     "Binary Search"
   ],
-  "statement": "The distinct values of a sorted array were rotated together. Search in logarithmic time and return the target’s zero-based index, using -1 when absent.",
+  "statement": "The distinct values of a sorted array were rotated together. Search in logarithmic time and return the target’s zero-based index, using -1 when absent.\n\nConstraints:\n- `1 <= nums.length <= 1000`\n- `-1000 <= nums[i] <= 1000`\n- `-1000 <= target <= 1000`\n- Array values are distinct.\n- `nums` is an ascending array that is possibly rotated.",
   "entrypoint": "search",
   "parameters": [
     {

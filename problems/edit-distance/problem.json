@@ -5,7 +5,7 @@
   "tags": [
     "2-D Dynamic Programming"
   ],
-  "statement": "Return the fewest single-character insertions, deletions, and replacements that transform a into b. Each operation costs one.",
+  "statement": "Return the fewest single-character insertions, deletions, and replacements needed to transform the first string into the second. Operations may be applied at any position and each costs one. Both inputs contain lowercase English letters.\n\nConstraints:\n- `0 <= word1.length, word2.length <= 100`\n- `word1` and `word2` consist of lowercase English letters.",
   "entrypoint": "minDistance",
   "parameters": [
     {

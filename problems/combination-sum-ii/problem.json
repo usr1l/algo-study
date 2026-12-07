@@ -5,7 +5,7 @@
   "tags": [
     "Backtracking"
   ],
-  "statement": "List the distinct multisets of candidate values summing to target. Each input position can be used only once. Equal values in separate positions may be used together. Report each combination once.",
+  "statement": "List the distinct multisets of candidate values summing to target. Each input position can be used only once. Equal values in separate positions may be used together. Report each combination once.\n\nConstraints:\n- `1 <= candidates.length <= 100`\n- `1 <= candidates[i] <= 50`\n- `1 <= target <= 30`",
   "entrypoint": "combinationSum2",
   "parameters": [
     {

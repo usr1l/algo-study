@@ -34,6 +34,37 @@ class Interval:
         self.end = end
 
 
+def snapshot_list(head):
+    nodes = []
+    while head is not None:
+        nodes.append((head, head.val))
+        head = head.next
+    return nodes
+
+
+def validate_list(head, original, mode, group_size=0):
+    count = len(original)
+    order = list(range(count))
+    if mode == 'reorder-list':
+        order = [i // 2 if i % 2 == 0 else count - 1 - i // 2 for i in range(count)]
+    elif mode == 'reverse-k-group':
+        if group_size <= 0:
+            raise ValueError('k must be positive.')
+        for start in range(0, count - group_size + 1, group_size):
+            order[start:start + group_size] = reversed(order[start:start + group_size])
+    values = {id(node): value for node, value in original}
+    seen = set()
+    for position in order:
+        if head is None or id(head) not in values or id(head) in seen or head.val != values[id(head)]:
+            raise ValueError('Relink the original nodes without changing node values.')
+        if mode != 'merge-linked' and head is not original[position][0]:
+            raise ValueError('Relink the original nodes in the required position order.')
+        seen.add(id(head))
+        head = head.next
+    if head is not None:
+        raise ValueError('The result contains extra nodes or a cycle.')
+
+
 def cycle_from_fixture(next_indices, head):
     nodes = [ListNode(i) for i in range(len(next_indices))]
     for node, successor in zip(nodes, next_indices):

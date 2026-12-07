@@ -5,7 +5,7 @@
   "tags": [
     "Greedy"
   ],
-  "statement": "Return the largest sum of a nonempty contiguous segment of the integer array.",
+  "statement": "Return the largest sum of a nonempty contiguous segment of the integer array.\n\nConstraints:\n- `1 <= nums.length <= 100,000`\n- `-10,000 <= nums[i] <= 10,000`",
   "entrypoint": "maxSubArray",
   "parameters": [
     {

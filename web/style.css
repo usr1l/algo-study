@@ -1320,11 +1320,28 @@ dialog::backdrop {
 }
 .composer-controls {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  grid-template-columns: auto auto minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 0.4rem;
   padding: 0.3rem 0.45rem 0.45rem;
 }
+#voice-input {
+  min-height: 2rem;
+  padding: 0.3rem;
+  border-radius: 0.45rem;
+}
+#voice-input svg {
+  display: block;
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#voice-input[aria-pressed="true"] { background: var(--tint); color: var(--green); }
+#voice-status:not(:empty) { padding: 0.3rem 0.75rem; font-size: 0.8rem; overflow-wrap: anywhere; }
 .composer-controls .primary {
   min-height: 2rem;
   padding: 0.3rem 0.85rem;

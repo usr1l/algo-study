@@ -10,6 +10,7 @@
     <script defer src="/vendor/markdown-it-15.0.3.min.js"></script>
     <script defer src="/markdown.js"></script>
     <script defer src="/composer-code.js"></script>
+    <script defer src="/voice-input.js"></script>
     <script defer src="/message-actions.js"></script>
     <script defer id="editor-kit" nonce="{{EDITOR_STYLE_NONCE}}" src="/vendor/editor-kit.min.js"></script>
     <script defer src="/solution-editor.js"></script>
@@ -235,6 +236,7 @@
             <label class="sr-only" for="question">Your question</label>
             <span class="sr-only" id="send-hint"></span>
             <div id="ask-status" role="status"></div>
+            <div id="voice-status" class="muted" role="status"></div>
             <div class="composer-box">
               <div id="pending-references" role="group" aria-label="Attached references" hidden></div>
               <div id="draft-code-tools" hidden>
@@ -268,6 +270,9 @@
                   </div>
                 </div>
                 <input type="file" id="tutor-image-file" accept="image/png,image/jpeg,image/webp,.txt,.md,.py,.js,.ts,.java,.json,.csv,.log,.yaml,.yml,.sql,.sh" multiple hidden />
+                <button type="button" id="voice-input" class="light-button" aria-label="Start voice input" aria-pressed="false">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><use href="/message-icons.svg#microphone"></use></svg>
+                </button>
                 <button id="tutor-settings-toggle" class="tutor-settings-toggle" type="button"
                         popovertarget="tutor-options" aria-haspopup="dialog" aria-label="Model settings">
                   <span id="tutor-model-name">Model settings</span><span class="compact-model-label">Model</span><span class="model-settings-icon" aria-hidden="true">&#9881;&#65038;</span>

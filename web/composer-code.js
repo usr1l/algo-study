@@ -113,6 +113,7 @@ function createComposerCode(input) {
   input.addEventListener('scroll', syncScroll);
   return {
     atCaret,
+    insert,
     setDraft(text) { input.value = text; refresh(); },
     message(limit) {
       read();

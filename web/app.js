@@ -298,6 +298,7 @@ function renderResults() {
 
 async function openProblem(slug, language, inQueue = flightQueue.active, {discard = false} = {}) {
   await exclusive(async () => {
+    voiceInput.cancel();
     if (dirty() && !discard) await save();
     const data = await api('problem?' + new URLSearchParams({ slug, language }));
     state.problem = data.problem;
@@ -658,6 +659,8 @@ $('case-form').onsubmit = async e => {
 };
 const shortcutModifier = /Mac|iPad|iPhone/.test(navigator.platform) ? 'Cmd' : 'Ctrl';
 const composerCode = createComposerCode($('question'));
+const voiceInput = createVoiceInput({ input: $('question'), button: $('voice-input'), status: $('voice-status'),
+  key: tutorKey, insert: composerCode.insert, limit: questionLimit });
 document.querySelector('.editor-mod').textContent = shortcutModifier;
 function actionShortcut(e) {
   return (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && !e.isComposing && e.keyCode !== 229;
@@ -982,6 +985,7 @@ function appendTutorDraft(text, references = []) {
 }
 
 function restoreQuestion() {
+  voiceInput.cancel();
   const key = tutorKey();
   const provider = $('provider').value;
   TutorConversations.restoreDraft(identity(), key, [
@@ -1121,6 +1125,7 @@ $('ask-form').onsubmit = async (event) => {
   const loaded = conversation;
   const key = tutorKey();
   if (!question || state.asking || state.busy || TutorReferences.uploading(key)) return;
+  voiceInput.cancel();
   const payload = {
     ...identity(),
     provider: $('provider').value,

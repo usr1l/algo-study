@@ -188,7 +188,7 @@ class Handler(BaseHTTPRequestHandler):
             self.json(videos.course_catalog(root, "system-design"))
         elif path in {"/", "/index.html", "/style.css", "/app.js", "/layout.js", "/offline-hints.js", "/passing-solutions.js", "/references.js",
                       "/flight-queue.js", "/solution-editor.js", "/vendor/editor-kit.min.js",
-                      "/composer-code.js", "/message-actions.js", "/message-icons.svg",
+                      "/composer-code.js", "/voice-input.js", "/message-actions.js", "/message-icons.svg",
                       "/qode-picker.js", "/tutor-stream.js", "/markdown.js", "/vendor/markdown-it-15.0.3.min.js", "/references.css", "/conversations.js", "/codex-picker.js", "/codex-usage.js", "/video.js", "/courses.js"}:
             asset = WEB / (path[1:] or "index.html")
             mime = mimetypes.guess_type(asset.name)[0] or "application/octet-stream"

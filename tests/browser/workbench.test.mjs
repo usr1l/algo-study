@@ -41,6 +41,122 @@ async function replaceCode(page, text) {
 
 const code = page => page.evaluate(() => solutionEditor.value);
 
+async function mockVoiceInput(page) {
+  await page.addInitScript(() => {
+    window.voiceSessions = [];
+    window.SpeechRecognition = undefined;
+    window.webkitSpeechRecognition = class {
+      constructor() { window.voiceSessions.push(this); }
+      start() {
+        if (window.voiceStartError) throw Error('Microphone unavailable');
+        this.onstart();
+      }
+      stop() { this.stopped = true; queueMicrotask(() => this.onend()); }
+      abort() { this.aborted = true; queueMicrotask(() => this.onend()); }
+      emit(rows) {
+        const results = rows.map(([text, final]) => Object.assign([{transcript: text}], {isFinal: final}));
+        this.onresult({results});
+      }
+    };
+  });
+  await page.reload();
+  await page.waitForFunction(() => Boolean(state.problem && conversation));
+}
+
+test('voice input previews interim speech, inserts final text once and leaves sending to the user', async t => {
+  const p = await workbench(t);
+  await mockVoiceInput(p);
+  let sends = 0;
+  p.on('request', req => { if (req.url().endsWith('/api/ask')) sends++; });
+  const q = p.locator('#question');
+  await q.fill('Explain');
+  await q.evaluate(input => input.setSelectionRange(input.value.length, input.value.length));
+  await p.getByRole('button', {name: 'Start voice input', exact: true}).click();
+  await p.evaluate(() => voiceSessions[0].emit([['hash maps', false]]));
+  assert.equal(await q.inputValue(), 'Explain');
+  assert.match(await p.locator('#voice-status').textContent(), /Listening: hash maps/);
+  await p.evaluate(() => voiceSessions[0].emit([['hash maps', true]]));
+  assert.equal(await q.inputValue(), 'Explain hash maps');
+  await p.evaluate(() => voiceSessions[0].emit([['hash maps', true], ['and sets', false]]));
+  assert.equal(await q.inputValue(), 'Explain hash maps');
+  await p.evaluate(() => voiceSessions[0].emit([['hash maps', true], ['and sets', true]]));
+  assert.equal(await q.inputValue(), 'Explain hash maps and sets');
+  await p.getByRole('button', {name: 'Stop voice input', exact: true}).click();
+  await p.getByRole('button', {name: 'Start voice input', exact: true}).waitFor();
+  assert.equal(await p.evaluate(() => voiceSessions[0].stopped), true);
+  assert.equal(sends, 0);
+  await p.reload();
+  await p.waitForFunction(() => document.getElementById('question').value === 'Explain hash maps and sets');
+});
+
+test('voice input handles permission and start failures, draft edits, size limits and exercise changes', async t => {
+  const p = await workbench(t);
+  await mockVoiceInput(p);
+  const q = p.locator('#question');
+  const start = () => p.getByRole('button', {name: 'Start voice input', exact: true}).click();
+  await q.fill('Keep my draft');
+  await start();
+  await p.evaluate(() => voiceSessions.at(-1).onerror({error: 'not-allowed'}));
+  assert.match(await p.locator('#voice-status').textContent(), /Microphone access denied/);
+  assert.equal(await q.inputValue(), 'Keep my draft');
+  await p.evaluate(() => { window.voiceStartError = true; });
+  await start();
+  assert.match(await p.locator('#voice-status').textContent(), /Could not start voice input/);
+  await p.evaluate(() => { window.voiceStartError = false; });
+  await start();
+  await q.fill('Edited while listening');
+  await p.evaluate(() => voiceSessions.at(-1).emit([['late result', true]]));
+  assert.equal(await q.inputValue(), 'Edited while listening');
+  assert.equal(await p.evaluate(() => voiceSessions.at(-1).aborted), true);
+  await q.fill('a'.repeat(16000));
+  await start();
+  await p.evaluate(() => voiceSessions.at(-1).emit([['overflow', true]]));
+  assert.equal((await q.inputValue()).length, 16000);
+  assert.match(await p.locator('#voice-status').textContent(), /exceed 16,000/);
+  await q.fill('Original exercise draft');
+  await start();
+  await p.locator('#next-problem').click();
+  await p.waitForFunction(() => state.problem.slug === 'valid-anagram');
+  await p.evaluate(() => voiceSessions.at(-1).emit([['wrong exercise', true]]));
+  assert.equal(await q.inputValue(), '');
+  assert.equal(await p.evaluate(() => voiceSessions.at(-1).aborted), true);
+});
+
+test('voice input is unavailable when the browser lacks speech recognition', async t => {
+  const p = await workbench(t);
+  await p.addInitScript(() => {
+    window.SpeechRecognition = undefined;
+    window.webkitSpeechRecognition = undefined;
+  });
+  await p.reload();
+  const button = p.locator('#voice-input');
+  assert.equal(await button.isDisabled(), true);
+  assert.match(await button.getAttribute('aria-label'), /unavailable in this browser/);
+});
+
+test('voice input stops on Send and when the tab is hidden, and ignores late transcripts', async t => {
+  const p = await workbench(t);
+  await mockVoiceInput(p);
+  await p.selectOption('#provider', 'qode');
+  const q = p.locator('#question');
+  const start = () => p.getByRole('button', {name: 'Start voice input', exact: true}).click();
+  await q.fill('Give me a hint');
+  await start();
+  await p.locator('#ask').click();
+  await p.waitForFunction(() => conversation?.messages.length === 2);
+  assert.equal(await p.evaluate(() => voiceSessions.at(-1).aborted), true);
+  await p.evaluate(() => voiceSessions.at(-1).emit([['late speech', true]]));
+  assert.equal(await q.inputValue(), '');
+  await start();
+  await p.evaluate(() => {
+    Object.defineProperty(document, 'hidden', {configurable: true, value: true});
+    document.dispatchEvent(new Event('visibilitychange'));
+    voiceSessions.at(-1).emit([['hidden speech', true]]);
+  });
+  assert.equal(await p.evaluate(() => voiceSessions.at(-1).aborted), true);
+  assert.equal(await q.inputValue(), '');
+});
+
 test("pairs, selections, context-aware indentation and formatting are undoable in the solution editor", async t => {
   const p = await workbench(t);
   const k = p.keyboard;

@@ -296,6 +296,47 @@ test('switching tutors or models prepares the saved problem before typing and on
   assert.deepEqual(asks.map(a => [a.model,a.reasoning_effort,a.speed,a.question]), [['astra','xhigh','standard','My first question']]);
 });
 
+test('Codex usage is fetched on demand, refreshes limits and recovers from errors', async t => {
+  const p = await workbench(t);
+  let reads = 0, asks = 0, fail = false;
+  p.on('request', request => { if (request.url().endsWith('/api/ask')) asks++; });
+  await p.route('**/api/codex-usage', async route => {
+    reads++;
+    if (fail) return route.fulfill({status: 502, json: {error: 'Sign in with codex login to check usage.'}});
+    const primary = {usedPercent: reads === 1 ? 25 : 100, windowDurationMins: 300, resetsAt: 2000000000};
+    const bucket = {primary, secondary: {usedPercent: 32, windowDurationMins: 10080, resetsAt: null},
+      credits: {balance: '42', unlimited: false}};
+    const json = reads === 1
+      ? {rateLimits: bucket, rateLimitsByLimitId: {codex: bucket,
+        extra: {limitName: '<b>Other limit</b>', primary: {usedPercent: 10, windowDurationMins: 60}}}}
+      : {rateLimits: bucket};
+    return route.fulfill({json: {...json, checked_at: 1900000000}});
+  });
+  await p.locator('#tutor-settings-toggle').click();
+  assert.equal(reads, 0);
+  const check = p.getByRole('button', {name: 'Check usage', exact: true});
+  await check.click();
+  const details = p.locator('#codex-usage-details');
+  await details.getByText('5-hour: 75% left', {exact: true}).waitFor();
+  assert.equal(await details.getByRole('meter').count(), 3);
+  assert.equal(await details.getByRole('meter').first().getAttribute('aria-label'), '5-hour: 75% left');
+  assert.match(await details.textContent(), /Weekly: 68% left/);
+  assert.match(await details.textContent(), /Resets /);
+  assert.match(await details.textContent(), /Credits remaining: 42/);
+  assert.equal(await details.locator('b').count(), 0);
+  await p.getByRole('button', {name: 'Refresh usage', exact: true}).click();
+  await details.getByText('5-hour: 0% left', {exact: true}).waitFor();
+  assert.equal(reads, 2);
+  fail = true;
+  await p.getByRole('button', {name: 'Refresh usage', exact: true}).click();
+  await p.locator('#codex-usage-status').getByText('Sign in with codex login to check usage.').waitFor();
+  assert.equal(await details.textContent(), '');
+  fail = false;
+  await p.getByRole('button', {name: 'Refresh usage', exact: true}).click();
+  await details.getByText('5-hour: 0% left', {exact: true}).waitFor();
+  assert.equal(asks, 0);
+});
+
 test('one chat follows the problem across languages, navigation and reload', async t => {
   const p = await workbench(t);
   await p.selectOption('#provider', 'qode');

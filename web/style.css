@@ -1043,6 +1043,20 @@ dialog::backdrop {
   flex-wrap: wrap;
   gap: 0.15rem 0.85rem;
 }
+.codex-usage {
+  margin-top: 0.65rem;
+  border-top: 1px solid var(--edge);
+  padding-top: 0.5rem;
+}
+.codex-usage p {
+  margin: 0.35rem 0;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.codex-usage meter {
+  display: block;
+  width: 100%;
+}
 #qode-settings .muted {
   margin: 0.3rem 0 0.7rem;
 }
